@@ -1,5 +1,5 @@
 import { useId, useLayoutEffect, useRef } from 'react';
-import type { ComponentPropsWithoutRef, ComponentPropsWithRef, ReactNode } from 'react';
+import type { ComponentPropsWithoutRef, ComponentPropsWithRef, CSSProperties, ReactNode } from 'react';
 import { materialSymbolPaths } from './material-symbols.js';
 
 export type MaterialSymbolName = keyof typeof materialSymbolPaths;
@@ -55,21 +55,90 @@ export function Divider({ inset = 'full', className = '', ...props }: DividerPro
   return <hr {...props} className={`md-divider ${className}`.trim()} data-inset={inset} />;
 }
 
-export type ProgressProps = Omit<ComponentPropsWithRef<'div'>, 'children'> & {
+const INITIAL_LOADING_PATHS = {
+  indeterminate: 'M0.203142,0.322929C0.224439,0.317678 0.238819,0.297801 0.237144,0.275930C0.236582,0.268585 0.236020,0.261240 0.235457,0.253895C0.234035,0.235330 0.232614,0.216764 0.231192,0.198199C0.228646,0.164948 0.261971,0.140633 0.292858,0.153206C0.310194,0.160262 0.327530,0.167319 0.344866,0.174375C0.351736,0.177172 0.358606,0.179968 0.365477,0.182765C0.385793,0.191035 0.409111,0.183406 0.420611,0.164728C0.424473,0.158455 0.428336,0.152182 0.432198,0.145910C0.441960,0.130054 0.451722,0.114199 0.461485,0.098344C0.478969,0.069946 0.520221,0.069863 0.537820,0.098190C0.547697,0.114088 0.557574,0.129987 0.567452,0.145885C0.571366,0.152186 0.575281,0.158487 0.579195,0.164788C0.590771,0.183420 0.614119,0.190954 0.634402,0.182603C0.641213,0.179798 0.648025,0.176994 0.654837,0.174189C0.672054,0.167100 0.689272,0.160011 0.706489,0.152922C0.737326,0.140225 0.770748,0.164405 0.768336,0.197666C0.766982,0.216334 0.765628,0.235002 0.764274,0.253669C0.763737,0.261068 0.763201,0.268466 0.762664,0.275865C0.761077,0.297742 0.775537,0.317561 0.796856,0.322727C0.804015,0.324462 0.811174,0.326196 0.818333,0.327931C0.836429,0.332316 0.854525,0.336701 0.872621,0.341086C0.905032,0.348940 0.917858,0.388147 0.896356,0.413638C0.884288,0.427944 0.872220,0.442251 0.860152,0.456557C0.855369,0.462228 0.850587,0.467898 0.845804,0.473568C0.831661,0.490334 0.831710,0.514868 0.845920,0.531577C0.850692,0.537189 0.855465,0.542800 0.860237,0.548412C0.872300,0.562596 0.884362,0.576780 0.896425,0.590964C0.918030,0.616368 0.905361,0.655627 0.872982,0.663611C0.854810,0.668092 0.836637,0.672573 0.818465,0.677054C0.811262,0.678830 0.804060,0.680605 0.796858,0.682381C0.775561,0.687633 0.761181,0.707510 0.762855,0.729381C0.763418,0.736726 0.763980,0.744070 0.764543,0.751415C0.765965,0.769981 0.767386,0.788546 0.768808,0.807112C0.771354,0.840363 0.738029,0.864677 0.707142,0.852105C0.682935,0.842252 0.658729,0.832399 0.634523,0.822546C0.614207,0.814276 0.590889,0.821904 0.579389,0.840583C0.565764,0.862711 0.552140,0.884839 0.538515,0.906967C0.530964,0.919231 0.518979,0.926215 0.506381,0.927909C0.489810,0.930137 0.472178,0.923213 0.462180,0.907120C0.448388,0.884921 0.434596,0.862722 0.420805,0.840523C0.409229,0.821891 0.385881,0.814356 0.365598,0.822708C0.358786,0.825512 0.351975,0.828317 0.345163,0.831122C0.327946,0.838211 0.310728,0.845300 0.293511,0.852389C0.262674,0.865086 0.229252,0.840906 0.231664,0.807644C0.233018,0.788977 0.234372,0.770309 0.235726,0.751642C0.236263,0.744243 0.236799,0.736844 0.237336,0.729446C0.238923,0.707568 0.224463,0.687749 0.203144,0.682584C0.195985,0.680849 0.188826,0.679114 0.181667,0.677379C0.163571,0.672995 0.145475,0.668610 0.127379,0.664225C0.094968,0.656371 0.082141,0.617164 0.103644,0.591673C0.115712,0.577366 0.127780,0.563060 0.139848,0.548753C0.144631,0.543083 0.149413,0.537413 0.154196,0.531743C0.168339,0.514976 0.168290,0.490443 0.154080,0.473733C0.149307,0.468122 0.144535,0.462510 0.139763,0.456899C0.127700,0.442715 0.115638,0.428530 0.103575,0.414346C0.081970,0.388942 0.094639,0.349684 0.127018,0.341700C0.145190,0.337219 0.163363,0.332738 0.181535,0.328257C0.188737,0.326481 0.195940,0.324705 0.203142,0.322929Z',
+  determinate: 'M0.950099,0.499868C0.950085,0.511020 0.951528,0.522159 0.954428,0.532355C0.961199,0.557158 0.966727,0.581801 0.971057,0.606145C0.977068,0.635389 0.965652,0.670637 0.943609,0.690821C0.925705,0.708104 0.906644,0.724921 0.886474,0.741129C0.878266,0.747574 0.870673,0.755590 0.864216,0.764455C0.857649,0.773469 0.852268,0.783329 0.848622,0.793283C0.839521,0.817328 0.829508,0.840513 0.818703,0.862753C0.806377,0.889945 0.776422,0.911752 0.746725,0.915124C0.722082,0.918583 0.696777,0.920985 0.670932,0.922241C0.660503,0.922631 0.649649,0.924653 0.639214,0.928029C0.628603,0.931462 0.618455,0.936276 0.609654,0.942185C0.588158,0.956289 0.566429,0.969161 0.544615,0.980803C0.518660,0.995556 0.481608,0.995591 0.455601,0.980864C0.433631,0.969177 0.411747,0.956246 0.390100,0.942072C0.381434,0.936257 0.371464,0.931513 0.361037,0.928111C0.350435,0.924651 0.339396,0.922581 0.328802,0.922189C0.303122,0.920964 0.277976,0.918606 0.253486,0.915202C0.223816,0.911881 0.193820,0.890131 0.181436,0.862930C0.170531,0.840561 0.160427,0.817237 0.151246,0.793046C0.147652,0.783248 0.142375,0.773550 0.135940,0.764669C0.129396,0.755638 0.121682,0.747474 0.113342,0.740930C0.093286,0.724844 0.074329,0.708157 0.056516,0.691008C0.034465,0.670882 0.022982,0.635655 0.028951,0.606369C0.033277,0.581863 0.038812,0.557055 0.045604,0.532087C0.048456,0.522048 0.049887,0.511099 0.049901,0.500132C0.049915,0.488980 0.048472,0.477841 0.045572,0.467645C0.038801,0.442843 0.033273,0.418199 0.028943,0.393856C0.022932,0.364612 0.034348,0.329363 0.056391,0.309179C0.074295,0.291896 0.093355,0.275079 0.113525,0.258871C0.121734,0.252426 0.129327,0.244410 0.135785,0.235545C0.142351,0.226531 0.147731,0.216672 0.151378,0.206718C0.160479,0.182673 0.170491,0.159487 0.181297,0.137247C0.193623,0.110055 0.223578,0.088248 0.253275,0.084876C0.277918,0.081417 0.303223,0.079015 0.329068,0.077759C0.339497,0.077369 0.350351,0.075347 0.360786,0.071971C0.371397,0.068539 0.381545,0.063724 0.390346,0.057815C0.411842,0.043711 0.433571,0.030839 0.455385,0.019198C0.481340,0.004444 0.518391,0.004409 0.544399,0.019136C0.566369,0.030823 0.588253,0.043754 0.609900,0.057928C0.618566,0.063743 0.628536,0.068487 0.638962,0.071889C0.649564,0.075349 0.660604,0.077419 0.671198,0.077811C0.696878,0.079036 0.722023,0.081394 0.746514,0.084798C0.776184,0.088119 0.806180,0.109869 0.818564,0.137070C0.829469,0.159439 0.839573,0.182763 0.848754,0.206954C0.852347,0.216752 0.857625,0.226451 0.864060,0.235332C0.870604,0.244362 0.878318,0.252526 0.886658,0.259070C0.906714,0.275155 0.925671,0.291843 0.943483,0.308992C0.965535,0.329118 0.977018,0.364345 0.971049,0.393631C0.966723,0.418137 0.961188,0.442945 0.954396,0.467913C0.951544,0.477952 0.950113,0.488901 0.950099,0.499868Z',
+} as const;
+
+function LoadingSVG({ control }: { control: 'indeterminate' | 'determinate' }) {
+  return <svg width="38" height="38" viewBox="0 0 1 1" aria-hidden="true">
+    <g transform={control === 'determinate' ? 'rotate(-72 .5 .5)' : 'rotate(90 .5 .5)'}>
+      <path d={INITIAL_LOADING_PATHS[control]} />
+    </g>
+  </svg>;
+}
+
+export type LoadingProps = Omit<ComponentPropsWithRef<'div'>, 'children'> & {
   label?: string;
+  contained?: boolean;
+  scale?: number;
+  value?: number;
 };
 
-export function Progress({ label = 'Loading', className = '', ...props }: ProgressProps) {
+export function Loading({ label = 'Loading', contained = false, scale, value, className = '', style, ...props }: LoadingProps) {
+  const determinate = value !== undefined;
+  const control = determinate ? 'determinate' : 'indeterminate';
+  const clamped = determinate ? Math.max(0, Math.min(100, value)) : undefined;
   return <div
     {...props}
-    className={`md-progress-css ${className}`.trim()}
+    className={`md-loading ${className}`.trim()}
+    style={scale !== undefined ? { '--_loading-scale': scale, ...style } as CSSProperties : style}
     role="progressbar"
     aria-label={label}
-    data-variant="linear"
-    data-control="indeterminate"
-    data-shape="flat"
-    data-size="thin"
-  />;
+    aria-valuemin={determinate ? 0 : undefined}
+    aria-valuemax={determinate ? 100 : undefined}
+    aria-valuenow={clamped}
+    data-variant={contained ? 'contained' : 'uncontained'}
+    data-control={control}
+  >
+    <LoadingSVG control={control} />
+  </div>;
+}
+
+export type ProgressProps = Omit<ComponentPropsWithRef<'div'>, 'children'> & {
+  label?: string;
+  value?: number;
+  variant?: 'linear' | 'circular';
+  shape?: 'flat' | 'wave';
+  size?: 'thin' | 'thick';
+};
+
+export function Progress({ label = 'Loading', value, variant = 'linear', shape = 'flat', size = 'thin', className = '', ...props }: ProgressProps) {
+  const determinate = value !== undefined;
+  const control = determinate ? 'determinate' : 'indeterminate';
+  if (!determinate && variant === 'linear' && shape === 'flat' && size === 'thin') {
+    return <div
+      {...props}
+      className={`md-progress-css ${className}`.trim()}
+      role="progressbar"
+      aria-label={label}
+      data-variant="linear"
+      data-control="indeterminate"
+      data-shape="flat"
+      data-size="thin"
+    />;
+  }
+  const clamped = determinate ? Math.max(0, Math.min(100, value)) : undefined;
+  return <div
+    {...props}
+    className={`md-progress ${className}`.trim()}
+    role="progressbar"
+    aria-label={label}
+    aria-valuemin={determinate ? 0 : undefined}
+    aria-valuemax={determinate ? 100 : undefined}
+    aria-valuenow={clamped}
+    data-variant={variant}
+    data-control={control}
+    data-shape={shape}
+    data-size={size}
+  >
+    <svg width="48" height={variant === 'circular' ? 48 : 4} aria-hidden="true">
+      <path className="md-progress-track" />
+      <path className="md-progress-active" />
+      <path className="md-progress-active md-progress-second" />
+      <rect className="md-progress-stop" />
+    </svg>
+  </div>;
 }
 
 export type CardProps = Omit<ComponentPropsWithoutRef<'div'>, 'title'> & {
@@ -143,14 +212,27 @@ export function AppBar({
 export type ButtonProps = NativeButton & ButtonAppearance & {
   variant?: 'filled' | 'tonal' | 'outlined' | 'text' | 'elevated';
   color?: 'primary' | 'secondary' | 'tertiary' | 'error';
+  loading?: boolean;
 };
 
 export function Button({
   variant = 'filled', size = 'small', shape = 'round', type = 'button',
-  color, pressed, className = '', ...props
+  color, pressed, loading, disabled, children, className = '', ...props
 }: ButtonProps) {
-  return <button {...props} type={type} className={`md-button md-${variant}-button ${className}`.trim()}
-    data-size={size} data-shape={shape} data-color={color} aria-pressed={pressed ?? props['aria-pressed']} />;
+  if (loading === undefined) {
+    return <button {...props} type={type} disabled={disabled} className={`md-button md-${variant}-button ${className}`.trim()}
+      data-size={size} data-shape={shape} data-color={color} aria-pressed={pressed ?? props['aria-pressed']}>{children}</button>;
+  }
+  return <span className="md-loading-button-slot">
+    <button {...props} type={type} disabled={loading || disabled} aria-busy={loading ? 'true' : undefined}
+      className={`md-button md-${variant}-button md-loading-button ${className}`.trim()}
+      data-size={size} data-shape={shape} data-color={color} aria-pressed={pressed ?? props['aria-pressed']}>
+      <span data-button-label>{children}</span>
+      <span className="md-loading md-button-loading-disk" data-variant="uncontained" data-control="determinate" aria-hidden="true">
+        <LoadingSVG control="indeterminate" />
+      </span>
+    </button>
+  </span>;
 }
 
 export type ButtonLinkProps = Omit<ComponentPropsWithRef<'a'>, 'color'> &
@@ -167,16 +249,30 @@ export type IconButtonProps = Omit<NativeButton, 'aria-label'> & ButtonAppearanc
   label: string;
   variant?: 'standard' | 'filled' | 'tonal' | 'outlined';
   width?: 'narrow' | 'default' | 'wide';
+  loading?: boolean;
   children: ReactNode;
 };
 
 export function IconButton({
   variant = 'standard', size = 'small', shape = 'round', width = 'default',
-  type = 'button', label, pressed, className = '', ...props
+  type = 'button', label, pressed, loading, disabled, children, className = '', ...props
 }: IconButtonProps) {
-  return <button {...props} type={type} className={`md-icon-button md-${variant}-icon-button ${className}`.trim()}
-    data-size={size} data-shape={shape} data-width={width} aria-label={label}
-    aria-pressed={pressed ?? props['aria-pressed']} />;
+  if (loading === undefined) {
+    return <button {...props} type={type} disabled={disabled} className={`md-icon-button md-${variant}-icon-button ${className}`.trim()}
+      data-size={size} data-shape={shape} data-width={width} aria-label={label}
+      aria-pressed={pressed ?? props['aria-pressed']}>{children}</button>;
+  }
+  return <span className="md-loading-button-slot">
+    <button {...props} type={type} disabled={loading || disabled} aria-busy={loading ? 'true' : undefined}
+      className={`md-icon-button md-${variant}-icon-button md-loading-button ${className}`.trim()}
+      data-size={size} data-shape={shape} data-width={width} aria-label={label}
+      aria-pressed={pressed ?? props['aria-pressed']}>
+      <span data-button-label>{children}</span>
+      <span className="md-loading md-button-loading-disk" data-variant="uncontained" data-control="determinate" aria-hidden="true">
+        <LoadingSVG control="indeterminate" />
+      </span>
+    </button>
+  </span>;
 }
 
 export type ListProps = ComponentPropsWithRef<'ul'>;

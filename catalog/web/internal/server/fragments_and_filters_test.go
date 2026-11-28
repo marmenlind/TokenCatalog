@@ -427,7 +427,7 @@ func TestDocumentPrefetchCacheAndVariants(t *testing.T) {
 		if w.Code != 200 || w.Header().Get("Cache-Control") != check.cache || w.Header().Get("Vary") != "HX-Request, HX-Target, Accept" {
 			t.Fatalf("%+v: status=%d headers=%v", check, w.Code, w.Header())
 		}
-		if check.hx == "" && check.accept == "" && (!strings.Contains(w.Body.String(), `href="https://github.com/sojupie/tokens"`) || !strings.Contains(w.Body.String(), "prefetch.js?v=")) {
+		if check.hx == "" && check.accept == "" && (!strings.Contains(w.Body.String(), `href="https://github.com/sojupie/TokenCatalog"`) || !strings.Contains(w.Body.String(), "prefetch.js?v=")) {
 			t.Fatal("full pages must include the GitHub link and prefetch asset")
 		}
 	}

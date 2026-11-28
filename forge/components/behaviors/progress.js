@@ -132,6 +132,18 @@
     element.setAttribute('aria-valuenow',event.target.value);demo.querySelector('output').textContent=event.target.value+'%';paint(element,entries.get(element),performance.now()-entries.get(element).started);
   });
   document.addEventListener('htmx:afterSwap',initialize);
+  new MutationObserver(records=>{
+    let added=false,removed=false;
+    for(const record of records){
+      for(const node of record.addedNodes){
+        if(node.nodeType!==1)continue;
+        if(node.matches('.md-progress')||node.querySelector('.md-progress'))added=true;
+      }
+      if(record.removedNodes.length)removed=true;
+    }
+    if(removed)for(const [element,entry]of entries)if(!element.isConnected){resize.unobserve(element);visibility.unobserve(element);entry.changes.disconnect();entries.delete(element);}
+    if(added){initialize();schedule();}
+  }).observe(document.documentElement,{subtree:true,childList:true});
   document.addEventListener('htmx:beforeCleanupElement',event=>{
     const root=event.detail?.elt || event.target;
     for(const [element,entry]of entries)if(element===root||root.contains(element)){resize.unobserve(element);visibility.unobserve(element);entry.changes.disconnect();entries.delete(element);}

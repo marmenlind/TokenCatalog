@@ -15,7 +15,14 @@ import { snackbarTimer } from "../helpers/controls.ts";
   function openBars() { return [...document.querySelectorAll(".md-snackbar:popover-open")].filter(bar => bar.matches(":popover-open")); }
   function obstacles() {
     const targets = new Set(document.querySelectorAll(obstacleSelector));
-    if (document.activeElement && document.activeElement !== document.body && document.activeElement !== document.documentElement) targets.add(document.activeElement);
+    const active = document.activeElement;
+    if (
+      active &&
+      active !== document.body &&
+      active !== document.documentElement &&
+      !(typeof active.matches === "function" && active.matches("main, section, article, aside, nav, [role='main'], [role='region']")) &&
+      !(typeof active.getBoundingClientRect === "function" && typeof innerHeight === "number" && innerHeight > 0 && active.getBoundingClientRect().height >= innerHeight * 0.5)
+    ) targets.add(active);
     return targets;
   }
   function watchLayout(bars) {
@@ -42,7 +49,7 @@ import { snackbarTimer } from "../helpers/controls.ts";
     let bottom = base.bottom;
     for (const box of boxes) {
       const top = bottom-base.height;
-      if (box.right>base.left && box.left<base.right && box.top<bottom && box.bottom>top) bottom=box.top-gap;
+      if (box.right>base.left && box.left<base.right && box.top<bottom && box.bottom>top && box.top-gap-base.height>=gap) bottom=box.top-gap;
     }
     bar.style.setProperty("--_snackbar-avoid-offset", Math.max(0,base.bottom-bottom)+"px");
   }

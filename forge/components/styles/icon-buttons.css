@@ -75,12 +75,12 @@
   --_icon-outline-width: 0px;
 }
 .md-icon-button > svg,
-.md-icon-button > span > svg {
+.md-icon-button > span:not(.md-loading) > svg {
   color: inherit;
   width: var(--_icon-icon-size);
   height: var(--_icon-icon-size);
   flex: none;
 }
-.md-icon-button > span:not(.md-button-ripple) {
+.md-icon-button > span:not(.md-button-ripple):not(.md-loading):not([data-button-label]) {
   display: contents;
 }

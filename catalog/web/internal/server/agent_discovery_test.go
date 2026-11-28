@@ -607,7 +607,7 @@ func TestAgentHandoffUsesConfiguredURLsAndNegotiatesMarkdown(t *testing.T) {
 		response := httptest.NewRecorder()
 		server.Handler().ServeHTTP(response, request)
 		body := response.Body.String()
-		for _, required := range []string{"Give this to your agent", "https://catalog.test/md3/skills/material-tokens/SKILL.md", "https://catalog.test/md3/mcp", "npx skills add sojupie/tokens --skill token-catalog"} {
+		for _, required := range []string{"Give this to your agent", "https://catalog.test/md3/skills/material-tokens/SKILL.md", "https://catalog.test/md3/mcp", "npx skills add sojupie/TokenCatalog --skill token-catalog"} {
 			if !strings.Contains(body, required) {
 				t.Fatalf("%s missing %s", accept, required)
 			}

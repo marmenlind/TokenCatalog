@@ -4,7 +4,7 @@
 Install it with the existing command:
 
 ```sh
-npx skills add sojupie/tokens --skill token-catalog
+npx skills add sojupie/TokenCatalog --skill token-catalog
 ```
 
 Its Material reference also supplies the hosted API guide. The server replaces

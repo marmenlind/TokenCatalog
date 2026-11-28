@@ -162,13 +162,13 @@
   --_icon-outline-width: 0px;
 }
 .md-icon-button > svg,
-.md-icon-button > span > svg {
+.md-icon-button > span:not(.md-loading) > svg {
   color: inherit;
   width: var(--_icon-icon-size);
   height: var(--_icon-icon-size);
   flex: none;
 }
-.md-icon-button > span:not(.md-button-ripple) {
+.md-icon-button > span:not(.md-button-ripple):not(.md-loading):not([data-button-label]) {
   display: contents;
 }
 .md-icon-button::before,
@@ -3250,9 +3250,9 @@
   .md-loading { --_loading-scale: 3; }
 }
 
-.md-loading-button-slot { display:inline-grid; place-items:center; vertical-align:middle; }
+.md-loading-button-slot { display:inline-grid; flex:none; place-items:center; vertical-align:middle; }
 .md-loading-button { position:relative; min-inline-size:0; }
-.md-loading-button > [data-button-label] { white-space:nowrap; transition:opacity var(--_button-effects-duration) var(--_button-easing); }
+.md-loading-button > [data-button-label] { display:inline-flex; align-items:center; justify-content:center; gap:inherit; white-space:nowrap; transition:opacity var(--_button-effects-duration) var(--_button-easing); }
 .md-loading-button > .md-button-loading-disk {
  position:absolute; inset:0; margin:auto; --_loading-scale:.5; color:inherit;
  opacity:0; pointer-events:none; transition:opacity var(--_button-effects-duration) var(--_button-easing);
@@ -3332,6 +3332,7 @@
 .md-appbar-actions {
   margin-inline-start: auto;
   display: flex;
+  flex: none;
   align-items: center;
   gap: var(--_appbar-button-gap, var(--md-sys-measurement-space0));
 }

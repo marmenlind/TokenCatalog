@@ -25,6 +25,7 @@
 - [Generated components](reference/components.md)
 - [Toolbar specification](reference/toolbar-spec.md)
 - [Layout](reference/layout.md)
+- [Loading and progress](reference/loading-and-progress.md)
 - [Preview scenes and thumbnails](reference/preview-scenes.md)
 - [Documentation capture](reference/guidance-capture.md)
 - [Component guidance curation](reference/guidance-curation.md)

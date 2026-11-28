@@ -19,8 +19,9 @@
   }
   if(typeof module!=='undefined')module.exports={loadingFrame,loadingPath};
   if(typeof document==='undefined')return;
-  const script=document.currentScript,source=new URL('loading-shapes.json',script.src);
-  if(script.dataset.shapesVersion)source.searchParams.set('v',script.dataset.shapesVersion);
+  const script=document.currentScript;
+  const source=script?.src?new URL('loading-shapes.json',script.src):null;
+  if(source&&script.dataset.shapesVersion)source.searchParams.set('v',script.dataset.shapesVersion);
   const entries=new Map(),reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let geometry,pending,frame=0;
   function paint(element,entry,time) {
@@ -45,8 +46,12 @@
     const elements=[...document.querySelectorAll('.md-loading')].filter(e=>!entries.has(e)&&!e.closest('[inert]'));
     if(!elements.length)return;
     try{
-      pending ||= fetch(source).then(response=>{if(!response.ok)throw new Error(`Loading geometry: ${response.status}`);return response.json();});
-      geometry=await pending;
+      if(!geometry&&globalThis.__forgeLoadingShapes)geometry=globalThis.__forgeLoadingShapes;
+      if(!geometry){
+        if(!source)throw new Error('Loading geometry source unavailable');
+        pending ||= fetch(source).then(response=>{if(!response.ok)throw new Error(`Loading geometry: ${response.status}`);return response.json();});
+        geometry=await pending;
+      }
       for(const element of elements){
         if(!element.isConnected||entries.has(element))continue;
         const entry={visible:false,started:performance.now()};entries.set(element,entry);paint(element,entry,0);visibility.observe(element);
@@ -54,12 +59,23 @@
     }catch(error){console.error(error);pending=undefined;}
   }
   new MutationObserver(records=>{
-    for(const {target} of records){
-      const entry=entries.get(target);if(!entry)continue;
-      entry.started=performance.now();paint(target,entry,0);
+    let added=false,removed=false;
+    for(const record of records){
+      if(record.type==='childList'){
+        for(const node of record.addedNodes){
+          if(node.nodeType!==1)continue;
+          if(node.matches('.md-loading')||node.querySelector('.md-loading'))added=true;
+        }
+        if(record.removedNodes.length)removed=true;
+        continue;
+      }
+      const entry=entries.get(record.target);if(!entry)continue;
+      entry.started=performance.now();paint(record.target,entry,0);
     }
+    if(removed)for(const [element]of entries)if(!element.isConnected){visibility.unobserve(element);entries.delete(element);}
+    if(added)initialize();
     schedule();
-  }).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['data-control','aria-valuenow']});
+  }).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['data-control','aria-valuenow']});
   document.addEventListener('input',event=>{
     if(!event.target.matches('.md-progress-control .md-slider-input input'))return;
     const demo=event.target.closest('.md-progress-demo'),element=demo.querySelector('.md-loading');if(!element)return;

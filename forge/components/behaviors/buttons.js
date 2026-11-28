@@ -637,9 +637,17 @@
     if (busy) state.timer = setTimeout(change, 200); else change();
   }
   new MutationObserver((mutations = []) => {
-    for (const mutation of mutations)
+    for (const mutation of mutations) {
       if (mutation.attributeName === 'aria-busy' && mutation.target.matches('.md-loading-button'))
         loadingButton(mutation.target);
+      if (mutation.type === 'childList')
+        for (const node of mutation.addedNodes || []) {
+          if (node.nodeType !== 1) continue;
+          if (node.matches('.md-loading-button[aria-busy="true"]')) loadingButton(node);
+          for (const nested of node.querySelectorAll?.('.md-loading-button[aria-busy="true"]') || [])
+            loadingButton(nested);
+        }
+    }
     // Application click handlers can change selection after capture-phase release.
     // Retarget from the current animated corners before the next paint.
     const changedGroups=new Set();

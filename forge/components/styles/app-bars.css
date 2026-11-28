@@ -63,6 +63,7 @@
 .md-appbar-actions {
   margin-inline-start: auto;
   display: flex;
+  flex: none;
   align-items: center;
   gap: var(--_appbar-button-gap, var(--md-sys-measurement-space0));
 }

@@ -13,15 +13,15 @@ const generated = path.join(directory, '../components/generated');
 const catalogAssets = path.join(directory, '../../catalog/web/assets');
 const read = (root: string, file: string) => readFile(path.join(root, file), 'utf8');
 
-const [shared, buttons, common, dialogTokens, dialog, checkboxTokens, checkbox, listTokens, list, motion, press, modal, buttonGroups, fields, menus, catalogCSS] = await Promise.all([
+const [shared, buttons, common, dialogTokens, dialog, checkboxTokens, checkbox, listTokens, list, motion, press, modal, buttonGroups, fields, menus, loadingScript, progressScript, loadingShapes, catalogCSS] = await Promise.all([
   read(assets, 'themes/shared.css'), read(assets, 'buttons.css'),
   read(generated, 'bundles/common.css'), read(assets, 'themes/dialog.css'),
   read(generated, 'bundles/dialog.css'), read(assets, 'themes/checkbox.css'),
   read(generated, 'bundles/checkbox.css'), read(assets, 'themes/list.css'),
   read(generated, 'bundles/list.css'), read(generated, 'motion.cjs'),
-  read(generated, 'buttons.js'), read(generated, 'dialogs.js'), read(generated, 'runtime/button-groups.js'), read(generated, 'fields.js'), read(generated, 'menus.js'), read(catalogAssets, 'styles/app.css'),
+  read(generated, 'buttons.js'), read(generated, 'dialogs.js'), read(generated, 'runtime/button-groups.js'), read(generated, 'fields.js'), read(generated, 'menus.js'), read(generated, 'loading.js'), read(generated, 'progress.js'), read(path.join(directory, '../components/data'), 'loading-shapes.json'), read(catalogAssets, 'styles/app.css'),
 ]);
-const workspaceStyles = await Promise.all(['search', 'split', 'button-group', 'navigation', 'sheet', 'fab', 'messages', 'card', 'badge', 'appbar'].flatMap(name => [
+const workspaceStyles = await Promise.all(['search', 'split', 'button-group', 'navigation', 'sheet', 'fab', 'messages', 'card', 'badge', 'appbar', 'progress', 'loading'].flatMap(name => [
   read(assets, `themes/${name}.css`), read(generated, `bundles/${name}.css`),
 ]));
 if (!shared.includes('--md-sys-color-primary:') || !buttons.includes('--_button-pressed-shape:')) {
@@ -38,7 +38,9 @@ const controls = await read(directory, 'controls.css');
 const styles = [...fontFaces, shared, buttons, common, checkboxTokens, checkbox, dialogTokens, dialog, listTokens, list, ...workspaceStyles, disclosure, controls,
   '.md-dialog[data-dialog-surface]:modal { margin: auto; }'].join('\n');
 const snackbars = await read(generated, 'runtime/snackbars.js');
-const runtime = ['if (typeof document !== "undefined") {', motion, press, modal, buttonGroups, fields, menus, snackbars, '}'].join('\n');
+const parsedShapes = JSON.parse(loadingShapes);
+const shapesSetup = `globalThis.__forgeLoadingShapes = ${JSON.stringify({ indeterminate: parsedShapes.indeterminate, determinate: parsedShapes.determinate })};`;
+const runtime = ['if (typeof document !== "undefined") {', shapesSetup, motion, press, modal, buttonGroups, fields, menus, snackbars, loadingScript, progressScript, '}'].join('\n');
 
 await mkdir(path.join(dist, 'fonts'), { recursive: true });
 await Promise.all([

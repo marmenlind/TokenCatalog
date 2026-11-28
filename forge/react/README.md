@@ -52,7 +52,7 @@ export function EditName() {
 | --- | --- |
 | `AppBar` | Top bar with `title`, `subtitle`, `titleAs`, `variant`, `leading`, and `actions`. |
 | `Badge`, `BadgeAnchor` | Status dot (`small`) or compact count/text badge (`labeled`, numeric counts capped at `999+`); `BadgeAnchor` wraps an icon or control. |
-| `Button`, `ButtonLink`, `IconButton` | Native button/anchor props + Forge variants. `IconButton` requires `label` and an icon child; pass `pressed` for toggles. |
+| `Button`, `ButtonLink`, `IconButton` | Native button/anchor props + Forge variants. `IconButton` requires `label` and an icon child; pass `pressed` for toggles, and `loading` on standalone submit/commit buttons or icon buttons for Forge's delayed loading morph. |
 | `Card` | Container with `variant` (`filled`, `outlined`, `elevated`), `headline`, `headlineAs`, `supporting`, `actions`, and `as`. |
 | `Checkbox` | Native checkbox props (including ref for `indeterminate`) with a visible or accessible label. |
 | `FilterChip` | Toggleable filter pill (`selected`, `elevated`, `leading`) backed by `aria-pressed` and `.md-filter-chip` tokens. |
@@ -66,7 +66,8 @@ export function EditName() {
 | `NavigationRail`, `NavigationRailItem` | Active item uses `aria-current="page"`; supports `badge` and `badgeText`; persistent controls go in `footer`. |
 | `List`, `ListItemButton` | Wrap each `ListItemButton` in `<li>`; supports `leading`, `supporting`, `trailing`, `actions` (`data-actions-layout="inline"` on list), and `md-list-expand-content` (`data-expand-inset="inset"`). |
 | `Divider` | Horizontal hairline divider with `inset` (`full`, `true`, `middle`). |
-| `Progress` | Indeterminate linear progress bar with accessible `label`. |
+| `Loading` | Morphing Material 3 shape indicator (`indeterminate`, optional `value` determinate, `contained`, `scale`, and `label`). |
+| `Progress` | Linear or circular progress indicator (`indeterminate` or `value` determinate, `variant`, `shape`, `size`, and `label`). |
 | `SideSheet` | Docked or detached inside `md-sheet-host`; React manages visibility and focus. |
 | `Dialog` | Native top layer; Forge handles motion, Escape, backdrop dismissal, and focus return. Keep mounted while `open` changes so exit animations finish (`onAfterClose` fires after exit; `data-dialog-close=""` triggers dismissal). |
 | `Snackbar` | Controlled `open`, `onOpenChange`, `message`, optional `action` and `duration`. Uses Forge's popover, placement, dismissal and focus/pointer-aware timer. Set a duration only when equivalent persistent status remains available elsewhere. |

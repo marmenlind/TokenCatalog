@@ -43,3 +43,9 @@ test('open snackbars follow inserted and resized controls, coalesce work and sto
  obstacles.pop();h.layout();h.flush();assert.equal(h.positions['--_snackbar-avoid-offset'],'0px');
  h.layout();h.close();assert.equal(h.pending,0);assert.equal(h.watched,false);h.layout();h.resize();assert.equal(h.pending,0);
 });
+
+test('focused landmark containers never push snackbars to the top of the viewport',()=>{
+ const h=harness();const landmark={getClientRects:()=>[{}],getBoundingClientRect:()=>({left:0,right:1200,top:48,bottom:800,height:752}),matches:s=>s.includes('main')};
+ h.show();h.layout();h.flush();assert.equal(h.positions['--_snackbar-avoid-offset'],'0px');
+ landmark.matches=()=>false;h.show();assert.equal(h.positions['--_snackbar-avoid-offset'],'0px');
+});
