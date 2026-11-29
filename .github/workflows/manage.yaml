@@ -127,6 +127,8 @@ jobs:
               [[ "$(git branch --show-current)" == main ]]
               case "$(git remote get-url origin)" in
                 https://github.com/sojupie/TokenCatalog.git|git@github.com:sojupie/TokenCatalog.git) ;;
+                # Existing production checkouts retain the pre-rename URL.
+                https://github.com/sojupie/tokens.git|git@github.com:sojupie/tokens.git) ;;
                 *) echo 'Unexpected origin in /opt/tokens.' >&2; exit 1 ;;
               esac
               timed 'Fetch source' git fetch https://github.com/sojupie/TokenCatalog.git main:refs/remotes/origin/main
