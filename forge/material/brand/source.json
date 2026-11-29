@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/sojupie/lindstruct-brand",
-  "revision": "7c85cdc467afadb3b80684463de688edca07582c",
+  "revision": "e22519f979b68b8488822cf124fc0a2867c955a5",
   "version": "0.1.0",
   "files": {
     "forge/material/brand/theme.json": "711a2c2e343d462afccb00d6e6698c4cbf990f6fb3106e1914b47dc4783dacff",
@@ -12,8 +12,8 @@
     "forge/site/logo-250x250.webp": "1fd14a445ed01d08e65c2f8591000ed1929ac26437fab1243120d5fef8d3e7cc",
     "catalog/web/assets/images/logo.png": "a382334efab0fcc86e669190d09ae8749dc076c43fb48f2557eb29df871ba7c0",
     "catalog/web/assets/images/logo-250x250.png": "a382334efab0fcc86e669190d09ae8749dc076c43fb48f2557eb29df871ba7c0",
-    "catalog/web/assets/images/tool-foundry.svg": "dba99c6224d934c129ce2e1047b6833956ce34a0ef25b1c74fab1ab2a7210cdb",
-    "catalog/web/assets/images/tool-motion.svg": "af8359b4d145d6bdd9f6fa29d9d74fd1536794c60739d043904601cb5842ff5e",
-    "catalog/web/assets/images/tool-carousel-lab.svg": "e78c9eeeca81a05f3a8a10ba859b5964b9fa242b13d5112d1f89553d605dff06"
+    "catalog/web/assets/images/tool-foundry.svg": "efd6e96c44c787405c8131723dbd31ce1222faf3b7d3a292fe4621dd8cf37d1f",
+    "catalog/web/assets/images/tool-motion.svg": "9425c79442be943bf32229c56e867405251a12547e5612c9e7a339b7ba2e9d71",
+    "catalog/web/assets/images/tool-carousel-lab.svg": "1313506fa573f498d97dc974aef63585ddc450045115580520a1395ea32f4d22"
   }
 }

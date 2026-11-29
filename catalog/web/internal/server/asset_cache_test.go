@@ -2,6 +2,7 @@
 package server
 
 import (
+	"encoding/xml"
 	webassets "github.com/sojupie/tokens/catalog/web/assets"
 	"io/fs"
 	"net/http/httptest"
@@ -16,6 +17,15 @@ func TestVersionedAssetsAreCachedAndRevalidated(t *testing.T) {
 			handleStaticAsset(response, httptest.NewRequest("GET", webassets.StaticURL(name), nil))
 			if response.Code != 200 || response.Header().Get("Cache-Control") != "public, max-age=31536000, immutable" {
 				t.Fatalf("versioned asset is not cacheable: %d %v", response.Code, response.Header())
+			}
+			if strings.HasSuffix(name, ".svg") {
+				var document struct{ XMLName xml.Name }
+				if err := xml.Unmarshal(response.Body.Bytes(), &document); err != nil {
+					t.Fatalf("browser image must be valid SVG XML: %v", err)
+				}
+				if document.XMLName.Local != "svg" || document.XMLName.Space != "http://www.w3.org/2000/svg" {
+					t.Fatal("image is not an SVG document")
+				}
 			}
 			etag := response.Header().Get("ETag")
 			request := httptest.NewRequest("GET", "/static/"+name, nil)
