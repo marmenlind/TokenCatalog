@@ -1,6 +1,6 @@
 package render
 
-import model "github.com/sojupie/tokens/forge/components/ui/internal/model"
+import model "github.com/marmenlind/TokenCatalog/forge/components/ui/internal/model"
 
 templ Dialog(id, titleID, title, class string, actions templ.Component) {
 	@Modal(model.DialogProps{ID: id, TitleID: titleID, Title: title, Actions: actions, Attrs: templ.Attributes{"class": class}, ContentAttrs: templ.Attributes{"tabindex": "0"}}) {

@@ -2,7 +2,7 @@ package model
 
 import (
 	"encoding/json"
-	"github.com/sojupie/tokens/forge/components"
+	"github.com/marmenlind/TokenCatalog/forge/components"
 )
 
 // Render the runtime's source geometry before JavaScript starts animating it.

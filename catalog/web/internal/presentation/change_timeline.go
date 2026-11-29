@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sojupie/tokens/source/publish"
+	"github.com/marmenlind/TokenCatalog/source/publish"
 )
 
 type ChangeBatch struct {

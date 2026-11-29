@@ -11,9 +11,9 @@ package render
 import "github.com/a-h/templ"
 import templruntime "github.com/a-h/templ/runtime"
 
-import webview "github.com/sojupie/tokens/catalog/web/internal/presentation"
+import webview "github.com/marmenlind/TokenCatalog/catalog/web/internal/presentation"
 
-import "github.com/sojupie/tokens/forge/components/ui"
+import "github.com/marmenlind/TokenCatalog/forge/components/ui"
 
 // The browser clones this template. Icons keep using the table's shared SVG paths.
 func TokenReferenceChrome() templ.Component {

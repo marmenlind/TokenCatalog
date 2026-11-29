@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sojupie/tokens/source/crawl"
-	"github.com/sojupie/tokens/source/tokensnapshot"
+	"github.com/marmenlind/TokenCatalog/source/crawl"
+	"github.com/marmenlind/TokenCatalog/source/tokensnapshot"
 )
 
 func TestBuildRetainsTimelineAcrossPublishAndLoad(t *testing.T) {

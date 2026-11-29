@@ -4,9 +4,9 @@ package server
 import (
 	"context"
 	"fmt"
-	"github.com/sojupie/tokens/catalog/web/internal/playground"
-	webview "github.com/sojupie/tokens/catalog/web/internal/presentation"
-	webrender "github.com/sojupie/tokens/catalog/web/internal/render"
+	"github.com/marmenlind/TokenCatalog/catalog/web/internal/playground"
+	webview "github.com/marmenlind/TokenCatalog/catalog/web/internal/presentation"
+	webrender "github.com/marmenlind/TokenCatalog/catalog/web/internal/render"
 	"html"
 	"net/http"
 	"net/url"

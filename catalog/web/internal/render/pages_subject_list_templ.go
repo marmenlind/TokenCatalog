@@ -11,11 +11,11 @@ package render
 import "github.com/a-h/templ"
 import templruntime "github.com/a-h/templ/runtime"
 
-import webview "github.com/sojupie/tokens/catalog/web/internal/presentation"
+import webview "github.com/marmenlind/TokenCatalog/catalog/web/internal/presentation"
 
-import "github.com/sojupie/tokens/forge/components/ui"
+import "github.com/marmenlind/TokenCatalog/forge/components/ui"
 
-import "github.com/sojupie/tokens/source/publish"
+import "github.com/marmenlind/TokenCatalog/source/publish"
 
 func SubjectListPage(snapshot publish.SnapshotView, subjects []publish.SubjectView, styles bool, query string, thumbnails map[string]webview.ComponentCase) templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {

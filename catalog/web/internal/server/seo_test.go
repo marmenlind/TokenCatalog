@@ -3,7 +3,7 @@ package server
 
 import (
 	"encoding/xml"
-	"github.com/sojupie/tokens/source/publish"
+	"github.com/marmenlind/TokenCatalog/source/publish"
 	"html"
 	"net/http"
 	"net/http/httptest"

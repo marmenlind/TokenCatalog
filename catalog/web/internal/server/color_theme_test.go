@@ -10,10 +10,10 @@ import (
 	"strings"
 	"testing"
 
-	webview "github.com/sojupie/tokens/catalog/web/internal/presentation"
-	"github.com/sojupie/tokens/forge/material"
-	"github.com/sojupie/tokens/source/dtcg"
-	"github.com/sojupie/tokens/source/publish"
+	webview "github.com/marmenlind/TokenCatalog/catalog/web/internal/presentation"
+	"github.com/marmenlind/TokenCatalog/forge/material"
+	"github.com/marmenlind/TokenCatalog/source/dtcg"
+	"github.com/marmenlind/TokenCatalog/source/publish"
 )
 
 // The captured component uses a role which, in turn, references a source

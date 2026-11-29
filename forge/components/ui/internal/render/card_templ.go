@@ -11,7 +11,7 @@ package render
 import "github.com/a-h/templ"
 import templruntime "github.com/a-h/templ/runtime"
 
-import model "github.com/sojupie/tokens/forge/components/ui/internal/model"
+import model "github.com/marmenlind/TokenCatalog/forge/components/ui/internal/model"
 
 func Card(p model.CardProps) templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {

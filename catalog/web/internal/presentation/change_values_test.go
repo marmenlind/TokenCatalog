@@ -4,8 +4,8 @@ import (
 	"reflect"
 	"testing"
 
-	webview "github.com/sojupie/tokens/catalog/web/internal/presentation"
-	"github.com/sojupie/tokens/source/publish"
+	webview "github.com/marmenlind/TokenCatalog/catalog/web/internal/presentation"
+	"github.com/marmenlind/TokenCatalog/source/publish"
 )
 
 func TestChangedValuesOnlyShowDifferencesAndKeepUnits(t *testing.T) {

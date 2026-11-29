@@ -6,13 +6,13 @@ import (
 	"bytes"
 	"context"
 	"fmt"
-	webassets "github.com/sojupie/tokens/catalog/web/assets"
-	webview "github.com/sojupie/tokens/catalog/web/internal/presentation"
-	webrender "github.com/sojupie/tokens/catalog/web/internal/render"
-	"github.com/sojupie/tokens/forge/components"
-	"github.com/sojupie/tokens/forge/components/ui"
-	"github.com/sojupie/tokens/forge/material"
-	"github.com/sojupie/tokens/source/publish"
+	webassets "github.com/marmenlind/TokenCatalog/catalog/web/assets"
+	webview "github.com/marmenlind/TokenCatalog/catalog/web/internal/presentation"
+	webrender "github.com/marmenlind/TokenCatalog/catalog/web/internal/render"
+	"github.com/marmenlind/TokenCatalog/forge/components"
+	"github.com/marmenlind/TokenCatalog/forge/components/ui"
+	"github.com/marmenlind/TokenCatalog/forge/material"
+	"github.com/marmenlind/TokenCatalog/source/publish"
 	xhtml "golang.org/x/net/html"
 	"html"
 	"io"
@@ -184,7 +184,7 @@ func (server *Server) implementationFiles(ctx context.Context, query url.Values)
 	contrast := strings.ToLower(strings.TrimSuffix(selection["Contrast"], " contrast"))
 	files["example.css"] = []byte("body{margin:0;padding:24px;background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface);font-family:Roboto,sans-serif}main{display:grid;gap:32px}section{min-width:0}h1,h2{font:inherit}svg{vertical-align:middle}button,input,select{font:inherit}\n")
 	files["index.html"] = []byte(fmt.Sprintf("<!doctype html>\n<html lang=\"en\" data-theme=%q data-contrast=%q><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>%s example</title><link rel=\"stylesheet\" href=\"tokens.css\"><link rel=\"stylesheet\" href=\"components.css\"><link rel=\"stylesheet\" href=\"fonts.css\"><link rel=\"stylesheet\" href=\"example.css\">%s</head><body><main data-component-assets>%s</main></body></html>", theme, contrast, html.EscapeString(name), scriptHTML.String(), exampleHTML))
-	files["README.txt"] = []byte("Component implementation from TokenCatalog\n\nServe this directory with any static HTTP server, then open index.html. Some browser features (including loading-indicator geometry) require HTTP rather than file://. No build step or external CDN is required.\n\nindex.html contains example markup from the maintained playground specimens. components.css includes authored component rules and generated token bindings. tokens.css contains the catalog's Web theme and its overrides, including all six light/dark and contrast appearances; change data-theme and data-contrast on <html> to switch. It uses the catalog's motion scheme. This implementation theme differs from raw captured token exports. Roboto font files and their license are included. See NOTICE.txt for code and third-party license terms.\n\nThe JavaScript files provide component behavior. Keep their relative paths and script order. Nested components and common controls are included through the maintained module declarations. Example actions do not implement your application logic.\n\nToken data and implementation provenance: https://github.com/sojupie/TokenCatalog\nIndependent project. Not affiliated with Google.\n")
+	files["README.txt"] = []byte("Component implementation from TokenCatalog\n\nServe this directory with any static HTTP server, then open index.html. Some browser features (including loading-indicator geometry) require HTTP rather than file://. No build step or external CDN is required.\n\nindex.html contains example markup from the maintained playground specimens. components.css includes authored component rules and generated token bindings. tokens.css contains the catalog's Web theme and its overrides, including all six light/dark and contrast appearances; change data-theme and data-contrast on <html> to switch. It uses the catalog's motion scheme. This implementation theme differs from raw captured token exports. Roboto font files and their license are included. See NOTICE.txt for code and third-party license terms.\n\nThe JavaScript files provide component behavior. Keep their relative paths and script order. Nested components and common controls are included through the maintained module declarations. Example actions do not implement your application logic.\n\nToken data and implementation provenance: https://github.com/marmenlind/TokenCatalog\nIndependent project. Not affiliated with Google.\n")
 	return files, name, nil
 }
 

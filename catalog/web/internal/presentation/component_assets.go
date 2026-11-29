@@ -12,9 +12,9 @@ import (
 	"sync"
 
 	"github.com/a-h/templ"
-	webassets "github.com/sojupie/tokens/catalog/web/assets"
-	"github.com/sojupie/tokens/forge/components"
-	"github.com/sojupie/tokens/forge/components/ui"
+	webassets "github.com/marmenlind/TokenCatalog/catalog/web/assets"
+	"github.com/marmenlind/TokenCatalog/forge/components"
+	"github.com/marmenlind/TokenCatalog/forge/components/ui"
 )
 
 // Each replaceable region collects the modules its descendants render. Links

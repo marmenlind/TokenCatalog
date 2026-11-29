@@ -4,7 +4,7 @@ import (
 	"time"
 
 	"github.com/a-h/templ"
-	"github.com/sojupie/tokens/forge/components/ui"
+	"github.com/marmenlind/TokenCatalog/forge/components/ui"
 )
 
 type DateCell = ui.DateCell

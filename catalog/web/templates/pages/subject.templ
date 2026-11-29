@@ -1,10 +1,10 @@
 package render
 
-import webview "github.com/sojupie/tokens/catalog/web/internal/presentation"
+import webview "github.com/marmenlind/TokenCatalog/catalog/web/internal/presentation"
 
-import "github.com/sojupie/tokens/forge/components/ui"
+import "github.com/marmenlind/TokenCatalog/forge/components/ui"
 
-import "github.com/sojupie/tokens/source/publish"
+import "github.com/marmenlind/TokenCatalog/source/publish"
 
 templ SubjectPage(subject publish.SubjectView, changes []publish.ChangeView, browser webview.TokenBrowser) {
 	@SubjectPageComponent(subject, changes, browser)

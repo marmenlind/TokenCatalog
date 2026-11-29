@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/sojupie/tokens/source/publish"
+	"github.com/marmenlind/TokenCatalog/source/publish"
 )
 
 func SubjectListPath(styles bool) string {

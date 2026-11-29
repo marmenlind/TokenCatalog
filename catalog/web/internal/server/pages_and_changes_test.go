@@ -3,9 +3,9 @@ package server
 
 import (
 	"fmt"
-	webassets "github.com/sojupie/tokens/catalog/web/assets"
-	webview "github.com/sojupie/tokens/catalog/web/internal/presentation"
-	"github.com/sojupie/tokens/source/publish"
+	webassets "github.com/marmenlind/TokenCatalog/catalog/web/assets"
+	webview "github.com/marmenlind/TokenCatalog/catalog/web/internal/presentation"
+	"github.com/marmenlind/TokenCatalog/source/publish"
 	"html"
 	"net/http"
 	"net/http/httptest"

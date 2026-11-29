@@ -11,10 +11,10 @@ package render
 import "github.com/a-h/templ"
 import templruntime "github.com/a-h/templ/runtime"
 
-import webview "github.com/sojupie/tokens/catalog/web/internal/presentation"
+import webview "github.com/marmenlind/TokenCatalog/catalog/web/internal/presentation"
 
 import "fmt"
-import "github.com/sojupie/tokens/forge/components/ui"
+import "github.com/marmenlind/TokenCatalog/forge/components/ui"
 
 func SpecimenRadio(c webview.ComponentCase) templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {

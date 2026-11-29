@@ -12,8 +12,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sojupie/tokens/source/crawl"
-	"github.com/sojupie/tokens/source/guidance"
+	"github.com/marmenlind/TokenCatalog/source/crawl"
+	"github.com/marmenlind/TokenCatalog/source/guidance"
 )
 
 type guidanceURLs []string

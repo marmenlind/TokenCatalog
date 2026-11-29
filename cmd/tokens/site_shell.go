@@ -3,13 +3,13 @@ package main
 import (
 	"context"
 	"flag"
-	"github.com/sojupie/tokens/catalog/web"
-	"github.com/sojupie/tokens/source/publish"
+	"github.com/marmenlind/TokenCatalog/catalog/web"
+	"github.com/marmenlind/TokenCatalog/source/publish"
 	"os"
 	"path/filepath"
 	"strings"
 
-	"github.com/sojupie/tokens/forge/site"
+	"github.com/marmenlind/TokenCatalog/forge/site"
 )
 
 func runSiteShell(args []string) error {

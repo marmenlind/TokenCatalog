@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/sojupie/tokens/schemas/source-payload-details.schema.json",
+  "$id": "https://github.com/marmenlind/TokenCatalog/schemas/source-payload-details.schema.json",
   "title": "TokenCatalog source-payload details",
   "type": "object",
   "additionalProperties": false,

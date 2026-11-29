@@ -13,10 +13,10 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/sojupie/tokens/catalog/usage"
-	"github.com/sojupie/tokens/catalog/web"
-	"github.com/sojupie/tokens/forge/site"
-	"github.com/sojupie/tokens/source/publish"
+	"github.com/marmenlind/TokenCatalog/catalog/usage"
+	"github.com/marmenlind/TokenCatalog/catalog/web"
+	"github.com/marmenlind/TokenCatalog/forge/site"
+	"github.com/marmenlind/TokenCatalog/source/publish"
 )
 
 func runServe(args []string) error {

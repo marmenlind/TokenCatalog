@@ -7,7 +7,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/sojupie/tokens/source/publish"
+	"github.com/marmenlind/TokenCatalog/source/publish"
 )
 
 func runPublish(args []string) error {

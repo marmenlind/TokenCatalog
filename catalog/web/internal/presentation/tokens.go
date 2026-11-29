@@ -9,7 +9,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"github.com/sojupie/tokens/source/publish"
+	"github.com/marmenlind/TokenCatalog/source/publish"
 )
 
 type TokenBrowser struct {

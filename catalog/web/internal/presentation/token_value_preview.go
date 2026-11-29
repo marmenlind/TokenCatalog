@@ -2,10 +2,10 @@ package presentation
 
 import (
 	"encoding/json"
-	"github.com/sojupie/tokens/source/dtcg"
+	"github.com/marmenlind/TokenCatalog/source/dtcg"
 	"strings"
 
-	"github.com/sojupie/tokens/source/publish"
+	"github.com/marmenlind/TokenCatalog/source/publish"
 )
 
 type TokenProperty struct {

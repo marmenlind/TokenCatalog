@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sojupie/tokens/source/tokensnapshot"
+	"github.com/marmenlind/TokenCatalog/source/tokensnapshot"
 )
 
 type historySnapshot struct {

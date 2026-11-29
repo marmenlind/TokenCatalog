@@ -3,7 +3,7 @@ package presentation
 import (
 	"strings"
 
-	"github.com/sojupie/tokens/forge/components/ui"
+	"github.com/marmenlind/TokenCatalog/forge/components/ui"
 )
 
 type PreviewControl struct {

@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sojupie/tokens/catalog/usage"
+	"github.com/marmenlind/TokenCatalog/catalog/usage"
 )
 
 func TestUsageCommandValidationAndWeeklyDeduplication(t *testing.T) {

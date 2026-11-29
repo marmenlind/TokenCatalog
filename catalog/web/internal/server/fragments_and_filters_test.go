@@ -6,10 +6,10 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"github.com/sojupie/tokens/catalog/web/internal/playground"
-	webview "github.com/sojupie/tokens/catalog/web/internal/presentation"
-	webrender "github.com/sojupie/tokens/catalog/web/internal/render"
-	"github.com/sojupie/tokens/source/publish"
+	"github.com/marmenlind/TokenCatalog/catalog/web/internal/playground"
+	webview "github.com/marmenlind/TokenCatalog/catalog/web/internal/presentation"
+	webrender "github.com/marmenlind/TokenCatalog/catalog/web/internal/render"
+	"github.com/marmenlind/TokenCatalog/source/publish"
 	"html"
 	"net/http"
 	"net/http/httptest"
@@ -427,7 +427,7 @@ func TestDocumentPrefetchCacheAndVariants(t *testing.T) {
 		if w.Code != 200 || w.Header().Get("Cache-Control") != check.cache || w.Header().Get("Vary") != "HX-Request, HX-Target, Accept" {
 			t.Fatalf("%+v: status=%d headers=%v", check, w.Code, w.Header())
 		}
-		if check.hx == "" && check.accept == "" && (!strings.Contains(w.Body.String(), `href="https://github.com/sojupie/TokenCatalog"`) || !strings.Contains(w.Body.String(), "prefetch.js?v=")) {
+		if check.hx == "" && check.accept == "" && (!strings.Contains(w.Body.String(), `href="https://github.com/marmenlind/TokenCatalog"`) || !strings.Contains(w.Body.String(), "prefetch.js?v=")) {
 			t.Fatal("full pages must include the GitHub link and prefetch asset")
 		}
 	}

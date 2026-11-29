@@ -8,7 +8,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/sojupie/tokens/source/tokensnapshot"
+	"github.com/marmenlind/TokenCatalog/source/tokensnapshot"
 )
 
 func loadSnapshot(directory string) (snapshotInput, error) {

@@ -9,8 +9,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/sojupie/tokens/source/crawl"
-	"github.com/sojupie/tokens/source/publish"
+	"github.com/marmenlind/TokenCatalog/source/crawl"
+	"github.com/marmenlind/TokenCatalog/source/publish"
 )
 
 func TestReviewPolicies(t *testing.T) {

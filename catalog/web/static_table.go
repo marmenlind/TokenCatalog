@@ -14,12 +14,12 @@ import (
 	"strconv"
 	"strings"
 
-	webassets "github.com/sojupie/tokens/catalog/web/assets"
-	webview "github.com/sojupie/tokens/catalog/web/internal/presentation"
-	"github.com/sojupie/tokens/catalog/web/internal/render"
-	"github.com/sojupie/tokens/forge/components"
-	"github.com/sojupie/tokens/forge/components/ui"
-	"github.com/sojupie/tokens/source/publish"
+	webassets "github.com/marmenlind/TokenCatalog/catalog/web/assets"
+	webview "github.com/marmenlind/TokenCatalog/catalog/web/internal/presentation"
+	"github.com/marmenlind/TokenCatalog/catalog/web/internal/render"
+	"github.com/marmenlind/TokenCatalog/forge/components"
+	"github.com/marmenlind/TokenCatalog/forge/components/ui"
+	"github.com/marmenlind/TokenCatalog/source/publish"
 )
 
 var hexColor = regexp.MustCompile(`^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$`)

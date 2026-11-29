@@ -3,7 +3,7 @@ package publish
 import (
 	"testing"
 
-	"github.com/sojupie/tokens/source/tokensnapshot"
+	"github.com/marmenlind/TokenCatalog/source/tokensnapshot"
 )
 
 func TestChangeViewsAreStableAndSorted(t *testing.T) {

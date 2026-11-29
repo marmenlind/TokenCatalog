@@ -3,7 +3,7 @@ package presentation_test
 import (
 	"testing"
 
-	webview "github.com/sojupie/tokens/catalog/web/internal/presentation"
+	webview "github.com/marmenlind/TokenCatalog/catalog/web/internal/presentation"
 )
 
 func TestFieldControlSemantics(t *testing.T) {

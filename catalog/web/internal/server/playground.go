@@ -3,9 +3,9 @@ package server
 
 import (
 	"encoding/json"
-	"github.com/sojupie/tokens/catalog/web/internal/playground"
-	webview "github.com/sojupie/tokens/catalog/web/internal/presentation"
-	"github.com/sojupie/tokens/source/publish"
+	"github.com/marmenlind/TokenCatalog/catalog/web/internal/playground"
+	webview "github.com/marmenlind/TokenCatalog/catalog/web/internal/presentation"
+	"github.com/marmenlind/TokenCatalog/source/publish"
 	"net/url"
 	"os"
 	"path/filepath"

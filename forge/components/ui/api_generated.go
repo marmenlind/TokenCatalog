@@ -5,8 +5,8 @@ import (
 	"context"
 
 	"github.com/a-h/templ"
-	"github.com/sojupie/tokens/forge/components/ui/internal/model"
-	"github.com/sojupie/tokens/forge/components/ui/internal/render"
+	"github.com/marmenlind/TokenCatalog/forge/components/ui/internal/model"
+	"github.com/marmenlind/TokenCatalog/forge/components/ui/internal/render"
 	"time"
 )
 

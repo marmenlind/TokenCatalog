@@ -11,8 +11,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/sojupie/tokens/source/crawl"
-	"github.com/sojupie/tokens/source/update"
+	"github.com/marmenlind/TokenCatalog/source/crawl"
+	"github.com/marmenlind/TokenCatalog/source/update"
 )
 
 func runUpdate(args []string) error {

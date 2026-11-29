@@ -8,10 +8,10 @@ import (
 	"fmt"
 	"path/filepath"
 
-	"github.com/sojupie/tokens/schemas"
+	"github.com/marmenlind/TokenCatalog/schemas"
 )
 
-const schemaBaseURL = "https://github.com/sojupie/tokens/schemas/"
+const schemaBaseURL = "https://github.com/marmenlind/TokenCatalog/schemas/"
 
 func validateJSONSchema(name string, body []byte) error {
 	compiled, err := compileJSONSchema(name, "")

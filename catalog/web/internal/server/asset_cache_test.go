@@ -3,7 +3,7 @@ package server
 
 import (
 	"encoding/xml"
-	webassets "github.com/sojupie/tokens/catalog/web/assets"
+	webassets "github.com/marmenlind/TokenCatalog/catalog/web/assets"
 	"io/fs"
 	"net/http/httptest"
 	"strings"

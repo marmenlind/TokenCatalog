@@ -12,8 +12,8 @@ import (
 	"sort"
 	"time"
 
-	"github.com/sojupie/tokens/source/crawl"
-	"github.com/sojupie/tokens/source/publish"
+	"github.com/marmenlind/TokenCatalog/source/crawl"
+	"github.com/marmenlind/TokenCatalog/source/publish"
 )
 
 type Issue struct {

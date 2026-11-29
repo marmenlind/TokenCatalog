@@ -5,7 +5,7 @@ import (
 	"strings"
 
 	"github.com/a-h/templ"
-	"github.com/sojupie/tokens/forge/components/ui"
+	"github.com/marmenlind/TokenCatalog/forge/components/ui"
 )
 
 var SearchExamples = []string{"Buttons", "Cards", "Checkboxes", "Menus", "Search", "Switches"}

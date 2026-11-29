@@ -22,8 +22,8 @@ import (
 	"time"
 
 	"github.com/chromedp/chromedp"
-	"github.com/sojupie/tokens/catalog/web"
-	"github.com/sojupie/tokens/source/publish"
+	"github.com/marmenlind/TokenCatalog/catalog/web"
+	"github.com/marmenlind/TokenCatalog/source/publish"
 )
 
 // runIllustrations renders offline build assets. The serving process never

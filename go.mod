@@ -1,4 +1,4 @@
-module github.com/sojupie/tokens
+module github.com/marmenlind/TokenCatalog
 
 go 1.26
 

@@ -12,7 +12,7 @@ import templruntime "github.com/a-h/templ/runtime"
 
 import (
 	"context"
-	webview "github.com/sojupie/tokens/catalog/web/internal/presentation"
+	webview "github.com/marmenlind/TokenCatalog/catalog/web/internal/presentation"
 	"strings"
 )
 

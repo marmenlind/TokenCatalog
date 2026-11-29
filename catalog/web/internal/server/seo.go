@@ -4,7 +4,7 @@ package server
 import (
 	"encoding/xml"
 	"fmt"
-	webview "github.com/sojupie/tokens/catalog/web/internal/presentation"
+	webview "github.com/marmenlind/TokenCatalog/catalog/web/internal/presentation"
 	"net/http"
 	"net/url"
 	"path"

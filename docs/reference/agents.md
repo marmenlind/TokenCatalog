@@ -27,14 +27,14 @@ The guide below covers the API and response formats.
 ## Install the skill
 
 ```sh
-npx skills add sojupie/TokenCatalog --skill token-catalog
+npx skills add marmenlind/TokenCatalog --skill token-catalog
 ```
 
 Choose your agent in the installer. To install only for Codex or Claude Code:
 
 ```sh
-npx skills add sojupie/TokenCatalog --skill token-catalog --agent codex
-npx skills add sojupie/TokenCatalog --skill token-catalog --agent claude-code
+npx skills add marmenlind/TokenCatalog --skill token-catalog --agent codex
+npx skills add marmenlind/TokenCatalog --skill token-catalog --agent claude-code
 ```
 
 The [installable skill](../../skills/token-catalog/SKILL.md) directs the agent to

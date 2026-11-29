@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/sojupie/tokens/schemas/manifest.schema.json",
+  "$id": "https://github.com/marmenlind/TokenCatalog/schemas/manifest.schema.json",
   "title": "TokenCatalog Material token-data snapshot manifest",
   "type": "object",
   "additionalProperties": false,

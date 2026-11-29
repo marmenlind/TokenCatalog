@@ -8,7 +8,7 @@ import (
 	"sort"
 	"strings"
 
-	webview "github.com/sojupie/tokens/catalog/web/internal/presentation"
+	webview "github.com/marmenlind/TokenCatalog/catalog/web/internal/presentation"
 )
 
 var ErrPreviewInput = errors.New("invalid playground selection")

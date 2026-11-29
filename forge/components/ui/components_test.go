@@ -1,6 +1,6 @@
 package ui
 
-import "github.com/sojupie/tokens/forge/components/ui/internal/model"
+import "github.com/marmenlind/TokenCatalog/forge/components/ui/internal/model"
 
 import (
 	"bytes"

@@ -126,12 +126,13 @@ jobs:
             deploy)
               [[ "$(git branch --show-current)" == main ]]
               case "$(git remote get-url origin)" in
-                https://github.com/sojupie/TokenCatalog.git|git@github.com:sojupie/TokenCatalog.git) ;;
-                # Existing production checkouts retain the pre-rename URL.
-                https://github.com/sojupie/tokens.git|git@github.com:sojupie/tokens.git) ;;
+                https://github.com/marmenlind/TokenCatalog.git|git@github.com:marmenlind/TokenCatalog.git) ;;
+                # Migrate the existing production checkout during its first renamed deploy.
+                https://github.com/sojupie/tokens.git|git@github.com:sojupie/tokens.git|https://github.com/sojupie/TokenCatalog.git|git@github.com:sojupie/TokenCatalog.git) ;;
                 *) echo 'Unexpected origin in /opt/tokens.' >&2; exit 1 ;;
               esac
-              timed 'Fetch source' git fetch https://github.com/sojupie/TokenCatalog.git main:refs/remotes/origin/main
+              git remote set-url origin https://github.com/marmenlind/TokenCatalog.git
+              timed 'Fetch source' git fetch https://github.com/marmenlind/TokenCatalog.git main:refs/remotes/origin/main
               git merge-base --is-ancestor "$GITHUB_SHA" origin/main
               if ! git merge-base --is-ancestor HEAD "$GITHUB_SHA"; then
                 echo 'This deployment would go backwards or overwrite local commits.' >&2
@@ -154,12 +155,12 @@ jobs:
                 fi
               fi
               git merge --ff-only "$GITHUB_SHA"
-              motion_revision=$(git ls-remote https://github.com/sojupie/material-motion-lab.git refs/heads/main | cut -f1)
-              playground_revision=$(git ls-remote https://github.com/sojupie/carousel-motion-lab.git refs/heads/main | cut -f1)
+              motion_revision=$(git ls-remote https://github.com/marmenlind/material-motion-lab.git refs/heads/main | cut -f1)
+              playground_revision=$(git ls-remote https://github.com/marmenlind/carousel-motion-lab.git refs/heads/main | cut -f1)
               [[ "$motion_revision" =~ ^[0-9a-f]{40}$ && "$playground_revision" =~ ^[0-9a-f]{40}$ ]]
               tool_sources_file=$(mktemp)
               trap 'rm -f "$tool_sources_file"' EXIT
-              printf 'TOKENS_MOTION_SOURCE=https://github.com/sojupie/material-motion-lab.git#%s\nTOKENS_PLAYGROUND_SOURCE=https://github.com/sojupie/carousel-motion-lab.git#%s\n' "$motion_revision" "$playground_revision" > "$tool_sources_file"
+              printf 'TOKENS_MOTION_SOURCE=https://github.com/marmenlind/material-motion-lab.git#%s\nTOKENS_PLAYGROUND_SOURCE=https://github.com/marmenlind/carousel-motion-lab.git#%s\n' "$motion_revision" "$playground_revision" > "$tool_sources_file"
               compose_env=(--env-file "$tool_sources_file")
               printf 'Tool sources: Material Motion Lab `%s`; Carousel playground `%s`\n' "$motion_revision" "$playground_revision" >> "$GITHUB_STEP_SUMMARY"
               timed 'Install deployment configuration' sudo -n /usr/bin/sh /opt/tokens/deploy/install.sh

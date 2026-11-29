@@ -7,7 +7,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/sojupie/tokens/source/tokensnapshot"
+	"github.com/marmenlind/TokenCatalog/source/tokensnapshot"
 )
 
 func TestSchemaThreePublicationRemainsReadable(t *testing.T) {

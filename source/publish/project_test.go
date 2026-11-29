@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/sojupie/tokens/source/tokensnapshot"
+	"github.com/marmenlind/TokenCatalog/source/tokensnapshot"
 )
 
 func TestProjectUsesComponentTokenSetOwnership(t *testing.T) {

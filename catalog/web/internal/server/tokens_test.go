@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	webview "github.com/sojupie/tokens/catalog/web/internal/presentation"
-	webrender "github.com/sojupie/tokens/catalog/web/internal/render"
-	"github.com/sojupie/tokens/source/publish"
+	webview "github.com/marmenlind/TokenCatalog/catalog/web/internal/presentation"
+	webrender "github.com/marmenlind/TokenCatalog/catalog/web/internal/render"
+	"github.com/marmenlind/TokenCatalog/source/publish"
 )
 
 func TestAudienceHelpExplainsSourceLabels(t *testing.T) {

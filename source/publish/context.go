@@ -1,6 +1,6 @@
 package publish
 
-import "github.com/sojupie/tokens/source/tokensnapshot"
+import "github.com/marmenlind/TokenCatalog/source/tokensnapshot"
 
 type resolvedContext = tokensnapshot.ResolvedContext
 

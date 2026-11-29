@@ -11,7 +11,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/sojupie/tokens/source/tokensnapshot"
+	"github.com/marmenlind/TokenCatalog/source/tokensnapshot"
 )
 
 func writeSnapshotCompareReport(writer io.Writer, diff tokensnapshot.SnapshotDiff, verbose bool) {

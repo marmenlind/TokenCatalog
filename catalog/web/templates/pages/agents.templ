@@ -1,10 +1,10 @@
 package render
 
-import webassets "github.com/sojupie/tokens/catalog/web/assets"
+import webassets "github.com/marmenlind/TokenCatalog/catalog/web/assets"
 
-import webview "github.com/sojupie/tokens/catalog/web/internal/presentation"
+import webview "github.com/marmenlind/TokenCatalog/catalog/web/internal/presentation"
 
-import "github.com/sojupie/tokens/forge/components/ui"
+import "github.com/marmenlind/TokenCatalog/forge/components/ui"
 
 templ ForAgentsPage(prompt string, mcpURL string) {
 	@Layout("Give this to your agent") {
@@ -17,12 +17,12 @@ templ ForAgentsPage(prompt string, mcpURL string) {
 			@ui.CardSurface(ui.CardProps{Variant: "elevated", Attrs: templ.Attributes{"class": "md-card md-elevated-card tokens-card-content", "aria-labelledby": "skill-heading"}}) {
 				<h2 class="md-typescale-title-medium" id="skill-heading">Install the skill</h2>
 				<p>For clients that support Agent Skills. Choose your agent in the installer.</p>
-				<pre id="agent-skill" { (ui.CardProps{Variant:"outlined",Attrs:templ.Attributes{"class":"tokens-code-block"}}).Attributes()... } tabindex="0" aria-labelledby="skill-heading"><code>npx skills add sojupie/TokenCatalog --skill token-catalog</code></pre>
+				<pre id="agent-skill" { (ui.CardProps{Variant:"outlined",Attrs:templ.Attributes{"class":"tokens-code-block"}}).Attributes()... } tabindex="0" aria-labelledby="skill-heading"><code>npx skills add marmenlind/TokenCatalog --skill token-catalog</code></pre>
 				@ui.Action(ui.ButtonProps{Variant: ui.ButtonVariant("filled"), Attrs: templ.Attributes{"data-copy-target": "agent-skill", "hidden": true}}) {
 					Copy install command
 				}
 				<p class="tokens-copy-status" data-copy-status aria-live="polite"></p>
-				<a class="tokens-link" href="https://github.com/sojupie/TokenCatalog/blob/main/skills/token-catalog/SKILL.md">Read the skill</a>
+				<a class="tokens-link" href="https://github.com/marmenlind/TokenCatalog/blob/main/skills/token-catalog/SKILL.md">Read the skill</a>
 			}
 			@ui.CardSurface(ui.CardProps{Variant: "filled", Attrs: templ.Attributes{"class": "md-card md-filled-card tokens-card-content tokens-secondary-option", "aria-labelledby": "prompt-heading"}}) {
 				<h2 class="md-typescale-title-medium" id="prompt-heading">Copy a prompt</h2>

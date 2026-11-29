@@ -1,12 +1,12 @@
 package server
 
-import "github.com/sojupie/tokens/catalog/web/internal/playground"
+import "github.com/marmenlind/TokenCatalog/catalog/web/internal/playground"
 
 import (
 	"net/url"
 	"testing"
 
-	webview "github.com/sojupie/tokens/catalog/web/internal/presentation"
+	webview "github.com/marmenlind/TokenCatalog/catalog/web/internal/presentation"
 )
 
 func TestSplitPreviewLeadingContentKeepsMenuTrigger(t *testing.T) {

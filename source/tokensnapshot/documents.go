@@ -10,7 +10,7 @@ import (
 
 	"strings"
 
-	"github.com/sojupie/tokens/source/crawl"
+	"github.com/marmenlind/TokenCatalog/source/crawl"
 )
 
 func buildDocuments(snapshotID string, run crawl.CrawlReceipt) (Graph, SourcePayloadDetails, PageResults, LifecycleNotices) {

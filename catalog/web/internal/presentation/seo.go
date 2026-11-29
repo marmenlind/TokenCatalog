@@ -3,7 +3,7 @@ package presentation
 import (
 	"context"
 
-	"github.com/sojupie/tokens/forge/site"
+	"github.com/marmenlind/TokenCatalog/forge/site"
 )
 
 type PageMetadata struct {

@@ -14,7 +14,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sojupie/tokens/source/crawl"
+	"github.com/marmenlind/TokenCatalog/source/crawl"
 )
 
 func runCrawl(args []string) error {

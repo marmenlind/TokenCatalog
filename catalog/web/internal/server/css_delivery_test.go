@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	webassets "github.com/sojupie/tokens/catalog/web/assets"
+	webassets "github.com/marmenlind/TokenCatalog/catalog/web/assets"
 )
 
 func TestDeliveryCSSKeepsOriginalAssetsAndDownloads(t *testing.T) {

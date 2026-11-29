@@ -12,9 +12,9 @@ import "github.com/a-h/templ"
 import templruntime "github.com/a-h/templ/runtime"
 
 import (
-	webassets "github.com/sojupie/tokens/catalog/web/assets"
-	webview "github.com/sojupie/tokens/catalog/web/internal/presentation"
-	"github.com/sojupie/tokens/forge/components/ui"
+	webassets "github.com/marmenlind/TokenCatalog/catalog/web/assets"
+	webview "github.com/marmenlind/TokenCatalog/catalog/web/internal/presentation"
+	"github.com/marmenlind/TokenCatalog/forge/components/ui"
 )
 
 // TripPlannerPreviewPage renders a rich component preview scene for browser review and capture.

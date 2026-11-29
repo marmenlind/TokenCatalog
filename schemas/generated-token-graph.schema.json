@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/sojupie/tokens/schemas/generated-token-graph.schema.json",
+  "$id": "https://github.com/marmenlind/TokenCatalog/schemas/generated-token-graph.schema.json",
   "title": "TokenCatalog generated token graph",
   "type": "object",
   "additionalProperties": false,

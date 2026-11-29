@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"net/url"
 
-	webview "github.com/sojupie/tokens/catalog/web/internal/presentation"
+	webview "github.com/marmenlind/TokenCatalog/catalog/web/internal/presentation"
 )
 
 // Query content is independent from the action buttons.

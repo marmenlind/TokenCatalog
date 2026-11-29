@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/sojupie/tokens/schemas/retired-guidance.schema.json",
+  "$id": "https://github.com/marmenlind/TokenCatalog/schemas/retired-guidance.schema.json",
   "title": "Retired component guidance",
   "type": "object",
   "additionalProperties": false,

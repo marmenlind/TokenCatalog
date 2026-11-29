@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sojupie/tokens/forge/site"
+	"github.com/marmenlind/TokenCatalog/forge/site"
 )
 
 func TestSiteShellSelectsCarouselPlayground(t *testing.T) {

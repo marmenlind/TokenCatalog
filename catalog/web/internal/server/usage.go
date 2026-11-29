@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sojupie/tokens/catalog/usage"
-	webview "github.com/sojupie/tokens/catalog/web/internal/presentation"
+	"github.com/marmenlind/TokenCatalog/catalog/usage"
+	webview "github.com/marmenlind/TokenCatalog/catalog/web/internal/presentation"
 )
 
 func (server *Server) SetUsage(store *usage.Store) { server.usage = store }

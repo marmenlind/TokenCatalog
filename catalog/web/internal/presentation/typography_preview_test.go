@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sojupie/tokens/source/publish"
+	"github.com/marmenlind/TokenCatalog/source/publish"
 )
 
 func TestTypographyPreviewKeepsPropertyReferencesSeparate(t *testing.T) {

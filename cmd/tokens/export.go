@@ -9,8 +9,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/sojupie/tokens/source/dtcg"
-	"github.com/sojupie/tokens/source/publish"
+	"github.com/marmenlind/TokenCatalog/source/dtcg"
+	"github.com/marmenlind/TokenCatalog/source/publish"
 )
 
 func runExport(args []string) error {

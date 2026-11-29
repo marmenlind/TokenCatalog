@@ -11,7 +11,7 @@ package render
 import "github.com/a-h/templ"
 import templruntime "github.com/a-h/templ/runtime"
 
-import model "github.com/sojupie/tokens/forge/components/ui/internal/model"
+import model "github.com/marmenlind/TokenCatalog/forge/components/ui/internal/model"
 
 // Compatibility for the tools' original single-value API.
 func Slider(id string, label string) templ.Component {

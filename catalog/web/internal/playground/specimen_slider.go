@@ -5,7 +5,7 @@ import (
 	"net/url"
 	"strconv"
 
-	webview "github.com/sojupie/tokens/catalog/web/internal/presentation"
+	webview "github.com/marmenlind/TokenCatalog/catalog/web/internal/presentation"
 )
 
 func ConfigureSliderPreview(page *webview.ComponentPreview, query url.Values) error {

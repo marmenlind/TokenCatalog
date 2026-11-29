@@ -5,7 +5,7 @@ import (
 	"net/url"
 
 	"github.com/a-h/templ"
-	webview "github.com/sojupie/tokens/catalog/web/internal/presentation"
+	webview "github.com/marmenlind/TokenCatalog/catalog/web/internal/presentation"
 )
 
 func ConfigureListPreview(page *webview.ComponentPreview, query url.Values) error {

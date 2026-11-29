@@ -2,7 +2,7 @@
 package tokensnapshot
 
 import (
-	"github.com/sojupie/tokens/source/crawl"
+	"github.com/marmenlind/TokenCatalog/source/crawl"
 )
 
 const SchemaVersion = 3

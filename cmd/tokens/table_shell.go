@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/sojupie/tokens/catalog/web"
+	"github.com/marmenlind/TokenCatalog/catalog/web"
 )
 
 func runTableShell(args []string) error {

@@ -7,7 +7,7 @@ import (
 	"sort"
 
 	"github.com/santhosh-tekuri/jsonschema/v6"
-	"github.com/sojupie/tokens/schemas"
+	"github.com/marmenlind/TokenCatalog/schemas"
 )
 
 type CheckSummary struct {
@@ -39,7 +39,7 @@ func parseGuidance(data []byte, name string) (map[string]any, error) {
 	}
 	compiler := jsonschema.NewCompiler()
 	compiler.AssertFormat()
-	const location = "https://github.com/sojupie/tokens/schemas/component-guidance.schema.json"
+	const location = "https://github.com/marmenlind/TokenCatalog/schemas/component-guidance.schema.json"
 	if name != "component-guidance.schema.json" {
 		base, readErr := schemas.Files.ReadFile("component-guidance.schema.json")
 		if readErr != nil {
@@ -53,7 +53,7 @@ func parseGuidance(data []byte, name string) (map[string]any, error) {
 			return nil, err
 		}
 	}
-	const prefix = "https://github.com/sojupie/tokens/schemas/"
+	const prefix = "https://github.com/marmenlind/TokenCatalog/schemas/"
 	if err = compiler.AddResource(prefix+name, schemaDoc); err != nil {
 		return nil, err
 	}

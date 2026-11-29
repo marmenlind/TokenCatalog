@@ -4,7 +4,7 @@ import (
 	"strconv"
 
 	"github.com/a-h/templ"
-	"github.com/sojupie/tokens/forge/components/ui"
+	"github.com/marmenlind/TokenCatalog/forge/components/ui"
 )
 
 func (c ComponentCase) SliderHandles() []string {

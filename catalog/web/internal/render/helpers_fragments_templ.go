@@ -20,9 +20,9 @@ import (
 	"sort"
 	"strconv"
 
-	webview "github.com/sojupie/tokens/catalog/web/internal/presentation"
-	"github.com/sojupie/tokens/forge/components/ui"
-	"github.com/sojupie/tokens/source/publish"
+	webview "github.com/marmenlind/TokenCatalog/catalog/web/internal/presentation"
+	"github.com/marmenlind/TokenCatalog/forge/components/ui"
+	"github.com/marmenlind/TokenCatalog/source/publish"
 )
 
 func TokenBrowserView(subject publish.SubjectView, browser webview.TokenBrowser) templ.Component {

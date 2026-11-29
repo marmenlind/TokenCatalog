@@ -11,7 +11,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/sojupie/tokens/source/crawl"
+	"github.com/marmenlind/TokenCatalog/source/crawl"
 )
 
 func Build(config BuildConfig) (Manifest, error) {

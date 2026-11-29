@@ -14,7 +14,7 @@ import (
 
 	"strings"
 
-	"github.com/sojupie/tokens/source/crawl"
+	"github.com/marmenlind/TokenCatalog/source/crawl"
 )
 
 func Verify(directory string) (Manifest, error) {

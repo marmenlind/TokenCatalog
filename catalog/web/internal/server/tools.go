@@ -3,10 +3,10 @@ package server
 
 import (
 	"fmt"
-	webview "github.com/sojupie/tokens/catalog/web/internal/presentation"
-	webrender "github.com/sojupie/tokens/catalog/web/internal/render"
-	"github.com/sojupie/tokens/forge/site"
-	"github.com/sojupie/tokens/source/publish"
+	webview "github.com/marmenlind/TokenCatalog/catalog/web/internal/presentation"
+	webrender "github.com/marmenlind/TokenCatalog/catalog/web/internal/render"
+	"github.com/marmenlind/TokenCatalog/forge/site"
+	"github.com/marmenlind/TokenCatalog/source/publish"
 	"mime"
 	"net/http"
 	"net/url"

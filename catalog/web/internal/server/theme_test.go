@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	webassets "github.com/sojupie/tokens/catalog/web/assets"
-	"github.com/sojupie/tokens/source/publish"
+	webassets "github.com/marmenlind/TokenCatalog/catalog/web/assets"
+	"github.com/marmenlind/TokenCatalog/source/publish"
 )
 
 func TestThemeValuesAreTypedCSS(t *testing.T) {

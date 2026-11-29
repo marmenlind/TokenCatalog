@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sojupie/tokens/catalog/usage"
-	"github.com/sojupie/tokens/source/update"
+	"github.com/marmenlind/TokenCatalog/catalog/usage"
+	"github.com/marmenlind/TokenCatalog/source/update"
 )
 
 func runUsage(args []string) error {

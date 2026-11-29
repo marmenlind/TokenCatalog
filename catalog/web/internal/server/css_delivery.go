@@ -9,7 +9,7 @@ import (
 	"regexp"
 	"strings"
 
-	webassets "github.com/sojupie/tokens/catalog/web/assets"
+	webassets "github.com/marmenlind/TokenCatalog/catalog/web/assets"
 )
 
 // A delivery pack is scoped to the exact source bytes checked at startup.

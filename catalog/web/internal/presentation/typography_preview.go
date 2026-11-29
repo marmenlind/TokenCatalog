@@ -5,7 +5,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/sojupie/tokens/source/publish"
+	"github.com/marmenlind/TokenCatalog/source/publish"
 )
 
 type TypographyPreview struct {

@@ -2,7 +2,7 @@ package presentation
 
 import (
 	"github.com/a-h/templ"
-	"github.com/sojupie/tokens/forge/components/ui"
+	"github.com/marmenlind/TokenCatalog/forge/components/ui"
 )
 
 func (c ComponentCase) ProgressAttributes() templ.Attributes {

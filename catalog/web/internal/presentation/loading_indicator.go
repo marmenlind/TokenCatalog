@@ -1,8 +1,8 @@
 package presentation
 
 import (
-	webassets "github.com/sojupie/tokens/catalog/web/assets"
-	"github.com/sojupie/tokens/forge/components"
+	webassets "github.com/marmenlind/TokenCatalog/catalog/web/assets"
+	"github.com/marmenlind/TokenCatalog/forge/components"
 )
 
 // Catalog versions the geometry asset; Forge owns its interpretation and first frame.

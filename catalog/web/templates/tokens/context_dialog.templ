@@ -1,8 +1,8 @@
 package render
 
-import webview "github.com/sojupie/tokens/catalog/web/internal/presentation"
+import webview "github.com/marmenlind/TokenCatalog/catalog/web/internal/presentation"
 
-import "github.com/sojupie/tokens/forge/components/ui"
+import "github.com/marmenlind/TokenCatalog/forge/components/ui"
 
 templ TableContextDialog(filters []webview.TokenFilter, action string) {
 	@ui.Modal(ui.DialogProps{ID: "tokens-context-picker", TitleID: "tokens-context-title", Title: "See more values", Attrs: templ.Attributes{"class": "tokens-context-dialog tokens-export-dialog", "hx-get": action, "hx-trigger": "change", "hx-include": "closest form", "hx-target": "#tokens-context-fields", "hx-swap": "innerHTML", "hx-sync": "this:replace", "hx-push-url": "false"}, Actions: ContextDialogActions()}) {

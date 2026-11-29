@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"net/url"
 
-	webview "github.com/sojupie/tokens/catalog/web/internal/presentation"
+	webview "github.com/marmenlind/TokenCatalog/catalog/web/internal/presentation"
 )
 
 func ConfigureBadgePreview(page *webview.ComponentPreview, query url.Values) error {

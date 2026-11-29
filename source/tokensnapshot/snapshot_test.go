@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sojupie/tokens/source/crawl"
+	"github.com/marmenlind/TokenCatalog/source/crawl"
 )
 
 func TestBuildIsDeterministicAndVerifiable(t *testing.T) {

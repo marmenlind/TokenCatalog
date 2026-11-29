@@ -3,7 +3,7 @@ package playground
 import (
 	"net/url"
 
-	webview "github.com/sojupie/tokens/catalog/web/internal/presentation"
+	webview "github.com/marmenlind/TokenCatalog/catalog/web/internal/presentation"
 )
 
 func ConfigureToolbarPreview(page *webview.ComponentPreview, query url.Values) error {

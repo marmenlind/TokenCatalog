@@ -8,8 +8,8 @@ import (
 	"strings"
 
 	"github.com/a-h/templ"
-	"github.com/sojupie/tokens/forge/components"
-	"github.com/sojupie/tokens/forge/site"
+	"github.com/marmenlind/TokenCatalog/forge/components"
+	"github.com/marmenlind/TokenCatalog/forge/site"
 )
 
 // Browser URLs are independent of the source/output folder layout.

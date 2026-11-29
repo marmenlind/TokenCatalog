@@ -31,13 +31,13 @@ browser behavior.
 
 The [tools page](https://tokencatalog.dev/md3/tools) also hosts three client-side
 browser apps built with the same Forge components:
-- [Foundry](https://foundry.tokencatalog.dev) ([source](https://github.com/sojupie/TokenFoundry)):
+- [Foundry](https://foundry.tokencatalog.dev) ([source](https://github.com/marmenlind/TokenFoundry)):
   spreadsheet like application for managing DTCG token files and directories. 
-- [Material Motion Lab](https://tokencatalog.dev/tools/motion-lab/) ([source](https://github.com/sojupie/material-motion-lab)):
+- [Material Motion Lab](https://tokencatalog.dev/tools/motion-lab/) ([source](https://github.com/marmenlind/material-motion-lab)):
   tracks UI movement in local video recordings and compares curves against
   Material Design 3 motion tokens. Videos and `.motion` projects stay on your
   device.
-- [Carousel playground](https://tokencatalog.dev/tools/carousel-playground/) ([source](https://github.com/sojupie/carousel-motion-lab)):
+- [Carousel playground](https://tokencatalog.dev/tools/carousel-playground/) ([source](https://github.com/marmenlind/carousel-motion-lab)):
   tests and records carousel settling behavior across implementations.
 
 ## Use with your agent
@@ -54,7 +54,7 @@ Prompt:
 Installable skill:
 
 ```sh
-npx skills add sojupie/TokenCatalog --skill token-catalog
+npx skills add marmenlind/TokenCatalog --skill token-catalog
 ```
 
 Streamable HTTP MCP server (no account or API key):

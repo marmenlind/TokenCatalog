@@ -11,11 +11,11 @@ package render
 import "github.com/a-h/templ"
 import templruntime "github.com/a-h/templ/runtime"
 
-import webassets "github.com/sojupie/tokens/catalog/web/assets"
+import webassets "github.com/marmenlind/TokenCatalog/catalog/web/assets"
 
-import webview "github.com/sojupie/tokens/catalog/web/internal/presentation"
+import webview "github.com/marmenlind/TokenCatalog/catalog/web/internal/presentation"
 
-import "github.com/sojupie/tokens/source/publish"
+import "github.com/marmenlind/TokenCatalog/source/publish"
 
 // Capture the existing catalog previews without an application scene.
 func IllustrationPage(subject publish.SubjectView, c webview.ComponentCase, theme, contrast string) templ.Component {

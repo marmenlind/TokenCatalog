@@ -5,7 +5,7 @@ import (
 	"errors"
 	"flag"
 	"fmt"
-	"github.com/sojupie/tokens/forge/cssusage"
+	"github.com/marmenlind/TokenCatalog/forge/cssusage"
 	"os"
 )
 

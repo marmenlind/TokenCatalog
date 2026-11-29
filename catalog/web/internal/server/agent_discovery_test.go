@@ -6,7 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	jsonschema "github.com/santhosh-tekuri/jsonschema/v6"
-	"github.com/sojupie/tokens/source/publish"
+	"github.com/marmenlind/TokenCatalog/source/publish"
 	"golang.org/x/net/html"
 	"net/http"
 	"net/http/httptest"
@@ -607,7 +607,7 @@ func TestAgentHandoffUsesConfiguredURLsAndNegotiatesMarkdown(t *testing.T) {
 		response := httptest.NewRecorder()
 		server.Handler().ServeHTTP(response, request)
 		body := response.Body.String()
-		for _, required := range []string{"Give this to your agent", "https://catalog.test/md3/skills/material-tokens/SKILL.md", "https://catalog.test/md3/mcp", "npx skills add sojupie/TokenCatalog --skill token-catalog"} {
+		for _, required := range []string{"Give this to your agent", "https://catalog.test/md3/skills/material-tokens/SKILL.md", "https://catalog.test/md3/mcp", "npx skills add marmenlind/TokenCatalog --skill token-catalog"} {
 			if !strings.Contains(body, required) {
 				t.Fatalf("%s missing %s", accept, required)
 			}

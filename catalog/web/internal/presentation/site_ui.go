@@ -1,6 +1,6 @@
 package presentation
 
-import "github.com/sojupie/tokens/forge/components/ui"
+import "github.com/marmenlind/TokenCatalog/forge/components/ui"
 
 type CatalogChoice struct{ Value, Label string }
 

@@ -10,10 +10,10 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/sojupie/tokens/catalog/usage"
-	webview "github.com/sojupie/tokens/catalog/web/internal/presentation"
-	"github.com/sojupie/tokens/forge/site"
-	"github.com/sojupie/tokens/source/publish"
+	"github.com/marmenlind/TokenCatalog/catalog/usage"
+	webview "github.com/marmenlind/TokenCatalog/catalog/web/internal/presentation"
+	"github.com/marmenlind/TokenCatalog/forge/site"
+	"github.com/marmenlind/TokenCatalog/source/publish"
 )
 
 type Server struct {

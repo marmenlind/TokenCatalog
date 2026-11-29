@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/sojupie/tokens/schemas/lifecycle-notices.schema.json",
+  "$id": "https://github.com/marmenlind/TokenCatalog/schemas/lifecycle-notices.schema.json",
   "title": "TokenCatalog lifecycle notices",
   "type": "object",
   "additionalProperties": false,

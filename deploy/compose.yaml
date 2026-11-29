@@ -7,8 +7,8 @@ services:
       context: ..
       target: server
       additional_contexts:
-        material_motion: ${TOKENS_MOTION_SOURCE:-https://github.com/sojupie/material-motion-lab.git#main}
-        carousel_playground: ${TOKENS_PLAYGROUND_SOURCE:-https://github.com/sojupie/carousel-motion-lab.git#main}
+        material_motion: ${TOKENS_MOTION_SOURCE:-https://github.com/marmenlind/material-motion-lab.git#main}
+        carousel_playground: ${TOKENS_PLAYGROUND_SOURCE:-https://github.com/marmenlind/carousel-motion-lab.git#main}
     restart: unless-stopped
     init: true
     read_only: true

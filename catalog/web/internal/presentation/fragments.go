@@ -11,8 +11,8 @@ import (
 	"strings"
 
 	"github.com/a-h/templ"
-	"github.com/sojupie/tokens/forge/components/ui"
-	"github.com/sojupie/tokens/source/publish"
+	"github.com/marmenlind/TokenCatalog/forge/components/ui"
+	"github.com/marmenlind/TokenCatalog/source/publish"
 )
 
 func TableContextLabel(filters []TokenFilter) string {

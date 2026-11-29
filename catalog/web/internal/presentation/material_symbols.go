@@ -1,6 +1,6 @@
 package presentation
 
-import "github.com/sojupie/tokens/forge/components/ui"
+import "github.com/marmenlind/TokenCatalog/forge/components/ui"
 import "github.com/a-h/templ"
 
 func MaterialSymbol(name string) templ.Component { return ui.Icon(name) }

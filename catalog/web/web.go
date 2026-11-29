@@ -4,9 +4,9 @@
 package web
 
 import (
-	"github.com/sojupie/tokens/catalog/web/internal/server"
-	"github.com/sojupie/tokens/forge/site"
-	"github.com/sojupie/tokens/source/publish"
+	"github.com/marmenlind/TokenCatalog/catalog/web/internal/server"
+	"github.com/marmenlind/TokenCatalog/forge/site"
+	"github.com/marmenlind/TokenCatalog/source/publish"
 	"net/http"
 )
 

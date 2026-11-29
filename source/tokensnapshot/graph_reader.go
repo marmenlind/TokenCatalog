@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/sojupie/tokens/source/crawl"
+	"github.com/marmenlind/TokenCatalog/source/crawl"
 )
 
 // Decode array entries separately: Decoder.Decode on the top-level graph

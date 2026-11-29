@@ -9,7 +9,7 @@ import (
 	"sort"
 
 	"github.com/a-h/templ"
-	"github.com/sojupie/tokens/forge/components/ui"
+	"github.com/marmenlind/TokenCatalog/forge/components/ui"
 )
 
 // This page uses only the public Forge API, without Catalog adapters or scripts.

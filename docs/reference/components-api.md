@@ -1,6 +1,6 @@
 # Go/templ components
 
-Import `github.com/sojupie/tokens/forge/components/ui` from Go/templ callers.
+Import `github.com/marmenlind/TokenCatalog/forge/components/ui` from Go/templ callers.
 Forge owns component anatomy, token bindings, accessibility attributes, and
 browser controllers; callers own layouts, content, and application actions.
 The package ships inside this Go module and must match the CSS and scripts from
@@ -16,7 +16,7 @@ with component classes.
 ```templ
 package example
 
-import "github.com/sojupie/tokens/forge/components/ui"
+import "github.com/marmenlind/TokenCatalog/forge/components/ui"
 
 templ Notifications() {
     @ui.TextField(ui.TextFieldProps{

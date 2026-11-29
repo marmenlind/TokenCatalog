@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/sojupie/tokens/schemas/page-results.schema.json",
+  "$id": "https://github.com/marmenlind/TokenCatalog/schemas/page-results.schema.json",
   "title": "TokenCatalog page capture results",
   "type": "object",
   "additionalProperties": false,

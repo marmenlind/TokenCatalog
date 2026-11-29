@@ -7,8 +7,8 @@ import (
 	"testing"
 
 	"github.com/a-h/templ"
-	webview "github.com/sojupie/tokens/catalog/web/internal/presentation"
-	webrender "github.com/sojupie/tokens/catalog/web/internal/render"
+	webview "github.com/marmenlind/TokenCatalog/catalog/web/internal/presentation"
+	webrender "github.com/marmenlind/TokenCatalog/catalog/web/internal/render"
 )
 
 func TestSelectionExamplesHaveAssociatedVisibleLabels(t *testing.T) {

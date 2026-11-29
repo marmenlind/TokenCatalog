@@ -13,11 +13,11 @@ import templruntime "github.com/a-h/templ/runtime"
 
 import "fmt"
 
-import webassets "github.com/sojupie/tokens/catalog/web/assets"
+import webassets "github.com/marmenlind/TokenCatalog/catalog/web/assets"
 
-import webview "github.com/sojupie/tokens/catalog/web/internal/presentation"
+import webview "github.com/marmenlind/TokenCatalog/catalog/web/internal/presentation"
 
-import "github.com/sojupie/tokens/forge/components/ui"
+import "github.com/marmenlind/TokenCatalog/forge/components/ui"
 
 // These are catalogue illustrations. Component anatomy and states still come
 // from the shared specimens; the surrounding app content is authored here.

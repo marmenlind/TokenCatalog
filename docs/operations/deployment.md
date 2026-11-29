@@ -131,8 +131,8 @@ the server. Settings in `/etc/tokens` persist across updates.
 ## Browser tools
 
 The server image bundles Material Motion Lab at `/tools/motion-lab/` (built from
-`sojupie/material-motion-lab`) and Carousel playground at
-`/tools/carousel-playground/` (built from `sojupie/carousel-motion-lab`) as
+`marmenlind/material-motion-lab`) and Carousel playground at
+`/tools/carousel-playground/` (built from `marmenlind/carousel-motion-lab`) as
 static files served through the same `tokens:8080` tunnel. `/tools/motion/`
 redirects to `/tools/motion-lab/`.
 

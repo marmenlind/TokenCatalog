@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sojupie/tokens/source/crawl"
-	"github.com/sojupie/tokens/source/publish"
+	"github.com/marmenlind/TokenCatalog/source/crawl"
+	"github.com/marmenlind/TokenCatalog/source/publish"
 )
 
 func receiptFixture(t *testing.T, width int, partial bool) string {

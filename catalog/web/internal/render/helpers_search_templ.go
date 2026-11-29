@@ -11,8 +11,8 @@ package render
 import templruntime "github.com/a-h/templ/runtime"
 
 import (
-	webview "github.com/sojupie/tokens/catalog/web/internal/presentation"
-	"github.com/sojupie/tokens/forge/components/ui"
+	webview "github.com/marmenlind/TokenCatalog/catalog/web/internal/presentation"
+	"github.com/marmenlind/TokenCatalog/forge/components/ui"
 )
 
 func SearchProps(c webview.ComponentCase, label, value string, disclosure bool) ui.SearchProps {

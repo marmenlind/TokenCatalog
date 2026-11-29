@@ -291,7 +291,7 @@ test('hover prefetch waits 65 ms, cancels brief hovers, and deduplicates across 
 test('prefetch skips external, download, API, fragment, HTMX and new-tab links', () => {
   const h = prefetchHarness();
   for (const link of [
-    h.link('https://github.com/sojupie/TokenCatalog'),
+    h.link('https://github.com/marmenlind/TokenCatalog'),
     h.link('/md3/downloads/tokens.json'),
     h.link('/md3/api/v1/subjects'),
     h.link('/other/components/buttons'),
