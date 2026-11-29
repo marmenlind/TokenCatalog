@@ -106,12 +106,12 @@ func assertCSSProperty(t *testing.T, css, selector, property, expected string) {
 	t.Errorf("%s must set %s to %s", selector, property, expected)
 }
 
-func TestThemeReportsMissingTokensWithoutInventingFallbacks(t *testing.T) {
+func TestThemeStillRequiresCapturedGeometryAndTypography(t *testing.T) {
 	server := New(publish.PublishedState{}, "")
 	response := httptest.NewRecorder()
 	server.Handler().ServeHTTP(response, httptest.NewRequest("GET", "/theme.css", nil))
-	if response.Code != 503 || !strings.Contains(response.Body.String(), "md-sys-color-primary") || response.Header().Get("Cache-Control") != "no-store" {
-		t.Fatal("missing theme tokens must be reported, not replaced with a hard-coded palette")
+	if response.Code != 503 || !strings.Contains(response.Body.String(), "md-sys-typescale-") || response.Header().Get("Cache-Control") != "no-store" {
+		t.Fatal("generated colors must not invent missing geometry or typography")
 	}
 }
 

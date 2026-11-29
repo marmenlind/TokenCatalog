@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/sojupie/tokens/catalog/web/internal/playground"
 	webview "github.com/sojupie/tokens/catalog/web/internal/presentation"
+	"github.com/sojupie/tokens/forge/material"
 	"github.com/sojupie/tokens/source/dtcg"
 	"github.com/sojupie/tokens/source/publish"
 	"maps"
@@ -27,6 +28,7 @@ type exportSummary struct {
 func (server *Server) exportPage(subject *publish.SubjectView, query url.Values) webview.ExportPage {
 	page := webview.ExportPage{Scope: "collection", CSS: server.cssValues != nil, Implementations: len(server.themeBundles) > 0}
 	selection := dtcg.DefaultContext()
+	selection["Audience"] = "Lindstruct"
 	if subject != nil {
 		page.Kind, page.Slug, page.Scope = string(subject.Key.Kind), subject.Key.Slug, "subject"
 		page.Set, page.Query = query.Get("set"), query.Get("q")
@@ -133,10 +135,14 @@ func (server *Server) exportDocument(query url.Values) (dtcg.Node, dtcg.Report, 
 	if err != nil {
 		return nil, dtcg.Report{}, exportSummary{}, nil, err
 	}
-	document, report, err := dtcg.Export(server.state, context)
+	document, report, err := dtcg.Export(server.state, capturedContext(context))
 	if err != nil {
 		return nil, report, exportSummary{}, nil, err
 	}
+	if context["Audience"] == "Lindstruct" {
+		lindstructDocument(document, context)
+	}
+	report.Context = context
 	document, roots, dependencies := dtcg.SelectNames(document, names)
 	omitted := make([]dtcg.Omission, 0)
 	for _, item := range report.Omitted {
@@ -252,6 +258,9 @@ func (server *Server) renderTokenFile(query url.Values, document dtcg.Node, repo
 	if subject != nil && query.Get("scope") != "collection" {
 		filename = strings.ReplaceAll(subject.Key.Slug, "/", "-")
 	}
+	if summary.Context["Audience"] == "Lindstruct" {
+		filename += "-lindstruct"
+	}
 	var body []byte
 	contentType := "application/json"
 	switch format {
@@ -270,6 +279,11 @@ func (server *Server) renderTokenFile(query url.Values, document dtcg.Node, repo
 		contentType = "text/css; charset=utf-8"
 	case "source":
 		names, context, _, _ := server.selectedExport(query)
+		sourceContext := capturedContext(context)
+		var colors map[string]string
+		if context["Audience"] == "Lindstruct" {
+			colors = material.Colors(context["Theme"], context["Contrast"])
+		}
 		subjects := []publish.PublicSubject{}
 		var candidates []publish.SubjectView
 		if query.Get("scope") == "collection" {
@@ -283,13 +297,16 @@ func (server *Server) renderTokenFile(query url.Values, document dtcg.Node, repo
 				if !names[token.SourceName] {
 					continue
 				}
-				value, ok, e := dtcg.Select(token.Values, context)
+				value, ok, e := dtcg.Select(token.Values, sourceContext)
 				if e != nil {
 					err = e
 					break
 				}
 				token.Values = nil
 				if ok {
+					if colors != nil {
+						value, _ = lindstructValue(token.SourceName, value, colors)
+					}
 					token.Values = append(token.Values, value)
 				}
 				selected.Tokens = append(selected.Tokens, token)
@@ -299,10 +316,15 @@ func (server *Server) renderTokenFile(query url.Values, document dtcg.Node, repo
 			}
 		}
 		if err == nil {
+			var theme map[string]any
+			if colors != nil {
+				theme = lindstructMetadata(context)
+			}
 			body, err = json.MarshalIndent(struct {
 				Context  map[string]string       `json:"context"`
 				Subjects []publish.PublicSubject `json:"subjects"`
-			}{context, subjects}, "", "  ")
+				Theme    map[string]any          `json:"theme,omitempty"`
+			}{context, subjects, theme}, "", "  ")
 		}
 		filename += "-source.json"
 	default:
@@ -319,7 +341,21 @@ func (server *Server) exportCSS(document dtcg.Node) ([]byte, error) {
 		return nil, fmt.Errorf("CSS value index unavailable; rebuild token assets")
 	}
 	values := map[string]string{}
+	var brandColors map[string]string
+	if extensions, ok := document["$extensions"].(map[string]any); ok {
+		if meta, ok := extensions["dev.tokencatalog.export"].(map[string]any); ok {
+			if theme, ok := meta["theme"].(map[string]any); ok && theme["generated"] == true {
+				mode, _ := theme["mode"].(string)
+				contrast, _ := theme["contrast"].(string)
+				brandColors = material.Colors(mode, contrast)
+			}
+		}
+	}
 	for name, node := range dtcg.NamedNodes(document) {
+		if hex, ok := brandColors[name]; ok {
+			values[strings.ReplaceAll(name, ".", "-")] = hex
+			continue
+		}
 		extensions, _ := node["$extensions"].(map[string]any)
 		source, _ := extensions[dtcg.Extension].(map[string]any)
 		raw, err := json.Marshal(source["sourceValue"])
@@ -415,6 +451,9 @@ func (server *Server) exportIndex() *exportIndex {
 				}
 			}
 		}
+		if index.choices["Audience"]["3P"] {
+			index.choices["Audience"]["Lindstruct"] = true
+		}
 		server.exportSelectionIndex = index
 	})
 	return server.exportSelectionIndex
@@ -444,6 +483,13 @@ func (server *Server) exportContextChoices(query url.Values) (map[string][]strin
 			}
 		}
 	}
+	query = cloneExportQuery(query)
+	for i, value := range query["context.Audience"] {
+		if value == "Lindstruct" {
+			query["context.Audience"][i] = "3P"
+		}
+	}
+	defaults = capturedContext(defaults)
 	queue := []string{}
 	for name := range names {
 		queue = append(queue, name)
@@ -520,6 +566,9 @@ func (server *Server) exportContextChoices(query url.Values) (map[string][]strin
 	}
 	result := map[string][]string{}
 	for name, values := range choices {
+		if name == "Audience" && values["3P"] {
+			values["Lindstruct"] = true
+		}
 		for value := range values {
 			result[name] = append(result[name], value)
 		}

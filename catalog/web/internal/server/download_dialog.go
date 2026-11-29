@@ -200,6 +200,7 @@ func (server *Server) exportOmissionWarning(jobs []url.Values) string {
 		if err != nil {
 			continue
 		}
+		selection = capturedContext(selection)
 		for name := range names {
 			best := -1
 			convertible := false

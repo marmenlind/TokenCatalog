@@ -11,6 +11,7 @@ import (
 	webrender "github.com/sojupie/tokens/catalog/web/internal/render"
 	"github.com/sojupie/tokens/forge/components"
 	"github.com/sojupie/tokens/forge/components/ui"
+	"github.com/sojupie/tokens/forge/material"
 	"github.com/sojupie/tokens/source/publish"
 	xhtml "golang.org/x/net/html"
 	"html"
@@ -552,6 +553,11 @@ func tokenDownloadSubject(subject publish.SubjectView, browser webview.TokenBrow
 	for _, filter := range browser.Filters {
 		filters[filter.Name] = filter.Selected
 	}
+	var colors map[string]string
+	if filters["Audience"] == "Lindstruct" {
+		colors = material.Colors(filters["Theme"], filters["Contrast"])
+	}
+	filters = capturedContext(filters)
 	export := publish.SubjectView{Key: subject.Key, Name: subject.Name, Tokens: []publish.TokenView{}}
 	for _, token := range browser.Selected.SourceTokens {
 		if scope == "view" {
@@ -561,6 +567,9 @@ func tokenDownloadSubject(subject publish.SubjectView, browser webview.TokenBrow
 			value, ok := selectTokenValue(token.Values, filters)
 			token.Values = []publish.TokenValueView{}
 			if ok {
+				if colors != nil {
+					value, _ = lindstructValue(token.SourceName, value, colors)
+				}
 				token.Values = append(token.Values, value)
 			}
 		}

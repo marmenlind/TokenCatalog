@@ -1,0 +1,18 @@
+{
+  "id": "lindstruct",
+  "name": "Lindstruct",
+  "version": "0.1.0",
+  "sourceColor": "#2D516B",
+  "variant": "TONAL_SPOT",
+  "palettes": {
+    "primary": { "hue": 242.77223583506026, "chroma": 27.008021529350604 },
+    "secondary": { "hue": 242.77223583506026, "chroma": 12.153609688207771 },
+    "tertiary": { "hue": 153.487345760396, "chroma": 35.9158182411594 }
+  },
+  "extensions": {
+    "coral": { "palette": "error", "lightTone": 85, "darkTone": 60 },
+    "lime": { "palette": "tertiary", "lightTone": 85, "darkTone": 60 },
+    "amber": { "palette": "secondary", "lightTone": 85, "darkTone": 60 },
+    "aqua": { "palette": "primary", "lightTone": 85, "darkTone": 60 }
+  }
+}

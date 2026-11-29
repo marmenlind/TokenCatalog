@@ -44,7 +44,7 @@ type Config struct {
 }
 
 const (
-	FoundryURL             = "https://foundry.tokencatalog.dev/"
+	FoundryURL             = "https://foundry.lindstruct.com"
 	MotionLabPath          = "/tools/motion-lab/"
 	CarouselPlaygroundPath = "/tools/carousel-playground/"
 	MotionLabURL           = "https://tokencatalog.dev" + MotionLabPath

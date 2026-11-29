@@ -1,27 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="tokens-brand-logo" width="40" height="40" viewBox="-10 38 316 316" aria-hidden="true" focusable="false">
   <!-- Both sets of corner arcs share a tangent and step evenly along it. -->
-  <path fill="#ef3c30" d="M16.0000 112.0921 A38 38 0 0 1 45.7752 74.9929
+  <path fill="#995a47" d="M16.0000 112.0921 A38 38 0 0 1 45.7752 74.9929
     L149.1426 52.0765 A38 38 0 0 1 195.3674 89.1757
     L195.3674 264.5341 A38 38 0 0 1 157.3674 302.5341
     L54.0000 302.5341 A38 38 0 0 1 16.0000 264.5341 Z"/>
-  <path fill="#16a34a" d="M23.0000 124.3310 A41 41 0 0 1 58.0146 83.7703
+  <path fill="#567250" d="M23.0000 124.3310 A41 41 0 0 1 58.0146 83.7703
     L176.9263 66.2231 A41 41 0 0 1 223.9116 106.7838
     L223.9116 275.0227 A41 41 0 0 1 182.9116 316.0227
     L64.0000 316.0227 A41 41 0 0 1 23.0000 275.0227 Z"/>
-  <path fill="#ffbf16" d="M30.0000 136.1941 A44 44 0 0 1 70.1526 92.3627
+  <path fill="#a87c39" d="M30.0000 136.1941 A44 44 0 0 1 70.1526 92.3627
     L204.6084 80.5604 A44 44 0 0 1 252.4558 124.3919
     L252.4558 285.5114 A44 44 0 0 1 208.4558 329.5114
     L74.0000 329.5114 A44 44 0 0 1 30.0000 285.5114 Z"/>
   <g transform="translate(37 95)">
-    <rect width="244" height="248" rx="47" fill="#1673f9"/>
-    <rect x="23" y="23" width="198" height="202" rx="24" fill="#fff"/>
+    <rect width="244" height="248" rx="47" fill="#3f627d"/>
+    <rect x="23" y="23" width="198" height="202" rx="24" fill="#f7f9ff"/>
 
-    <circle cx="80" cy="80" r="29" fill="#1673f9"/>
-    <rect x="135" y="51" width="58" height="58" rx="14" fill="#ef3c30"/>
+    <circle cx="80" cy="80" r="29" fill="#3f627d"/>
+    <rect x="135" y="51" width="58" height="58" rx="14" fill="#995a47"/>
     <polygon points="0,-26 30.0222,26 -30.0222,26" transform="translate(80 168)"
-             fill="#ffbf16" stroke="#ffbf16" stroke-width="11" stroke-linejoin="round"/>
+             fill="#a87c39" stroke="#a87c39" stroke-width="11" stroke-linejoin="round"/>
     <polygon points="-30,0 -15,-25.9808 15,-25.9808 30,0 15,25.9808 -15,25.9808"
-             transform="translate(164 168)" fill="#16a34a" stroke="#16a34a"
+             transform="translate(164 168)" fill="#567250" stroke="#567250"
              stroke-width="7" stroke-linejoin="round"/>
   </g>
 </svg>

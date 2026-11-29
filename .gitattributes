@@ -10,6 +10,8 @@ deploy/systemd/*.timer text eol=lf
 *.templ text eol=lf
 *_templ.go text eol=lf
 forge/components/ui/api_generated.go text eol=lf
+forge/site/logo.svg text eol=lf
+catalog/web/assets/images/tool*.svg text eol=lf
 
 # Review maintained templates, styles and behavior sources rather than build output.
 catalog/web/internal/render/*_templ.go linguist-generated=true

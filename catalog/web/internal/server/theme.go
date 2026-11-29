@@ -11,6 +11,7 @@ import (
 	"strings"
 
 	webassets "github.com/sojupie/tokens/catalog/web/assets"
+	"github.com/sojupie/tokens/forge/material"
 	"github.com/sojupie/tokens/source/dtcg"
 	"github.com/sojupie/tokens/source/publish"
 )
@@ -34,6 +35,7 @@ func publicationTheme(state publish.PublishedState) (string, error) {
 }
 
 func publicationThemeVariant(state publish.PublishedState, theme, contrast string) (string, error) {
+	colors := material.Colors(theme, contrast)
 	context := map[string]string{
 		"Theme": theme, "Contrast": contrast, "Platform": "Web", "Audience": "3P", "Font": "Static",
 	}
@@ -63,6 +65,9 @@ func publicationThemeVariant(state publish.PublishedState, theme, contrast strin
 			value, ok := selectTokenValue(token.Values, context)
 			if !ok {
 				continue
+			}
+			if themed, ok := lindstructValue(token.SourceName, value, colors); ok {
+				value = themed
 			}
 			css := themeValue(value.Value)
 			if css == "" {
@@ -97,6 +102,9 @@ func publicationThemeVariant(state publish.PublishedState, theme, contrast strin
 		if _, evidence := aliases[name]; !evidence && css != "" {
 			values[name] = css
 		}
+	}
+	for name, hex := range colors {
+		values[name] = hex
 	}
 	cssValues := make(map[string]string, len(values))
 	for name, value := range values {

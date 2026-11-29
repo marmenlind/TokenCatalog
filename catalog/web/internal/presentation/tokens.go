@@ -368,6 +368,9 @@ func TokenFilters(tokens []publish.TokenView, query url.Values) []TokenFilter {
 				available[option] = true
 			}
 		}
+		if name == "Audience" && available["3P"] {
+			available["Lindstruct"] = true
+		}
 		options := make([]string, 0, len(values[name]))
 		for option := range available {
 			options = append(options, option)
@@ -394,12 +397,15 @@ func TokenFilters(tokens []publish.TokenView, query url.Values) []TokenFilter {
 			if name == "Platform" && ContainsString(options, "Web") {
 				selected = "Web"
 			}
-			if name == "Audience" && ContainsString(options, "3P") {
-				selected = "3P"
+			if name == "Audience" && ContainsString(options, "Lindstruct") {
+				selected = "Lindstruct"
 			}
 		}
 		filters = append(filters, TokenFilter{Name: name, Key: "context." + name, Selected: selected, Options: options})
 
+		if name == "Audience" && selected == "Lindstruct" {
+			selected = "3P"
+		}
 		remaining := contexts[:0]
 		for _, context := range contexts {
 			if option := context[name]; option == "" || option == selected {
@@ -416,7 +422,7 @@ func ContextOptionOrder(name, value string) int {
 		"Theme":    {"Dark", "Light"},
 		"Contrast": {"Medium contrast", "Default", "High contrast"},
 		"Platform": {"Android", "Compose", "iOS", "Web"},
-		"Audience": {"1P Baseline", "3P"},
+		"Audience": {"Lindstruct", "1P Baseline", "3P"},
 	}
 	for index, option := range preferred[name] {
 		if option == value {

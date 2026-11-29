@@ -814,7 +814,7 @@ func ExportContextHelp() templ.Component {
 			templ_7745c5c3_Var28 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 35, "<p>Upstream labels are preserved. Only settings with defined values for your selection and its token references are shown.</p><p>Language height changes line spacing, not font size. Some labels, including Font: iOS bold, also have captured Web values.</p><p>Each token context has a separate file with the same token names. CSS uses :root; loading alternative files together makes the later values override earlier ones.</p>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 35, "<p>Lindstruct uses generated colors with Material's 3P component mappings. Material 1P Baseline and 3P retain captured values. Only settings with defined values for your selection and its token references are shown.</p><p>Language height changes line spacing, not font size. Some labels, including Font: iOS bold, also have captured Web values.</p><p>Each token context has a separate file with the same token names. CSS uses :root; loading alternative files together makes the later values override earlier ones.</p>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -843,7 +843,7 @@ func ExportFormatHelp() templ.Component {
 			templ_7745c5c3_Var29 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 36, "<ul class=\"md-typescale-body-medium\"><li><strong>DTCG JSON:</strong> Token values and references in the format defined by the Design Tokens Format Module 2025.10.</li><li><strong>CSS variables:</strong> Generated solely from Google's upstream Material Design tokens and the values they reference.</li><li><strong>Source JSON:</strong> Token values and reference details captured from m3.material.io, packaged in TokenCatalog’s own JSON format.</li></ul><p>If you want the full set of CSS used to build the components on TokenCatalog, download <strong>Component implementation</strong> which includes styling rules and extra variables not formally expressed as design tokens in upstream sources.</p>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 36, "<ul class=\"md-typescale-body-medium\"><li><strong>DTCG JSON:</strong> Token values and references in the format defined by the Design Tokens Format Module 2025.10.</li><li><strong>CSS variables:</strong> Variables for the selected token context, including required references.</li><li><strong>Source JSON:</strong> Token values and references in TokenCatalog’s JSON format. Lindstruct exports include generated theme metadata.</li></ul><p>If you want the full set of CSS used to build the components on TokenCatalog, download <strong>Component implementation</strong> which includes styling rules and extra variables not formally expressed as design tokens in upstream sources.</p>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1035,7 +1035,7 @@ func ExportDialogFields(state webview.ExportDialogState) templ.Component {
 					return templ_7745c5c3_Err
 				}
 			} else {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 55, "Source JSON retains captured values and reference metadata.")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 55, "Token values and references follow the selected context.")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}

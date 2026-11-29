@@ -10,6 +10,7 @@ import (
 	"strings"
 
 	webview "github.com/sojupie/tokens/catalog/web/internal/presentation"
+	"github.com/sojupie/tokens/forge/material"
 	"github.com/sojupie/tokens/source/dtcg"
 	"github.com/sojupie/tokens/source/publish"
 )
@@ -65,6 +66,11 @@ func buildTokenBrowserView(subject publish.SubjectView, query url.Values, localS
 			selectedFilters[filter.Name] = filter.Selected
 		}
 	}
+	var colors map[string]string
+	if selectedFilters["Audience"] == "Lindstruct" {
+		colors = material.Colors(selectedFilters["Theme"], selectedFilters["Contrast"])
+	}
+	selectedFilters = capturedContext(selectedFilters)
 	folders := make(map[string]*tokenFolder)
 	notices := make(map[string][]publish.LifecycleNoticeView)
 	for _, notice := range subject.LifecycleNotices {
@@ -74,6 +80,9 @@ func buildTokenBrowserView(subject publish.SubjectView, query url.Values, localS
 	for _, token := range browser.Selected.SourceTokens {
 		_, _, state, path := webview.TokenLocation(token, subject.Key.Kind == publish.SubjectComponent)
 		value, hasValue := selectTokenValue(token.Values, selectedFilters)
+		if hasValue && colors != nil {
+			value, _ = lindstructValue(token.SourceName, value, colors)
+		}
 		row := webview.TokenRow{Name: tokenDisplayName(token), SourceName: token.SourceName, HasValue: hasValue, References: value.References}
 		if !hasValue {
 			row.Value = "No value for selected context"

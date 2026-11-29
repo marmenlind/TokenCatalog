@@ -58,9 +58,22 @@ See [production asset builds](../operations/deployment.md#generated-publication-
 
 ### Site theme
 
-- Color palettes are generated with Material Color Utilities (pinned to 0.3.0;
-  0.4.0 breaks Node ESM with extensionless imports) from the Tonal Spot seeds in
-  `forge/material/site-theme.json` at contrast levels `0`, `0.5`, and `1`.
+- Lindstruct color roles are generated with Material Color Utilities 0.3.0 from
+  the three palettes in `lindstruct-brand/theme.json`, synced into
+  `forge/material/brand/`. Tonal Spot supplies neutral palettes and role mappings
+  at contrast levels `0`, `0.5`, and `1` in both modes.
+- The interface and component examples always use the generated Lindstruct
+  theme through the existing build-time CSS pipeline. Inspecting Material
+  contexts does not recolor the interface or change its appearance controls.
+- Token tables default to Lindstruct values. Resolved table values,
+  reference chains, and token downloads use the existing Audience context:
+  `Lindstruct`, `1P Baseline`, or `3P`. The download dialog supports the same
+  context choices, including multiple contexts in one ZIP.
+- Table and export URLs use `context.Audience=Lindstruct` for generated colors.
+  Existing 1P/3P links and public export defaults retain their captured values.
+  Lindstruct keeps the captured 3P component mappings and replaces their color
+  roles and palettes. Exports identify the generated theme and source context
+  in metadata; source extensions continue to describe the original capture.
 - `motionScheme` selects the site's spring context (currently `Expressive`);
   public downloads default to `Standard` and keep Google's captured palette.
 
