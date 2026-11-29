@@ -185,7 +185,7 @@
       <text x="316" y="343" fill="var(--art-primary)" font-size="11.5" font-weight="500">Light</text>
       <text x="596" y="334" fill="var(--art-on-primary-container)" font-family="ui-monospace, Consolas, monospace" font-size="12.5">{md.sys.color.surface}</text>
       <circle cx="830" cy="330" r="7" fill="var(--art-surface)" stroke="var(--art-outline-variant)" stroke-width="1.2"/>
-      <text x="844" y="334" fill="var(--art-on-surface)" font-family="ui-monospace, Consolas, monospace" font-size="12.5">var(--art-surface)</text>
+      <text x="844" y="334" fill="var(--art-on-surface)" font-family="ui-monospace, Consolas, monospace" font-size="12.5">#FEF7FF</text>
       <text x="954" y="334" fill="var(--art-on-surface-variant)" font-size="12.5">color</text>
       <text x="1028" y="334" fill="var(--art-on-surface-variant)" font-size="12.5">App bar container</text>
       <line x1="272" y1="356" x2="1156" y2="356" stroke="var(--art-surface-container)" stroke-width="1"/>
@@ -220,7 +220,7 @@
       <text x="316" y="499" fill="var(--art-primary)" font-size="11.5" font-weight="500">Light</text>
       <text x="596" y="490" fill="var(--art-on-primary-container)" font-family="ui-monospace, Consolas, monospace" font-size="12.5">{md.sys.color.primary}</text>
       <circle cx="830" cy="486" r="7" fill="var(--art-primary)"/>
-      <text x="844" y="490" fill="var(--art-on-surface)" font-family="ui-monospace, Consolas, monospace" font-size="12.5">var(--art-primary)</text>
+      <text x="844" y="490" fill="var(--art-on-surface)" font-family="ui-monospace, Consolas, monospace" font-size="12.5">#65558F</text>
       <text x="954" y="490" fill="var(--art-on-surface-variant)" font-size="12.5">color</text>
       <text x="1028" y="490" fill="var(--art-on-surface-variant)" font-size="12.5">Filled button fill</text>
       <line x1="272" y1="512" x2="1156" y2="512" stroke="var(--art-surface-container)" stroke-width="1"/>
