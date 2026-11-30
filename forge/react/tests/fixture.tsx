@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Button, Card, Dialog, IconButton, List, ListItemButton, MaterialSymbol, NavigationItem, NavigationRail, SplitButton, TextField } from '@token-catalog/forge-react';
+import { Button, Card, Dialog, IconButton, List, ListItemButton, MaterialSymbol, NavigationItem, NavigationRail, SplitButton, TabPanel, Tabs, TextField } from '@token-catalog/forge-react';
 import '@token-catalog/forge-react/styles.css';
 
 function Fixture() {
+  const [tab, setTab] = useState('one');
   const [outer, setOuter] = useState(false);
   const [inner, setInner] = useState(false);
   const [closed, setClosed] = useState(0);
@@ -38,6 +39,12 @@ function Fixture() {
     <section id="field-fixture" style={{ inlineSize: '20rem' }}>
       <TextField id="field" label="Name" leading={<MaterialSymbol name="search" />} trailing={<IconButton label="Clear"><MaterialSymbol name="close" /></IconButton>} defaultValue="Example" />
     </section>
+    <Tabs label="Fixture views" value={tab} onValueChange={setTab} items={[
+      { value: 'one', label: 'First', panel: 'fixture-one', icon: <MaterialSymbol name="description" /> },
+      { value: 'two', label: 'Second', panel: 'fixture-two', icon: <MaterialSymbol name="settings" /> },
+    ]} />
+    <TabPanel id="fixture-one" selected={tab === 'one'}><TextField label="Tab draft" defaultValue="Retained tab input" /></TabPanel>
+    <TabPanel id="fixture-two" selected={tab === 'two'}>Second view</TabPanel>
     <div id="card-parent" style={{ color: 'var(--md-sys-color-error)' }}>
       <Card as="section" headline="Card foreground" supporting="Uses the surface role." />
     </div>

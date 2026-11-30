@@ -11,6 +11,9 @@ export function checkLayout() {
     return found;
   };
   const rect = selector => element(selector).getBoundingClientRect();
+  const selectedTab = element('[role=tab][aria-selected=true]');
+  check(selectedTab.getAttribute('aria-controls') === 'fixture-one' && !element('#fixture-one').hidden && element('#fixture-two').hidden, 'Controlled tab selection matches its visible panel.');
+  check(getComputedStyle(element('[role=tab][aria-selected=true] .md-tab-active-indicator')).opacity === '1', 'The selected tab exposes its shared active indicator.');
   const list = getComputedStyle(element('#single-list'));
   const item = getComputedStyle(element('#single-item'));
   for (const corner of ['TopLeft', 'TopRight', 'BottomLeft', 'BottomRight']) {

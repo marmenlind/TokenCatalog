@@ -656,3 +656,6 @@ export function Disclosure({ label, summary, children, compact, className = '', 
 export { CommandMenu, RowCommandMenu } from './menu.js';
 export type { Menu, RowMenuHandle } from './menu.js';
 export { AnchoredDialog } from './anchored-dialog.js';
+
+export { Tabs, TabPanel } from './tabs.js';
+export type { TabsProps } from './tabs.js';
