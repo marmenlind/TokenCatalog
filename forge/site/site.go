@@ -38,9 +38,11 @@ type Section struct {
 type Config struct {
 	Catalog, Active, ActiveTool string
 	Workspace                   bool
-	Agents                      bool
-	Tools                       []Destination
-	Navigation                  []Section
+	// OverlayDrawer keeps the section list over the page at every rail width.
+	OverlayDrawer bool
+	Agents        bool
+	Tools         []Destination
+	Navigation    []Section
 }
 
 const (

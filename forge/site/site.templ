@@ -3,7 +3,7 @@ package site
 import "github.com/marmenlind/TokenCatalog/forge/components/ui"
 
 templ Header(config Config) {
-	<header class="tokens-site-header" id="tokens-site-header" hx-preserve data-component-assets data-drawer-breakpoint={ config.drawerBreakpoint() }>
+	<header class="tokens-site-header" id="tokens-site-header" hx-preserve data-component-assets data-drawer-breakpoint={ config.drawerBreakpoint() } data-drawer-overlay?={ config.OverlayDrawer }>
 		<noscript>
 			<nav class="tokens-native-navigation" aria-label="TokenCatalog">
 				<a class="tokens-native-home" href={ templ.SafeURL(config.Catalog + "/") }>@templ.Raw(fallbackLogo)<span>Home</span></a>

@@ -86,6 +86,8 @@ Tests run offline against local fixtures.
   `npm run check:web` catches stale files. See [web ownership](../catalog/web/README.md).
 - **Shared site shell:** `forge/site/` holds the navigation rail, drawer,
   appearance controls, and footer shared by Catalog and the browser tools.
+  Set `site.Config.OverlayDrawer` for workspaces that should reveal the section
+  list on hover or focus without docking it, including on wide windows.
   Export static shell markup and assets with:
 
   ```sh

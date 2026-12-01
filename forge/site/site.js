@@ -6,7 +6,7 @@
   const drawer=header.querySelector('#tokens-site-menu');
   const opener=header.querySelector('[data-navigation-open]');
   const appearance=header.querySelector('.tokens-drawer-appearance');
-  const wide=matchMedia(`(min-width:${header.dataset.drawerBreakpoint}px)`);
+  const wide=matchMedia(header.dataset.drawerOverlay!==undefined?'not all':`(min-width:${header.dataset.drawerBreakpoint}px)`);
   const rail=matchMedia('(min-width:600px)');
   const viewport=window.visualViewport;
   const scrollPositions=new Map();

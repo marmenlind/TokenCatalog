@@ -869,6 +869,21 @@ test('shared header establishes desktop docking before deferred scripts run', ()
   }
 });
 
+test('overlay-only tools keep a rail without pinning a section list at wide widths', () => {
+ const script = readFileSync(join(__dirname, '../../../../forge/site/site-init.js'), 'utf8');
+ for (const overlay of [false, true]) for (const width of [599, 600, 1439, 1440, 1920]) {
+  const drawer={dataset:{variant:'modal'},setAttribute(){}},root={dataset:{}};
+  const header={dataset:{drawerBreakpoint:'1440',...(overlay?{drawerOverlay:''}:{})},append(){},
+   querySelector:selector=>selector==='[data-site-navigation]'?{dataset:{activeSection:'/tools'}}:selector==='#tokens-site-menu'?drawer:null};
+  runInNewContext(script,{document:{currentScript:{parentElement:header},documentElement:root},
+   matchMedia:query=>({matches:query==='not all'?false:width>=Number(query.match(/\d+/)[0])})});
+  const rail=width>=600,persistent=!overlay&&width>=1440;
+  assert.equal(header.dataset.drawerPersistent,String(persistent),`${width}px, overlay ${overlay}`);
+  assert.equal(root.dataset.siteLayout,persistent?'wide':rail?'medium':'mobile');
+  assert.equal(header.dataset.docked,String(rail));
+ }
+});
+
 test('disclosure expansion retargets a reversed animation and honors reduced motion', async()=>{
  const events={},attributes=new Set(),animations=[];let reduced=false,rendered;
  const body={inert:false};
