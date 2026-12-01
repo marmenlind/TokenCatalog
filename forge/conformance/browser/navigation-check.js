@@ -25,7 +25,10 @@ button.onclick=async()=>{
    if(horizontal){group.style.direction='rtl';assert(key(first,'ArrowLeft')===items[1]&&key(first,'ArrowRight')===last,`${slug}: RTL reverses horizontal arrows`);}
    if(slug==='navigation-rail'){
     assert(candidates.length<items.length,'Collapsed rail has hidden secondary destinations');
-    group.querySelector('[data-navigation-expand]').click();
+    const expandToggle=group.querySelector('[data-navigation-expand]');
+    const menuSlot=expandToggle.querySelector('[data-navigation-menu-icon]'),collapseSlot=expandToggle.querySelector('[data-navigation-collapse-icon]');
+    assert(w.getComputedStyle(menuSlot).display==='flex'&&w.getComputedStyle(menuSlot).position==='absolute'&&w.getComputedStyle(menuSlot).opacity==='1'&&w.getComputedStyle(collapseSlot).display==='flex'&&w.getComputedStyle(collapseSlot).position==='absolute'&&w.getComputedStyle(collapseSlot).opacity==='0','Collapsed rail toggle displays only the menu glyph');
+    expandToggle.click();
     assert(visible().length===items.length,'Expanded rail reveals secondary destinations');
     assert(key(first,'End')===items.at(-1),'Expanded rail End reaches the final secondary destination');
     assert(key(candidates.at(-1),'ArrowDown')===items[candidates.length],'Expanded rail traverses newly visible destinations');
@@ -61,9 +64,17 @@ button.onclick=async()=>{
     throw Error(`${config}: rail did not settle`);
    };
    await new Promise(w.requestAnimationFrame);await new Promise(w.requestAnimationFrame);
+   const menuIcon=toggle.querySelector('[data-navigation-menu-icon]'),collapseIcon=toggle.querySelector('[data-navigation-collapse-icon]');
+   const checkIcons=(expanded,stage)=>{
+    const m=w.getComputedStyle(menuIcon),c=w.getComputedStyle(collapseIcon);
+    assert(m.display==='flex'&&m.position==='absolute'&&c.display==='flex'&&c.position==='absolute',`${config}: toggle icon slots stack absolutely (${stage})`);
+    assert(m.opacity===(expanded?'0':'1')&&c.opacity===(expanded?'1':'0'),`${config}: toggle shows single ${expanded?'collapse':'menu'} icon (${stage})`);
+   };
+   checkIcons(false,'initial');
    for(let cycle=0;cycle<2;cycle++){
     toggle.click();const opening=await settled();
     assert(toggle.getAttribute('aria-expanded')==='true',`${config}: same toggle expands rail ${cycle}`);
+    checkIcons(true,`expanded ${cycle}`);
     assert(pageHeader.getBoundingClientRect().height===height,`${config}: page header retains its height`);
     if(layout==='modal'){
      toggle.focus();toggle.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Tab',shiftKey:true,bubbles:true,cancelable:true}));
@@ -75,6 +86,7 @@ button.onclick=async()=>{
     assert(w.matchMedia('(prefers-reduced-motion: reduce)').matches||opening.size>1,`${config}: opening preserves icon spin`);
     toggle.click();const closing=await settled();
     assert(toggle.getAttribute('aria-expanded')==='false'&&d.activeElement===toggle,`${config}: same focused toggle dismisses rail ${cycle}`);
+    checkIcons(false,`collapsed ${cycle}`);
     assert(w.matchMedia('(prefers-reduced-motion: reduce)').matches||closing.size>1,`${config}: closing preserves icon spin`);
    }
    toggle.click();await new Promise(w.requestAnimationFrame);toggle.click();await settled();

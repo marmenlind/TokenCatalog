@@ -81,6 +81,6 @@
   height: var(--_icon-icon-size);
   flex: none;
 }
-.md-icon-button > span:not(.md-button-ripple):not(.md-loading):not([data-button-label]) {
+.md-icon-button > span:where(:not(.md-button-ripple):not(.md-loading):not([data-button-label])) {
   display: contents;
 }

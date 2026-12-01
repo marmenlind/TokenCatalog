@@ -81,6 +81,7 @@ test("modules own source files and binding families rather than selectors", asyn
   assert(!bundles.get("switch").includes(".md-checkbox"));
   assert(!bundles.get("badge").includes(".md-snackbar"));
   assert(bundles.get("common").includes(".md-menu-shortcut"));
+  assert.match(bundles.get("common"), /\.md-icon-button\s*>\s*span:where\(:not\(\.md-button-ripple\):not\(\.md-loading\):not\(\[data-button-label\]\)\)/);
   for (const [id, module] of Object.entries(modules)) {
     for (const family of module.bindings)
       assert(bundles.get(id).includes(`.binding-${family}{`));
