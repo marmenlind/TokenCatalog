@@ -44,7 +44,10 @@ type ComponentCase struct {
 	SliderEnd        string `json:"sliderEnd,omitempty"`
 	SliderStep       string `json:"sliderStep,omitempty"`
 	MenuMode         string `json:"menuMode,omitempty"`
-	SegmentDensity   string `json:"segmentDensity,omitempty"`
+	SegmentDensity         string `json:"segmentDensity,omitempty"`
+	GroupContent           string `json:"groupContent,omitempty"`
+	GroupOuterShape        string `json:"groupOuterShape,omitempty"`
+	GroupSelectionOptional bool   `json:"groupSelectionOptional,omitempty"`
 	SearchContent    string `json:"searchContent,omitempty"`
 	DialogHeadline   string `json:"dialogHeadline,omitempty"`
 	DateRange        bool   `json:"dateRange,omitempty"`
@@ -92,7 +95,7 @@ func (c ComponentCase) ID() string {
 	if c.Expanded {
 		id += "-expanded"
 	}
-	if (c.Family == "list" || c.Family == "date" || c.Family == "time") && c.Selection != "" {
+	if (c.Family == "list" || c.Family == "date" || c.Family == "time" || c.Family == "icon") && c.Selection != "" {
 		id += "-" + c.Selection
 	}
 	if c.Control != "" {
@@ -103,6 +106,17 @@ func (c ComponentCase) ID() string {
 	}
 	if c.SegmentDensity != "" && c.SegmentDensity != "0" {
 		id += "-density" + c.SegmentDensity
+	}
+	if c.Family == "button-group" {
+		if c.GroupContent != "" {
+			id += "-content-" + c.GroupContent
+		}
+		if c.GroupOuterShape != "" && c.GroupOuterShape != "round" {
+			id += "-outer-" + c.GroupOuterShape
+		}
+		if c.GroupSelectionOptional {
+			id += "-optional"
+		}
 	}
 	return id
 }
@@ -125,7 +139,16 @@ func (c ComponentCase) Label() string {
 			parts = append(parts, "flat")
 		}
 	}
-	if c.Family == "icon" || c.Family == "chip" || c.Family == "radio" || c.Family == "menu" {
+	if c.Family == "icon" {
+		if c.Selection != "" {
+			parts = append(parts, c.Selection)
+		} else if c.Selected {
+			parts = append(parts, "selected")
+		} else {
+			parts = append(parts, "default")
+		}
+	}
+	if c.Family == "chip" || c.Family == "radio" || c.Family == "menu" {
 		if c.Selected {
 			parts = append(parts, "selected")
 		} else {

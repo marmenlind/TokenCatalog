@@ -150,8 +150,8 @@
     const group=button.closest('.md-button-group');if(group?.dataset?.control!=='standard')return;
     let state=widthGroups.get(group);
     if(!state){
-      const items=[...group.querySelectorAll(':scope > .md-button,:scope > .md-icon-button')];
-      state={items,base:items.map(item=>item.getBoundingClientRect().width),original:items.map(item=>item.style.width),limits:items.map(item=>{const s=getComputedStyle(item);return Math.min(parseFloat(s.paddingInlineStart),parseFloat(s.paddingInlineEnd));}),animations:[],revision:0};
+      const items=[...group.querySelectorAll(':scope > .md-button:not([hidden]),:scope > .md-icon-button:not([hidden])')];
+      state={items,base:items.map(item=>item.getBoundingClientRect().width),original:items.map(item=>item.style.width),originalFlex:items.map(item=>item.style.flex),originalMinInlineSize:items.map(item=>item.style.minInlineSize),limits:items.map(item=>{const s=getComputedStyle(item);return Math.min(parseFloat(s.paddingInlineStart),parseFloat(s.paddingInlineEnd));}),animations:[],revision:0};
       widthGroups.set(group,state);
     }
     const from=state.items.map(item=>item.getBoundingClientRect().width);
@@ -159,17 +159,17 @@
     for(const animation of state.animations)animation.cancel();
     // Content can change during press/release. Measure its current natural size,
     // rather than returning to cached widths and snapping when auto is restored.
-    for(const [i,item]of state.items.entries())item.style.width=state.original[i];
+    for(const [i,item]of state.items.entries()){item.style.width=state.original[i];item.style.flex=state.originalFlex[i];item.style.minInlineSize=state.originalMinInlineSize[i];}
     state.base=state.items.map(item=>item.getBoundingClientRect().width);
     const revision=++state.revision,style=getComputedStyle(group);
     const held=state.items.findIndex(item=>item.hasAttribute('data-pressed'));
     const index=pressed?state.items.indexOf(button):held>=0?held:group.dataset.componentState==='pressed'?1:-1;
     const to=groupWidths(state.base,index,parseFloat(style.getPropertyValue('--_group-width-growth'))/100,state.limits);
-    for(const [i,item]of state.items.entries())item.style.width=to[i]+'px';
+    for(const [i,item]of state.items.entries()){item.style.width=to[i]+'px';item.style.flex='none';item.style.minInlineSize='0';}
     const finish=()=>{
       if(state.revision!==revision)return;
       state.animations=[];group.removeAttribute('data-width-animating');
-      if(index<0){for(const [i,item]of state.items.entries())item.style.width=state.original[i];widthGroups.delete(group);}
+      if(index<0){for(const [i,item]of state.items.entries()){item.style.width=state.original[i];item.style.flex=state.originalFlex[i];item.style.minInlineSize=state.originalMinInlineSize[i];}widthGroups.delete(group);}
     };
     if(reduced.matches||document.hidden){finish();return;}
     const damping=parseFloat(style.getPropertyValue('--_group-width-damping')),stiffness=parseFloat(style.getPropertyValue('--_group-width-stiffness'));
@@ -584,7 +584,7 @@
       if (!entry) entry = begin(button, null, "keyboard");
       if (entry && (!entry.layer || entry.id === "keyboard")) startInk(entry);
       if (entry) release(button);
-      if (button.hasAttribute("data-button-toggle")) {
+      if (button.hasAttribute("data-button-toggle") && !button.closest(".md-button-group")?.hasAttribute("data-controlled")) {
         button.setAttribute(
           "aria-pressed",
           String(button.getAttribute("aria-pressed") !== "true"),
@@ -652,6 +652,13 @@
     // Retarget from the current animated corners before the next paint.
     const changedGroups=new Set();
     for(const mutation of mutations){
+      if(mutation.type==='attributes'){
+        if(!["aria-pressed","aria-selected","data-selected"].includes(mutation.attributeName))continue;
+        if(mutation.oldValue===mutation.target.getAttribute(mutation.attributeName))continue;
+        const button=buttonFor(mutation.target),group=button?.closest('.md-button-group');
+        if(group&&widthGroups.has(group))changedGroups.add(group);
+        continue;
+      }
       if(!["childList","characterData"].includes(mutation.type))continue;
       const target=mutation.target.nodeType===3?mutation.target.parentElement:mutation.target;
       if(target?.closest?.('.md-button-ripple'))continue;

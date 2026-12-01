@@ -76,10 +76,12 @@ test("reviewed contracts map every token or report its explicit exclusion", () =
     for (const selector of row.selector.split(", "))
       assert.ok(selector.includes('[data-width="narrow"]'), selector);
   }
-  assert.equal(
-    coverage.configurations.filter((c) => c.family === "icon").length,
-    1200,
-  );
+  const icons = coverage.configurations.filter((c) => c.family === "icon");
+  assert.equal(icons.length, 1800);
+  assert.equal(icons[0]?.variant, "filled");
+  assert.ok(icons.some((c) => c.selection === "" && !c.selected));
+  assert.ok(icons.some((c) => c.selection === "unselected" && !c.selected));
+  assert.ok(icons.some((c) => c.selection === "selected" && c.selected));
   assert.equal(
     coverage.configurations.filter((c) => c.family === "card").length,
     18,
@@ -358,6 +360,17 @@ test("button groups bind connected corners and standard width springs at all siz
  const {document,values}=fixture();const {coverage,css}=generateComponents(document,values);
  assert.equal(coverage.mapped.filter(row=>row.token.startsWith('md.comp.button-group.')).length,55);
  assert.ok(coverage.configurations.some(c=>c.family==='button-group'&&c.control==='connected'&&c.shape==='multiple'&&c.selected&&c.size==='xlarge'));
+ assert.equal(coverage.configurations.some(c=>c.family==='button-group'&&c.control==='standard'&&c.variant==='elevated'),false);
+ assert.ok(coverage.configurations.some(c=>c.family==='button-group'&&c.control==='connected'&&c.variant==='elevated'));
+ assert.ok(coverage.configurations.some(c=>c.family==='button-group'&&c.control==='standard'&&c.shape==='none'&&!c.selected));
+ assert.equal(coverage.configurations.some(c=>c.family==='button-group'&&c.control==='standard'&&c.shape==='none'&&c.selected),false);
+ assert.ok(coverage.configurations.some(c=>c.family==='button-group'&&c.control==='standard'&&c.shape==='single'&&!c.selected));
+ assert.ok(coverage.configurations.some(c=>c.family==='button-group'&&c.control==='standard'&&c.shape==='single'&&c.selected));
+ assert.ok(coverage.configurations.some(c=>c.family==='button-group'&&c.control==='standard'&&c.shape==='multiple'&&c.selected));
+ const unselectedFilledIcon=coverage.mapped.find(row=>row.token==='md.comp.icon-button.filled.unselected.container.color');
+ assert.ok(unselectedFilledIcon?.selector.includes('[aria-pressed="false"]'));
+ assert.equal(unselectedFilledIcon?.selector.includes(':not('),false);
+ assert.match(css,/\.md-icon-button\.md-filled-icon-button\s*\{[^}]*--_icon-container: var\(--md-comp-icon-button-filled-container-color\)/);
  assert.match(css,/--_group-selected-inner: var\(--md-comp-button-group-connected-small-selected-inner-corner-corner-size\)/);
  assert.match(css,/--_group-width-damping: var\(--md-comp-button-group-standard-small-pressed-item-width-motion-spring-dampening\)/);
  assert.match(css,/--_group-width-growth: var\(--md-comp-button-group-standard-small-pressed-item-width-multiplier\)/);

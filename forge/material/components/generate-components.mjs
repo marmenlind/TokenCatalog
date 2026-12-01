@@ -107,12 +107,12 @@ function parse(suffix) {
   });
   return { sourceProperty: parts.join("."), state, selected, variant };
 }
-function condition({ state, selected }) {
+function condition({ family, state, selected }) {
   return (
     (selected === "selected"
       ? selection
       : selected === "unselected"
-        ? `:not(${selection})`
+        ? (family === "icon" ? '[aria-pressed="false"]' : `:not(${selection})`)
         : "") + (state ? states[state] : "")
   );
 }
@@ -1043,9 +1043,9 @@ export function generateComponents(document, values) {
       configurations.push({family:'fab-menu',variant,control,state});
   for(const control of ["standard","connected"])
     for(const size of ["xsmall","small","medium","large","xlarge"])
-      for(const variant of ["filled","tonal","outlined","elevated"])
-        for(const shape of control==="connected"?["single","multiple"]:[""])
-          for(const selected of control==="connected"?[false,true]:[false])
+      for(const variant of control==="standard"?["filled","tonal","outlined"]:["filled","tonal","outlined","elevated"])
+        for(const shape of control==="connected"?["single","multiple"]:["none","single","multiple"])
+          for(const selected of shape==="none"?[false]:[false,true])
             for(const state of ["enabled","hovered","focused","pressed","disabled"])
               configurations.push({family:"button-group",control,size,variant,shape,selected,state});
   for(const size of ["xsmall","small","medium","large","xlarge"])
@@ -1116,11 +1116,11 @@ export function generateComponents(document, values) {
       "disabled",
     ])
       configurations.push({ family: "card", variant, state });
-  for (const variant of ["standard", "filled", "tonal", "outlined"])
+  for (const variant of ["filled", "tonal", "outlined", "standard"])
     for (const size of ["xsmall", "small", "medium", "large", "xlarge"])
       for (const shape of ["round", "square"])
         for (const width of ["default", "narrow", "wide"])
-          for (const selected of [false, true])
+          for (const selection of ["", "unselected", "selected"])
             for (const state of [
               "enabled",
               "hovered",
@@ -1134,7 +1134,8 @@ export function generateComponents(document, values) {
                 size,
                 shape,
                 width,
-                selected,
+                selection,
+                selected: selection === "selected",
                 state,
               });
   for(const variant of ['filter','assist','suggestion','input'])

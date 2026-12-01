@@ -103,7 +103,9 @@ button:not(:disabled), [role=button]:not([aria-disabled=true]) { cursor:pointer;
 
 /* Preview artwork: surface and outline follow the theme; dot geometry is a presentation choice. */
 .tokens-preview-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); border-radius:var(--md-sys-shape-corner-large); background-color:var(--md-sys-color-surface); background-image:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--md-sys-color-outline) 30%,transparent) 0.7px,transparent 0.8px); background-size:var(--md-sys-measurement-space100) var(--md-sys-measurement-space100); padding:var(--md-sys-measurement-space200); gap:var(--md-sys-measurement-space300); }
-.tokens-preview-grid > .tokens-component-example { justify-content:center; min-height:12rem; }
+.tokens-preview-grid > .tokens-component-example { position:relative; justify-content:center; min-height:12rem; }
+.tokens-preview-grid > .tokens-component-example:has(:is(.md-button-group-demo,.md-split-demo,[data-snackbar-demo],.md-dialog-demo,.md-menu-demo,.md-sheet-demo,.md-search-demo,.md-list-demo) > output[aria-live="polite"]:not(.tokens-visually-hidden)) { padding-block-end:var(--md-sys-measurement-space400); }
+.tokens-preview-grid > .tokens-component-example :is(.md-button-group-demo,.md-split-demo,[data-snackbar-demo],.md-dialog-demo,.md-menu-demo,.md-sheet-demo,.md-search-demo,.md-list-demo) > output[aria-live="polite"]:not(.tokens-visually-hidden) { position:absolute; inset-inline:var(--md-sys-measurement-space200); inset-block-end:var(--md-sys-measurement-space100); margin:0; text-align:center; color:var(--md-sys-color-on-surface-variant); pointer-events:none; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 /* Card specimens use the supplemental 8dp maximum inter-card spacing. */
 .tokens-preview-grid:has(> figure > .md-card) { gap:var(--md-sys-measurement-space100); }
 .tokens-preview-grid > figure:has(> .md-card) { padding-inline:0; }
@@ -331,8 +333,9 @@ button:not(:disabled), [role=button]:not([aria-disabled=true]) { cursor:pointer;
 
 .tokens-preview-grid:has(.md-split-button) { grid-template-columns:repeat(auto-fit,minmax(min(100%,28rem),1fr)); }
 .tokens-preview-grid > figure:has(.md-split-button) { min-inline-size:0; overflow:auto; }
-.tokens-preview-grid:has(.md-button-group) { grid-template-columns:repeat(auto-fit,minmax(min(100%,28rem),1fr)); }
-.tokens-preview-grid > figure:has(.md-button-group) { min-inline-size:0; overflow:auto; }
+.tokens-preview-grid:has(> figure > .md-button-group-demo) { display:flex; flex-wrap:wrap; overflow-x:auto; }
+.tokens-preview-grid > figure:has(> .md-button-group-demo) { flex:1 1 24rem; min-inline-size:max-content; max-inline-size:none; }
+.tokens-preview-grid > figure > .md-button-group-demo { inline-size:auto; justify-items:center; }
 
 .tokens-preview-grid:has(.md-list) { grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr)); }
 .tokens-preview-grid:has(.md-carousel) { grid-template-columns:repeat(auto-fit,minmax(min(100%,40rem),1fr)); }

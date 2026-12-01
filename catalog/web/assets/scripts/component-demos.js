@@ -91,15 +91,16 @@
       return;
     }
     if (!output) return;
+    const labelFor = (item) =>
+      item.textContent.trim() || item.getAttribute("aria-label") || "";
     const selected = [
       ...group.querySelectorAll('button[aria-pressed="true"]'),
-    ].map((item) => item.textContent.trim());
-    output.textContent =
-      group.dataset.control === "standard"
-        ? button.textContent.trim() + " activated."
-        : selected.length
-          ? selected.join(", ") + " selected."
-          : "No selection.";
+    ].map(labelFor);
+    output.textContent = button.hasAttribute("aria-pressed")
+      ? selected.length
+        ? selected.join(", ") + " selected."
+        : "No selection."
+      : labelFor(button) + " activated.";
   });
   document.addEventListener("md-snackbar-action", (event) => {
     const button = event.target,
@@ -201,7 +202,25 @@
       const groups = Array.from(preview.querySelectorAll('.tokens-group-preview .md-button-group'), group => {
         group.style.inlineSize = 'max-content';
         group.style.maxInlineSize = 'none';
-        const intrinsic = group.getBoundingClientRect().width;
+        let intrinsic = group.getBoundingClientRect().width;
+        const groupStyle = getComputedStyle(group);
+        if (groupStyle.display.includes('flex')) {
+          const items = [...group.querySelectorAll(':scope > .md-button:not([hidden]), :scope > .md-icon-button:not([hidden])')];
+          const gap = parseFloat(groupStyle.columnGap || groupStyle.gap) || 0;
+          let flexCount = 0, maxFlex = 0, fixedSum = 0;
+          for (const item of items) {
+            const flexItem = parseFloat(getComputedStyle(item).flexGrow) > 0;
+            const prevFlex = item.style.flex;
+            if (flexItem) item.style.flex = 'none';
+            const w = item.getBoundingClientRect().width;
+            if (flexItem) item.style.flex = prevFlex;
+            if (flexItem) { flexCount++; maxFlex = Math.max(maxFlex, w); }
+            else fixedSum += w;
+          }
+          if (flexCount > 0) {
+            intrinsic = Math.max(intrinsic, flexCount * maxFlex + fixedSum + gap * Math.max(0, items.length - 1));
+          }
+        }
         group.style.removeProperty('inline-size');
         group.style.removeProperty('max-inline-size');
         return intrinsic;

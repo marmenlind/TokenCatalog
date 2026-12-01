@@ -109,6 +109,70 @@ func TestButtonGroupWidth(t *testing.T) {
 		}
 	}
 }
+
+func TestButtonGroupCapabilities(t *testing.T) {
+	connectedIconLabel, _ := renderAPI(t, GroupItem(GroupItemProps{Label: "Left", Icon: "format_align_left", Connected: true}))
+	if strings.Contains(connectedIconLabel, `md-group-check`) || !strings.Contains(connectedIconLabel, `<svg`) || !strings.Contains(connectedIconLabel, `<span>Left</span>`) {
+		t.Fatalf("connected custom icon item unexpected: %s", connectedIconLabel)
+	}
+	connectedLabelOnly, _ := renderAPI(t, GroupItem(GroupItemProps{Label: "Day", Connected: true}))
+	if !strings.Contains(connectedLabelOnly, `md-group-check`) || !strings.Contains(connectedLabelOnly, `<span>Day</span>`) {
+		t.Fatalf("connected label-only item missing check: %s", connectedLabelOnly)
+	}
+	connectedIconOnly, _ := renderAPI(t, GroupItem(GroupItemProps{Icon: "format_align_center", AriaLabel: "Center", Connected: true}))
+	if !strings.Contains(connectedIconOnly, `data-icon-only=""`) || !strings.Contains(connectedIconOnly, `aria-label="Center"`) || strings.Contains(connectedIconOnly, `<span>`) {
+		t.Fatalf("connected icon-only item unexpected: %s", connectedIconOnly)
+	}
+	squareOptional, _ := renderAPI(t, ButtonGroupSurface(GroupProps{Connected: true, Selection: GroupSingleOptional, OuterShape: Square}))
+	for _, want := range []string{`data-shape="single"`, `data-selection="optional"`, `data-outer-shape="square"`} {
+		if !strings.Contains(squareOptional, want) {
+			t.Fatalf("connected group missing %s: %s", want, squareOptional)
+		}
+	}
+	standardSquare, _ := renderAPI(t, GroupItem(GroupItemProps{Label: "Edit", Icon: "edit", Shape: Square}))
+	if !strings.Contains(standardSquare, `data-shape="square"`) {
+		t.Fatalf("standard square item missing shape: %s", standardSquare)
+	}
+	standardIconOnly, _ := renderAPI(t, GroupItem(GroupItemProps{Icon: "arrow_back", AriaLabel: "Back", Variant: Tonal}))
+	for _, want := range []string{`md-icon-button md-tonal-icon-button`, `data-group-button="0"`, `aria-label="Back"`} {
+		if !strings.Contains(standardIconOnly, want) {
+			t.Fatalf("standard icon-only item missing %s: %s", want, standardIconOnly)
+		}
+	}
+	stdNone, _ := renderAPI(t, ButtonGroupSurface(GroupProps{}))
+	if !strings.Contains(stdNone, `data-control="standard"`) || !strings.Contains(stdNone, `data-shape="none"`) {
+		t.Fatalf("standard default group missing none selection: %s", stdNone)
+	}
+	stdOptional, _ := renderAPI(t, ButtonGroupSurface(GroupProps{Selection: GroupSingleOptional}))
+	if !strings.Contains(stdOptional, `data-shape="single"`) || !strings.Contains(stdOptional, `data-selection="optional"`) {
+		t.Fatalf("standard optional group unexpected: %s", stdOptional)
+	}
+	stdMultiple, _ := renderAPI(t, ButtonGroupSurface(GroupProps{Selection: GroupMultiple}))
+	if !strings.Contains(stdMultiple, `data-shape="multiple"`) {
+		t.Fatalf("standard multiple group unexpected: %s", stdMultiple)
+	}
+	pressed := true
+	stdToggleBtn, _ := renderAPI(t, GroupItem(GroupItemProps{Label: "Bold", Pressed: &pressed}))
+	if !strings.Contains(stdToggleBtn, `aria-pressed="true"`) || !strings.Contains(stdToggleBtn, `data-button-toggle`) {
+		t.Fatalf("standard toggle button missing aria-pressed: %s", stdToggleBtn)
+	}
+	stdToggleIcon, _ := renderAPI(t, GroupItem(GroupItemProps{Icon: "format_bold", AriaLabel: "Bold", Variant: Filled, Pressed: &pressed}))
+	if !strings.Contains(stdToggleIcon, `md-icon-button md-filled-icon-button`) || !strings.Contains(stdToggleIcon, `aria-pressed="true"`) {
+		t.Fatalf("standard toggle icon button unexpected: %s", stdToggleIcon)
+	}
+	flexItem, _ := renderAPI(t, GroupItem(GroupItemProps{Label: "Save", Resize: GroupItemFlexible}))
+	if !strings.Contains(flexItem, `data-group-resize="flexible"`) {
+		t.Fatalf("flexible item missing data-group-resize: %s", flexItem)
+	}
+	fixedItem, _ := renderAPI(t, GroupItem(GroupItemProps{Label: "Skip", Resize: GroupItemFixed}))
+	if !strings.Contains(fixedItem, `data-group-resize="fixed"`) {
+		t.Fatalf("fixed item missing data-group-resize: %s", fixedItem)
+	}
+	stdIconWithResize, _ := renderAPI(t, GroupItem(GroupItemProps{Icon: "arrow_back", AriaLabel: "Back", Resize: GroupItemFlexible}))
+	if strings.Contains(stdIconWithResize, `data-group-resize`) {
+		t.Fatalf("standard icon-only item should not emit data-group-resize: %s", stdIconWithResize)
+	}
+}
 func TestTimePickerRendersItsConfiguredValue(t *testing.T) {
 	text, assets := renderAPI(t, TimePicker(TimePickerProps{ID: "alarm", Name: "alarm", Hour: 21, Minute: 45, Format24: true}))
 	for _, want := range []string{`value="21:45"`, `data-hour="21"`, `data-minute="45"`, `value="21"`, `value="45"`, `data-ring="inner"`, `--_time-angle:270deg;`} {

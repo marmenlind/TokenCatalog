@@ -204,12 +204,16 @@ func PreviewDimensions(c ComponentCase) map[string]string {
 		d["control"] = c.Control
 	}
 	switch c.Family {
-	case "button":
+	case "button", "icon":
 		d["selection"] = c.Selection
 		if c.Selection == "" {
-			d["selection"] = "plain"
+			if c.Selected {
+				d["selection"] = "selected"
+			} else {
+				d["selection"] = "plain"
+			}
 		}
-	case "icon", "radio", "menu", "checkbox", "switch", "nav-bar", "nav-rail", "nav-drawer", "tabs", "segmented", "toolbar":
+	case "radio", "menu", "checkbox", "switch", "nav-bar", "nav-rail", "nav-drawer", "tabs", "segmented", "toolbar":
 		d["selection"] = "unselected"
 		if c.Selected {
 			d["selection"] = "selected"
@@ -271,7 +275,7 @@ func PreviewDimensions(c ComponentCase) map[string]string {
 			}
 		}
 	}
-	if c.Family == "button-group" && c.Control == "connected" {
+	if c.Family == "button-group" && (c.Control == "connected" || (c.Shape != "" && c.Shape != "none")) {
 		d["selection"] = "unselected"
 		if c.Selected {
 			d["selection"] = "selected"

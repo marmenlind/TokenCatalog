@@ -778,8 +778,21 @@ test('standard group width animation includes icon-only commands',async()=>{
  const h=widthGroupFixture();
  h.group.querySelectorAll=selector=>selector.includes('.md-icon-button')?h.buttons:[h.buttons[1]];
  h.emit('pointerdown',h.buttons[0]);
- assert.ok(h.buttons.every(button=>button.style.width!==''),'all group children participate');
+ assert.ok(h.buttons.every(button=>button.style.width!=='' && button.style.flex==='none' && button.style.minInlineSize==='0'),'all group children participate');
  h.emit('pointerup',h.buttons[0]);await h.finish();
+ assert.ok(h.buttons.every(button=>button.style.flex===undefined && button.style.minInlineSize===undefined),'flex and minInlineSize overrides restore after release');
+});
+
+test('standard group retargets release animation when selection changes natural width',async()=>{
+ const h=widthGroupFixture(),button=h.buttons[1];
+ h.emit('pointerdown',button);
+ h.emit('pointerup',button);
+ button.naturalWidth=132;
+ button.setAttribute('aria-pressed','true');
+ h.mutate([{type:'attributes',attributeName:'aria-pressed',oldValue:'false',target:button}]);
+ assert.deepEqual(h.widths(),['100px','132px','100px']);
+ await h.finish();
+ assert.deepEqual(h.widths(),['','','']);
 });
 
 test('busy button contracts after the flash delay and restores without enabling activation',async()=>{

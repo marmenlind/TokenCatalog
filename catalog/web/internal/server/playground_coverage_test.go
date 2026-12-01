@@ -413,7 +413,7 @@ func TestButtonPreviewColorFamily(t *testing.T) {
 			t.Fatal(err)
 		}
 		want := color
-		if want == "default" {
+		if want == "default" || want == "primary" {
 			want = ""
 		}
 		if len(page.Cases) != 1 || page.Cases[0].Color != want {

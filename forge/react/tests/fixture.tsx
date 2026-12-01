@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Button, Card, Dialog, IconButton, List, ListItemButton, MaterialSymbol, NavigationItem, NavigationRail, SplitButton, TabPanel, Tabs, TextField } from '@token-catalog/forge-react';
+import { Button, ButtonGroup, Card, ConnectedButtonGroup, Dialog, IconButton, List, ListItemButton, MaterialSymbol, NavigationItem, NavigationRail, SplitButton, TabPanel, Tabs, TextField } from '@token-catalog/forge-react';
 import '@token-catalog/forge-react/styles.css';
 
 function Fixture() {
@@ -11,6 +11,9 @@ function Fixture() {
   const [innerClosed, setInnerClosed] = useState(0);
   const [selected, setSelected] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [align, setAlign] = useState<string | null>('left');
+  const [formats, setFormats] = useState<string[]>(['bold']);
+  const [stdChoice, setStdChoice] = useState('edit');
   return <main data-component-assets>
     <Button id="open-outer" onClick={() => setOuter(true)}>Open outer</Button>
     <output id="dialog-state">{JSON.stringify({ outer, inner, closed, innerClosed })}</output>
@@ -50,6 +53,36 @@ function Fixture() {
     </div>
     <SplitButton label="Split states" primary={<Button id="split-primary" variant="tonal" className="md-split-leading">Action</Button>}
       menu={<Button id="split-menu" variant="tonal" className="md-split-trailing" aria-label="Menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(value => !value)}><MaterialSymbol name="expand_more" /></Button>} />
+    <section id="button-group-fixture" style={{ display: 'grid', gap: '12px', inlineSize: '20rem' }}>
+      <ButtonGroup id="standard-group" label="Standard actions">
+        <IconButton id="std-group-back" variant="tonal" label="Back"><MaterialSymbol name="arrow_back" /></IconButton>
+        <Button id="std-group-edit" variant="tonal" shape="square">Edit</Button>
+      </ButtonGroup>
+      <ButtonGroup id="std-filled-group" label="Filled mixed">
+        <IconButton id="std-filled-icon" variant="filled" label="Back"><MaterialSymbol name="arrow_back" /></IconButton>
+        <Button id="std-filled-edit" variant="filled">Edit</Button>
+      </ButtonGroup>
+      <ButtonGroup id="std-toggle-group" label="Standard toggle" selection="single" controlled>
+        <IconButton id="std-toggle-icon" variant="filled" label="Pin" pressed={stdChoice === 'pin'} onClick={() => setStdChoice('pin')}><MaterialSymbol name="add" /></IconButton>
+        <Button id="std-toggle-edit" variant="filled" pressed={stdChoice === 'edit'} onClick={() => setStdChoice('edit')}>Edit</Button>
+      </ButtonGroup>
+      <ButtonGroup id="std-mixed-resize" label="Mixed resize">
+        <IconButton id="std-resize-icon" variant="tonal" label="Back"><MaterialSymbol name="arrow_back" /></IconButton>
+        <Button id="std-resize-flex" variant="filled" resize="flexible">Get started</Button>
+        <Button id="std-resize-fixed" variant="outlined">Skip</Button>
+      </ButtonGroup>
+      <ConnectedButtonGroup label="Alignment" variant="tonal" selection="single-optional" outerShape="square" width="hug"
+        value={align} onChange={setAlign} options={[
+          { value: 'left', icon: <MaterialSymbol name="format_align_left" />, ariaLabel: 'Align left' },
+          { value: 'center', label: 'Center', icon: <MaterialSymbol name="format_align_center" /> },
+          { value: 'right', label: 'Right' },
+        ]} />
+      <ConnectedButtonGroup label="Formatting" variant="outlined" selection="multiple"
+        value={formats} onChange={setFormats} options={[
+          { value: 'bold', label: 'Bold' },
+          { value: 'italic', label: 'Italic' },
+        ]} />
+    </section>
   </main>;
 }
 

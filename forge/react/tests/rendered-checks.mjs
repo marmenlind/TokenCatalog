@@ -26,11 +26,41 @@ export function checkLayout() {
   check(leading.right <= body.left + 0.1 && body.right <= action.left + 0.1, 'Leading content, wrapping text and trailing action do not overlap.');
   check(action.right <= row.right + 0.1 && action.left >= row.left - 0.1, 'Trailing action stays inside the row.');
   check(Math.abs(leading.top + leading.height / 2 - body.top - body.height / 2) < 0.1, 'Wrapped text stays beside the leading icon.');
+  const card = element('#card-parent .md-card');
   const sample = document.createElement('span');
   sample.style.color = 'var(--md-sys-color-on-surface)';
   document.body.append(sample);
-  check(getComputedStyle(element('#card-parent .md-card')).color === getComputedStyle(sample).color, 'Card uses its surface foreground inside a differently colored parent.');
+  check(getComputedStyle(card).color === getComputedStyle(sample).color, 'Card uses its surface foreground inside a differently colored parent.');
   sample.remove();
+  const standardGroup = element('#standard-group');
+  check(standardGroup.dataset.control === 'standard' && standardGroup.dataset.width === 'hug', 'Standard ButtonGroup sets standard layout and hug width.');
+  const stdFilledIcon = element('#std-filled-icon');
+  const stdFilledEdit = element('#std-filled-edit');
+  check(getComputedStyle(stdFilledIcon).backgroundColor === getComputedStyle(stdFilledEdit).backgroundColor, 'Non-toggle filled IconButton matches filled Button primary container color.');
+  const stdToggleGroup = element('#std-toggle-group');
+  const stdToggleIcon = element('#std-toggle-icon');
+  const stdToggleEdit = element('#std-toggle-edit');
+  check(stdToggleGroup.dataset.shape === 'single' && stdToggleGroup.hasAttribute('data-controlled') && stdToggleEdit.getAttribute('aria-pressed') === 'true', 'Standard ButtonGroup exposes toggle selection attributes.');
+  check(getComputedStyle(stdToggleIcon).backgroundColor !== getComputedStyle(stdToggleEdit).backgroundColor, 'Unselected toggle filled IconButton uses unselected toggle container while selected button uses primary.');
+  const stdMixedResize = element('#std-mixed-resize');
+  const stdResizeIcon = element('#std-resize-icon');
+  const stdResizeFlex = element('#std-resize-flex');
+  const stdResizeFixed = element('#std-resize-fixed');
+  check(stdMixedResize.getBoundingClientRect().width >= 300, 'Hug ButtonGroup spans container width when any child Button is flexible.');
+  check(stdResizeFlex.getBoundingClientRect().width > stdResizeFixed.getBoundingClientRect().width * 1.5, 'Flexible Button expands while fixed sibling stays compact.');
+  check(stdResizeIcon.getBoundingClientRect().width <= 44, 'IconButton stays fixed even when a sibling Button is flexible.');
+  const connectedGroups = document.querySelectorAll('#button-group-fixture .md-button-group[data-control="connected"]');
+  check(connectedGroups.length === 2, 'ConnectedButtonGroup fixture renders both connected variants.');
+  if (connectedGroups.length === 2) {
+    const [alignGroup, formatGroup] = connectedGroups;
+    check(alignGroup.dataset.variant === 'tonal' && alignGroup.dataset.outerShape === 'square' && alignGroup.dataset.selection === 'optional', 'ConnectedButtonGroup exposes tonal variant, square outer shape, and optional single selection.');
+    const iconOnly = alignGroup.querySelector('[data-icon-only]');
+    check(!!iconOnly && iconOnly.getAttribute('aria-label') === 'Align left' && iconOnly.getBoundingClientRect().width >= 48, 'Connected icon-only option preserves label and 48px target size.');
+    check(formatGroup.dataset.variant === 'outlined' && formatGroup.dataset.shape === 'multiple', 'ConnectedButtonGroup supports outlined variant and multiple selection.');
+    for (const item of formatGroup.querySelectorAll('button')) {
+      check(item.scrollWidth <= item.clientWidth + 0.5, 'Connected Fill button keeps required content and padding width.');
+    }
+  }
   const input = element('#field');
   const field = input.closest('.md-outlined-text-field');
   check(!!field, 'Field fixture is mounted.');

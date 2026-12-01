@@ -107,7 +107,7 @@ func ButtonGroupExample(c webview.ComponentCase, props ui.GroupProps) templ.Comp
 			}
 			ctx = templ.InitializeContext(ctx)
 			for i := range 3 {
-				templ_7745c5c3_Err = ui.GroupItem(ui.GroupItemProps{Label: c.GroupLabel(i), Icon: []string{"arrow_back", "edit", "chevron_right"}[i], Index: i, Variant: ui.ButtonVariant(c.Variant), Size: props.Size, Connected: props.Connected, Attrs: c.GroupButton(i)}).Render(ctx, templ_7745c5c3_Buffer)
+				templ_7745c5c3_Err = ui.GroupItem(ui.GroupItemProps{Label: c.GroupLabel(i), Icon: c.GroupIcon(i), AriaLabel: c.GroupAriaLabel(i), Index: i, Variant: c.GroupItemVariant(i), Size: props.Size, Shape: c.GroupItemShape(i), Connected: props.Connected, Attrs: c.GroupButton(i)}).Render(ctx, templ_7745c5c3_Buffer)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}

@@ -18,7 +18,7 @@ templ ButtonGroupExample(c webview.ComponentCase, props ui.GroupProps) {
 	<div class="md-button-group-demo">
 		@ui.ButtonGroupSurface(props) {
 			for i := range 3 {
-				@ui.GroupItem(ui.GroupItemProps{Label: c.GroupLabel(i), Icon: []string{"arrow_back", "edit", "chevron_right"}[i], Index: i, Variant: ui.ButtonVariant(c.Variant), Size: props.Size, Connected: props.Connected, Attrs: c.GroupButton(i)})
+				@ui.GroupItem(ui.GroupItemProps{Label: c.GroupLabel(i), Icon: c.GroupIcon(i), AriaLabel: c.GroupAriaLabel(i), Index: i, Variant: c.GroupItemVariant(i), Size: props.Size, Shape: c.GroupItemShape(i), Connected: props.Connected, Attrs: c.GroupButton(i)})
 			}
 		}
 		<output class="md-typescale-body-small" aria-live="polite"></output>

@@ -259,3 +259,254 @@ func TestChipActionsAndVariants(t *testing.T) {
 		t.Fatalf("variant comparison omitted a chip type: %v %v", preview, err)
 	}
 }
+
+func TestButtonColorAndButtonGroupControlsAvoidSecretDefaults(t *testing.T) {
+	buttonCases := []webview.ComponentCase{
+		{Family: "button", Variant: "filled", Size: "small", Shape: "round", State: "enabled"},
+		{Family: "button", Variant: "tonal", Size: "small", Shape: "round", State: "enabled"},
+	}
+	tonal, err := playground.SelectComponentPreview(buttonCases, url.Values{"preview.compare": {"states"}, "preview.variant": {"tonal"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, control := range tonal.Controls {
+		if control.Name != "color" {
+			continue
+		}
+		if playground.ContainsPreview(control.Options, "secondary") || control.Selected != "default" || control.OptionLabel("default") != "Secondary (default)" {
+			t.Fatalf("unexpected tonal color control: %#v", control)
+		}
+	}
+	filledFromTonal, err := playground.SelectComponentPreview(buttonCases, url.Values{"preview.compare": {"states"}, "preview.variant": {"filled"}, "preview.color": {"default"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, control := range filledFromTonal.Controls {
+		if control.Name == "color" && (playground.ContainsPreview(control.Options, "primary") || control.Selected != "default" || control.OptionLabel("default") != "Primary (default)") {
+			t.Fatalf("unexpected filled color control: %#v", control)
+		}
+	}
+	variants, err := playground.SelectComponentPreview(buttonCases, url.Values{"preview.compare": {"variants"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, control := range variants.Controls {
+		if control.Name == "color" && control.OptionLabel("default") != "Per variant (default)" {
+			t.Fatalf("unexpected multi-variant button color label: %#v", control)
+		}
+	}
+
+	groupCases := []webview.ComponentCase{
+		{Family: "button-group", Control: "connected", Variant: "filled", Size: "small", Shape: "single", State: "enabled", Selected: true},
+		{Family: "button-group", Control: "connected", Variant: "tonal", Size: "small", Shape: "multiple", State: "enabled", Selected: false},
+		{Family: "button-group", Control: "standard", Variant: "filled", Size: "small", Shape: "none", State: "enabled"},
+		{Family: "button-group", Control: "standard", Variant: "filled", Size: "small", Shape: "single", State: "enabled", Selected: false},
+		{Family: "button-group", Control: "standard", Variant: "filled", Size: "small", Shape: "single", State: "enabled", Selected: true},
+		{Family: "button-group", Control: "standard", Variant: "filled", Size: "small", Shape: "multiple", State: "enabled", Selected: false},
+		{Family: "button-group", Control: "standard", Variant: "elevated", Size: "small", Shape: "none", State: "enabled"},
+	}
+	conn, err := playground.SelectComponentPreview(groupCases, url.Values{"preview.compare": {"interactive"}, "preview.control": {"connected"}, "preview.width": {"fill"}, "preview.content": {"label"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, control := range conn.Controls {
+		if control.Name == "shape" && (control.Selected != "default" || control.OptionLabel("default") != "Single (required, default)" || control.OptionLabel("single-optional") != "Single (optional)") {
+			t.Fatalf("unexpected connected shape control: %#v", control)
+		}
+		if control.Name == "width" && (playground.ContainsPreview(control.Options, "fill") || control.Selected != "default" || control.OptionLabel("default") != "Fill (default)" || control.OptionLabel("hug") != "Hug") {
+			t.Fatalf("unexpected connected width control: %#v", control)
+		}
+		if control.Name == "content" && (playground.ContainsPreview(control.Options, "label") || control.Selected != "default" || control.OptionLabel("default") != "Label (default)") {
+			t.Fatalf("unexpected connected content control: %#v", control)
+		}
+		if control.Name == "size" && control.OptionLabel("small") != "Small (default)" {
+			t.Fatalf("unexpected size label: %#v", control)
+		}
+	}
+	// Switching Connected -> Standard with default form values automatically picks Standard defaults.
+	std, err := playground.SelectComponentPreview(groupCases, url.Values{"preview.compare": {"interactive"}, "preview.control": {"standard"}, "preview.shape": {"default"}, "preview.width": {"default"}, "preview.content": {"default"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if std.Cases[0].Width != "hug" || std.Cases[0].GroupContent != "icon-label" || std.Cases[0].Shape != "none" {
+		t.Fatalf("standard defaults did not resolve cleanly: %+v", std.Cases[0])
+	}
+	for _, control := range std.Controls {
+		if control.Name == "shape" && (control.Selected != "default" || control.OptionLabel("default") != "None (default)" || control.OptionLabel("single") != "Single (required)") {
+			t.Fatalf("unexpected standard shape control: %#v", control)
+		}
+		if control.Name == "selection" {
+			t.Fatalf("selection control should stay hidden when standard selection mode is None: %#v", control)
+		}
+		if control.Name == "width" && (playground.ContainsPreview(control.Options, "hug") || control.Selected != "default" || control.OptionLabel("default") != "Hug (default)" || control.OptionLabel("fill") != "Fill") {
+			t.Fatalf("unexpected standard width control: %#v", control)
+		}
+		if control.Name == "content" && (playground.ContainsPreview(control.Options, "icon-label") || control.Selected != "default" || control.OptionLabel("default") != "Icon and label (default)") {
+			t.Fatalf("unexpected standard content control: %#v", control)
+		}
+	}
+	// Standard button group excludes elevated variant.
+	stdVariants, err := playground.SelectComponentPreview(groupCases, url.Values{"preview.compare": {"variants"}, "preview.control": {"standard"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, c := range stdVariants.Cases {
+		if c.Variant == "elevated" {
+			t.Fatalf("elevated variant should not be offered for standard button group: %+v", c)
+		}
+	}
+}
+
+func TestButtonGroupPlaygroundRendersNewCapabilities(t *testing.T) {
+	groupCases := []webview.ComponentCase{
+		{Family: "button-group", Control: "connected", Variant: "tonal", Size: "medium", Shape: "single", State: "enabled", Selected: false},
+		{Family: "button-group", Control: "connected", Variant: "tonal", Size: "medium", Shape: "multiple", State: "enabled", Selected: true},
+		{Family: "button-group", Control: "standard", Variant: "tonal", Size: "medium", Shape: "none", State: "enabled"},
+		{Family: "button-group", Control: "standard", Variant: "tonal", Size: "medium", Shape: "single", State: "enabled", Selected: false},
+		{Family: "button-group", Control: "standard", Variant: "tonal", Size: "medium", Shape: "single", State: "enabled", Selected: true},
+		{Family: "button-group", Control: "standard", Variant: "tonal", Size: "medium", Shape: "multiple", State: "enabled", Selected: true},
+	}
+	conn, err := playground.SelectComponentPreview(groupCases, url.Values{
+		"preview.compare":     {"interactive"},
+		"preview.control":     {"connected"},
+		"preview.shape":       {"single-optional"},
+		"preview.content":     {"icon"},
+		"preview.outer-shape": {"square"},
+		"preview.selection":   {"unselected"},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var out bytes.Buffer
+	if err := webrender.SpecimenButtonGroup(conn.Cases[0]).Render(context.Background(), &out); err != nil {
+		t.Fatal(err)
+	}
+	markup := out.String()
+	for _, want := range []string{`data-selection="optional"`, `data-outer-shape="square"`, `data-icon-only=""`, `aria-label="Align left"`} {
+		if !strings.Contains(markup, want) {
+			t.Fatalf("connected specimen missing %s: %s", want, markup)
+		}
+	}
+	if strings.Contains(markup, `aria-pressed="true"`) {
+		t.Fatalf("single-optional unselected specimen should leave all items unselected: %s", markup)
+	}
+
+	mixed, err := playground.SelectComponentPreview(groupCases, url.Values{
+		"preview.compare":     {"states"},
+		"preview.control":     {"standard"},
+		"preview.shape":       {"default"},
+		"preview.content":     {"mixed"},
+		"preview.outer-shape": {"square"},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	out.Reset()
+	if err := webrender.SpecimenButtonGroup(mixed.Cases[0]).Render(context.Background(), &out); err != nil {
+		t.Fatal(err)
+	}
+	mixedMarkup := out.String()
+	for _, want := range []string{`md-icon-button md-tonal-icon-button`, `aria-label="Back"`, `data-shape="square"`, `<span>Edit</span>`} {
+		if !strings.Contains(mixedMarkup, want) {
+			t.Fatalf("mixed standard specimen missing %s: %s", want, mixedMarkup)
+		}
+	}
+	if strings.Contains(mixedMarkup, `aria-pressed`) {
+		t.Fatalf("non-toggle standard specimen should not emit aria-pressed: %s", mixedMarkup)
+	}
+
+	stdToggle, err := playground.SelectComponentPreview(groupCases, url.Values{
+		"preview.compare": {"interactive"},
+		"preview.control": {"standard"},
+		"preview.shape":   {"single-optional"},
+		"preview.content": {"mixed"},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	out.Reset()
+	if err := webrender.SpecimenButtonGroup(stdToggle.Cases[0]).Render(context.Background(), &out); err != nil {
+		t.Fatal(err)
+	}
+	toggleMarkup := out.String()
+	for _, want := range []string{`data-shape="single"`, `data-selection="optional"`, `md-icon-button md-tonal-icon-button`, `aria-pressed="false"`, `data-button-toggle`} {
+		if !strings.Contains(toggleMarkup, want) {
+			t.Fatalf("toggle standard specimen missing %s: %s", want, toggleMarkup)
+		}
+	}
+}
+
+func TestIconButtonPlaygroundSupportsDefaultAndToggle(t *testing.T) {
+	iconCases := []webview.ComponentCase{
+		{Family: "icon", Variant: "filled", Size: "small", Shape: "round", Width: "default", Selection: "", State: "enabled"},
+		{Family: "icon", Variant: "filled", Size: "small", Shape: "round", Width: "default", Selection: "unselected", State: "enabled"},
+		{Family: "icon", Variant: "filled", Size: "small", Shape: "round", Width: "default", Selection: "selected", Selected: true, State: "enabled"},
+		{Family: "icon", Variant: "tonal", Size: "small", Shape: "round", Width: "default", Selection: "", State: "enabled"},
+		{Family: "icon", Variant: "filled", Size: "medium", Shape: "square", Width: "wide", Selection: "", State: "enabled"},
+	}
+	page, err := playground.SelectComponentPreview(iconCases, url.Values{"preview.compare": {"variants"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(page.Cases) == 0 || page.Cases[0].Size != "small" || page.Cases[0].Shape != "round" || page.Cases[0].Width != "default" || page.Cases[0].Selection != "" {
+		t.Fatalf("unexpected icon default selection: %+v", page.Cases)
+	}
+	for _, control := range page.Controls {
+		switch control.Name {
+		case "size":
+			if control.Selected != "small" || control.OptionLabel("small") != "Small (default)" {
+				t.Fatalf("unexpected icon size control: %#v", control)
+			}
+		case "shape":
+			if control.Selected != "round" || control.OptionLabel("round") != "Round (default)" {
+				t.Fatalf("unexpected icon shape control: %#v", control)
+			}
+		case "width":
+			if control.Selected != "default" || control.OptionLabel("default") != "Default" {
+				t.Fatalf("unexpected icon width control: %#v", control)
+			}
+		case "selection":
+			if control.Selected != "plain" || control.OptionLabel("plain") != "Default (no toggle)" || control.OptionLabel("unselected") != "Toggle (unselected)" || control.OptionLabel("selected") != "Toggle (selected)" {
+				t.Fatalf("unexpected icon selection control: %#v", control)
+			}
+		}
+	}
+	var out bytes.Buffer
+	if err := webrender.SpecimenIcon(page.Cases[0]).Render(context.Background(), &out); err != nil {
+		t.Fatal(err)
+	}
+	plainMarkup := out.String()
+	if strings.Contains(plainMarkup, `aria-pressed`) || strings.Contains(plainMarkup, `data-button-toggle`) {
+		t.Fatalf("default icon specimen should not emit toggle attributes: %s", plainMarkup)
+	}
+
+	for _, test := range []struct {
+		selection string
+		pressed   string
+	}{
+		{"unselected", "false"},
+		{"selected", "true"},
+	} {
+		sel, err := playground.SelectComponentPreview(iconCases, url.Values{"preview.compare": {"variants"}, "preview.selection": {test.selection}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		out.Reset()
+		if err := webrender.SpecimenIcon(sel.Cases[0]).Render(context.Background(), &out); err != nil {
+			t.Fatal(err)
+		}
+		if !strings.Contains(out.String(), `aria-pressed="`+test.pressed+`"`) || !strings.Contains(out.String(), `data-button-toggle`) {
+			t.Fatalf("%s toggle icon specimen missing expected attrs: %s", test.selection, out.String())
+		}
+	}
+
+	interactive, err := playground.SelectComponentPreview(iconCases, url.Values{"preview.compare": {"interactive"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, control := range interactive.Controls {
+		if control.Name == "variant" && (control.Selected != "filled" || control.OptionLabel("filled") != "Filled (default)") {
+			t.Fatalf("unexpected icon variant default: %#v", control)
+		}
+	}
+}

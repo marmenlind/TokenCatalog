@@ -50,6 +50,16 @@ func SelectComponentPreview(cases []webview.ComponentCase, query url.Values) (*w
 		}
 		cases = expanded
 	}
+	if len(cases) > 0 && cases[0].Family == "button-group" {
+		filtered := make([]webview.ComponentCase, 0, len(cases))
+		for _, c := range cases {
+			if c.Control == "standard" && c.Variant == "elevated" {
+				continue
+			}
+			filtered = append(filtered, c)
+		}
+		cases = filtered
+	}
 	if len(cases) > 0 && cases[0].Family == "toolbar" {
 		queryCopy := make(url.Values, len(query))
 		for key, values := range query {
@@ -132,8 +142,21 @@ func SelectComponentPreview(cases []webview.ComponentCase, query url.Values) (*w
 			defaults["disclosure"] = "expanded"
 		}
 	}
+	if len(cases) > 0 && cases[0].Family == "button-group" {
+		filtered := make([]webview.ComponentCase, 0, len(cases))
+		for _, c := range cases {
+			if c.Control == "standard" && c.Variant == "elevated" {
+				continue
+			}
+			filtered = append(filtered, c)
+		}
+		cases = filtered
+	}
 	if len(cases) > 0 && cases[0].Family == "toolbar" {
 		defaults["size"] = "none"
+	}
+	if len(cases) > 0 && cases[0].Family == "icon" {
+		defaults["variant"] = "filled"
 	}
 	if len(cases) > 0 && cases[0].Family == "button-group" {
 		defaults["control"] = "connected"
@@ -181,9 +204,21 @@ func SelectComponentPreview(cases []webview.ComponentCase, query url.Values) (*w
 			continue
 		}
 		value := query.Get("preview." + key)
+		if cases[0].Family == "button-group" && key == "shape" {
+			switch value {
+			case "default":
+				if selected["control"] == "connected" {
+					value = "single"
+				} else {
+					value = "none"
+				}
+			case "single-optional":
+				value = "single"
+			}
+		}
 		if value == "" {
 			value = defaults[key]
-			if key == "size" && cases[0].Family != "button-group" {
+			if key == "size" && cases[0].Family != "button-group" && cases[0].Family != "icon" {
 				for _, preferred := range []string{"medium", "default"} {
 					if ContainsPreview(values, preferred) {
 						value = preferred
@@ -315,18 +350,46 @@ func SelectComponentPreview(cases []webview.ComponentCase, query url.Values) (*w
 		}
 	}
 	if len(result.Cases) > 0 && result.Cases[0].Family == "button" {
-		colors := []string{"default", "primary", "secondary", "tertiary", "error"}
 		color := query.Get("preview.color")
-		if color == "" {
-			color = "default"
-		}
-		if !ContainsPreview(colors, color) {
-			return nil, fmt.Errorf("%w: color %s", ErrPreviewInput, color)
-		}
-		result.Controls = append(result.Controls, webview.PreviewControl{Name: "color", Label: "Color", Selected: color, Options: colors})
-		if color != "default" {
-			for i := range result.Cases {
-				result.Cases[i].Color = color
+		sameVariant := comparison != "variants"
+		if sameVariant {
+			defaultColor := "primary"
+			colors := []string{"default", "secondary", "tertiary", "error"}
+			if result.Cases[0].Variant == "tonal" {
+				defaultColor = "secondary"
+				colors = []string{"primary", "default", "tertiary", "error"}
+			}
+			if color == "" || color == defaultColor {
+				color = "default"
+			}
+			if !ContainsPreview(colors, color) {
+				return nil, fmt.Errorf("%w: color %s", ErrPreviewInput, color)
+			}
+			result.Controls = append(result.Controls, webview.PreviewControl{
+				Name: "color", Label: "Color", Selected: color, Options: colors,
+				Labels: map[string]string{"default": webview.PreviewLabel(defaultColor) + " (default)"},
+			})
+			if color != "default" {
+				for i := range result.Cases {
+					result.Cases[i].Color = color
+				}
+			}
+		} else {
+			colors := []string{"default", "primary", "secondary", "tertiary", "error"}
+			if color == "" {
+				color = "default"
+			}
+			if !ContainsPreview(colors, color) {
+				return nil, fmt.Errorf("%w: color %s", ErrPreviewInput, color)
+			}
+			result.Controls = append(result.Controls, webview.PreviewControl{
+				Name: "color", Label: "Color", Selected: color, Options: colors,
+				Labels: map[string]string{"default": "Per variant (default)"},
+			})
+			if color != "default" {
+				for i := range result.Cases {
+					result.Cases[i].Color = color
+				}
 			}
 		}
 	}
@@ -341,19 +404,146 @@ func SelectComponentPreview(cases []webview.ComponentCase, query url.Values) (*w
 		}
 	}
 	if len(result.Cases) > 0 && result.Cases[0].Family == "button-group" {
-		widths := []string{"default", "hug", "fill"}
+		connected := result.Cases[0].Control == "connected"
+		optional := query.Get("preview.shape") == "single-optional"
+		for i := range result.Controls {
+			if result.Controls[i].Name == "size" {
+				result.Controls[i].Labels = map[string]string{"small": "Small (default)"}
+			}
+			if result.Controls[i].Name == "shape" {
+				if connected {
+					result.Controls[i].Options = []string{"default", "single-optional", "multiple"}
+					result.Controls[i].Labels = map[string]string{
+						"default":         "Single (required, default)",
+						"single-optional": "Single (optional)",
+						"multiple":        "Multiple",
+					}
+					switch result.Controls[i].Selected {
+					case "single":
+						if optional {
+							result.Controls[i].Selected = "single-optional"
+						} else {
+							result.Controls[i].Selected = "default"
+						}
+					}
+				} else {
+					result.Controls[i].Options = []string{"default", "single", "single-optional", "multiple"}
+					result.Controls[i].Labels = map[string]string{
+						"default":         "None (default)",
+						"single":          "Single (required)",
+						"single-optional": "Single (optional)",
+						"multiple":        "Multiple",
+					}
+					switch result.Controls[i].Selected {
+					case "none":
+						result.Controls[i].Selected = "default"
+					case "single":
+						if optional {
+							result.Controls[i].Selected = "single-optional"
+						}
+					}
+				}
+			}
+		}
+
+		defaultContent := "icon-label"
+		contentOptions := []string{"default", "label", "mixed"}
+		contentLabels := map[string]string{
+			"default": "Icon and label (default)",
+			"label":   "Label",
+			"mixed":   "Mixed buttons & icons",
+		}
+		if connected {
+			defaultContent = "label"
+			contentOptions = []string{"default", "icon-label", "icon"}
+			contentLabels = map[string]string{
+				"default":    "Label (default)",
+				"icon-label": "Icon and label",
+				"icon":       "Icon only",
+			}
+		}
+		content := query.Get("preview.content")
+		if content == "" || content == defaultContent {
+			content = "default"
+		} else if !ContainsPreview(contentOptions, content) {
+			if ContainsPreview([]string{"label", "icon-label", "icon", "mixed"}, content) {
+				content = "default"
+			} else {
+				return nil, fmt.Errorf("%w: content %s", ErrPreviewInput, content)
+			}
+		}
+		result.Controls = append(result.Controls, webview.PreviewControl{
+			Name: "content", Label: "Content", Options: contentOptions, Selected: content, Labels: contentLabels,
+		})
+		resolvedContent := content
+		if resolvedContent == "default" {
+			resolvedContent = defaultContent
+		}
+
+		shapeOptions := []string{"round", "square"}
+		outerShape := query.Get("preview.outer-shape")
+		if outerShape == "" {
+			outerShape = "round"
+		}
+		if !ContainsPreview(shapeOptions, outerShape) {
+			return nil, fmt.Errorf("%w: outer-shape %s", ErrPreviewInput, outerShape)
+		}
+		shapeLabel := "Shape"
+		if connected {
+			shapeLabel = "Outer shape"
+		}
+		result.Controls = append(result.Controls, webview.PreviewControl{
+			Name: "outer-shape", Label: shapeLabel, Options: shapeOptions, Selected: outerShape,
+			Labels: map[string]string{"round": "Round (default)", "square": "Square"},
+		})
+
+		defaultWidth := "hug"
+		widths := []string{"default", "fill"}
+		widthLabels := map[string]string{"default": "Hug (default)", "fill": "Fill"}
+		if connected {
+			defaultWidth = "fill"
+			widths = []string{"default", "hug"}
+			widthLabels = map[string]string{"default": "Fill (default)", "hug": "Hug"}
+		}
 		width := query.Get("preview.width")
-		if width == "" {
-			width = widths[0]
+		if width == "" || width == defaultWidth {
+			width = "default"
 		}
 		if !ContainsPreview(widths, width) {
 			return nil, fmt.Errorf("%w: width %s", ErrPreviewInput, width)
 		}
 		result.Controls = append(result.Controls, webview.PreviewControl{
-			Name: "width", Label: "Width", Options: widths, Selected: width,
+			Name: "width", Label: "Width", Options: widths, Selected: width, Labels: widthLabels,
 		})
+		resolvedWidth := width
+		if resolvedWidth == "default" {
+			resolvedWidth = defaultWidth
+		}
 		for i := range result.Cases {
-			result.Cases[i].Width = width
+			result.Cases[i].Width = resolvedWidth
+			result.Cases[i].GroupContent = resolvedContent
+			result.Cases[i].GroupOuterShape = outerShape
+			result.Cases[i].GroupSelectionOptional = optional
+		}
+	}
+	if len(result.Cases) > 0 && result.Cases[0].Family == "icon" {
+		for i := range result.Controls {
+			switch result.Controls[i].Name {
+			case "variant":
+				result.Controls[i].Labels = map[string]string{"filled": "Filled (default)"}
+			case "size":
+				result.Controls[i].Labels = map[string]string{"small": "Small (default)"}
+			case "shape":
+				result.Controls[i].Labels = map[string]string{"round": "Round (default)"}
+			case "width":
+				result.Controls[i].Labels = map[string]string{"default": "Default"}
+			case "selection":
+				result.Controls[i].Labels = map[string]string{
+					"plain":      "Default (no toggle)",
+					"unselected": "Toggle (unselected)",
+					"selected":   "Toggle (selected)",
+				}
+			}
 		}
 	}
 	for key, values := range query {

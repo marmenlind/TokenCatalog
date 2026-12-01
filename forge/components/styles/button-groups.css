@@ -6,17 +6,21 @@
 }
 .md-button-group {
   display: inline-flex;
+  flex-wrap: nowrap;
   box-sizing: border-box;
   inline-size: max-content;
   max-inline-size: var(--forge-button-group-max-inline-size, none);
   align-items: center;
   gap: var(--_group-gap);
 }
+.md-button-group > [hidden] {
+  display: none;
+}
 .md-button-group > .md-button {
   --_button-height: var(--_group-height);
   box-sizing: border-box;
 }
-.md-button-group[data-control="standard"] > .md-button {
+.md-button-group[data-control="standard"]:is([data-width-animating], [data-component-state="pressed"]) > :is(.md-button, .md-icon-button) {
   min-inline-size: 0;
 }
 .md-button-group[data-control="connected"] > .md-button {
@@ -67,6 +71,18 @@
 .md-button-group[data-control="connected"] > .md-button[aria-pressed="true"] {
   --_group-current-inner: var(--_group-selected-inner);
 }
+.md-button-group[data-control="connected"][data-outer-shape="square"] > .md-button {
+  --_group-outer-radius: min(
+    var(--_group-inner),
+    calc(var(--_group-height) / 2)
+  );
+}
+.md-button-group[data-control="connected"][data-outer-shape="square"] > .md-button[aria-pressed="true"] {
+  --_group-outer-radius: min(
+    var(--_group-selected-inner),
+    calc(var(--_group-height) / 2)
+  );
+}
 /* Reserve the selected content's width; center the label alone when its check is hidden. */
 .md-group-check {
   display: inline-flex;
@@ -92,8 +108,12 @@
   );
 }
 /* Selection removes the outlined button's visible border, without changing its footprint. */
-.md-button-group[data-control="connected"] > .md-outlined-button {
+.md-button-group > .md-outlined-button[aria-pressed="true"] {
   --_button-outline-width: var(--_button-size-outline-width);
+}
+.md-button-group > .md-icon-button.md-outlined-icon-button[aria-pressed="true"] {
+  --_icon-outline-width: var(--_icon-size-outline-width);
+  --_icon-outline: transparent;
 }
 /* Material guidance supplies the 48dp target and minimum width; visible heights remain token-derived. */
 .md-button-group[data-control="connected"]:is(
@@ -122,16 +142,28 @@
   transform: translateY(-50%);
 }
 
-.md-button-group:is([data-width="fill"], [data-control="connected"]:not([data-width="hug"])) {
+.md-button-group:is([data-width="fill"], [data-control="connected"]:not([data-width="hug"]), :has(> .md-button[data-group-resize="flexible"])) {
   inline-size: 100%;
 }
-.md-button-group:is([data-width="fill"], [data-control="connected"]:not([data-width="hug"])) > .md-button {
+.md-button-group[data-control="connected"]:not([data-width="hug"]):not(:has(> .md-button[data-group-resize="fixed"])) {
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(max-content, 1fr);
+}
+.md-button-group[data-control="connected"] > .md-button[data-icon-only] {
+  min-inline-size: max(var(--_group-height), var(--md-sys-measurement-space600));
+  padding-inline: var(--_button-gap);
+}
+.md-button-group:is([data-width="fill"], [data-control="connected"]:not([data-width="hug"])) > .md-button:not([data-group-resize="fixed"]),
+.md-button-group > .md-button[data-group-resize="flexible"] {
   flex: 1;
+}
+.md-button-group > .md-button[data-group-resize="fixed"] {
+  flex: none;
 }
 
 /* Standard groups may mix labeled and icon-only commands. */
 .md-button-group[data-control="standard"] > .md-icon-button {
  --_icon-height:var(--_group-height);
- min-inline-size:0;
  box-sizing:border-box;
 }

@@ -149,8 +149,10 @@ func (c ComponentCase) Attributes() templ.Attributes {
 		attrs["data-width"] = c.Width
 	}
 	if c.Family == "icon" {
-		attrs["aria-pressed"] = fmt.Sprint(c.Selected)
-		attrs["data-button-toggle"] = ""
+		if c.Selection != "" || c.Selected {
+			attrs["aria-pressed"] = fmt.Sprint(c.Selection == "selected" || c.Selected)
+			attrs["data-button-toggle"] = ""
+		}
 		attrs["aria-label"] = "Mark complete"
 		attrs["type"] = "button"
 	}

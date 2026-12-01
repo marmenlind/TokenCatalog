@@ -13,12 +13,23 @@ templ GroupItem(p model.GroupItemProps) {
 	@model.Require("button-group")
 	<button { p.Attributes()... }>
 		if p.Connected {
-			<span class="md-group-check" aria-hidden="true">
-				@model.Icon("check")
-			</span>
-		} else if p.Icon!="" {
-			@model.Icon(p.Icon)
+			if p.Icon != "" {
+				@model.Icon(p.Icon)
+			} else {
+				<span class="md-group-check" aria-hidden="true">
+					@model.Icon("check")
+				</span>
+			}
+			if p.Label != "" {
+				<span>{ p.Label }</span>
+			}
+		} else {
+			if p.Icon != "" {
+				@model.Icon(p.Icon)
+			}
+			if p.Label != "" {
+				<span>{ p.Label }</span>
+			}
 		}
-		<span>{ p.Label }</span>
 	</button>
 }

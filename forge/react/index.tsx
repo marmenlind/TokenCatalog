@@ -212,21 +212,22 @@ export function AppBar({
 export type ButtonProps = NativeButton & ButtonAppearance & {
   variant?: 'filled' | 'tonal' | 'outlined' | 'text' | 'elevated';
   color?: 'primary' | 'secondary' | 'tertiary' | 'error';
+  resize?: 'fixed' | 'flexible';
   loading?: boolean;
 };
 
 export function Button({
   variant = 'filled', size = 'small', shape = 'round', type = 'button',
-  color, pressed, loading, disabled, children, className = '', ...props
+  color, resize, pressed, loading, disabled, children, className = '', ...props
 }: ButtonProps) {
   if (loading === undefined) {
     return <button {...props} type={type} disabled={disabled} className={`md-button md-${variant}-button ${className}`.trim()}
-      data-size={size} data-shape={shape} data-color={color} aria-pressed={pressed ?? props['aria-pressed']}>{children}</button>;
+      data-size={size} data-shape={shape} data-color={color} data-group-resize={resize} aria-pressed={pressed ?? props['aria-pressed']}>{children}</button>;
   }
   return <span className="md-loading-button-slot">
     <button {...props} type={type} disabled={loading || disabled} aria-busy={loading ? 'true' : undefined}
       className={`md-button md-${variant}-button md-loading-button ${className}`.trim()}
-      data-size={size} data-shape={shape} data-color={color} aria-pressed={pressed ?? props['aria-pressed']}>
+      data-size={size} data-shape={shape} data-color={color} data-group-resize={resize} aria-pressed={pressed ?? props['aria-pressed']}>
       <span data-button-label>{children}</span>
       <span className="md-loading md-button-loading-disk" data-variant="uncontained" data-control="determinate" aria-hidden="true">
         <LoadingSVG control="indeterminate" />
@@ -303,21 +304,98 @@ export function SplitButton({ label, size = 'small', variant = 'tonal', primary,
     data-variant={variant} data-size={size} data-shape="icon-label">{primary}{menu}</div>;
 }
 
-export function ConnectedButtonGroup({ label, size = 'small', width = 'fill', options, value, onChange, disabled, className = '', style }: {
-  label: string; size?: Size; options: readonly { value: string; label: string }[]; value: string;
-  onChange: (value: string) => void; disabled?: boolean; width?: 'hug' | 'fill';
-  className?: string; style?: ComponentPropsWithRef<'div'>['style'];
-}) {
+export type ButtonGroupVariant = 'filled' | 'tonal' | 'outlined' | 'elevated';
+
+export type ButtonGroupProps = ComponentPropsWithRef<'div'> & {
+  label: string;
+  size?: Size;
+  width?: 'hug' | 'fill';
+  selection?: 'none' | 'single' | 'single-optional' | 'multiple';
+  controlled?: boolean;
+};
+
+export function ButtonGroup({
+  label, size = 'small', width = 'hug', selection = 'none', controlled, className = '', children, ...props
+}: ButtonGroupProps) {
+  return <div {...props} role="group" aria-label={label} className={`md-button-group ${className}`.trim()}
+    data-control="standard" data-size={size} data-width={width}
+    data-shape={selection === 'single-optional' ? 'single' : selection}
+    data-selection={selection === 'single-optional' ? 'optional' : undefined}
+    data-controlled={controlled ? '' : undefined}>{children}</div>;
+}
+
+export type ConnectedButtonGroupOption = {
+  value: string;
+  label?: string;
+  icon?: ReactNode;
+  ariaLabel?: string;
+  resize?: 'fixed' | 'flexible';
+  disabled?: boolean;
+};
+
+type ConnectedButtonGroupCommon = {
+  label: string;
+  variant?: ButtonGroupVariant;
+  size?: Size;
+  width?: 'hug' | 'fill';
+  outerShape?: Shape;
+  options: readonly ConnectedButtonGroupOption[];
+  disabled?: boolean;
+  className?: string;
+  style?: ComponentPropsWithRef<'div'>['style'];
+};
+
+export type ConnectedButtonGroupProps = ConnectedButtonGroupCommon & (
+  | { selection?: 'single'; value: string; onChange: (value: string) => void }
+  | { selection: 'single-optional'; value: string | null; onChange: (value: string | null) => void }
+  | { selection: 'multiple'; value: readonly string[]; onChange: (value: string[]) => void }
+);
+
+export function ConnectedButtonGroup(props: ConnectedButtonGroupProps) {
+  const {
+    label, variant = 'filled', size = 'small', width = 'fill', outerShape = 'round',
+    options, disabled, className = '', style,
+  } = props;
+  const isSelected = (optionValue: string) => props.selection === 'multiple'
+    ? props.value.includes(optionValue)
+    : props.value === optionValue;
+  const firstEnabled = options.findIndex(option => !(disabled || option.disabled));
+  const initialFocusIndex = firstEnabled >= 0 ? firstEnabled : 0;
   return <div role="group" aria-label={label} className={`md-button-group ${className}`.trim()} style={style}
-    data-control="connected" data-width={width} data-variant="filled" data-size={size} data-shape="single" data-controlled="">
-    {options.map((option, index) => <Button key={option.value} size={size} disabled={disabled}
-      pressed={value === option.value} data-group-button={index} data-button-toggle="" tabIndex={index === 0 ? 0 : -1}
-      onClick={() => { if (value !== option.value) onChange(option.value); }}>
-      <span className="md-group-check" aria-hidden="true">
-        <svg viewBox="0 -960 960 960" fill="currentColor"><path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z" /></svg>
-      </span>
-      <span>{option.label}</span>
-    </Button>)}
+    data-control="connected" data-width={width} data-variant={variant} data-size={size}
+    data-shape={props.selection === 'multiple' ? 'multiple' : 'single'}
+    data-selection={props.selection === 'single-optional' ? 'optional' : undefined}
+    data-outer-shape={outerShape === 'square' ? 'square' : undefined}
+    data-controlled="">
+    {options.map((option, index) => {
+      const selected = isSelected(option.value);
+      const hasLabel = option.label != null && option.label !== '';
+      const iconOnly = option.icon != null && !hasLabel;
+      return <Button key={option.value} variant={variant} size={size} resize={option.resize} disabled={disabled || option.disabled}
+        pressed={selected} data-group-button={index} data-icon-only={iconOnly ? '' : undefined}
+        aria-label={iconOnly ? (option.ariaLabel ?? option.value) : option.ariaLabel}
+        tabIndex={index === initialFocusIndex ? 0 : -1}
+        onClick={() => {
+          if (props.selection === 'multiple') {
+            const next = selected ? props.value.filter(item => item !== option.value) : [...props.value, option.value];
+            props.onChange(next);
+          } else if (props.selection === 'single-optional') {
+            props.onChange(selected ? null : option.value);
+          } else if (!selected) {
+            props.onChange(option.value);
+          }
+        }}>
+        {option.icon != null ? <>
+          {option.icon}
+          {hasLabel && <span>{option.label}</span>}
+        </> : <>
+          <span className="md-group-check" aria-hidden="true">
+            <svg viewBox="0 -960 960 960" fill="currentColor"><path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z" /></svg>
+          </span>
+          <span>{option.label}</span>
+        </>}
+      </Button>;
+    })}
   </div>;
 }
 
