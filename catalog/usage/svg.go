@@ -46,8 +46,7 @@ func (r WeeklyReport) SVGTheme(appearance string) string {
 	logo, _ := site.Files.ReadFile("logo.svg")
 	b.WriteString(strings.Replace(string(logo), `width="40" height="40"`, `x="18" y="12" width="30" height="30"`, 1))
 	text(56, 34, "brand", "TokenCatalog")
-	text(198, 34, "label muted", r.periodLabel())
-	endText(860, 33, "label muted", r.From.UTC().Format("2 Jan")+" – "+r.Until.Add(-time.Nanosecond).UTC().Format("2 Jan 2006"))
+	endText(860, 33, "label muted", r.periodLabel()+": "+r.From.UTC().Format("2 Jan")+" – "+r.Until.Add(-time.Nanosecond).UTC().Format("2 Jan 2006"))
 	t := r.Traffic
 	prior := Traffic{}
 	if t.Previous != nil {
@@ -189,25 +188,11 @@ func (r WeeklyReport) SVGTheme(appearance string) string {
 			fmt.Fprintf(&b, `<rect x="666" y="%d" width="180" height="5" rx="2.5" fill="var(--track)"/><rect x="666" y="%d" width="%.1f" height="5" rx="2.5" class="tool-bar"/>`, y+12, y+12, width)
 		}
 	}
-	days := int(r.Until.Sub(r.From) / (24 * time.Hour))
-	comparison := "Last " + strconv.Itoa(days) + " completed days"
-	if t.Previous != nil || r.PreviousLocal != nil {
-		comparison = "Compared with prior " + strconv.Itoa(days) + " days"
-	}
-	if days == 1 {
-		comparison = "Compared with prior day"
-	}
-	text(20, 439, "small muted", comparison)
 	updated := r.GeneratedAt
 	if updated.IsZero() {
 		updated = r.Until
 	}
-	text(290, 439, "small muted", "Updated "+updated.UTC().Format("2 Jan 2006")+" · Weekly via GitHub Actions")
-	note := "Cloudflare"
-	if t.Sampled || prior.Sampled {
-		note += " · sampled estimates"
-	}
-	endText(860, 439, "small muted", note)
+	text(20, 439, "small muted", "Updated "+updated.UTC().Format("2 Jan 2006"))
 	b.WriteString("</svg>\n")
 	return b.String()
 }
