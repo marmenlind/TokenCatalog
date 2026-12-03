@@ -243,8 +243,13 @@ history.
 Set `TOKENS_CLOUDFLARE_API_TOKEN`, `TOKENS_CLOUDFLARE_ZONE_ID` and
 `TOKENS_CLOUDFLARE_HOST` in `/etc/tokens/update.env`. The token needs
 **Zone → Analytics → Read** for that zone; use a durable API token rather than
-Wrangler's expiring OAuth credentials. The existing usage container reads this
-file for both scheduled jobs.
+Wrangler's expiring OAuth credentials. Alternatively, add the token as the
+`production` environment secret `TOKENS_CLOUDFLARE_API_TOKEN` on GitHub. The
+usage-graphic workflow installs it into the server's private configuration from
+stdin, preserving existing SMTP settings. Its zone defaults to tokencatalog.dev;
+`TOKENS_CLOUDFLARE_ZONE_ID` can override that as an environment variable.
+The usage container reads this file for both scheduled jobs. The graphic job
+also checks its MCP count against an independent read of the production database.
 
 Traffic is filtered to the configured hostname and excludes Cloudflare
 subrequests. Page views and popular-page rankings include successful HTML and

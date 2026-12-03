@@ -25,20 +25,39 @@ jobs:
       - uses: actions/checkout@v6
         with:
           ref: main
+      - name: Configure Cloudflare analytics
+        env:
+          TOKENS_CLOUDFLARE_API_TOKEN: ${{ secrets.TOKENS_CLOUDFLARE_API_TOKEN }}
+          TOKENS_CLOUDFLARE_ZONE_ID: ${{ vars.TOKENS_CLOUDFLARE_ZONE_ID || '17223c0a19c41b115e82385911e91e87' }}
+          TOKENS_CLOUDFLARE_HOST: tokencatalog.dev
+        run: |
+          set -euo pipefail
+          if [[ -n "$TOKENS_CLOUDFLARE_API_TOKEN" ]]; then
+            printf '%s\n' "$TOKENS_CLOUDFLARE_API_TOKEN" | sudo -n /usr/bin/docker run --rm -i --user 0:0 --read-only --network none --cap-drop ALL --security-opt no-new-privileges:true --mount type=bind,src=/etc/tokens,dst=/config --mount "type=bind,src=$GITHUB_WORKSPACE/deploy/configure-usage.sh,dst=/configure-usage.sh,readonly" --entrypoint /bin/sh tokens:local /configure-usage.sh "$TOKENS_CLOUDFLARE_ZONE_ID" "$TOKENS_CLOUDFLARE_HOST"
+          fi
       - name: Generate usage graphic
         run: |
           set -euo pipefail
           staging=$(mktemp -d)
           trap 'rm -rf "$staging"' EXIT
+          sudo -n /usr/bin/docker run --rm -i --read-only --network none --cap-drop ALL --security-opt no-new-privileges:true --mount type=bind,src=/var/lib/tokens-usage,dst=/usage,readonly --entrypoint node tokens-assets:local --experimental-sqlite - < deploy/verify-usage.mjs > "$staging/mcp.json"
+          cat "$staging/mcp.json"
           sudo -n /usr/bin/docker compose -f /opt/tokens/deploy/compose.yaml --profile usage run --rm --no-deps --entrypoint /bin/sh usage -ec 'tokens usage --since 30d --svg-dir /tmp/graphics; tar -C /tmp/graphics -cf - usage-light.svg usage-dark.svg' | tar -xf - -C "$staging"
           export USAGE_GRAPHICS_DIR="$staging"
           python3 - <<'PY'
           import os
+          import json
           from pathlib import Path
           import xml.etree.ElementTree as ET
+          directory = Path(os.environ['USAGE_GRAPHICS_DIR'])
+          mcp = json.loads((directory / 'mcp.json').read_text())
           for theme in ('light', 'dark'):
-              root = ET.parse(Path(os.environ['USAGE_GRAPHICS_DIR']) / f'usage-{theme}.svg').getroot()
+              root = ET.parse(directory / f'usage-{theme}.svg').getroot()
               assert root.tag == '{http://www.w3.org/2000/svg}svg'
+              texts = [node.text for node in root.findall('{http://www.w3.org/2000/svg}text')]
+              expected = format(mcp['totalCalls'], ',') if mcp['trackingStarted'] else '—'
+              assert texts[texts.index('MCP tool calls') + 1] == expected, 'Graphic differs from retained MCP totals'
+          print(f"Verified both themes against {mcp['totalCalls']:,} production MCP tool calls.")
           PY
           mv "$staging"/usage-{light,dark}.svg docs/images/
       - name: Publish graphic
