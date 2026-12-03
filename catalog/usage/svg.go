@@ -86,19 +86,28 @@ func (r WeeklyReport) SVG() string {
 	}
 
 	panel(32, 524, 560, 204)
-	text(56, 558, "title", "Popular pages")
-	keys := ranked(t.Pages, 3)
-	if len(keys) == 0 {
-		text(56, 601, "label muted", "No successful page requests recorded.")
-	}
-	for i, key := range keys {
-		label := key
-		if len([]rune(label)) > 46 {
-			label = string([]rune(label)[:43]) + "…"
+	text(56, 558, "title", "Popular in the catalog")
+	sections, subjects := PageRankings(t.Pages)
+	for i, column := range []struct {
+		label  string
+		counts map[string]int64
+	}{{"Sections", sections}, {"Subjects", subjects}} {
+		x := 56 + i*264
+		text(x, 583, "small muted", column.label)
+		keys := ranked(column.counts, 7)
+		if len(keys) == 0 {
+			text(x, 608, "label muted", "No views recorded.")
 		}
-		text(56, 596+40*i, "mono", label)
-		fmt.Fprintf(&b, `<text x="568" y="%d" text-anchor="end" class="label">%s</text>`, 596+40*i, html.EscapeString(displayCount(t.Pages[key])))
+		for j, key := range keys {
+			label := key
+			if len([]rune(label)) > 23 {
+				label = string([]rune(label)[:20]) + "…"
+			}
+			text(x, 603+18*j, "label", label)
+			fmt.Fprintf(&b, `<text x="%d" y="%d" text-anchor="end" class="label">%s</text>`, x+248, 603+18*j, html.EscapeString(displayCount(column.counts[key])))
+		}
 	}
+
 	panel(608, 524, 560, 204)
 	text(632, 558, "title", "Local MCP activity")
 	text(632, 581, "small muted", "Recorded by the catalog server")
@@ -117,12 +126,13 @@ func (r WeeklyReport) SVG() string {
 	} else {
 		text(632, 625, "metric", displayCount(calls))
 		text(632, 650, "label muted", "successful tool calls")
-		if names := ranked(tools, 2); len(names) > 0 {
+		if names := ranked(tools, 3); len(names) > 0 {
 			for i, name := range names {
 				if len([]rune(name)) > 26 {
 					name = string([]rune(name)[:23]) + "…"
 				}
-				text(888, 625+i*34, "mono", name)
+				text(888, 610+i*32, "label", displaySlug(name))
+				fmt.Fprintf(&b, `<text x="1144" y="%d" text-anchor="end" class="label">%s</text>`, 610+i*32, html.EscapeString(displayCount(tools[names[i]])))
 			}
 		}
 	}

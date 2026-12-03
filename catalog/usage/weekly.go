@@ -28,10 +28,17 @@ func (r WeeklyReport) Text() string {
 		b.WriteString("\nToken estimate unavailable.\n")
 	}
 
-	b.WriteString("\nPopular pages · successful HTML GET requests\n")
-	for _, key := range ranked(t.Pages, 12) {
-		fmt.Fprintf(&b, "%d  %s\n", t.Pages[key], key)
+	sections, subjects := PageRankings(t.Pages)
+	for _, group := range []struct {
+		label  string
+		counts map[string]int64
+	}{{"Popular sections", sections}, {"Popular subjects", subjects}} {
+		fmt.Fprintf(&b, "\n%s\n", group.label)
+		for _, key := range ranked(group.counts, 12) {
+			fmt.Fprintf(&b, "%d  %s\n", group.counts[key], key)
+		}
 	}
+
 	b.WriteString("\nLocal MCP activity\n")
 	if r.Local.Started == "" {
 		b.WriteString("Local MCP data unavailable.\n")

@@ -55,7 +55,7 @@ const edgeQuery = `query Usage($zone: string, $traffic: ZoneHttpRequestsAdaptive
    count avg { sampleInterval } sum { visits edgeResponseBytes }
    dimensions { date cacheStatus edgeResponseStatus edgeResponseContentTypeName clientRequestHTTPMethodName }
   }
-  pages: httpRequestsAdaptiveGroups(limit: 12, orderBy: [count_DESC], filter: $pages) { count dimensions { clientRequestPath } }
+  pages: httpRequestsAdaptiveGroups(limit: 10000, filter: $pages) { count dimensions { clientRequestPath } }
   content: httpRequestsAdaptiveGroups(limit: 10000, filter: $content) { count dimensions { clientRequestPath } }
  } }
 }`
@@ -159,7 +159,7 @@ func (c Cloudflare) Fetch(ctx context.Context, from, until time.Time) (Traffic, 
 		return result, errors.New("Cloudflare analytics returned incomplete traffic data")
 	}
 	zone := data.Viewer.Zones[0]
-	if len(zone.Traffic) == 10000 || len(zone.Content) == 10000 {
+	if len(zone.Traffic) == 10000 || len(zone.Content) == 10000 || len(zone.Pages) == 10000 {
 		return result, errors.New("Cloudflare analytics reached its row limit; no truncated report was generated")
 	}
 	days := map[string]*TrafficDay{}
