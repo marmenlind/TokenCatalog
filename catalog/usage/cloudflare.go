@@ -35,6 +35,7 @@ type Traffic struct {
 	Days                                               []TrafficDay
 	Pages                                              map[string]int64
 	Delivery                                           TokenDelivery
+	Previous                                           *Traffic
 }
 
 type edgeRow struct {
@@ -49,16 +50,26 @@ type edgeRow struct {
 	} `json:"dimensions"`
 }
 
-const edgeQuery = `query Usage($zone: string, $traffic: ZoneHttpRequestsAdaptiveGroupsFilter_InputObject, $pages: ZoneHttpRequestsAdaptiveGroupsFilter_InputObject, $content: ZoneHttpRequestsAdaptiveGroupsFilter_InputObject) {
- viewer { zones(filter: {zoneTag: $zone}) {
-  traffic: httpRequestsAdaptiveGroups(limit: 10000, filter: $traffic) {
+func edgeQuery(compare bool) string {
+	params := `$zone: string, $traffic: ZoneHttpRequestsAdaptiveGroupsFilter_InputObject, $pages: ZoneHttpRequestsAdaptiveGroupsFilter_InputObject, $content: ZoneHttpRequestsAdaptiveGroupsFilter_InputObject`
+	previous := ""
+	if compare {
+		params += `, $previousTraffic: ZoneHttpRequestsAdaptiveGroupsFilter_InputObject, $previousContent: ZoneHttpRequestsAdaptiveGroupsFilter_InputObject`
+		previous = `previousTraffic: httpRequestsAdaptiveGroups(limit:10000, filter:$previousTraffic) {
    count avg { sampleInterval } sum { visits edgeResponseBytes }
    dimensions { date cacheStatus edgeResponseStatus edgeResponseContentTypeName clientRequestHTTPMethodName }
   }
-  pages: httpRequestsAdaptiveGroups(limit: 10000, filter: $pages) { count dimensions { clientRequestPath } }
-  content: httpRequestsAdaptiveGroups(limit: 10000, filter: $content) { count dimensions { clientRequestPath } }
- } }
-}`
+  previousContent: httpRequestsAdaptiveGroups(limit:10000, filter:$previousContent) { count dimensions { clientRequestPath } }`
+	}
+	return `query Usage(` + params + `) { viewer { zones(filter: {zoneTag: $zone}) {
+  traffic: httpRequestsAdaptiveGroups(limit:10000, filter:$traffic) {
+   count avg { sampleInterval } sum { visits edgeResponseBytes }
+   dimensions { date cacheStatus edgeResponseStatus edgeResponseContentTypeName clientRequestHTTPMethodName }
+  }
+  pages: httpRequestsAdaptiveGroups(limit:10000, filter:$pages) { count dimensions { clientRequestPath } }
+  content: httpRequestsAdaptiveGroups(limit:10000, filter:$content) { count dimensions { clientRequestPath } }
+  ` + previous + ` } } }`
+}
 
 func (c Cloudflare) query(ctx context.Context, query string, variables any, result any) error {
 	body, err := json.Marshal(map[string]any{"query": query, "variables": variables})
@@ -135,35 +146,68 @@ func (c Cloudflare) Fetch(ctx context.Context, from, until time.Time) (Traffic, 
 	if until.Sub(from) > time.Duration(limits.MaxDuration)*time.Second || time.Since(from) > time.Duration(limits.NotOlderThan)*time.Second {
 		return result, errors.New("requested period exceeds Cloudflare analytics retention or query window; no partial report was generated")
 	}
-	filter := func() map[string]any {
-		return map[string]any{"datetime_geq": from.UTC().Format(time.RFC3339), "datetime_lt": until.UTC().Format(time.RFC3339), "clientRequestHTTPHost": c.Host, "requestSource": "eyeball"}
+	filter := func(start, end time.Time) map[string]any {
+		return map[string]any{"datetime_geq": start.UTC().Format(time.RFC3339), "datetime_lt": end.UTC().Format(time.RFC3339), "clientRequestHTTPHost": c.Host, "requestSource": "eyeball"}
 	}
-	pages := filter()
+	pages := filter(from, until)
 	pages["edgeResponseContentTypeName"] = "html"
 	pages["edgeResponseStatus_geq"] = 200
 	pages["edgeResponseStatus_lt"] = 300
 	pages["clientRequestHTTPMethodName"] = "GET"
-	content := filter()
+	content := filter(from, until)
 	content["edgeResponseStatus"] = 200
 	content["clientRequestHTTPMethodName"] = "GET"
 
 	var data struct {
 		Viewer struct {
-			Zones []struct{ Traffic, Pages, Content []edgeRow }
+			Zones []struct{ Traffic, Pages, Content, PreviousTraffic, PreviousContent []edgeRow }
 		}
 	}
-	if err := c.query(ctx, edgeQuery, map[string]any{"zone": c.Zone, "traffic": filter(), "pages": pages, "content": content}, &data); err != nil {
+	previousFrom := from.Add(-until.Sub(from))
+	compare := time.Since(previousFrom) <= time.Duration(limits.NotOlderThan)*time.Second
+	variables := map[string]any{"zone": c.Zone, "traffic": filter(from, until), "pages": pages, "content": content}
+	if compare {
+		variables["previousTraffic"] = filter(previousFrom, from)
+		priorContent := filter(previousFrom, from)
+		priorContent["edgeResponseStatus"] = 200
+		priorContent["clientRequestHTTPMethodName"] = "GET"
+		variables["previousContent"] = priorContent
+	}
+	if err := c.query(ctx, edgeQuery(compare), variables, &data); err != nil {
 		return result, err
 	}
-	if len(data.Viewer.Zones) != 1 || data.Viewer.Zones[0].Traffic == nil {
+	if len(data.Viewer.Zones) != 1 {
 		return result, errors.New("Cloudflare analytics returned incomplete traffic data")
 	}
 	zone := data.Viewer.Zones[0]
-	if len(zone.Traffic) == 10000 || len(zone.Content) == 10000 || len(zone.Pages) == 10000 {
+	if zone.Pages == nil {
+		return result, errors.New("Cloudflare analytics returned incomplete page data")
+	}
+	result, err := c.aggregate(zone.Traffic, zone.Pages, zone.Content, from, until)
+	if err != nil {
+		return result, err
+	}
+	if compare {
+		prior, err := c.aggregate(zone.PreviousTraffic, nil, zone.PreviousContent, previousFrom, from)
+		if err != nil {
+			return result, fmt.Errorf("previous period: %w", err)
+		}
+		result.Previous = &prior
+	}
+	return result, nil
+}
+
+func (c Cloudflare) aggregate(traffic, pages, content []edgeRow, from, until time.Time) (Traffic, error) {
+	result := Traffic{Host: c.Host, Pages: map[string]int64{}}
+	if traffic == nil || content == nil {
+		return result, errors.New("Cloudflare analytics returned incomplete traffic data")
+	}
+	if len(traffic) == 10000 || len(pages) == 10000 || len(content) == 10000 {
 		return result, errors.New("Cloudflare analytics reached its row limit; no truncated report was generated")
 	}
+
 	days := map[string]*TrafficDay{}
-	for _, row := range zone.Traffic {
+	for _, row := range traffic {
 		if row.Count < 0 || row.Sum.Visits < 0 || row.Sum.EdgeResponseBytes < 0 {
 			return result, errors.New("Cloudflare analytics returned invalid totals")
 		}
@@ -205,10 +249,10 @@ func (c Cloudflare) Fetch(ctx context.Context, from, until time.Time) (Traffic, 
 		result.Days = append(result.Days, *day)
 	}
 	sort.Slice(result.Days, func(i, j int) bool { return result.Days[i].Date < result.Days[j].Date })
-	for _, row := range zone.Pages {
+	for _, row := range pages {
 		result.Pages[row.Dimensions.ClientRequestPath] += row.Count
 	}
-	for _, row := range zone.Content {
+	for _, row := range content {
 		path := row.Dimensions.ClientRequestPath
 		count := c.TokenCounts[path]
 		if exportPath.MatchString(path) {

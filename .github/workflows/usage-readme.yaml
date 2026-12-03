@@ -28,20 +28,27 @@ jobs:
       - name: Generate usage graphic
         run: |
           set -euo pipefail
-          sudo -n /usr/bin/docker compose -f /opt/tokens/deploy/compose.yaml --profile usage run --rm --no-deps usage usage --since 7d --svg > docs/images/usage.svg
+          staging=$(mktemp -d)
+          trap 'rm -rf "$staging"' EXIT
+          sudo -n /usr/bin/docker compose -f /opt/tokens/deploy/compose.yaml --profile usage run --rm --no-deps --entrypoint /bin/sh usage -ec 'tokens usage --since 7d --svg-dir /tmp/graphics; tar -C /tmp/graphics -cf - usage-light.svg usage-dark.svg' | tar -xf - -C "$staging"
+          export USAGE_GRAPHICS_DIR="$staging"
           python3 - <<'PY'
+          import os
+          from pathlib import Path
           import xml.etree.ElementTree as ET
-          root = ET.parse('docs/images/usage.svg').getroot()
-          assert root.tag == '{http://www.w3.org/2000/svg}svg'
+          for theme in ('light', 'dark'):
+              root = ET.parse(Path(os.environ['USAGE_GRAPHICS_DIR']) / f'usage-{theme}.svg').getroot()
+              assert root.tag == '{http://www.w3.org/2000/svg}svg'
           PY
+          mv "$staging"/usage-{light,dark}.svg docs/images/
       - name: Publish graphic
         run: |
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- docs/images/usage.svg
+          git add -- docs/images/usage-light.svg docs/images/usage-dark.svg
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'Update weekly usage graphic'
           git pull --rebase origin main
           git push origin HEAD:main
-          printf 'Updated the [README usage graphic](https://github.com/%s/blob/main/docs/images/usage.svg).\n' "$GITHUB_REPOSITORY" >> "$GITHUB_STEP_SUMMARY"
+          printf 'Updated the [README usage graphic](https://github.com/%s/blob/main/README.md#usage).\n' "$GITHUB_REPOSITORY" >> "$GITHUB_STEP_SUMMARY"

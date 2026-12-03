@@ -8,9 +8,11 @@ import (
 )
 
 type WeeklyReport struct {
-	From, Until time.Time
-	Traffic     Traffic
-	Local       Summary
+	From, Until   time.Time
+	Traffic       Traffic
+	Local         Summary
+	PreviousLocal *Summary
+	GeneratedAt   time.Time
 }
 
 func (r WeeklyReport) Text() string {
@@ -89,4 +91,42 @@ func displayBytes(n int64) string {
 		return fmt.Sprintf("%.1f kB", float64(n)/1e3)
 	}
 	return fmt.Sprintf("%d B", n)
+}
+
+// CompletedPeriod uses UTC to match Cloudflare's daily buckets.
+func CompletedPeriod(now time.Time, days int) (time.Time, time.Time) {
+	until := now.UTC().Truncate(24 * time.Hour)
+	return until.AddDate(0, 0, -days), until
+}
+func successfulTools(local Summary) (int64, map[string]int64) {
+	var calls int64
+	tools := map[string]int64{}
+	for key, n := range local.MCP {
+		if strings.HasPrefix(key, "tools/call / ") && strings.HasSuffix(key, " / successful") {
+			calls += n
+			tools[strings.TrimSuffix(strings.TrimPrefix(key, "tools/call / "), " / successful")] += n
+		}
+	}
+	return calls, tools
+}
+func MCPComparisonAvailable(current, previous Summary, from time.Time) bool {
+	started, err := time.Parse(time.RFC3339, current.Started)
+	return err == nil && !started.After(from) && current.Lost == 0 && previous.Lost == 0
+}
+func changeLabel(current, previous int64) (string, bool) {
+	if previous == 0 {
+		if current > 0 {
+			return "New", true
+		}
+		return "0%", false
+	}
+	delta := 100 * (float64(current) - float64(previous)) / float64(previous)
+	label := strings.TrimSuffix(fmt.Sprintf("%.1f", delta), ".0")
+	if label == "0" || label == "-0" {
+		return "0%", false
+	}
+	if delta > 0 {
+		label = "+" + label
+	}
+	return label + "%", delta > 0
 }

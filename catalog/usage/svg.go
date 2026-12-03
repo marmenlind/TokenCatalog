@@ -3,144 +3,204 @@ package usage
 import (
 	"fmt"
 	"html"
+	"math"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/marmenlind/TokenCatalog/forge/material"
 	"github.com/marmenlind/TokenCatalog/forge/site"
 )
 
 // SVG is a self-contained, script-free graphic using the shipped brand theme and mark.
-func (r WeeklyReport) SVG() string {
+func (r WeeklyReport) SVG() string { return r.SVGTheme("auto") }
+
+// SVGTheme fixes the palette for GitHub picture sources; auto follows the viewer.
+func (r WeeklyReport) SVGTheme(appearance string) string {
 	var b strings.Builder
-	b.WriteString(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" role="img" aria-labelledby="title desc"><title id="title">TokenCatalog weekly traffic and MCP activity</title><desc id="desc">Cloudflare traffic, estimated tokens shared through the catalog, and separate local MCP activity.</desc><style>`)
+	b.WriteString(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" role="img" aria-labelledby="title desc"><title id="title">TokenCatalog weekly usage</title><desc id="desc">Completed-day traffic, estimated tokens shared, section and subject rankings, and separate MCP activity.</desc><style>`)
 	theme := func(mode string) {
 		c := material.Colors(mode, "default")
 		fmt.Fprintf(&b, `:root{--surface:%s;--ink:%s;--muted:%s;--panel:%s;--track:%s;--primary:%s;--primary-container:%s;--tertiary:%s;--tertiary-container:%s;--outline:%s;}`, c["md.sys.color.surface"], c["md.sys.color.on-surface"], c["md.sys.color.on-surface-variant"], c["md.sys.color.surface-container-low"], c["md.sys.color.surface-container-highest"], c["md.sys.color.primary"], c["md.sys.color.primary-container"], c["md.sys.color.tertiary"], c["md.sys.color.tertiary-container"], c["md.sys.color.outline-variant"])
 	}
-	theme("light")
-	b.WriteString(`@media(prefers-color-scheme:dark){`)
-	theme("dark")
-	b.WriteString(`}text{font-family:Roboto,system-ui,-apple-system,Segoe UI,sans-serif;fill:var(--ink)}.muted{fill:var(--muted)}.metric{font-size:38px;font-weight:600;letter-spacing:-1px;font-variant-numeric:tabular-nums}.label{font-size:14px}.title{font-size:20px;font-weight:600}.panel{fill:var(--panel)}.request{fill:var(--primary-container)}.grid{stroke:var(--outline);stroke-width:1}.small{font-size:12px}.mono{font-family:ui-monospace,Consolas,monospace;font-size:13px}</style><rect width="1200" height="780" rx="28" fill="var(--surface)"/>`)
+	if appearance == "dark" {
+		theme("dark")
+	} else {
+		theme("light")
+	}
+	if appearance == "auto" {
+		b.WriteString(`@media(prefers-color-scheme:dark){`)
+		theme("dark")
+		b.WriteString(`}`)
+	}
+	b.WriteString(`text{font-family:Roboto,system-ui,-apple-system,Segoe UI,sans-serif;fill:var(--ink)}.muted{fill:var(--muted)}.metric{font-size:30px;font-weight:600;letter-spacing:-.7px;font-variant-numeric:tabular-nums}.brand{font-size:18px;font-weight:600}.title{font-size:16px;font-weight:600}.label{font-size:12px}.small{font-size:10px}.panel{fill:var(--panel)}.request{fill:var(--primary-container)}.grid{stroke:var(--outline);stroke-width:1}.growth{fill:var(--tertiary-container)}.growth-text{fill:var(--tertiary)}.neutral{fill:var(--track)}.rank-bar{fill:var(--primary)}.tool-bar{fill:var(--tertiary)}.average{stroke:var(--primary);stroke-dasharray:4 4;opacity:.65}</style><rect width="880" height="460" rx="22" fill="var(--surface)"/>`)
 	text := func(x, y int, css, value string) {
 		fmt.Fprintf(&b, `<text x="%d" y="%d" class="%s">%s</text>`, x, y, css, html.EscapeString(value))
 	}
+	endText := func(x, y int, css, value string) {
+		fmt.Fprintf(&b, `<text x="%d" y="%d" text-anchor="end" class="%s">%s</text>`, x, y, css, html.EscapeString(value))
+	}
 	panel := func(x, y, w, h int) {
-		fmt.Fprintf(&b, `<rect x="%d" y="%d" width="%d" height="%d" rx="24" class="panel"/>`, x, y, w, h)
+		fmt.Fprintf(&b, `<rect x="%d" y="%d" width="%d" height="%d" rx="18" class="panel"/>`, x, y, w, h)
 	}
 	logo, _ := site.Files.ReadFile("logo.svg")
-	mark := strings.Replace(string(logo), `width="40" height="40"`, `x="30" y="30" width="44" height="44"`, 1)
-	b.WriteString(mark)
-	text(88, 58, "title", "TokenCatalog")
-	text(32, 112, "metric", "Weekly traffic")
-	text(792, 51, "label muted", r.Traffic.Host)
-	text(792, 76, "label muted", r.From.UTC().Format("2 Jan 2006")+" – "+r.Until.UTC().Format("2 Jan 2006"))
-	if r.Traffic.Sampled {
-		text(792, 100, "small muted", "Cloudflare · sampled estimates")
-	}
+	b.WriteString(strings.Replace(string(logo), `width="40" height="40"`, `x="18" y="12" width="30" height="30"`, 1))
+	text(56, 34, "brand", "TokenCatalog")
+	text(198, 34, "label muted", "Weekly usage")
+	endText(860, 33, "label muted", r.From.UTC().Format("2 Jan")+" – "+r.Until.Add(-time.Nanosecond).UTC().Format("2 Jan 2006"))
 	t := r.Traffic
-	for i, item := range []struct{ label, value string }{{"Visits", displayCount(t.Visits)}, {"HTML views", displayCount(t.HTMLViews)}, {"Requests", displayCount(t.Requests)}, {"Data delivered", displayBytes(t.Bytes)}} {
-		x := 32 + i*288
-		panel(x, 140, 272, 108)
-		text(x+20, 169, "label muted", item.label)
-		text(x+20, 221, "metric", item.value)
+	prior := Traffic{}
+	if t.Previous != nil {
+		prior = *t.Previous
 	}
-	panel(32, 272, 736, 228)
-	text(56, 306, "title", "Requests by day")
-
-	maxValue := int64(0)
+	calls, tools := successfulTools(r.Local)
+	previousCalls := int64(0)
+	if r.PreviousLocal != nil {
+		previousCalls, _ = successfulTools(*r.PreviousLocal)
+	}
+	tokenValue := "—"
+	if t.Delivery.Tokens > 0 {
+		tokenValue = "≈ " + compact(t.Delivery.Tokens)
+	}
+	mcpValue := "—"
+	if r.Local.Started != "" {
+		mcpValue = displayCount(calls)
+	}
+	metrics := []struct {
+		label, value      string
+		current, previous int64
+		compare           bool
+	}{
+		{"Visits", displayCount(t.Visits), t.Visits, prior.Visits, t.Previous != nil},
+		{"HTML views", displayCount(t.HTMLViews), t.HTMLViews, prior.HTMLViews, t.Previous != nil},
+		{"Estimated tokens shared", tokenValue, t.Delivery.Tokens, prior.Delivery.Tokens, t.Previous != nil && t.Delivery.Tokens > 0},
+		{"MCP tool calls", mcpValue, calls, previousCalls, r.PreviousLocal != nil && r.Local.Started != ""},
+	}
+	for i, item := range metrics {
+		x := 20 + i*213
+		panel(x, 62, 201, 102)
+		text(x+14, 84, "label muted", item.label)
+		text(x+14, 118, "metric", item.value)
+		if item.compare {
+			label, growth := changeLabel(item.current, item.previous)
+			color, ink := "neutral", "muted"
+			if growth {
+				color, ink = "growth", "growth-text"
+			}
+			width := 16 + len([]rune(label))*6
+			fmt.Fprintf(&b, `<rect x="%d" y="130" width="%d" height="18" rx="9" class="%s"/>`, x+14, width, color)
+			text(x+22, 143, "small "+ink, label)
+		} else {
+			text(x+14, 143, "small muted", "No prior data")
+		}
+	}
+	panel(20, 178, 260, 236)
+	text(34, 201, "title", "Daily requests")
+	maxValue, total := int64(0), int64(0)
 	for _, day := range t.Days {
 		if day.Requests > maxValue {
 			maxValue = day.Requests
 		}
+		total += day.Requests
 	}
-	fmt.Fprintf(&b, `<path d="M56 344 H744 M56 400 H744 M56 456 H744" class="grid" fill="none"/>`)
+	average := 0.0
+	if len(t.Days) > 0 {
+		average = float64(total) / float64(len(t.Days))
+	}
+	text(34, 221, "small muted", displayCount(t.Requests)+" total")
+	endText(266, 221, "small muted", "Avg "+displayCount(int64(math.Round(average)))+"/day")
+	fmt.Fprintf(&b, `<path d="M34 257 H266 M34 317 H266 M34 377 H266" class="grid" fill="none"/>`)
 	if len(t.Days) == 0 {
-		text(56, 392, "label muted", "No traffic recorded.")
+		text(34, 304, "label muted", "No traffic recorded.")
 	}
 	for i, day := range t.Days {
-		step := 688.0 / float64(len(t.Days))
-		x := 56 + step*(float64(i)+0.15)
-		h := 0.0
+		step := 232.0 / float64(len(t.Days))
+		x := 34 + step*(float64(i)+.15)
+		height := 0.0
 		if maxValue > 0 {
-			h = 112 * float64(day.Requests) / float64(maxValue)
+			height = 120 * float64(day.Requests) / float64(maxValue)
 		}
-		fmt.Fprintf(&b, `<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="6" class="request"/>`, x, 456-h, step*0.7, h)
-
-		if len(t.Days) <= 10 {
-			text(int(x), int(448-h), "small muted", displayCount(day.Requests))
+		fmt.Fprintf(&b, `<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="4" class="request"/>`, x, 377-height, step*.7, height)
+		if len(t.Days) <= 7 {
+			text(int(x), int(371-height), "small muted", displayCount(day.Requests))
 		}
-		if len(t.Days) <= 10 || i == 0 || i == len(t.Days)-1 {
-			text(int(x), 479, "small muted", day.Date[5:])
+		if len(t.Days) <= 7 || i == 0 || i == len(t.Days)-1 {
+			text(int(x), 397, "small muted", day.Date[8:])
 		}
 	}
-	panel(792, 272, 376, 228)
-	text(816, 306, "title", "Estimated tokens shared")
-	if t.Delivery.Tokens > 0 {
-		text(816, 364, "metric", "≈ "+compact(t.Delivery.Tokens))
-		text(816, 402, "label muted", "Across pages, downloads and API")
-		text(816, 430, "small muted", "Based on current published token counts.")
-	} else {
-		text(816, 364, "metric", "—")
-		text(816, 402, "label muted", "Token estimate unavailable.")
+	if maxValue > 0 {
+		y := 377 - 120*average/float64(maxValue)
+		fmt.Fprintf(&b, `<path d="M34 %.1f H266" class="average" fill="none"/>`, y)
 	}
-
-	panel(32, 524, 560, 204)
-	text(56, 558, "title", "Popular in the catalog")
+	panel(292, 178, 348, 236)
+	text(306, 201, "title", "Popular in the catalog")
 	sections, subjects := PageRankings(t.Pages)
 	for i, column := range []struct {
 		label  string
 		counts map[string]int64
 	}{{"Sections", sections}, {"Subjects", subjects}} {
-		x := 56 + i*264
-		text(x, 583, "small muted", column.label)
+		x := 306 + i*166
+		text(x, 224, "small muted", column.label)
 		keys := ranked(column.counts, 7)
 		if len(keys) == 0 {
-			text(x, 608, "label muted", "No views recorded.")
+			text(x, 250, "small muted", "No views recorded.")
 		}
 		for j, key := range keys {
 			label := key
-			if len([]rune(label)) > 23 {
-				label = string([]rune(label)[:20]) + "…"
+			if len([]rune(label)) > 19 {
+				label = string([]rune(label)[:16]) + "…"
 			}
-			text(x, 603+18*j, "label", label)
-			fmt.Fprintf(&b, `<text x="%d" y="%d" text-anchor="end" class="label">%s</text>`, x+248, 603+18*j, html.EscapeString(displayCount(column.counts[key])))
+			y := 247 + 23*j
+			text(x, y, "label", label)
+			endText(x+154, y, "label", displayCount(column.counts[key]))
+			width := 0.0
+			if column.counts[keys[0]] > 0 {
+				width = 154 * float64(column.counts[key]) / float64(column.counts[keys[0]])
+			}
+			fmt.Fprintf(&b, `<rect x="%d" y="%d" width="154" height="4" rx="2" fill="var(--track)"/><rect x="%d" y="%d" width="%.1f" height="4" rx="2" class="rank-bar"/>`, x, y+5, x, y+5, width)
 		}
 	}
-
-	panel(608, 524, 560, 204)
-	text(632, 558, "title", "Local MCP activity")
-	text(632, 581, "small muted", "Recorded by the catalog server")
-	calls := int64(0)
-	tools := map[string]int64{}
-	for key, count := range r.Local.MCP {
-		if strings.HasPrefix(key, "tools/call / ") {
-			if strings.HasSuffix(key, " / successful") {
-				calls += count
-				tools[strings.TrimSuffix(strings.TrimPrefix(key, "tools/call / "), " / successful")] += count
-			}
-		}
-	}
+	panel(652, 178, 208, 236)
+	text(666, 201, "title", "Local MCP activity")
+	text(666, 221, "small muted", "Successful calls")
 	if r.Local.Started == "" {
-		text(632, 628, "label muted", "Local MCP data unavailable.")
+		text(666, 260, "label muted", "Local data unavailable.")
 	} else {
-		text(632, 625, "metric", displayCount(calls))
-		text(632, 650, "label muted", "successful tool calls")
-		if names := ranked(tools, 3); len(names) > 0 {
-			for i, name := range names {
-				if len([]rune(name)) > 26 {
-					name = string([]rune(name)[:23]) + "…"
-				}
-				text(888, 610+i*32, "label", displaySlug(name))
-				fmt.Fprintf(&b, `<text x="1144" y="%d" text-anchor="end" class="label">%s</text>`, 610+i*32, html.EscapeString(displayCount(tools[names[i]])))
+		names := ranked(tools, 3)
+		if len(names) == 0 {
+			text(666, 260, "label muted", "No tool calls recorded.")
+		}
+		for i, name := range names {
+			y := 251 + i*56
+			text(666, y, "label", displaySlug(name))
+			endText(846, y, "label", displayCount(tools[name]))
+			width := 0.0
+			if calls > 0 {
+				width = 180 * float64(tools[name]) / float64(calls)
 			}
+			fmt.Fprintf(&b, `<rect x="666" y="%d" width="180" height="5" rx="2.5" fill="var(--track)"/><rect x="666" y="%d" width="%.1f" height="5" rx="2.5" class="tool-bar"/>`, y+12, y+12, width)
 		}
 	}
-	text(32, 759, "small muted", t.Host)
-
+	days := int(r.Until.Sub(r.From) / (24 * time.Hour))
+	comparison := "Compared with prior " + strconv.Itoa(days) + " days"
+	if days == 1 {
+		comparison = "Compared with prior day"
+	}
+	text(20, 439, "small muted", comparison)
+	updated := r.GeneratedAt
+	if updated.IsZero() {
+		updated = r.Until
+	}
+	text(290, 439, "small muted", "Updated "+updated.UTC().Format("2 Jan 2006")+" · Weekly via GitHub Actions")
+	note := "Cloudflare"
+	if t.Sampled || prior.Sampled {
+		note += " · sampled estimates"
+	}
+	endText(860, 439, "small muted", note)
 	b.WriteString("</svg>\n")
 	return b.String()
 }
+
 func compact(n int64) string {
 	if n >= 1e6 {
 		return fmt.Sprintf("%.1fM", float64(n)/1e6)

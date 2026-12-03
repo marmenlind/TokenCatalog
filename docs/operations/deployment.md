@@ -226,7 +226,9 @@ keeping the active target and one previous build.
 ## Usage reports and README graphic
 
 Weekly traffic comes from Cloudflare's GraphQL Analytics API, including cached
-responses. Set `TOKENS_CLOUDFLARE_API_TOKEN`, `TOKENS_CLOUDFLARE_ZONE_ID` and
+responses. Reports cover the previous seven **completed UTC days**. The same
+analytics query reads the preceding seven days for comparisons; neither window
+includes the current partial day. Set `TOKENS_CLOUDFLARE_API_TOKEN`, `TOKENS_CLOUDFLARE_ZONE_ID` and
 `TOKENS_CLOUDFLARE_HOST` in `/etc/tokens/update.env`. The token needs
 **Zone → Analytics → Read** for that zone; use a durable API token rather than
 Wrangler's expiring OAuth credentials. The existing usage container reads this
@@ -255,7 +257,9 @@ commands can set `TOKENS_USAGE_PUBLICATION_DIR`, `TOKENS_USAGE_ASSETS_DIR` and
 MCP activity remains separate and comes from the server's 90-day hourly
 aggregates in `/var/lib/tokens-usage/usage.sqlite`. No IPs, cookies, query text
 or MCP arguments are recorded there. Local HTTP counters remain available for
-diagnostics and are not added to Cloudflare totals.
+diagnostics and are not added to Cloudflare totals. MCP comparisons appear only
+when recording covers both periods without lost records. Missing baselines show
+"No prior data" rather than a growth percentage.
 
 Collection errors stop the report instead of substituting origin totals. A
 failed weekly collection does not advance the email checkpoint. Cloudflare's
@@ -267,12 +271,19 @@ single query can span 30 days.
 sudo sh deploy/usage.sh --since 7d
 sudo sh deploy/usage.sh --since 7d --send
 sudo sh deploy/usage.sh --since 7d --svg > usage.svg
+# Local CLI: write both explicit palettes from one report
+tokens usage --since 7d --svg-dir ./usage-graphics
 ```
 
 - **Weekly email digest:** Enable `sudo systemctl enable --now tokens-usage.timer`
   (runs Mondays at 09:00 `Europe/Stockholm`, requires SMTP in `update.env`).
+  The checkpoint prevents repeat sends; missed runs do not stretch the report
+  beyond seven days.
 - **README usage graphic:** **Actions → Update usage graphic** runs Mondays at
-  09:15 UTC on `tokens-prod` and commits `docs/images/usage.svg` to `main`.
+  09:15 UTC on `tokens-prod` and commits `docs/images/usage-light.svg` and
+  `usage-dark.svg` to `main`. Both are 880 × 460 SVGs from the same report. The
+  README uses a `<picture>` element to follow GitHub's light or dark theme.
+  This workflow generates graphics only; it does not run browser tests.
 
 ## Troubleshooting
 

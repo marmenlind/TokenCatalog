@@ -66,9 +66,11 @@ See [API and agent access](docs/reference/agents.md) for endpoints and formats.
 
 ## Usage
 
-![TokenCatalog weekly usage: Cloudflare traffic, estimated tokens shared, popular pages, and separate local MCP activity](docs/images/usage.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/usage-dark.svg">
+  <img src="docs/images/usage-light.svg" alt="TokenCatalog weekly usage: visits, HTML views, estimated tokens shared, and local MCP tool calls" width="880">
+</picture>
 
-Updated weekly from retained server request totals (prefetches counted separately).
 
 ## Repository layout
 

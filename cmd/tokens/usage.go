@@ -6,8 +6,6 @@ import (
 	"errors"
 	"flag"
 	"fmt"
-	"github.com/marmenlind/TokenCatalog/catalog/web"
-	"github.com/marmenlind/TokenCatalog/source/publish"
 	"net/http"
 	"net/url"
 	"os"
@@ -17,6 +15,8 @@ import (
 	"time"
 
 	"github.com/marmenlind/TokenCatalog/catalog/usage"
+	"github.com/marmenlind/TokenCatalog/catalog/web"
+	"github.com/marmenlind/TokenCatalog/source/publish"
 	"github.com/marmenlind/TokenCatalog/source/update"
 )
 
@@ -32,11 +32,13 @@ func runUsageWithClient(args []string, client *http.Client) error {
 	}
 	since := "7d"
 	send, weekly, svg := false, false, false
+	svgDir := ""
 	flags.StringVar(&directory, "usage-dir", directory, "retained usage database directory")
-	flags.StringVar(&since, "since", since, "report period, from 1d to 90d")
+	flags.StringVar(&since, "since", since, "completed UTC days, from 1d to 90d (subject to Cloudflare retention)")
 	flags.BoolVar(&svg, "svg", false, "render aggregate usage as an SVG for the README")
 	flags.BoolVar(&send, "send", false, "email this report using existing SMTP settings")
-	flags.BoolVar(&weekly, "weekly", false, "email once per week, resuming from the last successful digest")
+	flags.BoolVar(&weekly, "weekly", false, "email the completed period once per week")
+	flags.StringVar(&svgDir, "svg-dir", "", "write light and dark README graphics to a directory")
 	if err := flags.Parse(args); err != nil {
 		if errors.Is(err, flag.ErrHelp) {
 			return nil
@@ -46,8 +48,11 @@ func runUsageWithClient(args []string, client *http.Client) error {
 	if flags.NArg() != 0 {
 		return errors.New("usage does not accept positional arguments")
 	}
-	if svg && (send || weekly) {
-		return errors.New("--svg cannot be combined with --send or --weekly")
+	if (svg || svgDir != "") && (send || weekly) {
+		return errors.New("SVG output cannot be combined with --send or --weekly")
+	}
+	if svg && svgDir != "" {
+		return errors.New("--svg cannot be combined with --svg-dir")
 	}
 	days, err := strconv.Atoi(strings.TrimSuffix(since, "d"))
 	if err != nil || !strings.HasSuffix(since, "d") || days < 1 || days > 90 {
@@ -62,16 +67,15 @@ func runUsageWithClient(args []string, client *http.Client) error {
 		return err
 	}
 	defer store.Close()
-	until := time.Now().UTC()
-	warning := ""
-	from := until.AddDate(0, 0, -days).Truncate(time.Hour)
+	now := time.Now().UTC()
+	from, until := usage.CompletedPeriod(now, days)
+
 	if weekly {
 		release, err := store.ClaimDigest()
 		if err != nil {
 			return err
 		}
 		defer release()
-		until = until.Truncate(time.Hour)
 		last, err := store.LastDigest()
 		if err != nil && !errors.Is(err, sql.ErrNoRows) {
 			return err
@@ -81,12 +85,6 @@ func runUsageWithClient(args []string, client *http.Client) error {
 				fmt.Println("Weekly digest already sent.")
 				return nil
 			}
-			from = last
-		}
-		oldest := until.AddDate(0, 0, -usage.RetentionDays)
-		if from.Before(oldest) {
-			warning = "WARNING: some unsent history is older than the 90-day retention period and is unavailable.\n"
-			from = oldest
 		}
 	}
 	summary, err := store.Report(from, until)
@@ -111,12 +109,33 @@ func runUsageWithClient(args []string, client *http.Client) error {
 	if err != nil {
 		return err
 	}
-	report := usage.WeeklyReport{From: from, Until: until, Traffic: traffic, Local: summary}
+	report := usage.WeeklyReport{From: from, Until: until, Traffic: traffic, Local: summary, GeneratedAt: now}
+	previousFrom := from.Add(-until.Sub(from))
+	if !previousFrom.Before(now.AddDate(0, 0, -usage.RetentionDays)) {
+		previous, err := store.Report(previousFrom, from)
+		if err != nil {
+			return err
+		}
+		if usage.MCPComparisonAvailable(summary, previous, previousFrom) {
+			report.PreviousLocal = &previous
+		}
+	}
+	if svgDir != "" {
+		if err := os.MkdirAll(svgDir, 0755); err != nil {
+			return err
+		}
+		for _, theme := range []string{"light", "dark"} {
+			if err := os.WriteFile(filepath.Join(svgDir, "usage-"+theme+".svg"), []byte(report.SVGTheme(theme)), 0644); err != nil {
+				return err
+			}
+		}
+		return nil
+	}
 	if svg {
 		fmt.Print(report.SVG())
 		return nil
 	}
-	body := warning + report.Text()
+	body := report.Text()
 	fmt.Print(body)
 	if send || weekly {
 		subject := "TokenCatalog: usage report"

@@ -1,8 +1,11 @@
 package main
 
 import (
+	"encoding/xml"
 	"io"
 	"net/http"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 	"time"
@@ -20,14 +23,14 @@ func TestUsageCommandValidationAndWeeklyDeduplication(t *testing.T) {
 	t.Setenv("TOKENS_CLOUDFLARE_HOST", "tokencatalog.dev")
 	client := &http.Client{Transport: usageTransport(func(r *http.Request) (*http.Response, error) {
 		body, _ := io.ReadAll(r.Body)
-		payload := `{"data":{"viewer":{"zones":[{"traffic":[],"pages":[],"content":[]}]}}}`
+		payload := `{"data":{"viewer":{"zones":[{"traffic":[],"pages":[],"content":[],"previousTraffic":[],"previousContent":[]}]}}}`
 		if strings.Contains(string(body), "settings") {
 			payload = `{"data":{"viewer":{"zones":[{"settings":{"httpRequestsAdaptiveGroups":{"enabled":true,"maxDuration":2592000,"notOlderThan":2678400}}}]}}}`
 		}
 		return &http.Response{StatusCode: 200, Body: io.NopCloser(strings.NewReader(payload)), Header: http.Header{}}, nil
 	})}
 	run := func(args []string) error { return runUsageWithClient(args, client) }
-	for _, args := range [][]string{{"--since", "0d"}, {"--since", "91d"}, {"--since", "7h"}, {"unexpected"}, {"--svg", "--send"}, {"--svg", "--weekly"}} {
+	for _, args := range [][]string{{"--since", "0d"}, {"--since", "91d"}, {"--since", "7h"}, {"unexpected"}, {"--svg", "--send"}, {"--svg", "--weekly"}, {"--svg", "--svg-dir", "unused"}, {"--svg-dir", "unused", "--send"}} {
 		if err := run(args); err == nil {
 			t.Fatalf("accepted %v", args)
 		}
@@ -49,6 +52,20 @@ func TestUsageCommandValidationAndWeeklyDeduplication(t *testing.T) {
 	}
 	if err := run([]string{"--usage-dir", dir, "--since", "7d"}); err != nil {
 		t.Fatal(err)
+	}
+	graphics := t.TempDir()
+	if err := run([]string{"--usage-dir", dir, "--svg-dir", graphics}); err != nil {
+		t.Fatal(err)
+	}
+	for _, theme := range []string{"light", "dark"} {
+		data, err := os.ReadFile(filepath.Join(graphics, "usage-"+theme+".svg"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		var root struct{ XMLName xml.Name }
+		if err := xml.Unmarshal(data, &root); err != nil || root.XMLName.Local != "svg" || strings.Contains(string(data), "@media") {
+			t.Fatalf("invalid explicit theme %s: %v", theme, err)
+		}
 	}
 	for _, key := range []string{"HOST", "PORT", "USERNAME", "PASSWORD", "FROM", "TO"} {
 		t.Setenv("TOKENS_SMTP_"+key, "")

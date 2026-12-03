@@ -56,7 +56,11 @@ func TestCloudflareTrafficAndBoundedTokenEstimate(t *testing.T) {
 			t.Error("non-content responses included")
 		}
 
-		fmt.Fprint(w, `{"data":{"viewer":{"zones":[{"traffic":[{"count":10,"avg":{"sampleInterval":2},"sum":{"visits":4,"edgeResponseBytes":100},"dimensions":{"date":"`+time.Now().UTC().Format("2006-01-02")+`","cacheStatus":"hit","edgeResponseStatus":200,"edgeResponseContentTypeName":"html","clientRequestHTTPMethodName":"GET"}},{"count":2,"sum":{"edgeResponseBytes":20},"dimensions":{"date":"`+time.Now().UTC().Format("2006-01-02")+`","cacheStatus":"dynamic","edgeResponseStatus":500}}],"pages":[{"count":7,"dimensions":{"clientRequestPath":"/md3/"}}],"content":[{"count":4,"dimensions":{"clientRequestPath":"/md3/components/buttons"}},{"count":3,"dimensions":{"clientRequestPath":"/md3/api/v1/components/buttons"}},{"count":5,"dimensions":{"clientRequestPath":"/md3/downloads/dtcg/light-default/tokens.tokens.json"}},{"count":2,"dimensions":{"clientRequestPath":"/md3/downloads/dtcg/removed/tokens.tokens.json"}}]}]}}}`)
+		previous := input.Variables["previousTraffic"].(map[string]any)
+		if previous["datetime_lt"] != f["datetime_geq"] || previous["datetime_geq"] == f["datetime_geq"] || !strings.Contains(input.Query, "previousContent:") {
+			t.Errorf("previous period is not adjacent in the same query: %v", input.Variables)
+		}
+		fmt.Fprint(w, `{"data":{"viewer":{"zones":[{"previousTraffic":[{"count":6,"sum":{"visits":2},"dimensions":{"date":"`+time.Now().UTC().Format("2006-01-02")+`"}}],"previousContent":[{"count":2,"dimensions":{"clientRequestPath":"/md3/components/buttons"}}],"traffic":[{"count":10,"avg":{"sampleInterval":2},"sum":{"visits":4,"edgeResponseBytes":100},"dimensions":{"date":"`+time.Now().UTC().Format("2006-01-02")+`","cacheStatus":"hit","edgeResponseStatus":200,"edgeResponseContentTypeName":"html","clientRequestHTTPMethodName":"GET"}},{"count":2,"sum":{"edgeResponseBytes":20},"dimensions":{"date":"`+time.Now().UTC().Format("2006-01-02")+`","cacheStatus":"dynamic","edgeResponseStatus":500}}],"pages":[{"count":7,"dimensions":{"clientRequestPath":"/md3/"}}],"content":[{"count":4,"dimensions":{"clientRequestPath":"/md3/components/buttons"}},{"count":3,"dimensions":{"clientRequestPath":"/md3/api/v1/components/buttons"}},{"count":5,"dimensions":{"clientRequestPath":"/md3/downloads/dtcg/light-default/tokens.tokens.json"}},{"count":2,"dimensions":{"clientRequestPath":"/md3/downloads/dtcg/removed/tokens.tokens.json"}}]}]}}}`)
 	}))
 	defer server.Close()
 	client := &http.Client{Transport: edgeTransport{server.Client(), server.URL}}
@@ -65,7 +69,7 @@ func TestCloudflareTrafficAndBoundedTokenEstimate(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if result.Requests != 12 || result.Visits != 4 || result.HTMLViews != 10 || result.Bytes != 120 || result.Cached != 10 || result.Errors != 2 || !result.Sampled || result.Delivery.Tokens != 41 || result.Delivery.Downloads != 5 || result.Delivery.Pages != 4 || result.Delivery.API != 3 || queries != 2 {
+	if result.Requests != 12 || result.Visits != 4 || result.HTMLViews != 10 || result.Bytes != 120 || result.Cached != 10 || result.Errors != 2 || !result.Sampled || result.Delivery.Tokens != 41 || result.Delivery.Downloads != 5 || result.Delivery.Pages != 4 || result.Delivery.API != 3 || result.Previous == nil || result.Previous.Requests != 6 || result.Previous.Delivery.Tokens != 4 || queries != 2 {
 		t.Fatalf("wrong aggregation: %+v (%d queries)", result, queries)
 	}
 	report := WeeklyReport{From: now.Add(-24 * time.Hour), Until: now, Traffic: result, Local: Summary{Started: now.Format(time.RFC3339), Requests: 900, MCP: map[string]int64{"tools/call / get_tokens / successful": 3}}}
