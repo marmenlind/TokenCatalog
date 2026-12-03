@@ -22,11 +22,12 @@ func (r WeeklyReport) Text() string {
 		b.WriteString("Cloudflare returned sampled estimates.\n")
 	}
 	b.WriteString("HTML views count successful HTML GET responses. Traffic includes cached responses and excludes Cloudflare subrequests.\n")
-	if t.Delivery.Downloads > 0 {
-		fmt.Fprintf(&b, "\nEstimated token rows served: %d\nCounted %d of %d eligible full DTCG downloads using token counts in the current exports. Historical export contents may differ. Filtered exports, API responses and MCP deliveries are excluded.\n", t.Delivery.Tokens, t.Delivery.Downloads, t.Delivery.EligibleDownloads)
+	if t.Delivery.Tokens > 0 {
+		fmt.Fprintf(&b, "\nEstimated tokens shared: %d\nToken-page responses: %d · Downloads: %d · API responses: %d\nEstimated from successful requests and current published response sizes in tokens. Query variants and publication changes can affect the estimate.\n", t.Delivery.Tokens, t.Delivery.Pages, t.Delivery.Downloads, t.Delivery.API)
 	} else {
-		b.WriteString("\nToken-row estimate unavailable: no eligible full DTCG downloads could be counted.\n")
+		b.WriteString("\nToken estimate unavailable.\n")
 	}
+
 	b.WriteString("\nPopular pages · successful HTML GET requests\n")
 	for _, key := range ranked(t.Pages, 12) {
 		fmt.Fprintf(&b, "%d  %s\n", t.Pages[key], key)

@@ -120,11 +120,14 @@ services:
     security_opt: [no-new-privileges:true]
     tmpfs: [/tmp]
     env_file:
+      - path: /etc/tokens/server.env
+        required: false
       - path: /etc/tokens/update.env
         required: false
     environment:
       TOKENS_USAGE_DIR: /var/lib/tokens-usage
       TOKENS_USAGE_ASSETS_DIR: /var/lib/tokens/site-assets
+      TOKENS_USAGE_PUBLICATION_DIR: /var/lib/tokens/current
     volumes:
       - type: bind
         source: ${TOKENS_STATE_DIR:-/var/lib/tokens}

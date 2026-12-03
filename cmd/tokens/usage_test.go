@@ -20,7 +20,7 @@ func TestUsageCommandValidationAndWeeklyDeduplication(t *testing.T) {
 	t.Setenv("TOKENS_CLOUDFLARE_HOST", "tokencatalog.dev")
 	client := &http.Client{Transport: usageTransport(func(r *http.Request) (*http.Response, error) {
 		body, _ := io.ReadAll(r.Body)
-		payload := `{"data":{"viewer":{"zones":[{"traffic":[],"pages":[],"downloads":[]}]}}}`
+		payload := `{"data":{"viewer":{"zones":[{"traffic":[],"pages":[],"content":[]}]}}}`
 		if strings.Contains(string(body), "settings") {
 			payload = `{"data":{"viewer":{"zones":[{"settings":{"httpRequestsAdaptiveGroups":{"enabled":true,"maxDuration":2592000,"notOlderThan":2678400}}}]}}}`
 		}

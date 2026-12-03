@@ -13,7 +13,7 @@ import (
 // SVG is a self-contained, script-free graphic using the shipped brand theme and mark.
 func (r WeeklyReport) SVG() string {
 	var b strings.Builder
-	b.WriteString(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" role="img" aria-labelledby="title desc"><title id="title">TokenCatalog weekly traffic and MCP activity</title><desc id="desc">Cloudflare traffic, estimated token deliveries from full DTCG exports, and separate local MCP activity.</desc><style>`)
+	b.WriteString(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" role="img" aria-labelledby="title desc"><title id="title">TokenCatalog weekly traffic and MCP activity</title><desc id="desc">Cloudflare traffic, estimated tokens shared through the catalog, and separate local MCP activity.</desc><style>`)
 	theme := func(mode string) {
 		c := material.Colors(mode, "default")
 		fmt.Fprintf(&b, `:root{--surface:%s;--ink:%s;--muted:%s;--panel:%s;--track:%s;--primary:%s;--primary-container:%s;--tertiary:%s;--tertiary-container:%s;--outline:%s;}`, c["md.sys.color.surface"], c["md.sys.color.on-surface"], c["md.sys.color.on-surface-variant"], c["md.sys.color.surface-container-low"], c["md.sys.color.surface-container-highest"], c["md.sys.color.primary"], c["md.sys.color.primary-container"], c["md.sys.color.tertiary"], c["md.sys.color.tertiary-container"], c["md.sys.color.outline-variant"])
@@ -21,7 +21,7 @@ func (r WeeklyReport) SVG() string {
 	theme("light")
 	b.WriteString(`@media(prefers-color-scheme:dark){`)
 	theme("dark")
-	b.WriteString(`}text{font-family:Roboto,system-ui,-apple-system,Segoe UI,sans-serif;fill:var(--ink)}.muted{fill:var(--muted)}.metric{font-size:38px;font-weight:600;letter-spacing:-1px;font-variant-numeric:tabular-nums}.label{font-size:14px}.title{font-size:20px;font-weight:600}.panel{fill:var(--panel)}.request{fill:var(--primary-container)}.cached{fill:var(--tertiary)}.grid{stroke:var(--outline);stroke-width:1}.small{font-size:12px}.mono{font-family:ui-monospace,Consolas,monospace;font-size:13px}</style><rect width="1200" height="780" rx="28" fill="var(--surface)"/>`)
+	b.WriteString(`}text{font-family:Roboto,system-ui,-apple-system,Segoe UI,sans-serif;fill:var(--ink)}.muted{fill:var(--muted)}.metric{font-size:38px;font-weight:600;letter-spacing:-1px;font-variant-numeric:tabular-nums}.label{font-size:14px}.title{font-size:20px;font-weight:600}.panel{fill:var(--panel)}.request{fill:var(--primary-container)}.grid{stroke:var(--outline);stroke-width:1}.small{font-size:12px}.mono{font-family:ui-monospace,Consolas,monospace;font-size:13px}</style><rect width="1200" height="780" rx="28" fill="var(--surface)"/>`)
 	text := func(x, y int, css, value string) {
 		fmt.Fprintf(&b, `<text x="%d" y="%d" class="%s">%s</text>`, x, y, css, html.EscapeString(value))
 	}
@@ -47,9 +47,7 @@ func (r WeeklyReport) SVG() string {
 	}
 	panel(32, 272, 736, 228)
 	text(56, 306, "title", "Requests by day")
-	fmt.Fprintf(&b, `<circle cx="511" cy="300" r="5" fill="var(--primary-container)"/><circle cx="613" cy="300" r="5" class="cached"/>`)
-	text(524, 305, "small muted", "All requests")
-	text(626, 305, "small muted", "From cache")
+
 	maxValue := int64(0)
 	for _, day := range t.Days {
 		if day.Requests > maxValue {
@@ -63,12 +61,12 @@ func (r WeeklyReport) SVG() string {
 	for i, day := range t.Days {
 		step := 688.0 / float64(len(t.Days))
 		x := 56 + step*(float64(i)+0.15)
-		h, ch := 0.0, 0.0
+		h := 0.0
 		if maxValue > 0 {
 			h = 112 * float64(day.Requests) / float64(maxValue)
-			ch = 112 * float64(day.Cached) / float64(maxValue)
 		}
-		fmt.Fprintf(&b, `<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="6" class="request"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="6" class="cached"/>`, x, 456-h, step*0.7, h, x, 456-ch, step*0.7, ch)
+		fmt.Fprintf(&b, `<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="6" class="request"/>`, x, 456-h, step*0.7, h)
+
 		if len(t.Days) <= 10 {
 			text(int(x), int(448-h), "small muted", displayCount(day.Requests))
 		}
@@ -77,20 +75,16 @@ func (r WeeklyReport) SVG() string {
 		}
 	}
 	panel(792, 272, 376, 228)
-	text(816, 306, "title", "Token rows served")
-	if t.Delivery.Downloads > 0 {
+	text(816, 306, "title", "Estimated tokens shared")
+	if t.Delivery.Tokens > 0 {
 		text(816, 364, "metric", "≈ "+compact(t.Delivery.Tokens))
-		text(816, 402, "label muted", fmt.Sprintf("%s full DTCG downloads counted", displayCount(t.Delivery.Downloads)))
-		text(816, 430, "small muted", "Estimated using current export token counts.")
-		text(816, 451, "small muted", "Excludes filtered exports, API and MCP.")
-		if t.Delivery.Downloads < t.Delivery.EligibleDownloads {
-			text(816, 477, "small muted", fmt.Sprintf("Coverage: %d of %d eligible downloads", t.Delivery.Downloads, t.Delivery.EligibleDownloads))
-		}
+		text(816, 402, "label muted", "Across pages, downloads and API")
+		text(816, 430, "small muted", "Based on current published token counts.")
 	} else {
 		text(816, 364, "metric", "—")
-		text(816, 402, "label muted", "No full DTCG downloads counted.")
-		text(816, 430, "small muted", "Only known exports enter this estimate.")
+		text(816, 402, "label muted", "Token estimate unavailable.")
 	}
+
 	panel(32, 524, 560, 204)
 	text(56, 558, "title", "Popular pages")
 	keys := ranked(t.Pages, 3)
@@ -108,15 +102,13 @@ func (r WeeklyReport) SVG() string {
 	panel(608, 524, 560, 204)
 	text(632, 558, "title", "Local MCP activity")
 	text(632, 581, "small muted", "Recorded by the catalog server")
-	calls, failed := int64(0), int64(0)
+	calls := int64(0)
 	tools := map[string]int64{}
 	for key, count := range r.Local.MCP {
 		if strings.HasPrefix(key, "tools/call / ") {
 			if strings.HasSuffix(key, " / successful") {
 				calls += count
 				tools[strings.TrimSuffix(strings.TrimPrefix(key, "tools/call / "), " / successful")] += count
-			} else {
-				failed += count
 			}
 		}
 	}
@@ -125,7 +117,6 @@ func (r WeeklyReport) SVG() string {
 	} else {
 		text(632, 625, "metric", displayCount(calls))
 		text(632, 650, "label muted", "successful tool calls")
-		text(632, 688, "small muted", fmt.Sprintf("%s failed tool calls", displayCount(failed)))
 		if names := ranked(tools, 2); len(names) > 0 {
 			for i, name := range names {
 				if len([]rune(name)) > 26 {
@@ -135,12 +126,8 @@ func (r WeeklyReport) SVG() string {
 			}
 		}
 	}
-	text(32, 759, "small muted", fmt.Sprintf("Cloudflare · %.1f%% served from cache · %s HTTP errors", ratio(t.Cached, t.Requests), displayCount(t.Errors)))
-	if r.Local.Lost > 0 {
-		text(608, 759, "small muted", fmt.Sprintf("Local recording incomplete · %d lost records", r.Local.Lost))
-	} else {
-		text(792, 759, "small muted", r.Traffic.Host)
-	}
+	text(32, 759, "small muted", t.Host)
+
 	b.WriteString("</svg>\n")
 	return b.String()
 }

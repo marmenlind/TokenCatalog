@@ -66,7 +66,7 @@ See [API and agent access](docs/reference/agents.md) for endpoints and formats.
 
 ## Usage
 
-![TokenCatalog weekly usage: Cloudflare traffic, estimated token deliveries, popular pages, and separate local MCP activity](docs/images/usage.svg)
+![TokenCatalog weekly usage: Cloudflare traffic, estimated tokens shared, popular pages, and separate local MCP activity](docs/images/usage.svg)
 
 Updated weekly from retained server request totals (prefetches counted separately).
 

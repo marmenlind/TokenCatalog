@@ -19,14 +19,15 @@ import (
 // Cloudflare reads aggregate edge traffic. Token estimates use local published exports.
 type Cloudflare struct {
 	Token, Zone, Host string
+	TokenCounts       map[string]int64
 	AssetsDir         string
 	Client            *http.Client
 }
 type TrafficDay struct {
-	Date                                string
-	Requests, Visits, HTMLViews, Cached int64
+	Date                        string
+	Requests, Visits, HTMLViews int64
 }
-type TokenDelivery struct{ Tokens, Downloads, EligibleDownloads int64 }
+type TokenDelivery struct{ Tokens, Pages, Downloads, API int64 }
 type Traffic struct {
 	Host                                               string
 	Requests, Visits, HTMLViews, Bytes, Cached, Errors int64
@@ -48,14 +49,14 @@ type edgeRow struct {
 	} `json:"dimensions"`
 }
 
-const edgeQuery = `query Usage($zone: string, $traffic: ZoneHttpRequestsAdaptiveGroupsFilter_InputObject, $pages: ZoneHttpRequestsAdaptiveGroupsFilter_InputObject, $downloads: ZoneHttpRequestsAdaptiveGroupsFilter_InputObject) {
+const edgeQuery = `query Usage($zone: string, $traffic: ZoneHttpRequestsAdaptiveGroupsFilter_InputObject, $pages: ZoneHttpRequestsAdaptiveGroupsFilter_InputObject, $content: ZoneHttpRequestsAdaptiveGroupsFilter_InputObject) {
  viewer { zones(filter: {zoneTag: $zone}) {
   traffic: httpRequestsAdaptiveGroups(limit: 10000, filter: $traffic) {
    count avg { sampleInterval } sum { visits edgeResponseBytes }
    dimensions { date cacheStatus edgeResponseStatus edgeResponseContentTypeName clientRequestHTTPMethodName }
   }
   pages: httpRequestsAdaptiveGroups(limit: 12, orderBy: [count_DESC], filter: $pages) { count dimensions { clientRequestPath } }
-  downloads: httpRequestsAdaptiveGroups(limit: 1000, filter: $downloads) { count dimensions { clientRequestPath } }
+  content: httpRequestsAdaptiveGroups(limit: 10000, filter: $content) { count dimensions { clientRequestPath } }
  } }
 }`
 
@@ -142,24 +143,23 @@ func (c Cloudflare) Fetch(ctx context.Context, from, until time.Time) (Traffic, 
 	pages["edgeResponseStatus_geq"] = 200
 	pages["edgeResponseStatus_lt"] = 300
 	pages["clientRequestHTTPMethodName"] = "GET"
-	// Canonical DTCG files ignore query parameters; Free analytics does not expose clientRequestQuery.
-	downloads := filter()
-	downloads["clientRequestPath_like"] = "%/downloads/dtcg/%/tokens.tokens.json"
-	downloads["edgeResponseStatus"] = 200
-	downloads["clientRequestHTTPMethodName"] = "GET"
+	content := filter()
+	content["edgeResponseStatus"] = 200
+	content["clientRequestHTTPMethodName"] = "GET"
+
 	var data struct {
 		Viewer struct {
-			Zones []struct{ Traffic, Pages, Downloads []edgeRow }
+			Zones []struct{ Traffic, Pages, Content []edgeRow }
 		}
 	}
-	if err := c.query(ctx, edgeQuery, map[string]any{"zone": c.Zone, "traffic": filter(), "pages": pages, "downloads": downloads}, &data); err != nil {
+	if err := c.query(ctx, edgeQuery, map[string]any{"zone": c.Zone, "traffic": filter(), "pages": pages, "content": content}, &data); err != nil {
 		return result, err
 	}
 	if len(data.Viewer.Zones) != 1 || data.Viewer.Zones[0].Traffic == nil {
 		return result, errors.New("Cloudflare analytics returned incomplete traffic data")
 	}
 	zone := data.Viewer.Zones[0]
-	if len(zone.Traffic) == 10000 || len(zone.Downloads) == 1000 {
+	if len(zone.Traffic) == 10000 || len(zone.Content) == 10000 {
 		return result, errors.New("Cloudflare analytics reached its row limit; no truncated report was generated")
 	}
 	days := map[string]*TrafficDay{}
@@ -190,7 +190,6 @@ func (c Cloudflare) Fetch(ctx context.Context, from, until time.Time) (Traffic, 
 		switch row.Dimensions.CacheStatus {
 		case "hit", "stale", "updating", "revalidated":
 			result.Cached += row.Count
-			day.Cached += row.Count
 		}
 		if row.Avg.SampleInterval > 1 {
 			result.Sampled = true
@@ -209,19 +208,33 @@ func (c Cloudflare) Fetch(ctx context.Context, from, until time.Time) (Traffic, 
 	for _, row := range zone.Pages {
 		result.Pages[row.Dimensions.ClientRequestPath] += row.Count
 	}
-	for _, row := range zone.Downloads {
-		result.Delivery.EligibleDownloads += row.Count
-		count, err := c.exportTokens(row.Dimensions.ClientRequestPath)
-		if err != nil {
+	for _, row := range zone.Content {
+		path := row.Dimensions.ClientRequestPath
+		count := c.TokenCounts[path]
+		if exportPath.MatchString(path) {
+			n, err := c.exportTokens(path)
+			if err == nil {
+				count = int64(n)
+			}
+		}
+		if count <= 0 {
 			continue
-		} // Historical exports can disappear; coverage is reported explicitly.
-		result.Delivery.Downloads += row.Count
-		result.Delivery.Tokens += int64(count) * row.Count
+		}
+		result.Delivery.Tokens += count * row.Count
+		switch {
+		case strings.Contains(path, "/downloads/"):
+			result.Delivery.Downloads += row.Count
+		case strings.Contains(path, "/api/"):
+			result.Delivery.API += row.Count
+		default:
+			result.Delivery.Pages += row.Count
+		}
 	}
+
 	return result, nil
 }
 
-var exportPath = regexp.MustCompile(`^(/[a-zA-Z0-9_-]+)?/downloads/dtcg/[a-zA-Z0-9_-]+/tokens\.tokens\.json$`)
+var exportPath = regexp.MustCompile(`^(/[a-zA-Z0-9_-]+)?/downloads/dtcg/[a-zA-Z0-9_-]+/(tokens\.tokens\.json|tokens\.css)$`)
 
 func (c Cloudflare) exportTokens(path string) (int, error) {
 	if c.AssetsDir == "" || !exportPath.MatchString(path) {

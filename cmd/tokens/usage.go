@@ -6,8 +6,12 @@ import (
 	"errors"
 	"flag"
 	"fmt"
+	"github.com/marmenlind/TokenCatalog/catalog/web"
+	"github.com/marmenlind/TokenCatalog/source/publish"
 	"net/http"
+	"net/url"
 	"os"
+	"path/filepath"
 	"strconv"
 	"strings"
 	"time"
@@ -89,7 +93,21 @@ func runUsageWithClient(args []string, client *http.Client) error {
 	if err != nil {
 		return err
 	}
-	traffic, err := (usage.Cloudflare{Token: os.Getenv("TOKENS_CLOUDFLARE_API_TOKEN"), Zone: os.Getenv("TOKENS_CLOUDFLARE_ZONE_ID"), Host: os.Getenv("TOKENS_CLOUDFLARE_HOST"), AssetsDir: os.Getenv("TOKENS_USAGE_ASSETS_DIR"), Client: client}).Fetch(context.Background(), from, until)
+	counts := map[string]int64{}
+	if dir := os.Getenv("TOKENS_USAGE_PUBLICATION_DIR"); dir != "" {
+		state, err := publish.Load(filepath.Join(dir, "tokens.sqlite"))
+		if err != nil {
+			return fmt.Errorf("usage publication: %w", err)
+		}
+		origin, err := url.Parse(os.Getenv("TOKENS_PUBLIC_ORIGIN"))
+		if err != nil {
+			return err
+		}
+		for path, n := range web.TokenResponseCounts(state) {
+			counts[strings.TrimSuffix(origin.Path, "/")+path] = n
+		}
+	}
+	traffic, err := (usage.Cloudflare{Token: os.Getenv("TOKENS_CLOUDFLARE_API_TOKEN"), Zone: os.Getenv("TOKENS_CLOUDFLARE_ZONE_ID"), Host: os.Getenv("TOKENS_CLOUDFLARE_HOST"), AssetsDir: os.Getenv("TOKENS_USAGE_ASSETS_DIR"), TokenCounts: counts, Client: client}).Fetch(context.Background(), from, until)
 	if err != nil {
 		return err
 	}

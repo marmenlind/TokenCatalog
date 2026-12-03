@@ -234,13 +234,23 @@ file for both scheduled jobs.
 
 Traffic is filtered to the configured hostname and excludes Cloudflare
 subrequests. HTML views count successful HTML GET responses. Sampled results
-are identified. Token rows served are estimated from successful canonical full
-DTCG downloads multiplied by the number of tokens in each current locally published export;
-filtered exports, API responses and MCP deliveries are excluded. The report
-shows counted/eligible download coverage when an old export cannot be read.
-The usage container mounts the current published assets read-only; it does not
-download exports through Cloudflare to count them. Local commands can set
-`TOKENS_USAGE_ASSETS_DIR` to their generated assets directory.
+are identified. The showcase graphic presents usage rather than operational
+cache/error figures; those remain in the text report.
+
+Estimated tokens shared combines successful token-page, download and API
+requests with token counts from the current publication. HTML weights use the
+page's default token table or its explicitly addressed token set, rather than
+assuming that every page contains an entire subject. JSON weights use the
+published subject or collection, and canonical DTCG JSON/CSS exports use their
+actual token counts. All matching response paths contribute, not just the
+popular-pages chart. This is a response-weighted estimate: query-selected
+filters and historical publication changes can change actual response sizes.
+
+The usage container mounts the current publication and assets read-only and
+reads `TOKENS_PUBLIC_ORIGIN` from `server.env` to preserve the site's base path.
+It does not request public pages or downloads to calibrate its estimate. Local
+commands can set `TOKENS_USAGE_PUBLICATION_DIR`, `TOKENS_USAGE_ASSETS_DIR` and
+`TOKENS_PUBLIC_ORIGIN` to their corresponding publication, assets and site URL.
 
 MCP activity remains separate and comes from the server's 90-day hourly
 aggregates in `/var/lib/tokens-usage/usage.sqlite`. No IPs, cookies, query text
