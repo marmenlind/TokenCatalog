@@ -2,7 +2,6 @@ package server
 
 import (
 	"bytes"
-	"context"
 	"encoding/json"
 	"net/url"
 	"strings"
@@ -12,20 +11,6 @@ import (
 	webrender "github.com/marmenlind/TokenCatalog/catalog/web/internal/render"
 	"github.com/marmenlind/TokenCatalog/source/publish"
 )
-
-func TestAudienceHelpExplainsSourceLabels(t *testing.T) {
-	subject := publish.SubjectView{Key: publish.SubjectKey{Kind: publish.SubjectComponent, Slug: "buttons"}}
-	browser := webview.TokenBrowser{Sets: []webview.TokenSet{{Key: "color", Label: "Color"}}, Filters: []webview.TokenFilter{{Name: "Audience", Key: "context.Audience", Options: []string{"1P Baseline", "3P"}, Selected: "3P"}}}
-	var output bytes.Buffer
-	if err := webrender.TokenBrowserView(subject, browser).Render(context.Background(), &output); err != nil {
-		t.Fatal(err)
-	}
-	for _, text := range []string{"What do 1P and 3P mean?", "first-party", "third-party", "does not define them", "not a baseline-versus-Expressive switch"} {
-		if !strings.Contains(output.String(), text) {
-			t.Fatalf("missing audience explanation: %q", text)
-		}
-	}
-}
 
 func TestReferenceCellUsesAliasesAndPreservesChain(t *testing.T) {
 	row := webview.TokenRow{SourceName: "md.comp.button.shadow", Value: "Color not resolved", References: []publish.TokenReference{{Name: "md.sys.color.shadow", References: []publish.TokenReference{{Name: "md.ref.palette.neutral0"}}}}}

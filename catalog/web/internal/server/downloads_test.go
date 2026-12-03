@@ -664,7 +664,7 @@ func TestTableContextUsesNativeModalAndInfoControl(t *testing.T) {
 		t.Fatal(err)
 	}
 	markup := output.String()
-	for _, want := range []string{`<dialog`, `data-dialog-surface`, `md-basic-header`, `md-dialog-content`, `md-basic-actions`, `tokens-export-disclosure`, `aria-label="What do 1P and 3P mean?"`, `popovertarget="tokens-audience-help"`} {
+	for _, want := range []string{`<dialog`, `data-dialog-surface`, `md-basic-header`, `md-dialog-content`, `md-basic-actions`, `tokens-export-disclosure`, `aria-label="About audiences"`, `popovertarget="tokens-audience-help"`} {
 		if !strings.Contains(markup, want) {
 			t.Fatal(want)
 		}

@@ -16,22 +16,22 @@ templ TableContextDialog(filters []webview.TokenFilter, action string) {
 
 templ TableContextChoices(filter webview.TokenFilter) {
 	if filter.Name=="Audience" {
-		@ExportChoices(filter.Key, filter.Name, filter.Selected, webview.TableContextOptions(filter), false, AudienceContextHelp())
+		@ExportChoices(filter.Key, filter.Name, filter.Selected, webview.TableContextOptions(filter), false, AudienceContextHelp("tokens-audience-help"))
 	} else {
 		@ExportChoices(filter.Key, filter.Name, filter.Selected, webview.TableContextOptions(filter), false)
 	}
 }
 
-templ AudienceContextHelp() {
+templ AudienceContextHelp(id string) {
 	@ui.TooltipHost(templ.Attributes{"class": "tokens-context-help", "data-tooltip-hover": ""}) {
-		@ui.IconButton(ui.IconButtonProps{Label: "What do 1P and 3P mean?", Icon: "info", Size: ui.ExtraSmall, Attrs: templ.Attributes{"popovertarget": "tokens-audience-help", "aria-haspopup": "dialog"}})
-		@ui.Tooltip(ui.TooltipProps{ID: "tokens-audience-help", Title: "What do 1P and 3P mean?", Variant: "rich", Body: AudienceHelpBody()})
+		@ui.IconButton(ui.IconButtonProps{Label: "About audiences", Icon: "info", Size: ui.ExtraSmall, Attrs: templ.Attributes{"popovertarget": id, "popovertargetaction": "show", "aria-haspopup": "dialog"}})
+		@ui.Tooltip(ui.TooltipProps{ID: id, Title: "Audience", Variant: "rich", Body: AudienceHelpBody()})
 	}
 }
 
 templ AudienceHelpBody() {
 	<p>1P means first-party; 3P means third-party. We interpret <strong>1P Baseline</strong> as the configuration for Google’s own products, and <strong>3P</strong> as the configuration for other developers.</p>
-	<p>Material supplies these audience labels but does not define them in the captured data. They are not a baseline-versus-Expressive switch.</p>
+	<p><strong>Lindstruct</strong> is the color theme used on TokenCatalog, generated from our brand palettes with Material’s 3P component mappings.</p>
 }
 
 templ ContextDialogActions() {

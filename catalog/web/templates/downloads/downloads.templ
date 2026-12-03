@@ -225,6 +225,9 @@ templ ExportDialogChoices(state webview.ExportDialogState, name, title string, c
 	<fieldset id={ webview.ExportChoiceID(name) } class="tokens-export-choices" aria-label={ title } { state.RequestAttrs(name)... }>
 		<legend>
 			<span>{ title }</span>
+			if name == "context.Audience" {
+				@AudienceContextHelp("export-audience-help")
+			}
 			if name == "format" {
 				@ui.TooltipHost(templ.Attributes{"data-tooltip-hover": ""}) {
 					@ui.IconButton(ui.IconButtonProps{Label: "About file formats", Icon: "info", Size: ui.ExtraSmall, Attrs: templ.Attributes{"popovertarget": "export-css-help", "aria-haspopup": "dialog"}})
