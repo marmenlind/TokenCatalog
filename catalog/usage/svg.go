@@ -151,13 +151,12 @@ func (r WeeklyReport) SVGTheme(appearance string) string {
 			text(x, 250, "small muted", "No views recorded.")
 		}
 		for j, key := range keys {
-			label := key
-			if len([]rune(label)) > 19 {
-				label = string([]rune(label)[:16]) + "…"
-			}
+			label, count := fitRanking(key, column.counts[key], 154)
 			y := 247 + 23*j
+			fmt.Fprintf(&b, `<g><title>%s</title>`, html.EscapeString(key+": "+displayCount(column.counts[key])))
 			text(x, y, "label", label)
-			endText(x+154, y, "label", displayCount(column.counts[key]))
+			endText(x+154, y, "label", count)
+			b.WriteString(`</g>`)
 			width := 0.0
 			if column.counts[keys[0]] > 0 {
 				width = 154 * float64(column.counts[key]) / float64(column.counts[keys[0]])
@@ -177,8 +176,11 @@ func (r WeeklyReport) SVGTheme(appearance string) string {
 		}
 		for i, name := range names {
 			y := 251 + i*56
-			text(666, y, "label", displaySlug(name))
-			endText(846, y, "label", displayCount(tools[name]))
+			label, count := fitRanking(displaySlug(name), tools[name], 180)
+			fmt.Fprintf(&b, `<g><title>%s</title>`, html.EscapeString(displaySlug(name)+": "+displayCount(tools[name])))
+			text(666, y, "label", label)
+			endText(846, y, "label", count)
+			b.WriteString(`</g>`)
 			width := 0.0
 			if calls > 0 {
 				width = 180 * float64(tools[name]) / float64(calls)
