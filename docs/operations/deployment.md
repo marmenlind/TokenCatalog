@@ -311,7 +311,7 @@ tokens usage --since 30d --svg-dir ./usage-graphics
   beyond 30 days.
 - **README usage graphic:** **Actions → Update usage graphic** runs Mondays at
   09:15 UTC on `tokens-prod` and commits `docs/images/usage-light.svg` and
-  `usage-dark.svg` to `main`. Both are 880 × 460 SVGs from the same report. The
+  `usage-dark.svg` to `main`. Both are 880 × 434 SVGs from the same report. The
   README uses a `<picture>` element to follow GitHub's light or dark theme.
   This workflow generates graphics only; it does not run browser tests.
 

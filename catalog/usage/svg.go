@@ -18,7 +18,7 @@ func (r WeeklyReport) SVG() string { return r.SVGTheme("auto") }
 // SVGTheme fixes the palette for GitHub picture sources; auto follows the viewer.
 func (r WeeklyReport) SVGTheme(appearance string) string {
 	var b strings.Builder
-	b.WriteString(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" role="img" aria-labelledby="title desc"><title id="title">TokenCatalog usage</title><desc id="desc">Completed-day traffic, estimated tokens shared, section and subject rankings, and separate MCP activity.</desc><style>`)
+	b.WriteString(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 434" role="img" aria-labelledby="title desc"><title id="title">TokenCatalog usage</title><desc id="desc">Completed-day traffic, estimated tokens shared, section and subject rankings, and separate MCP activity.</desc><style>`)
 	theme := func(mode string) {
 		c := material.Colors(mode, "default")
 		fmt.Fprintf(&b, `:root{--surface:%s;--ink:%s;--muted:%s;--panel:%s;--track:%s;--primary:%s;--primary-container:%s;--tertiary:%s;--tertiary-container:%s;--outline:%s;}`, c["md.sys.color.surface"], c["md.sys.color.on-surface"], c["md.sys.color.on-surface-variant"], c["md.sys.color.surface-container-low"], c["md.sys.color.surface-container-highest"], c["md.sys.color.primary"], c["md.sys.color.primary-container"], c["md.sys.color.tertiary"], c["md.sys.color.tertiary-container"], c["md.sys.color.outline-variant"])
@@ -33,7 +33,7 @@ func (r WeeklyReport) SVGTheme(appearance string) string {
 		theme("dark")
 		b.WriteString(`}`)
 	}
-	b.WriteString(`text{font-family:Roboto,system-ui,-apple-system,Segoe UI,sans-serif;fill:var(--ink)}.muted{fill:var(--muted)}.metric{font-size:30px;font-weight:600;letter-spacing:-.7px;font-variant-numeric:tabular-nums}.brand{font-size:18px;font-weight:600}.title{font-size:16px;font-weight:600}.label{font-size:12px}.small{font-size:10px}.panel{fill:var(--panel)}.request{fill:var(--primary)}.grid{stroke:var(--outline);stroke-width:1}.growth{fill:var(--tertiary-container)}.growth-text{fill:var(--tertiary)}.neutral{fill:var(--track)}.rank-bar{fill:var(--primary)}.tool-bar{fill:var(--tertiary)}.average{stroke:var(--primary);stroke-dasharray:4 4;opacity:.65}</style><rect width="880" height="460" rx="22" fill="var(--surface)"/>`)
+	b.WriteString(`text{font-family:Roboto,system-ui,-apple-system,Segoe UI,sans-serif;fill:var(--ink)}.muted{fill:var(--muted)}.metric{font-size:30px;font-weight:600;letter-spacing:-.7px;font-variant-numeric:tabular-nums}.brand{font-size:18px;font-weight:600}.title{font-size:16px;font-weight:600}.label{font-size:12px}.small{font-size:10px}.panel{fill:var(--panel)}.request{fill:var(--primary)}.grid{stroke:var(--outline);stroke-width:1}.growth{fill:var(--tertiary-container)}.growth-text{fill:var(--tertiary)}.neutral{fill:var(--track)}.rank-bar{fill:var(--primary)}.tool-bar{fill:var(--tertiary)}.average{stroke:var(--primary);stroke-dasharray:4 4;opacity:.65}</style><rect width="880" height="434" rx="22" fill="var(--surface)"/>`)
 	text := func(x, y int, css, value string) {
 		fmt.Fprintf(&b, `<text x="%d" y="%d" class="%s">%s</text>`, x, y, css, html.EscapeString(value))
 	}
@@ -46,7 +46,11 @@ func (r WeeklyReport) SVGTheme(appearance string) string {
 	logo, _ := site.Files.ReadFile("logo.svg")
 	b.WriteString(strings.Replace(string(logo), `width="40" height="40"`, `x="18" y="12" width="30" height="30"`, 1))
 	text(56, 34, "brand", "TokenCatalog")
-	endText(860, 33, "label muted", r.periodLabel()+": "+r.From.UTC().Format("2 Jan")+" – "+r.Until.Add(-time.Nanosecond).UTC().Format("2 Jan 2006"))
+	updated := r.GeneratedAt
+	if updated.IsZero() {
+		updated = r.Until
+	}
+	endText(860, 33, "label muted", r.periodLabel()+": "+r.From.UTC().Format("2 Jan")+" – "+r.Until.Add(-time.Nanosecond).UTC().Format("2 Jan 2006")+" | Updated "+updated.UTC().Format("2 Jan 2006"))
 	t := r.Traffic
 	prior := Traffic{}
 	if t.Previous != nil {
@@ -188,11 +192,6 @@ func (r WeeklyReport) SVGTheme(appearance string) string {
 			fmt.Fprintf(&b, `<rect x="666" y="%d" width="180" height="5" rx="2.5" fill="var(--track)"/><rect x="666" y="%d" width="%.1f" height="5" rx="2.5" class="tool-bar"/>`, y+12, y+12, width)
 		}
 	}
-	updated := r.GeneratedAt
-	if updated.IsZero() {
-		updated = r.Until
-	}
-	text(20, 439, "small muted", "Updated "+updated.UTC().Format("2 Jan 2006"))
 	b.WriteString("</svg>\n")
 	return b.String()
 }
