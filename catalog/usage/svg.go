@@ -33,7 +33,7 @@ func (r WeeklyReport) SVGTheme(appearance string) string {
 		theme("dark")
 		b.WriteString(`}`)
 	}
-	b.WriteString(`text{font-family:Roboto,system-ui,-apple-system,Segoe UI,sans-serif;fill:var(--ink)}.muted{fill:var(--muted)}.metric{font-size:30px;font-weight:600;letter-spacing:-.7px;font-variant-numeric:tabular-nums}.brand{font-size:18px;font-weight:600}.title{font-size:16px;font-weight:600}.label{font-size:12px}.small{font-size:10px}.panel{fill:var(--panel)}.request{fill:var(--primary)}.grid{stroke:var(--outline);stroke-width:1}.growth{fill:var(--tertiary-container)}.growth-text{fill:var(--tertiary)}.neutral{fill:var(--track)}.rank-bar{fill:var(--primary)}.tool-bar{fill:var(--tertiary)}.average{stroke:var(--primary);stroke-dasharray:4 4;opacity:.65}</style><rect width="880" height="434" rx="22" fill="var(--surface)"/>`)
+	b.WriteString(`text{font-family:Roboto,system-ui,-apple-system,Segoe UI,sans-serif;fill:var(--ink)}.muted{fill:var(--muted)}.metric{font-size:30px;font-weight:600;letter-spacing:-.7px;font-variant-numeric:tabular-nums}.submetric{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}.brand{font-size:18px;font-weight:600}.title{font-size:16px;font-weight:600}.label{font-size:12px}.small{font-size:10px}.panel{fill:var(--panel)}.request{fill:var(--primary)}.grid{stroke:var(--outline);stroke-width:1}.growth{fill:var(--tertiary-container)}.growth-text{fill:var(--tertiary)}.neutral{fill:var(--track)}.rank-bar{fill:var(--primary)}.tool-bar{fill:var(--tertiary)}.average{stroke:var(--primary);stroke-dasharray:4 4;opacity:.65}</style><rect width="880" height="434" rx="22" fill="var(--surface)"/>`)
 	text := func(x, y int, css, value string) {
 		fmt.Fprintf(&b, `<text x="%d" y="%d" class="%s">%s</text>`, x, y, css, html.EscapeString(value))
 	}
@@ -100,10 +100,16 @@ func (r WeeklyReport) SVGTheme(appearance string) string {
 			text(badgeX+8, badgeY+13, "small "+ink, label)
 		}
 		if i == 1 && t.Views > 0 && t.HTMLViews+t.MarkdownViews == t.Views {
-			text(x+14, 135, "small muted", "HTML")
-			text(x+100, 135, "small muted", "Markdown")
-			text(x+14, 153, "label", displayCount(t.HTMLViews))
-			text(x+100, 153, "label", displayCount(t.MarkdownViews))
+			for _, format := range []struct {
+				offset int
+				label  string
+				count  int64
+			}{
+				{57, "HTML", t.HTMLViews}, {144, "Markdown", t.MarkdownViews},
+			} {
+				fmt.Fprintf(&b, `<text x="%d" y="139" text-anchor="middle" class="submetric">%s</text>`, x+format.offset, displayCount(format.count))
+				fmt.Fprintf(&b, `<text x="%d" y="153" text-anchor="middle" class="small muted">%s</text>`, x+format.offset, format.label)
+			}
 		}
 	}
 	panel(20, 178, 260, 236)
