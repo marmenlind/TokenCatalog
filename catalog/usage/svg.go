@@ -73,7 +73,7 @@ func (r WeeklyReport) SVGTheme(appearance string) string {
 	}{
 		{"Visits", displayCount(t.Visits), t.Visits, prior.Visits, t.Previous != nil},
 		{"HTML views", displayCount(t.HTMLViews), t.HTMLViews, prior.HTMLViews, t.Previous != nil},
-		{"Estimated tokens shared", tokenValue, t.Delivery.Tokens, prior.Delivery.Tokens, t.Previous != nil && t.Delivery.Tokens > 0},
+		{"Estimated tokens shared", tokenValue, t.Delivery.Tokens, prior.Delivery.Tokens, t.Previous != nil && t.Delivery.Tokens > 0 && prior.Delivery.Tokens > 0},
 		{"MCP tool calls", mcpValue, calls, previousCalls, r.PreviousLocal != nil && r.Local.Started != ""},
 	}
 	for i, item := range metrics {
@@ -90,8 +90,6 @@ func (r WeeklyReport) SVGTheme(appearance string) string {
 			width := 16 + len([]rune(label))*6
 			fmt.Fprintf(&b, `<rect x="%d" y="130" width="%d" height="18" rx="9" class="%s"/>`, x+14, width, color)
 			text(x+22, 143, "small "+ink, label)
-		} else {
-			text(x+14, 143, "small muted", "No prior data")
 		}
 	}
 	panel(20, 178, 260, 236)

@@ -22,10 +22,14 @@ type Cloudflare struct {
 	TokenCounts       map[string]int64
 	AssetsDir         string
 	Client            *http.Client
+	History           *Store
 }
 type TrafficDay struct {
 	Date                        string
 	Requests, Visits, HTMLViews int64
+	Bytes, Cached, Errors       int64
+	Sampled                     bool
+	Delivery                    TokenDelivery
 }
 type TokenDelivery struct{ Tokens, Pages, Downloads, API int64 }
 type Traffic struct {
@@ -59,7 +63,7 @@ func edgeQuery(compare bool) string {
    count avg { sampleInterval } sum { visits edgeResponseBytes }
    dimensions { date cacheStatus edgeResponseStatus edgeResponseContentTypeName clientRequestHTTPMethodName }
   }
-  previousContent: httpRequestsAdaptiveGroups(limit:10000, filter:$previousContent) { count dimensions { clientRequestPath } }`
+  previousContent: httpRequestsAdaptiveGroups(limit:10000, filter:$previousContent) { count dimensions { date clientRequestPath } }`
 	}
 	return `query Usage(` + params + `) { viewer { zones(filter: {zoneTag: $zone}) {
   traffic: httpRequestsAdaptiveGroups(limit:10000, filter:$traffic) {
@@ -67,7 +71,7 @@ func edgeQuery(compare bool) string {
    dimensions { date cacheStatus edgeResponseStatus edgeResponseContentTypeName clientRequestHTTPMethodName }
   }
   pages: httpRequestsAdaptiveGroups(limit:10000, filter:$pages) { count dimensions { clientRequestPath } }
-  content: httpRequestsAdaptiveGroups(limit:10000, filter:$content) { count dimensions { clientRequestPath } }
+  content: httpRequestsAdaptiveGroups(limit:10000, filter:$content) { count dimensions { date clientRequestPath } }
   ` + previous + ` } } }`
 }
 
@@ -194,7 +198,37 @@ func (c Cloudflare) Fetch(ctx context.Context, from, until time.Time) (Traffic, 
 		}
 		result.Previous = &prior
 	}
+	if c.History != nil {
+		if err := c.History.SaveCloudflare(c.Zone, result, from, until); err != nil {
+			return result, fmt.Errorf("retain Cloudflare traffic: %w", err)
+		}
+		if result.Previous != nil {
+			if err := c.History.SaveCloudflare(c.Zone, *result.Previous, previousFrom, from); err != nil {
+				return result, err
+			}
+		} else {
+			result.Previous, err = c.History.CloudflarePeriod(c.Zone, c.Host, previousFrom, from)
+			if err != nil {
+				return result, err
+			}
+		}
+	}
 	return result, nil
+}
+
+func (t *Traffic) addDay(day TrafficDay) {
+	t.Days = append(t.Days, day)
+	t.Requests += day.Requests
+	t.Visits += day.Visits
+	t.HTMLViews += day.HTMLViews
+	t.Bytes += day.Bytes
+	t.Cached += day.Cached
+	t.Errors += day.Errors
+	t.Sampled = t.Sampled || day.Sampled
+	t.Delivery.Tokens += day.Delivery.Tokens
+	t.Delivery.Pages += day.Delivery.Pages
+	t.Delivery.Downloads += day.Delivery.Downloads
+	t.Delivery.API += day.Delivery.API
 }
 
 func (c Cloudflare) aggregate(traffic, pages, content []edgeRow, from, until time.Time) (Traffic, error) {
@@ -207,6 +241,10 @@ func (c Cloudflare) aggregate(traffic, pages, content []edgeRow, from, until tim
 	}
 
 	days := map[string]*TrafficDay{}
+	for date := from.UTC().Truncate(24 * time.Hour); date.Before(until); date = date.AddDate(0, 0, 1) {
+		key := date.Format("2006-01-02")
+		days[key] = &TrafficDay{Date: key}
+	}
 	for _, row := range traffic {
 		if row.Count < 0 || row.Sum.Visits < 0 || row.Sum.EdgeResponseBytes < 0 {
 			return result, errors.New("Cloudflare analytics returned invalid totals")
@@ -216,43 +254,33 @@ func (c Cloudflare) aggregate(traffic, pages, content []edgeRow, from, until tim
 		}
 		day := days[row.Dimensions.Date]
 		if day == nil {
-			day = &TrafficDay{Date: row.Dimensions.Date}
-			days[day.Date] = day
+			return result, errors.New("Cloudflare analytics returned a date outside the requested period")
 		}
-		result.Requests += row.Count
-		result.Visits += row.Sum.Visits
-		result.Bytes += row.Sum.EdgeResponseBytes
 		day.Requests += row.Count
 		day.Visits += row.Sum.Visits
+		day.Bytes += row.Sum.EdgeResponseBytes
 		if row.Dimensions.EdgeResponseContentTypeName == "html" && row.Dimensions.ClientRequestHTTPMethodName == "GET" && row.Dimensions.EdgeResponseStatus >= 200 && row.Dimensions.EdgeResponseStatus < 300 {
-			result.HTMLViews += row.Count
 			day.HTMLViews += row.Count
 		}
 		if row.Dimensions.EdgeResponseStatus >= 400 {
-			result.Errors += row.Count
+			day.Errors += row.Count
 		}
 		switch row.Dimensions.CacheStatus {
 		case "hit", "stale", "updating", "revalidated":
-			result.Cached += row.Count
+			day.Cached += row.Count
 		}
 		if row.Avg.SampleInterval > 1 {
-			result.Sampled = true
+			day.Sampled = true
 		}
 	}
-	for date := from.UTC().Truncate(24 * time.Hour); date.Before(until); date = date.AddDate(0, 0, 1) {
-		key := date.Format("2006-01-02")
-		if days[key] == nil {
-			days[key] = &TrafficDay{Date: key}
-		}
-	}
-	for _, day := range days {
-		result.Days = append(result.Days, *day)
-	}
-	sort.Slice(result.Days, func(i, j int) bool { return result.Days[i].Date < result.Days[j].Date })
 	for _, row := range pages {
 		result.Pages[row.Dimensions.ClientRequestPath] += row.Count
 	}
 	for _, row := range content {
+		day := days[row.Dimensions.Date]
+		if day == nil || row.Count < 0 {
+			return result, errors.New("Cloudflare analytics returned invalid daily content data")
+		}
 		path := row.Dimensions.ClientRequestPath
 		count := c.TokenCounts[path]
 		if exportPath.MatchString(path) {
@@ -264,17 +292,21 @@ func (c Cloudflare) aggregate(traffic, pages, content []edgeRow, from, until tim
 		if count <= 0 {
 			continue
 		}
-		result.Delivery.Tokens += count * row.Count
+		day.Delivery.Tokens += count * row.Count
 		switch {
 		case strings.Contains(path, "/downloads/"):
-			result.Delivery.Downloads += row.Count
+			day.Delivery.Downloads += row.Count
 		case strings.Contains(path, "/api/"):
-			result.Delivery.API += row.Count
+			day.Delivery.API += row.Count
 		default:
-			result.Delivery.Pages += row.Count
+			day.Delivery.Pages += row.Count
 		}
 	}
 
+	for _, day := range days {
+		result.addDay(*day)
+	}
+	sort.Slice(result.Days, func(i, j int) bool { return result.Days[i].Date < result.Days[j].Date })
 	return result, nil
 }
 

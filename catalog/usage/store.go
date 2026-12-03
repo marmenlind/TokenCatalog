@@ -58,7 +58,10 @@ func Open(directory string, output io.Writer) (*Store, error) {
  tool TEXT NOT NULL, status INTEGER NOT NULL, success INTEGER NOT NULL,
  count INTEGER NOT NULL, bytes INTEGER NOT NULL, duration REAL NOT NULL, max_duration REAL NOT NULL,
  PRIMARY KEY(hour,event,route,subject,format,kind,scope,method,tool,status,success));
- CREATE TABLE IF NOT EXISTS metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL);`)
+ CREATE TABLE IF NOT EXISTS metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+ CREATE TABLE IF NOT EXISTS cloudflare_days (
+ zone TEXT NOT NULL, host TEXT NOT NULL, day TEXT NOT NULL, data TEXT NOT NULL,
+ PRIMARY KEY(zone,host,day));`)
 	if err != nil {
 		db.Close()
 		return nil, err
@@ -106,6 +109,9 @@ func (s *Store) Close() error {
 
 func (s *Store) expire(now time.Time) error {
 	_, err := s.db.Exec("DELETE FROM totals WHERE hour < ?", now.UTC().AddDate(0, 0, -RetentionDays).Truncate(time.Hour).Format(time.RFC3339))
+	if err == nil {
+		_, err = s.db.Exec("DELETE FROM cloudflare_days WHERE day < ?", now.UTC().AddDate(0, 0, -CloudflareRetentionDays).Format("2006-01-02"))
+	}
 	return err
 }
 

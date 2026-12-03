@@ -227,9 +227,19 @@ keeping the active target and one previous build.
 
 Traffic comes from Cloudflare's GraphQL Analytics API, including cached
 responses. Reports cover the last **30 completed UTC days** and update weekly.
-Comparisons use the preceding 30 days when Cloudflare retains that history.
-The current Free zone retains 31 days, so Cloudflare month-over-month comparisons
-are unavailable. MCP comparisons can use the separate 90-day local history.
+Each successful report retains complete daily Cloudflare totals in
+`/var/lib/tokens-usage/usage.sqlite` for 400 days, separately from MCP activity.
+The saved data includes token estimates and the sampling flag, scoped by zone
+and hostname. Overlapping fetches replace each day rather than adding it again.
+Include this database in backups.
+
+The first report captures the latest 30 days. Month-over-month comparisons
+appear automatically once all preceding 30 days are retained, roughly a month
+later with weekly updates. A gap leaves the comparison hidden; missing days
+are never treated as zero traffic. Current traffic still comes from Cloudflare,
+whose Free zone retains 31 days. MCP comparisons use the separate 90-day local
+history.
+
 Set `TOKENS_CLOUDFLARE_API_TOKEN`, `TOKENS_CLOUDFLARE_ZONE_ID` and
 `TOKENS_CLOUDFLARE_HOST` in `/etc/tokens/update.env`. The token needs
 **Zone → Analytics → Read** for that zone; use a durable API token rather than
@@ -260,8 +270,8 @@ MCP activity remains separate and comes from the server's 90-day hourly
 aggregates in `/var/lib/tokens-usage/usage.sqlite`. No IPs, cookies, query text
 or MCP arguments are recorded there. Local HTTP counters remain available for
 diagnostics and are not added to Cloudflare totals. MCP comparisons appear only
-when recording covers both periods without lost records. Missing baselines show
-"No prior data" rather than a growth percentage.
+when recording covers both periods without lost records. Missing baselines
+leave the graphic's comparison badges hidden.
 
 Collection errors stop the report instead of substituting origin totals. A
 failed weekly collection does not advance the email checkpoint. Cloudflare's
