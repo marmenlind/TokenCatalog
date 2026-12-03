@@ -6,6 +6,7 @@ import (
 	"errors"
 	"flag"
 	"fmt"
+	"net/http"
 	"os"
 	"strconv"
 	"strings"
@@ -16,6 +17,10 @@ import (
 )
 
 func runUsage(args []string) error {
+	return runUsageWithClient(args, &http.Client{Timeout: 45 * time.Second})
+}
+
+func runUsageWithClient(args []string, client *http.Client) error {
 	flags := flag.NewFlagSet("tokens usage", flag.ContinueOnError)
 	directory := os.Getenv("TOKENS_USAGE_DIR")
 	if directory == "" {
@@ -84,11 +89,16 @@ func runUsage(args []string) error {
 	if err != nil {
 		return err
 	}
+	traffic, err := (usage.Cloudflare{Token: os.Getenv("TOKENS_CLOUDFLARE_API_TOKEN"), Zone: os.Getenv("TOKENS_CLOUDFLARE_ZONE_ID"), Host: os.Getenv("TOKENS_CLOUDFLARE_HOST"), AssetsDir: os.Getenv("TOKENS_USAGE_ASSETS_DIR"), Client: client}).Fetch(context.Background(), from, until)
+	if err != nil {
+		return err
+	}
+	report := usage.WeeklyReport{From: from, Until: until, Traffic: traffic, Local: summary}
 	if svg {
-		fmt.Print(summary.SVG())
+		fmt.Print(report.SVG())
 		return nil
 	}
-	body := warning + summary.Text()
+	body := warning + report.Text()
 	fmt.Print(body)
 	if send || weekly {
 		subject := "TokenCatalog: usage report"

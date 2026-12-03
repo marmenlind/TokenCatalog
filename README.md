@@ -66,7 +66,7 @@ See [API and agent access](docs/reference/agents.md) for endpoints and formats.
 
 ## Usage
 
-![TokenCatalog usage over the last seven days: server requests, downloads, Markdown requests, successful MCP tool calls, and popular subjects](docs/images/usage.svg)
+![TokenCatalog weekly usage: Cloudflare traffic, estimated token deliveries, popular pages, and separate local MCP activity](docs/images/usage.svg)
 
 Updated weekly from retained server request totals (prefetches counted separately).
 

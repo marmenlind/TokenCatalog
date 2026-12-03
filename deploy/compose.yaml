@@ -124,7 +124,14 @@ services:
         required: false
     environment:
       TOKENS_USAGE_DIR: /var/lib/tokens-usage
+      TOKENS_USAGE_ASSETS_DIR: /var/lib/tokens/site-assets
     volumes:
+      - type: bind
+        source: ${TOKENS_STATE_DIR:-/var/lib/tokens}
+        target: /var/lib/tokens
+        read_only: true
+        bind:
+          create_host_path: false
       - type: bind
         source: /var/lib/tokens-usage
         target: /var/lib/tokens-usage

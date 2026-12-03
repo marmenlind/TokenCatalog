@@ -3,91 +3,156 @@ package usage
 import (
 	"fmt"
 	"html"
-	"sort"
 	"strconv"
 	"strings"
-	"time"
+
+	"github.com/marmenlind/TokenCatalog/forge/material"
+	"github.com/marmenlind/TokenCatalog/forge/site"
 )
 
-// SVG renders only aggregate counts, with no scripts or external assets.
-func (s Summary) SVG() string {
+// SVG is a self-contained, script-free graphic using the shipped brand theme and mark.
+func (r WeeklyReport) SVG() string {
 	var b strings.Builder
-	b.WriteString(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 583" role="img" aria-labelledby="title desc"><title id="title">TokenCatalog server usage</title><desc id="desc">Request totals, request types and popular subjects.</desc><style>
- text{font-family:system-ui,-apple-system,Segoe UI,sans-serif;fill:#211c2b} .muted{fill:#635d6d} .bg{fill:#faf8ff} .card{fill:#fff;stroke:#e7e0ef} .track{fill:#ece6f4} .bar{fill:#6750a4}
- @media(prefers-color-scheme:dark){text{fill:#eee7f5}.muted{fill:#c9bed7}.bg{fill:#17131e}.card{fill:#211b2a;stroke:#3b3248}.track{fill:#34283f}.bar{fill:#cbb2ff}}
- </style><rect class="bg" width="1000" height="583" rx="20"/>`)
-	text := func(x, y, size int, css, value string) {
-		fmt.Fprintf(&b, `<text x="%d" y="%d" font-size="%d" class="%s">%s</text>`, x, y, size, css, html.EscapeString(value))
+	b.WriteString(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" role="img" aria-labelledby="title desc"><title id="title">TokenCatalog weekly traffic and MCP activity</title><desc id="desc">Cloudflare traffic, estimated token deliveries from full DTCG exports, and separate local MCP activity.</desc><style>`)
+	theme := func(mode string) {
+		c := material.Colors(mode, "default")
+		fmt.Fprintf(&b, `:root{--surface:%s;--ink:%s;--muted:%s;--panel:%s;--track:%s;--primary:%s;--primary-container:%s;--tertiary:%s;--tertiary-container:%s;--outline:%s;}`, c["md.sys.color.surface"], c["md.sys.color.on-surface"], c["md.sys.color.on-surface-variant"], c["md.sys.color.surface-container-low"], c["md.sys.color.surface-container-highest"], c["md.sys.color.primary"], c["md.sys.color.primary-container"], c["md.sys.color.tertiary"], c["md.sys.color.tertiary-container"], c["md.sys.color.outline-variant"])
 	}
-	text(32, 48, 25, "", "How the catalog is used")
-	text(32, 76, 13, "muted", s.From.UTC().Format("Jan 2, 2006 15:04")+" – "+s.Until.UTC().Format("Jan 2, 2006 15:04")+" UTC")
-	calls := int64(0)
-	for key, count := range s.MCP {
-		if strings.HasPrefix(key, "tools/call / ") && strings.HasSuffix(key, " / successful") {
-			calls += count
+	theme("light")
+	b.WriteString(`@media(prefers-color-scheme:dark){`)
+	theme("dark")
+	b.WriteString(`}text{font-family:Roboto,system-ui,-apple-system,Segoe UI,sans-serif;fill:var(--ink)}.muted{fill:var(--muted)}.metric{font-size:38px;font-weight:600;letter-spacing:-1px;font-variant-numeric:tabular-nums}.label{font-size:14px}.title{font-size:20px;font-weight:600}.panel{fill:var(--panel)}.request{fill:var(--primary-container)}.cached{fill:var(--tertiary)}.grid{stroke:var(--outline);stroke-width:1}.small{font-size:12px}.mono{font-family:ui-monospace,Consolas,monospace;font-size:13px}</style><rect width="1200" height="780" rx="28" fill="var(--surface)"/>`)
+	text := func(x, y int, css, value string) {
+		fmt.Fprintf(&b, `<text x="%d" y="%d" class="%s">%s</text>`, x, y, css, html.EscapeString(value))
+	}
+	panel := func(x, y, w, h int) {
+		fmt.Fprintf(&b, `<rect x="%d" y="%d" width="%d" height="%d" rx="24" class="panel"/>`, x, y, w, h)
+	}
+	logo, _ := site.Files.ReadFile("logo.svg")
+	mark := strings.Replace(string(logo), `width="40" height="40"`, `x="30" y="30" width="44" height="44"`, 1)
+	b.WriteString(mark)
+	text(88, 58, "title", "TokenCatalog")
+	text(32, 112, "metric", "Weekly traffic")
+	text(792, 51, "label muted", r.Traffic.Host)
+	text(792, 76, "label muted", r.From.UTC().Format("2 Jan 2006")+" – "+r.Until.UTC().Format("2 Jan 2006"))
+	if r.Traffic.Sampled {
+		text(792, 100, "small muted", "Cloudflare · sampled estimates")
+	}
+	t := r.Traffic
+	for i, item := range []struct{ label, value string }{{"Visits", displayCount(t.Visits)}, {"HTML views", displayCount(t.HTMLViews)}, {"Requests", displayCount(t.Requests)}, {"Data delivered", displayBytes(t.Bytes)}} {
+		x := 32 + i*288
+		panel(x, 140, 272, 108)
+		text(x+20, 169, "label muted", item.label)
+		text(x+20, 221, "metric", item.value)
+	}
+	panel(32, 272, 736, 228)
+	text(56, 306, "title", "Requests by day")
+	fmt.Fprintf(&b, `<circle cx="511" cy="300" r="5" fill="var(--primary-container)"/><circle cx="613" cy="300" r="5" class="cached"/>`)
+	text(524, 305, "small muted", "All requests")
+	text(626, 305, "small muted", "From cache")
+	maxValue := int64(0)
+	for _, day := range t.Days {
+		if day.Requests > maxValue {
+			maxValue = day.Requests
 		}
 	}
-	cards := []struct {
-		label string
-		value int64
-	}{{"Server requests", s.Requests}, {"Download requests", s.Kinds["download"]}, {"Markdown requests", s.Kinds["markdown"]}, {"Successful MCP tool calls", calls}}
-	for i, card := range cards {
-		x := 32 + i*240
-		fmt.Fprintf(&b, `<rect class="card" x="%d" y="100" width="224" height="92" rx="12"/>`, x)
-		text(x+16, 130, 12, "muted", card.label)
-		text(x+16, 169, 30, "", displayCount(card.value))
+	fmt.Fprintf(&b, `<path d="M56 344 H744 M56 400 H744 M56 456 H744" class="grid" fill="none"/>`)
+	if len(t.Days) == 0 {
+		text(56, 392, "label muted", "No traffic recorded.")
 	}
-	chart := func(x int, title string, counts map[string]int64) {
-		text(x, 230, 17, "", title)
-		keys := make([]string, 0, len(counts))
-		for key := range counts {
-			keys = append(keys, key)
+	for i, day := range t.Days {
+		step := 688.0 / float64(len(t.Days))
+		x := 56 + step*(float64(i)+0.15)
+		h, ch := 0.0, 0.0
+		if maxValue > 0 {
+			h = 112 * float64(day.Requests) / float64(maxValue)
+			ch = 112 * float64(day.Cached) / float64(maxValue)
 		}
-		sort.Slice(keys, func(i, j int) bool {
-			if counts[keys[i]] == counts[keys[j]] {
-				return keys[i] < keys[j]
-			}
-			return counts[keys[i]] > counts[keys[j]]
-		})
-		if len(keys) == 0 {
-			text(x, 271, 13, "muted", "No requests recorded in this period.")
-			return
+		fmt.Fprintf(&b, `<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="6" class="request"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="6" class="cached"/>`, x, 456-h, step*0.7, h, x, 456-ch, step*0.7, ch)
+		if len(t.Days) <= 10 {
+			text(int(x), int(448-h), "small muted", displayCount(day.Requests))
 		}
-		maximum := counts[keys[0]]
-		for i, key := range keys {
-			if i == 6 {
-				break
-			}
-			y := 252 + i*37
-			label := key
-			if len([]rune(label)) > 45 {
-				label = string([]rune(label)[:42]) + "…"
-			}
-			text(x, y+11, 12, "muted", label)
-			fmt.Fprintf(&b, `<rect class="track" x="%d" y="%d" width="370" height="8" rx="4"/>`, x, y+18)
-			width := float64(0)
-			if maximum > 0 {
-				width = 370 * float64(counts[key]) / float64(maximum)
-			}
-			fmt.Fprintf(&b, `<rect class="bar" x="%d" y="%d" width="%.1f" height="8" rx="4"/>`, x, y+18, width)
-			text(x+390, y+23, 12, "", displayCount(counts[key]))
+		if len(t.Days) <= 10 || i == 0 || i == len(t.Days)-1 {
+			text(int(x), 479, "small muted", day.Date[5:])
 		}
 	}
-	chart(32, "Request types · top six", s.Kinds)
-	chart(526, "Popular subjects · successful requests", s.Subjects)
-	text(32, 505, 12, "muted", fmt.Sprintf("Prefetches: %d (excluded above) · HTTP errors: %d", s.Prefetches, s.Errors))
-	if s.Lost > 0 {
-		text(32, 528, 12, "muted", fmt.Sprintf("Incomplete totals: %d records lost.", s.Lost))
+	panel(792, 272, 376, 228)
+	text(816, 306, "title", "Token rows served")
+	if t.Delivery.Downloads > 0 {
+		text(816, 364, "metric", "≈ "+compact(t.Delivery.Tokens))
+		text(816, 402, "label muted", fmt.Sprintf("%s full DTCG downloads counted", displayCount(t.Delivery.Downloads)))
+		text(816, 430, "small muted", "Estimated using current export token counts.")
+		text(816, 451, "small muted", "Excludes filtered exports, API and MCP.")
+		if t.Delivery.Downloads < t.Delivery.EligibleDownloads {
+			text(816, 477, "small muted", fmt.Sprintf("Coverage: %d of %d eligible downloads", t.Delivery.Downloads, t.Delivery.EligibleDownloads))
+		}
 	} else {
-		text(32, 528, 12, "muted", "Browser/CDN cache hits may not reach the server. Updated weekly.")
+		text(816, 364, "metric", "—")
+		text(816, 402, "label muted", "No full DTCG downloads counted.")
+		text(816, 430, "small muted", "Only known exports enter this estimate.")
 	}
-	if started, err := time.Parse(time.RFC3339, s.Started); err == nil {
-		text(32, 551, 12, "muted", "Tracking since "+started.UTC().Format("Jan 2, 2006 15:04")+" UTC.")
+	panel(32, 524, 560, 204)
+	text(56, 558, "title", "Popular pages")
+	keys := ranked(t.Pages, 3)
+	if len(keys) == 0 {
+		text(56, 601, "label muted", "No successful page requests recorded.")
+	}
+	for i, key := range keys {
+		label := key
+		if len([]rune(label)) > 46 {
+			label = string([]rune(label)[:43]) + "…"
+		}
+		text(56, 596+40*i, "mono", label)
+		fmt.Fprintf(&b, `<text x="568" y="%d" text-anchor="end" class="label">%s</text>`, 596+40*i, html.EscapeString(displayCount(t.Pages[key])))
+	}
+	panel(608, 524, 560, 204)
+	text(632, 558, "title", "Local MCP activity")
+	text(632, 581, "small muted", "Recorded by the catalog server")
+	calls, failed := int64(0), int64(0)
+	tools := map[string]int64{}
+	for key, count := range r.Local.MCP {
+		if strings.HasPrefix(key, "tools/call / ") {
+			if strings.HasSuffix(key, " / successful") {
+				calls += count
+				tools[strings.TrimSuffix(strings.TrimPrefix(key, "tools/call / "), " / successful")] += count
+			} else {
+				failed += count
+			}
+		}
+	}
+	if r.Local.Started == "" {
+		text(632, 628, "label muted", "Local MCP data unavailable.")
+	} else {
+		text(632, 625, "metric", displayCount(calls))
+		text(632, 650, "label muted", "successful tool calls")
+		text(632, 688, "small muted", fmt.Sprintf("%s failed tool calls", displayCount(failed)))
+		if names := ranked(tools, 2); len(names) > 0 {
+			for i, name := range names {
+				if len([]rune(name)) > 26 {
+					name = string([]rune(name)[:23]) + "…"
+				}
+				text(888, 625+i*34, "mono", name)
+			}
+		}
+	}
+	text(32, 759, "small muted", fmt.Sprintf("Cloudflare · %.1f%% served from cache · %s HTTP errors", ratio(t.Cached, t.Requests), displayCount(t.Errors)))
+	if r.Local.Lost > 0 {
+		text(608, 759, "small muted", fmt.Sprintf("Local recording incomplete · %d lost records", r.Local.Lost))
+	} else {
+		text(792, 759, "small muted", r.Traffic.Host)
 	}
 	b.WriteString("</svg>\n")
 	return b.String()
 }
-
+func compact(n int64) string {
+	if n >= 1e6 {
+		return fmt.Sprintf("%.1fM", float64(n)/1e6)
+	}
+	if n >= 1e3 {
+		return fmt.Sprintf("%.1fk", float64(n)/1e3)
+	}
+	return displayCount(n)
+}
 func displayCount(value int64) string {
 	text := strconv.FormatInt(value, 10)
 	for i := len(text) - 3; i > 0; i -= 3 {

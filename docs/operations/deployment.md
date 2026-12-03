@@ -225,10 +225,33 @@ keeping the active target and one previous build.
 
 ## Usage reports and README graphic
 
-The server retains 90 days of hourly aggregate totals in
-`/var/lib/tokens-usage/usage.sqlite` (no IPs, cookies, query text, or request
-bodies; health checks and static hits excluded; edge cache hits don't reach
-origin).
+Weekly traffic comes from Cloudflare's GraphQL Analytics API, including cached
+responses. Set `TOKENS_CLOUDFLARE_API_TOKEN`, `TOKENS_CLOUDFLARE_ZONE_ID` and
+`TOKENS_CLOUDFLARE_HOST` in `/etc/tokens/update.env`. The token needs
+**Zone → Analytics → Read** for that zone; use a durable API token rather than
+Wrangler's expiring OAuth credentials. The existing usage container reads this
+file for both scheduled jobs.
+
+Traffic is filtered to the configured hostname and excludes Cloudflare
+subrequests. HTML views count successful HTML GET responses. Sampled results
+are identified. Token rows served are estimated from successful canonical full
+DTCG downloads multiplied by the number of tokens in each current locally published export;
+filtered exports, API responses and MCP deliveries are excluded. The report
+shows counted/eligible download coverage when an old export cannot be read.
+The usage container mounts the current published assets read-only; it does not
+download exports through Cloudflare to count them. Local commands can set
+`TOKENS_USAGE_ASSETS_DIR` to their generated assets directory.
+
+MCP activity remains separate and comes from the server's 90-day hourly
+aggregates in `/var/lib/tokens-usage/usage.sqlite`. No IPs, cookies, query text
+or MCP arguments are recorded there. Local HTTP counters remain available for
+diagnostics and are not added to Cloudflare totals.
+
+Collection errors stop the report instead of substituting origin totals. A
+failed weekly collection does not advance the email checkpoint. Cloudflare's
+retention/query windows are checked before querying; they can be shorter than
+the local 90-day history. On the current Free zone, retention is 31 days and a
+single query can span 30 days.
 
 ```sh
 sudo sh deploy/usage.sh --since 7d

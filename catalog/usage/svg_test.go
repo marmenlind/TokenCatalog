@@ -9,8 +9,9 @@ import (
 )
 
 func TestSVGCountsAndEscaping(t *testing.T) {
-	summary := Summary{From: time.Date(2026, 10, 6, 0, 0, 0, 0, time.UTC), Until: time.Date(2026, 10, 13, 0, 0, 0, 0, time.UTC), Requests: 1234, Prefetches: 20, Lost: 2, Kinds: map[string]int64{"navigation": 1000, "download": 234}, Subjects: map[string]int64{`</text><script>alert(1)</script>`: 1}, MCP: map[string]int64{"tools/call / get_tokens / successful": 3, "tools/call / get_tokens / failed": 2, "tools/list / successful": 10}}
-	document := summary.SVG()
+	summary := Summary{Started: "2026-10-01T00:00:00Z", From: time.Date(2026, 10, 6, 0, 0, 0, 0, time.UTC), Until: time.Date(2026, 10, 13, 0, 0, 0, 0, time.UTC), Requests: 1234, Prefetches: 20, Lost: 2, Kinds: map[string]int64{"navigation": 1000, "download": 234}, Subjects: map[string]int64{`</text><script>alert(1)</script>`: 1}, MCP: map[string]int64{"tools/call / get_tokens / successful": 3, "tools/call / get_tokens / failed": 2, "tools/list / successful": 10}}
+	report := WeeklyReport{From: summary.From, Until: summary.Until, Local: summary, Traffic: Traffic{Host: "tokencatalog.dev", Requests: 9876, Visits: 1234, Pages: summary.Subjects, Delivery: TokenDelivery{Tokens: 40000, Downloads: 2, EligibleDownloads: 3}}}
+	document := report.SVG()
 	decoder := xml.NewDecoder(strings.NewReader(document))
 	var texts []string
 	for {
@@ -35,10 +36,10 @@ func TestSVGCountsAndEscaping(t *testing.T) {
 		}
 	}
 	joined := strings.Join(texts, "\n")
-	if !strings.Contains(joined, "1,234") || !strings.Contains(joined, "Successful MCP tool calls\n3") || !strings.Contains(joined, "Incomplete totals: 2 records lost.") {
+	if !strings.Contains(joined, "1,234") || !strings.Contains(joined, "9,876") || strings.Contains(joined, "Server requests") || !strings.Contains(joined, "Coverage: 2 of 3 eligible downloads") || !strings.Contains(joined, "3\nsuccessful tool calls") || !strings.Contains(joined, "Local recording incomplete · 2 lost records") {
 		t.Fatal(joined)
 	}
-	if !strings.Contains((Summary{}).SVG(), "No requests recorded") {
+	if !strings.Contains((WeeklyReport{}).SVG(), "No traffic recorded") {
 		t.Fatal("empty report is misleading")
 	}
 }
