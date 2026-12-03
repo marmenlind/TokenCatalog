@@ -252,8 +252,11 @@ The usage container reads this file for both scheduled jobs. The graphic job
 also checks its MCP count against an independent read of the production database.
 
 Traffic is filtered to the configured hostname and excludes Cloudflare
-subrequests. Page views and popular-page rankings include successful HTML and
-Markdown GET responses. Sampled results
+subrequests. Page views count successful HTML and Markdown GET responses.
+Popular-resource rankings also include the site's plain-text guides, JSON/linkset
+discovery documents, API data, downloads and sitemap/robots files. Agent guides
+and discovery aliases are grouped under For agents; API, Downloads and Discovery
+remain separate. Static assets do not enter these rankings. Sampled results
 are identified. The showcase graphic presents usage rather than operational
 cache/error figures; those remain in the text report.
 

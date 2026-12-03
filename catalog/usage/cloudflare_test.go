@@ -57,9 +57,11 @@ func TestCloudflareTrafficAndBoundedTokenEstimate(t *testing.T) {
 		}
 
 		pageFilter := input.Variables["pages"].(map[string]any)
-		formats := pageFilter["edgeResponseContentTypeName_in"].([]any)
-		if len(formats) != 2 || formats[0] != "html" || formats[1] != "md" {
-			t.Fatal("Markdown omitted from page rankings", pageFilter)
+		if _, filtered := pageFilter["edgeResponseContentTypeName_in"]; filtered {
+			t.Fatal("resource rankings limited by response format")
+		}
+		if pageFilter["clientRequestHTTPMethodName"] != "GET" || pageFilter["edgeResponseStatus_geq"] != float64(200) || pageFilter["edgeResponseStatus_lt"] != float64(300) {
+			t.Fatal("failed/non-GET requests included in rankings", pageFilter)
 		}
 		previous := input.Variables["previousTraffic"].(map[string]any)
 		if previous["datetime_lt"] != f["datetime_geq"] || previous["datetime_geq"] == f["datetime_geq"] || !strings.Contains(input.Query, "previousContent:") {
@@ -67,7 +69,7 @@ func TestCloudflareTrafficAndBoundedTokenEstimate(t *testing.T) {
 		}
 		currentDate := f["datetime_geq"].(string)[:10]
 		previousDate := previous["datetime_geq"].(string)[:10]
-		fmt.Fprint(w, `{"data":{"viewer":{"zones":[{"previousTraffic":[{"count":6,"sum":{"visits":2},"dimensions":{"date":"`+previousDate+`"}}],"previousContent":[{"count":2,"dimensions":{"date":"`+previousDate+`","clientRequestPath":"/md3/components/buttons"}}],"traffic":[{"count":3,"sum":{"visits":1,"edgeResponseBytes":30},"dimensions":{"date":"`+currentDate+`","edgeResponseStatus":200,"edgeResponseContentTypeName":"md","clientRequestHTTPMethodName":"GET"}},{"count":10,"avg":{"sampleInterval":2},"sum":{"visits":4,"edgeResponseBytes":100},"dimensions":{"date":"`+currentDate+`","cacheStatus":"hit","edgeResponseStatus":200,"edgeResponseContentTypeName":"html","clientRequestHTTPMethodName":"GET"}},{"count":2,"sum":{"edgeResponseBytes":20},"dimensions":{"date":"`+currentDate+`","cacheStatus":"dynamic","edgeResponseStatus":500}}],"pages":[{"count":7,"dimensions":{"date":"`+currentDate+`","clientRequestPath":"/md3/"}}],"content":[{"count":4,"dimensions":{"date":"`+currentDate+`","clientRequestPath":"/md3/downloads/export"}},{"count":4,"dimensions":{"date":"`+currentDate+`","clientRequestPath":"/md3/components/buttons"}},{"count":3,"dimensions":{"date":"`+currentDate+`","clientRequestPath":"/md3/api/v1/components/buttons"}},{"count":5,"dimensions":{"date":"`+currentDate+`","clientRequestPath":"/md3/downloads/dtcg/light-default/tokens.tokens.json"}},{"count":2,"dimensions":{"date":"`+currentDate+`","clientRequestPath":"/md3/downloads/dtcg/removed/tokens.tokens.json"}}]}]}}}`)
+		fmt.Fprint(w, `{"data":{"viewer":{"zones":[{"previousTraffic":[{"count":6,"sum":{"visits":2},"dimensions":{"date":"`+previousDate+`"}}],"previousContent":[{"count":2,"dimensions":{"date":"`+previousDate+`","clientRequestPath":"/md3/components/buttons"}}],"traffic":[{"count":3,"sum":{"visits":1,"edgeResponseBytes":30},"dimensions":{"date":"`+currentDate+`","edgeResponseStatus":200,"edgeResponseContentTypeName":"md","clientRequestHTTPMethodName":"GET"}},{"count":10,"avg":{"sampleInterval":2},"sum":{"visits":4,"edgeResponseBytes":100},"dimensions":{"date":"`+currentDate+`","cacheStatus":"hit","edgeResponseStatus":200,"edgeResponseContentTypeName":"html","clientRequestHTTPMethodName":"GET"}},{"count":2,"sum":{"edgeResponseBytes":20},"dimensions":{"date":"`+currentDate+`","cacheStatus":"dynamic","edgeResponseStatus":500}}],"pages":[{"count":7,"dimensions":{"edgeResponseContentTypeName":"html","clientRequestPath":"/md3/"}},{"count":1,"dimensions":{"edgeResponseContentTypeName":"txt","clientRequestPath":"/md3/llms-full.txt"}},{"count":1,"dimensions":{"edgeResponseContentTypeName":"json","clientRequestPath":"/md3/openapi.json"}},{"count":1,"dimensions":{"edgeResponseContentTypeName":"linkset","clientRequestPath":"/.well-known/api-catalog"}},{"count":1,"dimensions":{"edgeResponseContentTypeName":"json","clientRequestPath":"/md3/api/v1/subjects"}},{"count":1,"dimensions":{"edgeResponseContentTypeName":"css","clientRequestPath":"/md3/static/site.css"}},{"count":1,"dimensions":{"edgeResponseContentTypeName":"js","clientRequestPath":"/tools/motion-lab/assets/index.js"}}],"content":[{"count":4,"dimensions":{"date":"`+currentDate+`","clientRequestPath":"/md3/downloads/export"}},{"count":4,"dimensions":{"date":"`+currentDate+`","clientRequestPath":"/md3/components/buttons"}},{"count":3,"dimensions":{"date":"`+currentDate+`","clientRequestPath":"/md3/api/v1/components/buttons"}},{"count":5,"dimensions":{"date":"`+currentDate+`","clientRequestPath":"/md3/downloads/dtcg/light-default/tokens.tokens.json"}},{"count":2,"dimensions":{"date":"`+currentDate+`","clientRequestPath":"/md3/downloads/dtcg/removed/tokens.tokens.json"}}]}]}}}`)
 	}))
 	defer server.Close()
 	client := &http.Client{Transport: edgeTransport{server.Client(), server.URL}}
@@ -78,6 +80,13 @@ func TestCloudflareTrafficAndBoundedTokenEstimate(t *testing.T) {
 	}
 	if result.Requests != 15 || result.Visits != 5 || result.Views != 13 || result.HTMLViews != 10 || result.MarkdownViews != 3 || result.Bytes != 150 || result.Cached != 10 || result.Errors != 2 || !result.Sampled || result.Delivery.Tokens != 51 || result.Delivery.Downloads != 9 || result.Delivery.Pages != 4 || result.Delivery.API != 3 || result.Previous == nil || result.Previous.Requests != 6 || result.Previous.Delivery.Tokens != 4 || queries != 2 {
 		t.Fatalf("wrong aggregation: %+v (%d queries)", result, queries)
+	}
+	if len(result.Pages) != 5 || result.Pages["/md3/"] != 7 {
+		t.Fatalf("resource ranking collection lost documents or included assets: %v", result.Pages)
+	}
+	sections, _ := PageRankings(result.Pages)
+	if sections["For agents"] != 3 || sections["API"] != 1 {
+		t.Fatal("agent/API resources missing from rankings", sections)
 	}
 	report := WeeklyReport{From: now.Add(-24 * time.Hour), Until: now, Traffic: result, Local: Summary{Started: now.Format(time.RFC3339), Requests: 900, MCP: map[string]int64{"tools/call / get_tokens / successful": 3}}}
 	if strings.Contains(report.Text(), "900") || !strings.Contains(report.Text(), "Cloudflare traffic") || !strings.Contains(report.Text(), "Local MCP activity") || !strings.Contains(report.Text(), "3  tools/call / get_tokens / successful") {

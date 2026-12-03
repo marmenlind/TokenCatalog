@@ -74,7 +74,7 @@ func edgeQuery(compare bool) string {
    count avg { sampleInterval } sum { visits edgeResponseBytes }
    dimensions { date cacheStatus edgeResponseStatus edgeResponseContentTypeName clientRequestHTTPMethodName }
   }
-  pages: httpRequestsAdaptiveGroups(limit:10000, filter:$pages) { count dimensions { clientRequestPath } }
+  pages: httpRequestsAdaptiveGroups(limit:10000, filter:$pages) { count dimensions { clientRequestPath edgeResponseContentTypeName } }
   content: httpRequestsAdaptiveGroups(limit:10000, filter:$content) { count dimensions { date clientRequestPath } }
   ` + previous + ` } } }`
 }
@@ -158,7 +158,6 @@ func (c Cloudflare) Fetch(ctx context.Context, from, until time.Time) (Traffic, 
 		return map[string]any{"datetime_geq": start.UTC().Format(time.RFC3339), "datetime_lt": end.UTC().Format(time.RFC3339), "clientRequestHTTPHost": c.Host, "requestSource": "eyeball"}
 	}
 	pages := filter(from, until)
-	pages["edgeResponseContentTypeName_in"] = []string{"html", "md"}
 	pages["edgeResponseStatus_geq"] = 200
 	pages["edgeResponseStatus_lt"] = 300
 	pages["clientRequestHTTPMethodName"] = "GET"
@@ -285,7 +284,11 @@ func (c Cloudflare) aggregate(traffic, pages, content []edgeRow, from, until tim
 		}
 	}
 	for _, row := range pages {
-		result.Pages[row.Dimensions.ClientRequestPath] += row.Count
+		section, _ := dataResource(resourceParts(row.Dimensions.ClientRequestPath))
+		format := row.Dimensions.EdgeResponseContentTypeName
+		if format == "html" || format == "md" || section != "" {
+			result.Pages[row.Dimensions.ClientRequestPath] += row.Count
+		}
 	}
 	for _, row := range content {
 		day := days[row.Dimensions.Date]

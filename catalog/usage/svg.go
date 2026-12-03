@@ -158,7 +158,7 @@ func (r WeeklyReport) SVGTheme(appearance string) string {
 		fmt.Fprintf(&b, `<path d="M34 %.1f H266" class="average" fill="none"/>`, y)
 	}
 	panel(292, 178, 348, 236)
-	text(306, 201, "title", "Popular in the catalog")
+	text(306, 201, "title", "Popular resources")
 	sections, subjects := PageRankings(t.Pages)
 	for i, column := range []struct {
 		label  string
