@@ -14,7 +14,7 @@ import (
 func historyMonth(from time.Time) Traffic {
 	result := Traffic{Host: "tokencatalog.dev"}
 	for i := 0; i < 30; i++ {
-		result.addDay(TrafficDay{Date: from.AddDate(0, 0, i).Format("2006-01-02"), Requests: 2, Visits: 1, HTMLViews: 1, Bytes: 100, Sampled: true, Delivery: TokenDelivery{Tokens: 10}})
+		result.addDay(TrafficDay{Date: from.AddDate(0, 0, i).Format("2006-01-02"), Requests: 2, Visits: 1, Views: 1, Bytes: 100, Sampled: true, Delivery: TokenDelivery{Tokens: 10}})
 	}
 	return result
 }
@@ -125,7 +125,7 @@ func TestCloudflareFetchUsesRetainedMonthlyComparison(t *testing.T) {
 	if err != nil || retained == nil {
 		t.Fatal("live fetch not retained", err)
 	}
-	if retained.Requests != 12 || retained.HTMLViews != 12 || retained.Visits != 5 || retained.Delivery.Tokens != 10 || len(retained.Days) != 30 {
+	if retained.Requests != 12 || retained.Views != 12 || retained.Visits != 5 || retained.Delivery.Tokens != 10 || len(retained.Days) != 30 {
 		t.Fatalf("incorrect retained metrics: %+v", retained)
 	}
 }

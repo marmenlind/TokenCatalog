@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"net"
 	"net/http"
+	"strconv"
 	"strings"
 	"time"
 
@@ -87,6 +88,10 @@ func (server *Server) observe(next http.Handler) http.Handler {
 		}
 		if r.Method == http.MethodHead {
 			event.Bytes = 0
+		}
+		if p == "/downloads/export" && r.Method == http.MethodGet && response.status == http.StatusOK {
+			tokens, _ := strconv.ParseInt(response.Header().Get("X-TokenCatalog-Token-Count"), 10, 64)
+			server.usage.Record(usage.Event{Time: event.Time, Event: "token_delivery", Route: "custom_export", Tokens: tokens})
 		}
 		for _, format := range []string{"text/html", "text/markdown", "application/json", "text/plain", "application/linkset+json"} {
 			if strings.HasPrefix(response.Header().Get("Content-Type"), format) {

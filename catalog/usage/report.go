@@ -10,15 +10,18 @@ import (
 type Summary struct {
 	From, Until                                        time.Time
 	Started                                            string
+	DeliveryStarted                                    string
 	Requests, Errors, Prefetches, Lost                 int64
 	Bytes                                              int64
 	Duration, MaxDuration                              float64
 	Kinds, Formats, Subjects, Downloads, MCP, Failures map[string]int64
+	MCPDelivered, ExportDelivered, ExportResponses     int64
 }
 
 func (s *Store) Report(from, until time.Time) (Summary, error) {
 	result := Summary{From: from, Until: until, Kinds: map[string]int64{}, Formats: map[string]int64{}, Subjects: map[string]int64{}, Downloads: map[string]int64{}, MCP: map[string]int64{}, Failures: map[string]int64{}}
 	_ = s.db.QueryRow("SELECT value FROM metadata WHERE key='started'").Scan(&result.Started)
+	_ = s.db.QueryRow("SELECT value FROM metadata WHERE key='delivery_started'").Scan(&result.DeliveryStarted)
 	rows, err := s.db.Query(`SELECT event,route,subject,format,kind,scope,method,tool,status,success,count,bytes,duration,max_duration FROM totals WHERE hour>=? AND hour<?`, from.UTC().Truncate(time.Hour).Format(time.RFC3339), until.UTC().Format(time.RFC3339))
 	if err != nil {
 		return result, err
@@ -82,7 +85,36 @@ func (s *Store) Report(from, until time.Time) (Summary, error) {
 			}
 		}
 	}
-	return result, rows.Err()
+	if err := rows.Err(); err != nil {
+		return result, err
+	}
+	rows.Close()
+	deliveries, err := s.db.Query("SELECT source,sum(responses),sum(tokens) FROM deliveries WHERE hour>=? AND hour<? GROUP BY source", from.UTC().Truncate(time.Hour).Format(time.RFC3339), until.UTC().Format(time.RFC3339))
+	if err != nil {
+		return result, err
+	}
+	defer deliveries.Close()
+	for deliveries.Next() {
+		var source string
+		var responses, tokens int64
+		if err := deliveries.Scan(&source, &responses, &tokens); err != nil {
+			return result, err
+		}
+		switch source {
+		case "mcp":
+			result.MCPDelivered = tokens
+		case "custom_export":
+			result.ExportDelivered, result.ExportResponses = tokens, responses
+		}
+	}
+	return result, deliveries.Err()
+}
+
+func (s Summary) ExportAverage() float64 {
+	if s.ExportResponses == 0 {
+		return 0
+	}
+	return float64(s.ExportDelivered) / float64(s.ExportResponses)
 }
 
 func (s Summary) Text() string {

@@ -186,6 +186,9 @@ func (server *Server) handleMCP(response http.ResponseWriter, request *http.Requ
 			observed.Success = false
 			result = map[string]any{"isError": true, "content": []any{map[string]string{"type": "text", "text": err.Error()}}}
 		} else {
+			if document, ok := value.(publish.PublicTokenDocument); ok && server.usage != nil {
+				server.usage.Record(usage.Event{Time: time.Now().UTC(), Event: "token_delivery", Route: "mcp", Tokens: int64(len(document.Tokens))})
+			}
 			encoded, _ := json.Marshal(value)
 			result = map[string]any{"content": []any{map[string]string{"type": "text", "text": string(encoded)}}, "structuredContent": value, "isError": false}
 		}

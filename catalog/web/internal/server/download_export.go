@@ -20,6 +20,7 @@ import (
 	"mime"
 	"net/http"
 	"net/url"
+	"regexp"
 	"slices"
 	"sort"
 	"strconv"
@@ -222,7 +223,14 @@ func (server *Server) handleImplementationExport(w http.ResponseWriter, r *http.
 	}
 	w.Header().Set("Content-Type", "application/zip")
 	w.Header().Set("Content-Disposition", fmt.Sprintf("attachment; filename=%q", name+"-implementation.zip"))
+	w.Header().Set("X-TokenCatalog-Token-Count", strconv.Itoa(implementationTokenCount(files)))
 	_, _ = w.Write(output.Bytes())
+}
+
+var cssTokenDefinition = regexp.MustCompile(`--[a-zA-Z0-9_-]+\s*:`)
+
+func implementationTokenCount(files map[string][]byte) int {
+	return len(cssTokenDefinition.FindAll(files["tokens.css"], -1))
 }
 
 // Copy maintained example images into the archive instead of retaining Catalog URLs.
@@ -329,6 +337,7 @@ func (server *Server) handleExportBatch(w http.ResponseWriter, r *http.Request, 
 	archive := zip.NewWriter(&buffer)
 	summaries := []exportSummary{}
 	files := 0
+	tokens := 0
 	for i, job := range jobs {
 		if r.Context().Err() != nil {
 			archive.Close()
@@ -339,6 +348,7 @@ func (server *Server) handleExportBatch(w http.ResponseWriter, r *http.Request, 
 		if implementation {
 			var entries map[string][]byte
 			entries, _, err = server.implementationFiles(r.Context(), job)
+			tokens += implementationTokenCount(entries)
 			if err == nil && job.Get("format") != "zip" {
 				err = fmt.Errorf("component implementations use ZIP format")
 			}
@@ -363,6 +373,7 @@ func (server *Server) handleExportBatch(w http.ResponseWriter, r *http.Request, 
 			err = e
 			if err == nil {
 				summaries = append(summaries, summary)
+				tokens += exportDeliveryCount(job, report, summary)
 				files++
 				if job.Get("format") != "report" {
 					files++
@@ -422,6 +433,7 @@ func (server *Server) handleExportBatch(w http.ResponseWriter, r *http.Request, 
 	}
 	w.Header().Set("Content-Type", "application/zip")
 	w.Header().Set("Content-Disposition", `attachment; filename="tokens-selection.zip"`)
+	w.Header().Set("X-TokenCatalog-Token-Count", strconv.Itoa(tokens))
 	_, _ = w.Write(buffer.Bytes())
 	return true
 }

@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"math"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -18,28 +19,29 @@ import (
 
 // Cloudflare reads aggregate edge traffic. Token estimates use local published exports.
 type Cloudflare struct {
-	Token, Zone, Host string
-	TokenCounts       map[string]int64
-	AssetsDir         string
-	Client            *http.Client
-	History           *Store
+	Token, Zone, Host   string
+	TokenCounts         map[string]int64
+	AssetsDir           string
+	Client              *http.Client
+	History             *Store
+	CustomExportAverage float64
 }
 type TrafficDay struct {
-	Date                        string
-	Requests, Visits, HTMLViews int64
-	Bytes, Cached, Errors       int64
-	Sampled                     bool
-	Delivery                    TokenDelivery
+	Date                    string
+	Requests, Visits, Views int64
+	Bytes, Cached, Errors   int64
+	Sampled                 bool
+	Delivery                TokenDelivery
 }
 type TokenDelivery struct{ Tokens, Pages, Downloads, API int64 }
 type Traffic struct {
-	Host                                               string
-	Requests, Visits, HTMLViews, Bytes, Cached, Errors int64
-	Sampled                                            bool
-	Days                                               []TrafficDay
-	Pages                                              map[string]int64
-	Delivery                                           TokenDelivery
-	Previous                                           *Traffic
+	Host                                           string
+	Requests, Visits, Views, Bytes, Cached, Errors int64
+	Sampled                                        bool
+	Days                                           []TrafficDay
+	Pages                                          map[string]int64
+	Delivery                                       TokenDelivery
+	Previous                                       *Traffic
 }
 
 type edgeRow struct {
@@ -154,7 +156,7 @@ func (c Cloudflare) Fetch(ctx context.Context, from, until time.Time) (Traffic, 
 		return map[string]any{"datetime_geq": start.UTC().Format(time.RFC3339), "datetime_lt": end.UTC().Format(time.RFC3339), "clientRequestHTTPHost": c.Host, "requestSource": "eyeball"}
 	}
 	pages := filter(from, until)
-	pages["edgeResponseContentTypeName"] = "html"
+	pages["edgeResponseContentTypeName_in"] = []string{"html", "md"}
 	pages["edgeResponseStatus_geq"] = 200
 	pages["edgeResponseStatus_lt"] = 300
 	pages["clientRequestHTTPMethodName"] = "GET"
@@ -220,7 +222,7 @@ func (t *Traffic) addDay(day TrafficDay) {
 	t.Days = append(t.Days, day)
 	t.Requests += day.Requests
 	t.Visits += day.Visits
-	t.HTMLViews += day.HTMLViews
+	t.Views += day.Views
 	t.Bytes += day.Bytes
 	t.Cached += day.Cached
 	t.Errors += day.Errors
@@ -259,8 +261,8 @@ func (c Cloudflare) aggregate(traffic, pages, content []edgeRow, from, until tim
 		day.Requests += row.Count
 		day.Visits += row.Sum.Visits
 		day.Bytes += row.Sum.EdgeResponseBytes
-		if row.Dimensions.EdgeResponseContentTypeName == "html" && row.Dimensions.ClientRequestHTTPMethodName == "GET" && row.Dimensions.EdgeResponseStatus >= 200 && row.Dimensions.EdgeResponseStatus < 300 {
-			day.HTMLViews += row.Count
+		if (row.Dimensions.EdgeResponseContentTypeName == "html" || row.Dimensions.EdgeResponseContentTypeName == "md") && row.Dimensions.ClientRequestHTTPMethodName == "GET" && row.Dimensions.EdgeResponseStatus >= 200 && row.Dimensions.EdgeResponseStatus < 300 {
+			day.Views += row.Count
 		}
 		if row.Dimensions.EdgeResponseStatus >= 400 {
 			day.Errors += row.Count
@@ -283,6 +285,11 @@ func (c Cloudflare) aggregate(traffic, pages, content []edgeRow, from, until tim
 		}
 		path := row.Dimensions.ClientRequestPath
 		count := c.TokenCounts[path]
+		if strings.HasSuffix(path, "/downloads/export") {
+			day.Delivery.Tokens += int64(math.Round(c.CustomExportAverage * float64(row.Count)))
+			day.Delivery.Downloads += row.Count
+			continue
+		}
 		if exportPath.MatchString(path) {
 			n, err := c.exportTokens(path)
 			if err == nil {

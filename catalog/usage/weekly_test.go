@@ -40,3 +40,39 @@ func TestCompletedPeriodAndComparisons(t *testing.T) {
 		t.Fatal("lost records used as baseline")
 	}
 }
+
+func TestDeliveryWindowAndCombinedEstimate(t *testing.T) {
+	dir := t.TempDir()
+	store, err := Open(dir, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	from, until := CompletedPeriod(time.Now(), 30)
+	for _, event := range []Event{
+		{Time: from.Add(time.Hour), Event: "token_delivery", Route: "mcp", Tokens: 30},
+		{Time: from.Add(-time.Hour), Event: "token_delivery", Route: "mcp", Tokens: 1000},
+		{Time: until.Add(time.Hour), Event: "token_delivery", Route: "mcp", Tokens: 2000},
+		{Time: from.Add(time.Hour), Event: "token_delivery", Route: "custom_export", Tokens: 12},
+		{Time: from.Add(time.Hour), Event: "token_delivery", Route: "custom_export", Tokens: 0},
+	} {
+		store.Record(event)
+	}
+	store.Close()
+	store, err = Open(dir, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer store.Close()
+	local, err := store.Report(from, until)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if local.MCPDelivered != 30 || local.ExportResponses != 2 || local.ExportAverage() != 6 || len(local.MCP) != 0 || local.Requests != 0 {
+		t.Fatalf("delivery contaminated calls/traffic or period: %+v", local)
+	}
+	report := WeeklyReport{From: from, Until: until, Local: local, Traffic: Traffic{Delivery: TokenDelivery{Tokens: 100}}}
+	current, _, compare := report.tokenTotals()
+	if current != 130 || compare {
+		t.Fatalf("combined estimate double-counted exports or used incomplete baseline: %d %v", current, compare)
+	}
+}

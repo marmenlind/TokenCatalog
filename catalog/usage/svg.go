@@ -59,8 +59,9 @@ func (r WeeklyReport) SVGTheme(appearance string) string {
 		previousCalls, _ = successfulTools(*r.PreviousLocal)
 	}
 	tokenValue := "—"
-	if t.Delivery.Tokens > 0 {
-		tokenValue = "≈ " + compact(t.Delivery.Tokens)
+	tokens, priorTokens, compareTokens := r.tokenTotals()
+	if tokens > 0 {
+		tokenValue = "≈ " + compact(tokens)
 	}
 	mcpValue := "—"
 	if r.Local.Started != "" {
@@ -72,8 +73,8 @@ func (r WeeklyReport) SVGTheme(appearance string) string {
 		compare           bool
 	}{
 		{"Visits", displayCount(t.Visits), t.Visits, prior.Visits, t.Previous != nil},
-		{"HTML views", displayCount(t.HTMLViews), t.HTMLViews, prior.HTMLViews, t.Previous != nil},
-		{"Estimated tokens shared", tokenValue, t.Delivery.Tokens, prior.Delivery.Tokens, t.Previous != nil && t.Delivery.Tokens > 0 && prior.Delivery.Tokens > 0},
+		{"Page views", displayCount(t.Views), t.Views, prior.Views, t.Previous != nil},
+		{"Estimated tokens shared", tokenValue, tokens, priorTokens, compareTokens},
 		{"MCP tool calls", mcpValue, calls, previousCalls, r.PreviousLocal != nil && r.Local.Started != ""},
 	}
 	for i, item := range metrics {

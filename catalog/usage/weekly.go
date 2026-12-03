@@ -19,13 +19,14 @@ func (r WeeklyReport) Text() string {
 	var b strings.Builder
 	fmt.Fprintf(&b, "TokenCatalog %s\n%s to %s (UTC)\n\nCloudflare traffic · %s\n", strings.ToLower(r.periodLabel()), r.From.UTC().Format("2006-01-02 15:04"), r.Until.UTC().Format("2006-01-02 15:04"), r.Traffic.Host)
 	t := r.Traffic
-	fmt.Fprintf(&b, "Visits: %d\nHTML views: %d\nRequests: %d\nData delivered: %s (%d bytes)\nRequests served from cache: %d (%.1f%%)\nHTTP errors: %d\n", t.Visits, t.HTMLViews, t.Requests, displayBytes(t.Bytes), t.Bytes, t.Cached, ratio(t.Cached, t.Requests), t.Errors)
+	fmt.Fprintf(&b, "Visits: %d\nPage views: %d\nRequests: %d\nData delivered: %s (%d bytes)\nRequests served from cache: %d (%.1f%%)\nHTTP errors: %d\n", t.Visits, t.Views, t.Requests, displayBytes(t.Bytes), t.Bytes, t.Cached, ratio(t.Cached, t.Requests), t.Errors)
 	if t.Sampled {
 		b.WriteString("Cloudflare returned sampled estimates.\n")
 	}
-	b.WriteString("HTML views count successful HTML GET responses. Traffic includes cached responses and excludes Cloudflare subrequests.\n")
-	if t.Delivery.Tokens > 0 {
-		fmt.Fprintf(&b, "\nEstimated tokens shared: %d\nToken-page responses: %d · Downloads: %d · API responses: %d\nEstimated from successful requests and current published response sizes in tokens. Query variants and publication changes can affect the estimate.\n", t.Delivery.Tokens, t.Delivery.Pages, t.Delivery.Downloads, t.Delivery.API)
+	b.WriteString("Page views count successful HTML and Markdown GET responses. Traffic includes cached responses and excludes Cloudflare subrequests.\n")
+	tokens, _, _ := r.tokenTotals()
+	if tokens > 0 {
+		fmt.Fprintf(&b, "\nEstimated tokens shared: %d\nCloudflare estimate: %d · MCP tokens delivered: %d\nToken-page responses: %d · Downloads: %d · API responses: %d\nEstimated from successful requests and published response sizes; custom exports use observed average token counts. Query variants and publication changes can affect the estimate.\n", tokens, t.Delivery.Tokens, r.Local.MCPDelivered, t.Delivery.Pages, t.Delivery.Downloads, t.Delivery.API)
 	} else {
 		b.WriteString("\nToken estimate unavailable.\n")
 	}
@@ -57,6 +58,17 @@ func (r WeeklyReport) Text() string {
 		}
 	}
 	return b.String()
+}
+
+func (r WeeklyReport) tokenTotals() (current, previous int64, compare bool) {
+	current = r.Traffic.Delivery.Tokens + r.Local.MCPDelivered
+	if r.Traffic.Previous == nil || r.PreviousLocal == nil {
+		return current, 0, false
+	}
+	previous = r.Traffic.Previous.Delivery.Tokens + r.PreviousLocal.MCPDelivered
+	started, err := time.Parse(time.RFC3339, r.Local.DeliveryStarted)
+	compare = err == nil && !started.After(r.From.Add(-r.Until.Sub(r.From))) && r.Local.Lost == 0 && r.PreviousLocal.Lost == 0 && current > 0 && previous > 0
+	return
 }
 func ranked(counts map[string]int64, limit int) []string {
 	keys := make([]string, 0, len(counts))

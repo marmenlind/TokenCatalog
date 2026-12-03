@@ -14,6 +14,7 @@ import (
 	"net/http"
 	"net/url"
 	"sort"
+	"strconv"
 	"strings"
 )
 
@@ -232,7 +233,12 @@ func (server *Server) handleSelectedExport(w http.ResponseWriter, r *http.Reques
 		writeJSON(w, http.StatusOK, summary)
 		return
 	}
-	body, contentType, filename, err := server.exportTokenFile(query)
+	document, report, summary, subject, err := server.exportDocument(query)
+	if err != nil {
+		http.Error(w, err.Error(), exportStatus(err))
+		return
+	}
+	body, contentType, filename, err := server.renderTokenFile(query, document, report, summary, subject)
 	if err != nil {
 		http.Error(w, err.Error(), exportStatus(err))
 		return
@@ -240,7 +246,19 @@ func (server *Server) handleSelectedExport(w http.ResponseWriter, r *http.Reques
 	w.Header().Set("Content-Type", contentType)
 	w.Header().Set("Content-Disposition", fmt.Sprintf("attachment; filename=%q", filename))
 	w.Header().Set("Cache-Control", "public, no-cache")
+	w.Header().Set("X-TokenCatalog-Token-Count", strconv.Itoa(exportDeliveryCount(query, report, summary)))
 	_, _ = w.Write(body)
+}
+
+func exportDeliveryCount(query url.Values, report dtcg.Report, summary exportSummary) int {
+	switch query.Get("format") {
+	case "report":
+		return 0
+	case "source":
+		return summary.Selected
+	default:
+		return report.Exported
+	}
 }
 
 func (server *Server) exportTokenFile(query url.Values) ([]byte, string, string, error) {

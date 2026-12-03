@@ -105,7 +105,15 @@ func runUsageWithClient(args []string, client *http.Client) error {
 			counts[strings.TrimSuffix(origin.Path, "/")+path] = n
 		}
 	}
-	traffic, err := (usage.Cloudflare{Token: os.Getenv("TOKENS_CLOUDFLARE_API_TOKEN"), Zone: os.Getenv("TOKENS_CLOUDFLARE_ZONE_ID"), Host: os.Getenv("TOKENS_CLOUDFLARE_HOST"), AssetsDir: os.Getenv("TOKENS_USAGE_ASSETS_DIR"), TokenCounts: counts, Client: client, History: store}).Fetch(context.Background(), from, until)
+	exportAverage := summary.ExportAverage()
+	if summary.ExportResponses == 0 {
+		calibration, err := store.Report(until.AddDate(0, 0, -usage.RetentionDays), until)
+		if err != nil {
+			return err
+		}
+		exportAverage = calibration.ExportAverage()
+	}
+	traffic, err := (usage.Cloudflare{Token: os.Getenv("TOKENS_CLOUDFLARE_API_TOKEN"), Zone: os.Getenv("TOKENS_CLOUDFLARE_ZONE_ID"), Host: os.Getenv("TOKENS_CLOUDFLARE_HOST"), AssetsDir: os.Getenv("TOKENS_USAGE_ASSETS_DIR"), TokenCounts: counts, CustomExportAverage: exportAverage, Client: client, History: store}).Fetch(context.Background(), from, until)
 	if err != nil {
 		return err
 	}

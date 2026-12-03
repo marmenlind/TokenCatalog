@@ -247,18 +247,31 @@ Wrangler's expiring OAuth credentials. The existing usage container reads this
 file for both scheduled jobs.
 
 Traffic is filtered to the configured hostname and excludes Cloudflare
-subrequests. HTML views count successful HTML GET responses. Sampled results
+subrequests. Page views and popular-page rankings include successful HTML and
+Markdown GET responses. Sampled results
 are identified. The showcase graphic presents usage rather than operational
 cache/error figures; those remain in the text report.
 
 Estimated tokens shared combines successful token-page, download and API
-requests with token counts from the current publication. HTML weights use the
+requests with token counts from the current publication, plus tokens returned
+through MCP. MCP tool-call counts remain a separate metric. HTML weights use the
 page's default token table or its explicitly addressed token set, rather than
 assuming that every page contains an entire subject. JSON weights use the
 published subject or collection, and canonical DTCG JSON/CSS exports use their
 actual token counts. All matching response paths contribute, not just the
 popular-pages chart. This is a response-weighted estimate: query-selected
 filters and historical publication changes can change actual response sizes.
+
+Custom exports record their actual token count, including dependencies and
+all selected contexts in ZIPs. Report/summary responses contribute zero tokens.
+Successful responses, including origin-cache hits, supply an average token count
+per custom export; Cloudflare request counts apply that average to edge deliveries.
+If the period has no origin samples, calibration uses retained export samples.
+MCP records each successful `get_tokens` result once, rather than counting both
+its text and structured representations. These measurements begin after deployment;
+old custom-export sizes and MCP payload counts cannot be reconstructed from call
+counts alone. Both measurements use the same report period as traffic and remain
+separate from local HTTP request totals.
 
 The usage container mounts the current publication and assets read-only and
 reads `TOKENS_PUBLIC_ORIGIN` from `server.env` to preserve the site's base path.

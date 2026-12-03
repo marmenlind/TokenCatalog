@@ -30,6 +30,7 @@ type Event struct {
 	Success    bool      `json:"success"`
 	DurationMS float64   `json:"duration_ms"`
 	Bytes      int64     `json:"bytes"`
+	Tokens     int64     `json:"tokens,omitempty"`
 }
 
 type Store struct {
@@ -61,12 +62,19 @@ func Open(directory string, output io.Writer) (*Store, error) {
  CREATE TABLE IF NOT EXISTS metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL);
  CREATE TABLE IF NOT EXISTS cloudflare_days (
  zone TEXT NOT NULL, host TEXT NOT NULL, day TEXT NOT NULL, data TEXT NOT NULL,
- PRIMARY KEY(zone,host,day));`)
+ PRIMARY KEY(zone,host,day));
+ CREATE TABLE IF NOT EXISTS deliveries (
+ hour TEXT NOT NULL, source TEXT NOT NULL, responses INTEGER NOT NULL, tokens INTEGER NOT NULL,
+ PRIMARY KEY(hour,source));`)
 	if err != nil {
 		db.Close()
 		return nil, err
 	}
 	if _, err = db.Exec("INSERT OR IGNORE INTO metadata VALUES ('started',?)", time.Now().UTC().Format(time.RFC3339)); err != nil {
+		db.Close()
+		return nil, err
+	}
+	if _, err = db.Exec("INSERT OR IGNORE INTO metadata VALUES ('delivery_started',?)", time.Now().UTC().Format(time.RFC3339)); err != nil {
 		db.Close()
 		return nil, err
 	}
@@ -112,6 +120,9 @@ func (s *Store) expire(now time.Time) error {
 	if err == nil {
 		_, err = s.db.Exec("DELETE FROM cloudflare_days WHERE day < ?", now.UTC().AddDate(0, 0, -CloudflareRetentionDays).Format("2006-01-02"))
 	}
+	if err == nil {
+		_, err = s.db.Exec("DELETE FROM deliveries WHERE hour < ?", now.UTC().AddDate(0, 0, -RetentionDays).Truncate(time.Hour).Format(time.RFC3339))
+	}
 	return err
 }
 
@@ -135,6 +146,14 @@ func (s *Store) writeLoop() {
 			tx, err := s.db.Begin()
 			if err == nil {
 				for _, e := range batch {
+					if e.Event == "token_delivery" {
+						_, err = tx.Exec(`INSERT INTO deliveries VALUES (?,?,1,?) ON CONFLICT(hour,source)
+ DO UPDATE SET responses=responses+1,tokens=tokens+excluded.tokens`, e.Time.UTC().Truncate(time.Hour).Format(time.RFC3339), e.Route, e.Tokens)
+						if err != nil {
+							break
+						}
+						continue
+					}
 					_, err = tx.Exec(`INSERT INTO totals VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
       ON CONFLICT(hour,event,route,subject,format,kind,scope,method,tool,status,success)
       DO UPDATE SET count=count+1,bytes=bytes+excluded.bytes,duration=duration+excluded.duration,max_duration=max(max_duration,excluded.max_duration)`,
