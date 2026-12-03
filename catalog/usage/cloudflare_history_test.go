@@ -14,7 +14,11 @@ import (
 func historyMonth(from time.Time) Traffic {
 	result := Traffic{Host: "tokencatalog.dev"}
 	for i := 0; i < 30; i++ {
-		result.addDay(TrafficDay{Date: from.AddDate(0, 0, i).Format("2006-01-02"), Requests: 2, Visits: 1, Views: 1, Bytes: 100, Sampled: true, Delivery: TokenDelivery{Tokens: 10}})
+		day := TrafficDay{Date: from.AddDate(0, 0, i).Format("2006-01-02"), Requests: 2, Visits: 1, Views: 1, HTMLViews: 1, Bytes: 100, Sampled: true, Delivery: TokenDelivery{Tokens: 10}}
+		if i%2 == 1 {
+			day.HTMLViews, day.MarkdownViews = 0, 1
+		}
+		result.addDay(day)
 	}
 	return result
 }
@@ -44,7 +48,7 @@ func TestCloudflareHistoryPersistsWithoutDoubleCountingOrFillingGaps(t *testing.
 	if err != nil || retained == nil {
 		t.Fatalf("history lost after reopening: %v", err)
 	}
-	if retained.Requests != 65 || retained.Delivery.Tokens != 300 || retained.Bytes != 3000 || !retained.Sampled {
+	if retained.Requests != 65 || retained.HTMLViews != 15 || retained.MarkdownViews != 15 || retained.Delivery.Tokens != 300 || retained.Bytes != 3000 || !retained.Sampled {
 		t.Fatalf("overlap added twice or lost daily metrics: %+v", retained)
 	}
 	for _, scope := range [][2]string{{"zone-b", traffic.Host}, {"zone-a", "other.example"}} {

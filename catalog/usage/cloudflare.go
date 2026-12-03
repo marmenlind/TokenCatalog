@@ -27,16 +27,18 @@ type Cloudflare struct {
 	CustomExportAverage float64
 }
 type TrafficDay struct {
-	Date                    string
-	Requests, Visits, Views int64
-	Bytes, Cached, Errors   int64
-	Sampled                 bool
-	Delivery                TokenDelivery
+	Date                     string
+	Requests, Visits, Views  int64
+	HTMLViews, MarkdownViews int64
+	Bytes, Cached, Errors    int64
+	Sampled                  bool
+	Delivery                 TokenDelivery
 }
 type TokenDelivery struct{ Tokens, Pages, Downloads, API int64 }
 type Traffic struct {
 	Host                                           string
 	Requests, Visits, Views, Bytes, Cached, Errors int64
+	HTMLViews, MarkdownViews                       int64
 	Sampled                                        bool
 	Days                                           []TrafficDay
 	Pages                                          map[string]int64
@@ -223,6 +225,8 @@ func (t *Traffic) addDay(day TrafficDay) {
 	t.Requests += day.Requests
 	t.Visits += day.Visits
 	t.Views += day.Views
+	t.HTMLViews += day.HTMLViews
+	t.MarkdownViews += day.MarkdownViews
 	t.Bytes += day.Bytes
 	t.Cached += day.Cached
 	t.Errors += day.Errors
@@ -263,6 +267,11 @@ func (c Cloudflare) aggregate(traffic, pages, content []edgeRow, from, until tim
 		day.Bytes += row.Sum.EdgeResponseBytes
 		if (row.Dimensions.EdgeResponseContentTypeName == "html" || row.Dimensions.EdgeResponseContentTypeName == "md") && row.Dimensions.ClientRequestHTTPMethodName == "GET" && row.Dimensions.EdgeResponseStatus >= 200 && row.Dimensions.EdgeResponseStatus < 300 {
 			day.Views += row.Count
+			if row.Dimensions.EdgeResponseContentTypeName == "html" {
+				day.HTMLViews += row.Count
+			} else {
+				day.MarkdownViews += row.Count
+			}
 		}
 		if row.Dimensions.EdgeResponseStatus >= 400 {
 			day.Errors += row.Count

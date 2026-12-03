@@ -92,8 +92,18 @@ func (r WeeklyReport) SVGTheme(appearance string) string {
 				color, ink = "growth", "growth-text"
 			}
 			width := 16 + len([]rune(label))*6
-			fmt.Fprintf(&b, `<rect x="%d" y="130" width="%d" height="18" rx="9" class="%s"/>`, x+14, width, color)
-			text(x+22, 143, "small "+ink, label)
+			badgeX, badgeY := x+14, 130
+			if i == 1 {
+				badgeX, badgeY = x+187-width, 71
+			}
+			fmt.Fprintf(&b, `<rect x="%d" y="%d" width="%d" height="18" rx="9" class="%s"/>`, badgeX, badgeY, width, color)
+			text(badgeX+8, badgeY+13, "small "+ink, label)
+		}
+		if i == 1 && t.Views > 0 && t.HTMLViews+t.MarkdownViews == t.Views {
+			text(x+14, 135, "small muted", "HTML")
+			text(x+100, 135, "small muted", "Markdown")
+			text(x+14, 153, "label", displayCount(t.HTMLViews))
+			text(x+100, 153, "label", displayCount(t.MarkdownViews))
 		}
 	}
 	panel(20, 178, 260, 236)

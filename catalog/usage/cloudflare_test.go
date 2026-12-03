@@ -76,7 +76,7 @@ func TestCloudflareTrafficAndBoundedTokenEstimate(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if result.Requests != 15 || result.Visits != 5 || result.Views != 13 || result.Bytes != 150 || result.Cached != 10 || result.Errors != 2 || !result.Sampled || result.Delivery.Tokens != 51 || result.Delivery.Downloads != 9 || result.Delivery.Pages != 4 || result.Delivery.API != 3 || result.Previous == nil || result.Previous.Requests != 6 || result.Previous.Delivery.Tokens != 4 || queries != 2 {
+	if result.Requests != 15 || result.Visits != 5 || result.Views != 13 || result.HTMLViews != 10 || result.MarkdownViews != 3 || result.Bytes != 150 || result.Cached != 10 || result.Errors != 2 || !result.Sampled || result.Delivery.Tokens != 51 || result.Delivery.Downloads != 9 || result.Delivery.Pages != 4 || result.Delivery.API != 3 || result.Previous == nil || result.Previous.Requests != 6 || result.Previous.Delivery.Tokens != 4 || queries != 2 {
 		t.Fatalf("wrong aggregation: %+v (%d queries)", result, queries)
 	}
 	report := WeeklyReport{From: now.Add(-24 * time.Hour), Until: now, Traffic: result, Local: Summary{Started: now.Format(time.RFC3339), Requests: 900, MCP: map[string]int64{"tools/call / get_tokens / successful": 3}}}
