@@ -12,6 +12,10 @@ func TestCompletedPeriodAndComparisons(t *testing.T) {
 	if from.Format(time.RFC3339) != "2026-11-25T00:00:00Z" || until.Format(time.RFC3339) != "2026-12-02T00:00:00Z" || until.Sub(from) != 7*24*time.Hour {
 		t.Fatalf("partial or incorrect UTC period: %s to %s", from, until)
 	}
+	monthFrom, monthUntil := CompletedPeriod(now, 30)
+	if monthFrom.Format(time.RFC3339) != "2026-11-02T00:00:00Z" || monthUntil != until || monthUntil.Sub(monthFrom) != 30*24*time.Hour {
+		t.Fatalf("incorrect rolling month: %s to %s", monthFrom, monthUntil)
+	}
 	for _, test := range []struct {
 		current, previous int64
 		label             string

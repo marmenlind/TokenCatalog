@@ -17,7 +17,7 @@ type WeeklyReport struct {
 
 func (r WeeklyReport) Text() string {
 	var b strings.Builder
-	fmt.Fprintf(&b, "TokenCatalog weekly usage\n%s to %s (UTC)\n\nCloudflare traffic · %s\n", r.From.UTC().Format("2006-01-02 15:04"), r.Until.UTC().Format("2006-01-02 15:04"), r.Traffic.Host)
+	fmt.Fprintf(&b, "TokenCatalog %s\n%s to %s (UTC)\n\nCloudflare traffic · %s\n", strings.ToLower(r.periodLabel()), r.From.UTC().Format("2006-01-02 15:04"), r.Until.UTC().Format("2006-01-02 15:04"), r.Traffic.Host)
 	t := r.Traffic
 	fmt.Fprintf(&b, "Visits: %d\nHTML views: %d\nRequests: %d\nData delivered: %s (%d bytes)\nRequests served from cache: %d (%.1f%%)\nHTTP errors: %d\n", t.Visits, t.HTMLViews, t.Requests, displayBytes(t.Bytes), t.Bytes, t.Cached, ratio(t.Cached, t.Requests), t.Errors)
 	if t.Sampled {
@@ -129,4 +129,16 @@ func changeLabel(current, previous int64) (string, bool) {
 		label = "+" + label
 	}
 	return label + "%", delta > 0
+}
+
+func (r WeeklyReport) periodLabel() string {
+	days := int(r.Until.Sub(r.From) / (24 * time.Hour))
+	switch days {
+	case 30:
+		return "Monthly usage"
+	case 7:
+		return "Weekly usage"
+	default:
+		return fmt.Sprintf("Usage · %d days", days)
+	}
 }

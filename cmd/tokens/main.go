@@ -70,7 +70,7 @@ const topHelp = `Usage:
   tokens illustrations [--published directory] [--assets directory] [--chrome-path path]
   tokens site-shell --out directory [--catalog URL]
   tokens table-shell --assets directory --out directory < table.json
-  tokens usage [--since 7d] [--send | --weekly] [flags]
+  tokens usage [--since 30d] [--send | --weekly] [flags]
   tokens forge inspect [--assets directory] [--output file]
   tokens snapshot create [flags]
   tokens snapshot verify [flags]

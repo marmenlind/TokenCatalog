@@ -188,7 +188,7 @@ jobs:
             test-notification) update test-notification ;;
             usage-report)
               printf '## Usage report\n\n```text\n' >> "$GITHUB_STEP_SUMMARY"
-              compose --profile usage run --rm --no-deps usage usage --since 7d --send | tee -a "$GITHUB_STEP_SUMMARY"
+              compose --profile usage run --rm --no-deps usage usage --since 30d --send | tee -a "$GITHUB_STEP_SUMMARY"
               printf '\n```\n' >> "$GITHUB_STEP_SUMMARY"
               ;;
             status)

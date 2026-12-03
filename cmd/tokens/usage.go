@@ -30,7 +30,7 @@ func runUsageWithClient(args []string, client *http.Client) error {
 	if directory == "" {
 		directory = "/var/lib/tokens-usage"
 	}
-	since := "7d"
+	since := "30d"
 	send, weekly, svg := false, false, false
 	svgDir := ""
 	flags.StringVar(&directory, "usage-dir", directory, "retained usage database directory")

@@ -159,7 +159,7 @@ Run **Actions → Manage TokenCatalog → Run workflow** on `main`:
 | `approve` | Publish a reviewed capture and restart (requires run ID) |
 | `retry` | Retry a saved capture and restart if it publishes (requires run ID) |
 | `test-notification` | Send a test email or webhook |
-| `usage-report` | Generate a 7-day usage report in the summary and email it (leaves weekly checkpoint unchanged) |
+| `usage-report` | Generate a 30-day usage report in the summary and email it (leaves weekly checkpoint unchanged) |
 
 Set `TOKENS_PUBLIC_ORIGIN=https://tokencatalog.dev/md3` as a **variable** (not a
 secret) under **Settings → Environments → production → Environment variables**.
@@ -225,10 +225,12 @@ keeping the active target and one previous build.
 
 ## Usage reports and README graphic
 
-Weekly traffic comes from Cloudflare's GraphQL Analytics API, including cached
-responses. Reports cover the previous seven **completed UTC days**. The same
-analytics query reads the preceding seven days for comparisons; neither window
-includes the current partial day. Set `TOKENS_CLOUDFLARE_API_TOKEN`, `TOKENS_CLOUDFLARE_ZONE_ID` and
+Traffic comes from Cloudflare's GraphQL Analytics API, including cached
+responses. Reports cover the last **30 completed UTC days** and update weekly.
+Comparisons use the preceding 30 days when Cloudflare retains that history.
+The current Free zone retains 31 days, so Cloudflare month-over-month comparisons
+are unavailable. MCP comparisons can use the separate 90-day local history.
+Set `TOKENS_CLOUDFLARE_API_TOKEN`, `TOKENS_CLOUDFLARE_ZONE_ID` and
 `TOKENS_CLOUDFLARE_HOST` in `/etc/tokens/update.env`. The token needs
 **Zone → Analytics → Read** for that zone; use a durable API token rather than
 Wrangler's expiring OAuth credentials. The existing usage container reads this
@@ -268,17 +270,17 @@ the local 90-day history. On the current Free zone, retention is 31 days and a
 single query can span 30 days.
 
 ```sh
-sudo sh deploy/usage.sh --since 7d
-sudo sh deploy/usage.sh --since 7d --send
-sudo sh deploy/usage.sh --since 7d --svg > usage.svg
+sudo sh deploy/usage.sh --since 30d
+sudo sh deploy/usage.sh --since 30d --send
+sudo sh deploy/usage.sh --since 30d --svg > usage.svg
 # Local CLI: write both explicit palettes from one report
-tokens usage --since 7d --svg-dir ./usage-graphics
+tokens usage --since 30d --svg-dir ./usage-graphics
 ```
 
 - **Weekly email digest:** Enable `sudo systemctl enable --now tokens-usage.timer`
   (runs Mondays at 09:00 `Europe/Stockholm`, requires SMTP in `update.env`).
   The checkpoint prevents repeat sends; missed runs do not stretch the report
-  beyond seven days.
+  beyond 30 days.
 - **README usage graphic:** **Actions → Update usage graphic** runs Mondays at
   09:15 UTC on `tokens-prod` and commits `docs/images/usage-light.svg` and
   `usage-dark.svg` to `main`. Both are 880 × 460 SVGs from the same report. The

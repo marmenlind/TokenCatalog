@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/json"
 	"encoding/xml"
 	"io"
 	"net/http"
@@ -21,9 +22,28 @@ func TestUsageCommandValidationAndWeeklyDeduplication(t *testing.T) {
 	t.Setenv("TOKENS_CLOUDFLARE_API_TOKEN", "test-secret")
 	t.Setenv("TOKENS_CLOUDFLARE_ZONE_ID", strings.Repeat("a", 32))
 	t.Setenv("TOKENS_CLOUDFLARE_HOST", "tokencatalog.dev")
+	sawMonth := false
 	client := &http.Client{Transport: usageTransport(func(r *http.Request) (*http.Response, error) {
 		body, _ := io.ReadAll(r.Body)
 		payload := `{"data":{"viewer":{"zones":[{"traffic":[],"pages":[],"content":[],"previousTraffic":[],"previousContent":[]}]}}}`
+		if !strings.Contains(string(body), "settings") {
+			var input struct{ Variables map[string]any }
+			if err := json.Unmarshal(body, &input); err != nil {
+				t.Fatal(err)
+			}
+			filter := input.Variables["traffic"].(map[string]any)
+			from, _ := time.Parse(time.RFC3339, filter["datetime_geq"].(string))
+			until, _ := time.Parse(time.RFC3339, filter["datetime_lt"].(string))
+			if until.Hour() != 0 || until.Minute() != 0 {
+				t.Fatal("partial day included")
+			}
+			if until.Sub(from) == 30*24*time.Hour {
+				sawMonth = true
+				if strings.Contains(string(body), "previousTraffic:") {
+					t.Fatal("queried preceding month outside retention")
+				}
+			}
+		}
 		if strings.Contains(string(body), "settings") {
 			payload = `{"data":{"viewer":{"zones":[{"settings":{"httpRequestsAdaptiveGroups":{"enabled":true,"maxDuration":2592000,"notOlderThan":2678400}}}]}}}`
 		}
@@ -66,6 +86,9 @@ func TestUsageCommandValidationAndWeeklyDeduplication(t *testing.T) {
 		if err := xml.Unmarshal(data, &root); err != nil || root.XMLName.Local != "svg" || strings.Contains(string(data), "@media") {
 			t.Fatalf("invalid explicit theme %s: %v", theme, err)
 		}
+	}
+	if !sawMonth {
+		t.Fatal("default report did not request 30 completed days")
 	}
 	for _, key := range []string{"HOST", "PORT", "USERNAME", "PASSWORD", "FROM", "TO"} {
 		t.Setenv("TOKENS_SMTP_"+key, "")

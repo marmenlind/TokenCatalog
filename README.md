@@ -68,7 +68,7 @@ See [API and agent access](docs/reference/agents.md) for endpoints and formats.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/usage-dark.svg">
-  <img src="docs/images/usage-light.svg" alt="TokenCatalog weekly usage: visits, HTML views, estimated tokens shared, and local MCP tool calls" width="880">
+  <img src="docs/images/usage-light.svg" alt="TokenCatalog monthly usage: visits, HTML views, estimated tokens shared, and local MCP tool calls" width="880">
 </picture>
 
 
