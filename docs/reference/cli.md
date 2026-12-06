@@ -18,6 +18,7 @@ tokens guidance [subcommand]      Capture docs, snapshot baselines, or validate 
 tokens site-shell                 Export shared header/footer HTML and assets for static tools
 tokens illustrations              Render component thumbnails and write image manifests
 tokens forge inspect              Scan CSS sources and write css-usage.json
+tokens forge audit                Audit deprecations, collisions, overrides, and update impact
 ```
 
 ## Capture, snapshot, and publish

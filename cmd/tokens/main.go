@@ -72,6 +72,7 @@ const topHelp = `Usage:
   tokens table-shell --assets directory --out directory < table.json
   tokens usage [--since 30d] [--send | --weekly] [flags]
   tokens forge inspect [--assets directory] [--output file]
+  tokens forge audit [--published directory] [--against directory] [--component name] [flags]
   tokens snapshot create [flags]
   tokens snapshot verify [flags]
   tokens snapshot compare [flags]
