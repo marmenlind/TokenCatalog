@@ -288,6 +288,9 @@ func PreviewDimensions(c ComponentCase) map[string]string {
 		}
 	}
 	if c.Family == "chip" {
+		if (c.Variant != "filter" && c.Variant != "input") || c.Control == "" {
+			delete(d, "control")
+		}
 		if c.Variant != "filter" {
 			delete(d, "width")
 		}

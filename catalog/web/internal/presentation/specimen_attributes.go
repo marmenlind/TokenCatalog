@@ -168,6 +168,9 @@ func (c ComponentCase) Attributes() templ.Attributes {
 	if c.Family == "chip" {
 		attrs["data-elevated"] = fmt.Sprint(c.Elevated)
 		attrs["data-variant"] = c.Variant
+		if c.Control != "" {
+			attrs["data-control"] = c.Control
+		}
 		attrs["data-shape"] = c.Shape
 		attrs["data-selected"] = fmt.Sprint(c.Selected)
 		if c.Variant == "assist" || c.Variant == "suggestion" {

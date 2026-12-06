@@ -606,6 +606,35 @@ func TestSelectorDistinguishesSourceFamiliesAndVariants(t *testing.T) {
 	}
 }
 
+func TestChipsExpressiveSetAppearsLastAsPreviewAndNotDefault(t *testing.T) {
+	subject := publish.SubjectView{
+		Key:  publish.SubjectKey{Kind: publish.SubjectComponent, Slug: "chips"},
+		Name: "Chips",
+		Tokens: []publish.TokenView{
+			{SourceName: "md.comp.chips.container.height", Presentation: &publish.TokenPresentation{SetName: "md.comp.chips", SetLabel: "Chips", SetOrder: 1, Order: 1}},
+			{SourceName: "md.comp.input-chip.container.height", Presentation: &publish.TokenPresentation{SetName: "md.comp.input-chip", SetLabel: "Chip - Input", SetOrder: 86, Order: 1}},
+			{SourceName: "md.comp.filter-chip.container.height", Presentation: &publish.TokenPresentation{SetName: "md.comp.filter-chip", SetLabel: "Chip - Filter", SetOrder: 103, Order: 1}},
+		},
+	}
+	sets := webview.TokenSets(subject)
+	if len(sets) != 3 {
+		t.Fatalf("len(sets) = %d, want 3", len(sets))
+	}
+	if sets[0].SourceName != "md.comp.input-chip" || sets[2].SourceName != "md.comp.chips" {
+		t.Fatalf("unexpected set order: %+v", sets)
+	}
+	if got := webview.TokenTableQualifier(subject, sets[2]); got != "Expressive (preview)" {
+		t.Fatalf("TokenTableQualifier(md.comp.chips) = %q, want %q", got, "Expressive (preview)")
+	}
+	if def := webview.DefaultTokenSet(subject, sets); def.SourceName != "md.comp.input-chip" {
+		t.Fatalf("DefaultTokenSet = %q, want %q", def.SourceName, "md.comp.input-chip")
+	}
+	groups := webview.TokenSetMenuGroups(subject, sets)
+	if len(groups) != 2 || groups[0].Label != "Chip" || groups[1].Label != "Preview" {
+		t.Fatalf("unexpected menu groups: %+v", groups)
+	}
+}
+
 func TestStyleTokenSetsHaveProperLabels(t *testing.T) {
 	subject := publish.SubjectView{
 		Key:  publish.SubjectKey{Kind: publish.SubjectStyle, Slug: "shape/corner-radius"},

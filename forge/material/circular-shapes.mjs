@@ -21,6 +21,8 @@ export function circularShapeRadius(name, values) {
     'md-comp-menus-horizontal-menu-item-selected-focused-shape': ['md-comp-menus-menu-item-height'],
     'md-comp-menus-horizontal-menu-item-selected-hovered-shape': ['md-comp-menus-menu-item-height'],
     'md-comp-menus-horizontal-menu-item-selected-pressed-shape': ['md-comp-menus-menu-item-height'],
+    'md-comp-chips-input-with-avatar-unselected-container-shape': ['md-comp-chips-container-height'],
+    'md-comp-chips-selected-shape': ['md-comp-chips-container-height'],
   };
   // Selected button shapes use the same container as their unselected state.
   const stem = name.replace(/-(?:shape(?:-round|-square)?|corner-size)$/, '')

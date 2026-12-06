@@ -39,7 +39,7 @@ func SpecimenChip(c webview.ComponentCase) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		p := ui.ChipProps{Label: c.ChipLabel(), Variant: c.Variant, Selected: c.Selected, Disabled: c.State == "disabled", Elevated: c.Elevated, Removable: c.Width == "removable", Attrs: c.Attributes()}
+		p := ui.ChipProps{Label: c.ChipLabel(), Variant: c.Variant, Style: c.Control, Selected: c.Selected, Disabled: c.State == "disabled", Elevated: c.Elevated, Removable: c.Width == "removable", Attrs: c.Attributes()}
 		if c.Shape == "icon" {
 			p.Icon = "star"
 		}

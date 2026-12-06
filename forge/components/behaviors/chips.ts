@@ -7,6 +7,10 @@
     const chip = (select || remove || action)?.closest<HTMLElement>('[data-family="chip"]');
     if (!chip || chip.getAttribute("aria-disabled") === "true") return;
     if (select) {
+      if (!chip.hasAttribute("data-chip-motion")) {
+        chip.setAttribute("data-chip-motion", "");
+        void chip.offsetWidth;
+      }
       const selected = select.getAttribute("aria-pressed") !== "true";
       select.setAttribute("aria-pressed", String(selected));
       chip.dataset.selected = String(selected);

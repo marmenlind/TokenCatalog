@@ -6,7 +6,7 @@ import (
 )
 
 type ChipProps struct {
-	Label, Variant, Icon, Avatar            string
+	Label, Variant, Style, Icon, Avatar     string
 	Selected, Disabled, Elevated, Removable bool
 	Attrs                                   templ.Attributes
 }
@@ -14,6 +14,12 @@ type ChipProps struct {
 func (p ChipProps) Attributes() templ.Attributes {
 	v := Fallback(p.Variant, "filter")
 	a := templ.Attributes{"class": "md-" + v + "-chip", "data-family": "chip", "data-variant": v, "data-selected": fmt.Sprint(p.Selected), "data-elevated": fmt.Sprint(p.Elevated), "data-shape": "label"}
+	if (v == "filter" || v == "input") && p.Style == "expressive" {
+		a["data-control"] = "expressive"
+	}
+	if (v == "filter" || v == "input") && p.Disabled {
+		a["aria-disabled"] = "true"
+	}
 	if p.Icon != "" {
 		a["data-shape"] = "icon"
 	}

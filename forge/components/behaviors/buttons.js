@@ -274,6 +274,8 @@
     entry.phase = "waiting-click";
     active.set(button, entry);
     button.setAttribute("data-pressed", "");
+    if (button.classList?.contains("md-filter-chip"))
+      button.setAttribute("data-chip-motion", "");
     button.dispatchEvent(new CustomEvent("material:press",{bubbles:true,detail:{pressed:true}}));
     shapeTo(button, "--_button-pressed-shape");
     widthGroup(button,true);

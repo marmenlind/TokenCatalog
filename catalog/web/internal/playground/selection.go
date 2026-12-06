@@ -185,6 +185,10 @@ func SelectComponentPreview(cases []webview.ComponentCase, query url.Values) (*w
 	if len(cases) > 0 && cases[0].Family == "dialog" {
 		keys = []string{"variant", "headline", "control", "mode", "orientation", "shape", "width", "state"}
 	}
+	if len(cases) > 0 && cases[0].Family == "chip" {
+		keys = []string{"variant", "control", "shape", "width", "selection", "elevation", "state"}
+		defaults["control"] = "baseline"
+	}
 	for _, key := range keys {
 		var values []string
 		for _, candidate := range cases {
@@ -346,6 +350,13 @@ func SelectComponentPreview(cases []webview.ComponentCase, query url.Values) (*w
 		for i := range result.Controls {
 			if result.Controls[i].Name == "shape" {
 				result.Controls[i].Labels = map[string]string{"plain": "None", "icon": "Icon", "divided": "Dividers", "icon-divided": "Icon and dividers"}
+			}
+		}
+	}
+	if len(cases) > 0 && cases[0].Family == "chip" {
+		for i := range result.Controls {
+			if result.Controls[i].Name == "control" {
+				result.Controls[i].Labels = map[string]string{"baseline": "Baseline", "expressive": "Expressive (preview)"}
 			}
 		}
 	}
@@ -626,6 +637,9 @@ func PreviewControlLabel(family, key string) string {
 	}
 
 	if family == "chip" {
+		if key == "control" {
+			return "Style"
+		}
 		if key == "shape" {
 			return "Leading content"
 		}

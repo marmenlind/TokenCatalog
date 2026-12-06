@@ -611,6 +611,8 @@ function binding(set, suffix) {
   } else if (/^md\.comp\.(?:filter|assist|suggestion|input)-chip$/.test(set)) {
     family = "chip";
     selector = ".md-" + set.slice(8);
+    if (set === "md.comp.filter-chip" || set === "md.comp.input-chip")
+      selector += ':where(:not([data-control="expressive"]))';
     if (parsed.variant)
       selector += parsed.variant === "flat" ? ':where(:not([data-elevated="true"]))' : ':where([data-elevated="true"])';
     if(property.startsWith('with-avatar.')) {
@@ -624,6 +626,73 @@ function binding(set, suffix) {
         const role=slot.slice(5),metric=property.slice(role.length+1);
         if(['color','opacity','size'].includes(metric))return {...parsed,family,selector,property:role+(metric==='color'?'':'-'+metric)};
       }
+  } else if (set === "md.comp.chips") {
+    const deprecated = new Set([
+      "focused.indicator.outline.offset",
+      "height",
+      "label-text",
+      "padding.bottom",
+      "padding.top",
+      "pressed.shape",
+      "selected.dragged.state-layer.opacity",
+      "selected.focused.state-layer.opacity",
+      "selected.hovered.state-layer.opacity",
+      "selected.pressed.state-layer.opacity",
+      "selected.shape",
+      "unselected.dragged.state-layer.opacity",
+      "unselected.focused.state-layer.opacity",
+      "unselected.hovered.state-layer.opacity",
+      "unselected.pressed.state-layer.opacity",
+      "unselected.shape",
+      "with-avatar.padding.leading",
+    ]);
+    if (deprecated.has(suffix))
+      return { excluded: "Deprecated upstream syntax duplicate in md.comp.chips." };
+    family = "chip";
+    const expressiveFilter = '.md-filter-chip:where([data-control="expressive"])';
+    const expressiveInput = '.md-input-chip:where([data-control="expressive"])';
+    selector = `${expressiveFilter}, ${expressiveInput}`;
+    const restRoles = {
+      "focused.indicator.color": [selector, "focus-color"],
+      "focused.indicator.thickness": [selector, "focus-width"],
+      "focused.indicator.offset": [selector, "focus-offset"],
+      "pressed.container.shape": [selector, "pressed-shape"],
+      "container.height": [selector, "height"],
+      "padding.vertical": [selector, "padding-block"],
+      "gap.horizontal": [selector, "gap"],
+      "filter.padding.leading": [expressiveFilter, "padding-start"],
+      "filter.padding.trailing": [expressiveFilter, "padding-end"],
+      "input.padding.leading": [expressiveInput, "padding-start"],
+      "input.padding.trailing": [expressiveInput, "padding-end"],
+      "input.with-avatar.padding.leading": [expressiveInput, "avatar-padding-start"],
+      "with-leading-icon.padding.leading": [selector, "leading-icon-padding-start"],
+      "with-trailing-icon.padding.trailing": [selector, "trailing-icon-padding-end"],
+      "leading-icon.size": [selector, "leading-icon-size"],
+      "trailing-icon.size": [selector, "trailing-icon-size"],
+      "avatar.shape": [expressiveInput, "avatar-shape"],
+      "avatar.size": [expressiveInput, "avatar-size"],
+      "label-text.type": [selector, "font"],
+    };
+    if (restRoles[suffix]) {
+      const [sel, prop] = restRoles[suffix];
+      return { family, selector: sel, property: prop, state: "", selected: "" };
+    }
+    if (suffix === "unselected.container.shape")
+      return { family, selector, property: "shape", state: "", selected: "unselected" };
+    if (suffix === "input.with-avatar.unselected.container.shape")
+      return { family, selector: `${expressiveInput}:where([data-shape="avatar"])`, property: "shape", state: "", selected: "unselected", rank: 1 };
+    if (suffix === "selected.container.shape")
+      return { family, selector, property: "shape", state: "", selected: "selected" };
+    if (suffix === "filter.elevated.container.elevation")
+      return { family, selector: `${expressiveFilter}:where([data-elevated="true"])`, property: "elevation", state: "", selected: "", rank: 1 };
+    if (suffix === "filter.elevated.hovered.container.elevation")
+      return { family, selector: `${expressiveFilter}:where([data-elevated="true"])`, property: "elevation", state: "hovered", selected: "", rank: 1 };
+    if (suffix === "filter.elevated.unselected.container.color")
+      return { family, selector: `${expressiveFilter}:where([data-elevated="true"])`, property: "container", state: "", selected: "unselected", rank: 1 };
+    if (suffix === "filter.elevated.unselected.outline.width")
+      return { family, selector: `${expressiveFilter}:where([data-elevated="true"])`, property: "outline-width", state: "", selected: "unselected", rank: 1 };
+    if (suffix === "disabled.avatar.opacity")
+      return { family, selector: expressiveInput, property: "avatar-opacity", state: "disabled", selected: "" };
   } else if (set==='md.comp.full-screen-dialog') {
     if(suffix.endsWith('.type'))return{excluded:'Composite typography duplicates its individual font metrics.'};
     if(suffix.endsWith('surface-tint-layer.color'))return{excluded:'The captured header color supplies its tonal treatment.'};
@@ -845,7 +914,7 @@ export function generateComponents(document, values) {
     const set = meta.presentation?.setName;
     if (
       !set &&
-      /^md\.comp\.(?:elevated-card|filled-card|outlined-card|filter-chip|assist-chip|suggestion-chip|input-chip|dialog|full-screen-dialog|radio-button|outlined-text-field|filled-text-field|outlined-select|filled-select|outlined-autocomplete|filled-autocomplete|icon-button|menu|menus|checkbox|switch|fab|extended-fab|badge|snackbar|plain-tooltip|rich-tooltip|nav-bar|nav-rail|navigation-drawer|primary-navigation-tab|secondary-navigation-tab|outlined-segmented-button|slider|progress-indicator|linear-progress-indicator|circular-progress-indicator|loading-indicator|app-bar|top-app-bar|bottom-app-bar|toolbar|sheet)\./.test(
+      /^md\.comp\.(?:elevated-card|filled-card|outlined-card|chips|filter-chip|assist-chip|suggestion-chip|input-chip|dialog|full-screen-dialog|radio-button|outlined-text-field|filled-text-field|outlined-select|filled-select|outlined-autocomplete|filled-autocomplete|icon-button|menu|menus|checkbox|switch|fab|extended-fab|badge|snackbar|plain-tooltip|rich-tooltip|nav-bar|nav-rail|navigation-drawer|primary-navigation-tab|secondary-navigation-tab|outlined-segmented-button|slider|progress-indicator|linear-progress-indicator|circular-progress-indicator|loading-indicator|app-bar|top-app-bar|bottom-app-bar|toolbar|sheet)\./.test(
         name,
       )
     )
@@ -868,7 +937,7 @@ export function generateComponents(document, values) {
         set?.startsWith("md.comp.icon-button.") ||
         set?.startsWith("md.comp.menus.") || set?.startsWith("md.comp.menu.") ||
         /^md\.comp\.nav-(?:bar|rail)(?:\.|$)/.test(set || "") ||
-        /^md\.comp\.(?:full-screen-dialog|(?:outlined|filled)-(?:text-field|select|autocomplete)|assist-chip|suggestion-chip|input-chip|primary-navigation-tab|secondary-navigation-tab|outlined-segmented-button|slider|progress-indicator|linear-progress-indicator|circular-progress-indicator|loading-indicator|app-bar|top-app-bar|bottom-app-bar|toolbar|sheet|split-button|button-group|fab-menu|list|carousel-item|search-bar|search-view|date-picker|date-input|time-picker|time-input)(?:\.|$)/.test(set || "")
+        /^md\.comp\.(?:full-screen-dialog|(?:outlined|filled)-(?:text-field|select|autocomplete)|chips|assist-chip|suggestion-chip|input-chip|primary-navigation-tab|secondary-navigation-tab|outlined-segmented-button|slider|progress-indicator|linear-progress-indicator|circular-progress-indicator|loading-indicator|app-bar|top-app-bar|bottom-app-bar|toolbar|sheet|split-button|button-group|fab-menu|list|carousel-item|search-bar|search-view|date-picker|date-input|time-picker|time-input)(?:\.|$)/.test(set || "")
       )
         throw new Error(`Unknown component set: ${set}`);
       continue;
@@ -989,7 +1058,7 @@ export function generateComponents(document, values) {
         `${persistent} { ${property.replace("state-", "pressed-state-")}: var(--${b.variable}); }`,
       );
     }
-    if ((["fab", "nav-item", "fab-menu-item"].includes(b.family) && b.property === "font") || (b.family === "appbar" && b.property.endsWith("-font"))) {
+    if ((["fab", "nav-item", "fab-menu-item", "chip"].includes(b.family) && b.property === "font") || (b.family === "appbar" && b.property.endsWith("-font"))) {
       const tracking = `${b.variable}-letter-spacing`;
       if (!(tracking in values)) throw new Error(`Missing composite typography tracking: ${tracking}`);
       rules.push(`${selectors} { --_${b.family}-${b.family==="appbar"?b.property.replace(/font$/,"tracking"):"tracking"}: var(--${tracking}); }`);
@@ -1139,12 +1208,13 @@ export function generateComponents(document, values) {
                 state,
               });
   for(const variant of ['filter','assist','suggestion','input'])
-    for(const elevated of variant==='input'?[false]:[false,true])
-      for(const selected of ['filter','input'].includes(variant)?[false,true]:[false])
-        for(const shape of variant==='input'?['icon','none','avatar']:['icon','none'])
-          for(const width of variant==='filter'?['plain','removable']:['input'].includes(variant)?['removable']:['plain'])
-            for(const state of ['enabled','hovered','focused','pressed','dragged','disabled'])
-              configurations.push({family:'chip',variant,elevated,selected,shape,width,state});
+    for(const control of ['filter','input'].includes(variant)?['baseline','expressive']:[''])
+      for(const elevated of variant==='input'?[false]:[false,true])
+        for(const selected of ['filter','input'].includes(variant)?[false,true]:[false])
+          for(const shape of variant==='input'?['icon','none','avatar']:['icon','none'])
+            for(const width of variant==='filter'?['plain','removable']:['input'].includes(variant)?['removable']:['plain'])
+              for(const state of ['enabled','hovered','focused','pressed','dragged','disabled'])
+                configurations.push({family:'chip',variant,...(control?{control}:{}),elevated,selected,shape,width,state});
   for (const selected of [false, true])
     for (const state of [
       "enabled",

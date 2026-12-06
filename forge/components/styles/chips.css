@@ -17,12 +17,15 @@
   --_chip-background-state-opacity: 0;
   --_button-background-state-color: var(--_chip-background-state-color);
   --_button-background-state-opacity: var(--_chip-background-state-opacity);
-  --_button-pressed-state-color: var(--_chip-pressed-state-color);
+  --_button-pressed-state-color: var(
+    --_chip-pressed-state-color,
+    var(--_chip-state-color)
+  );
   --_button-pressed-state-opacity: var(--_chip-pressed-state-opacity);
   --_button-state-color: var(--_chip-state-color);
   --_button-state-opacity: var(--_chip-state-opacity);
   --_button-rest-shape: var(--_chip-shape);
-  --_button-pressed-shape: var(--_chip-shape);
+  --_button-pressed-shape: var(--_chip-pressed-shape, var(--_chip-shape));
   position: relative;
   isolation: isolate;
   display: inline-flex;
@@ -34,9 +37,9 @@
   min-width: 0;
   max-width: 100%;
   min-height: var(--_chip-height);
-  padding-block: var(--md-sys-measurement-space50);
+  padding-block: var(--_chip-padding-block, var(--md-sys-measurement-space50));
   padding-inline: var(--_chip-padding-start) var(--_chip-padding-end);
-  gap: var(--md-sys-measurement-space100);
+  gap: var(--_chip-gap, var(--md-sys-measurement-space100));
   border: 0;
   border-radius: var(--_chip-shape);
   background: color-mix(
@@ -62,7 +65,7 @@
   > .md-chip-face {
   display: inline-flex;
   align-items: center;
-  gap: var(--md-sys-measurement-space100);
+  gap: var(--_chip-gap, var(--md-sys-measurement-space100));
   min-width: 0;
   overflow-wrap: anywhere;
 }
@@ -73,24 +76,35 @@
   > svg,
 :is(.md-filter-chip, .md-assist-chip, .md-suggestion-chip, .md-input-chip)
   > svg {
-  width: var(--_chip-icon-size);
-  height: var(--_chip-icon-size);
+  width: var(--_chip-leading-icon-size, var(--_chip-icon-size));
+  height: var(--_chip-leading-icon-size, var(--_chip-icon-size));
   color: color-mix(
     in srgb,
-    var(--_chip-icon) calc(var(--_chip-icon-opacity) * 100%),
+    var(--_chip-leading-icon, var(--_chip-icon))
+      calc(var(--_chip-leading-icon-opacity, var(--_chip-icon-opacity)) * 100%),
     transparent
   );
   flex: none;
 }
 :is(.md-filter-chip, .md-assist-chip, .md-suggestion-chip, .md-input-chip)
-  [data-slot="leading-icon"],
-:is(.md-filter-chip, .md-assist-chip, .md-suggestion-chip, .md-input-chip)
-  [data-slot="trailing-icon"] {
-  width: var(--_chip-icon-size);
-  height: var(--_chip-icon-size);
+  [data-slot="leading-icon"] {
+  width: var(--_chip-leading-icon-size, var(--_chip-icon-size));
+  height: var(--_chip-leading-icon-size, var(--_chip-icon-size));
   color: color-mix(
     in srgb,
-    var(--_chip-icon) calc(var(--_chip-icon-opacity) * 100%),
+    var(--_chip-leading-icon, var(--_chip-icon))
+      calc(var(--_chip-leading-icon-opacity, var(--_chip-icon-opacity)) * 100%),
+    transparent
+  );
+}
+:is(.md-filter-chip, .md-assist-chip, .md-suggestion-chip, .md-input-chip)
+  [data-slot="trailing-icon"] {
+  width: var(--_chip-trailing-icon-size, var(--_chip-icon-size));
+  height: var(--_chip-trailing-icon-size, var(--_chip-icon-size));
+  color: color-mix(
+    in srgb,
+    var(--_chip-trailing-icon, var(--_chip-icon))
+      calc(var(--_chip-trailing-icon-opacity, var(--_chip-icon-opacity)) * 100%),
     transparent
   );
 }
@@ -118,8 +132,7 @@
   cursor: default;
 }
 
-/* Untokenized chip measurements: 16dp label edges, 8dp at an icon edge.
-   Keep leading and trailing edges independent for dropdown and removable chips. */
+/* Keep leading and trailing edges independent for dropdown and removable chips. */
 :is(.md-filter-chip, .md-assist-chip, .md-suggestion-chip, .md-input-chip):has(
   [data-slot="leading-icon"]:not(.md-chip-check):not([hidden]),
   [data-slot="icon"]:not([hidden]),
@@ -127,12 +140,72 @@
 ),
 .md-filter-chip[data-selected="true"]:has(.md-chip-check),
 .md-filter-chip:has(> input:checked):has(> .md-chip-face > svg) {
-  --_chip-padding-start: var(--md-sys-measurement-space100);
+  --_chip-padding-start: var(
+    --_chip-leading-icon-padding-start,
+    var(--md-sys-measurement-space100)
+  );
 }
 :is(.md-filter-chip, .md-assist-chip, .md-suggestion-chip, .md-input-chip):has(
   [data-slot="trailing-icon"]:not([hidden])
 ) {
-  --_chip-padding-end: var(--md-sys-measurement-space100);
+  --_chip-padding-end: var(
+    --_chip-trailing-icon-padding-end,
+    var(--md-sys-measurement-space100)
+  );
+}
+
+:is(.md-filter-chip, .md-input-chip):where([data-control="expressive"]) {
+  --_button-spring-damping: var(--md-sys-motion-spring-fast-spatial-damping);
+  --_button-spring-stiffness: var(
+    --md-sys-motion-spring-fast-spatial-stiffness
+  );
+  font: var(--_chip-font);
+  letter-spacing: var(--_chip-tracking);
+}
+:is(.md-filter-chip, .md-input-chip):where([data-control="expressive"]):is(
+    :active,
+    [data-pressed],
+    [data-component-state="pressed"]
+  ):not(:disabled):not([aria-disabled="true"]):not(:has(> input:disabled)):not(
+    :has(> button:disabled)
+  ):not([data-button-cancelled]) {
+  border-radius: var(--_button-pressed-shape);
+}
+:is(.md-filter-chip, .md-input-chip):where([data-control="expressive"]):not(
+    [data-elevated="true"]
+  ):not(
+    :where(
+      :checked,
+      [aria-pressed="true"],
+      [aria-selected="true"],
+      [aria-current="page"],
+      [data-selected="true"],
+      :has(> input:checked)
+    )
+  ):not(:where([data-dragged="true"], [data-component-state="dragged"])) {
+  --_elevation-level: 0;
+}
+.md-filter-chip:where([data-control="expressive"]):where(
+    [data-elevated="true"]
+  ):is(:disabled, [aria-disabled="true"], :has(> input:disabled)) {
+  --_chip-elevation: 0;
+}
+.md-filter-chip:where([data-control="expressive"]):where(
+    [data-elevated="true"]
+  ):not(
+    :where(
+      :checked,
+      [aria-pressed="true"],
+      [aria-selected="true"],
+      [aria-current="page"],
+      [data-selected="true"],
+      :has(> input:checked)
+    )
+  ):is(:disabled, [aria-disabled="true"], :has(> input:disabled)) {
+  --_chip-container: var(--md-comp-chips-selected-disabled-container-color);
+  --_chip-container-opacity: var(
+    --md-comp-chips-selected-disabled-container-opacity
+  );
 }
 
 :is(.md-filter-chip, .md-assist-chip, .md-suggestion-chip, .md-input-chip)

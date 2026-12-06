@@ -232,12 +232,15 @@
   --_chip-background-state-opacity: 0;
   --_button-background-state-color: var(--_chip-background-state-color);
   --_button-background-state-opacity: var(--_chip-background-state-opacity);
-  --_button-pressed-state-color: var(--_chip-pressed-state-color);
+  --_button-pressed-state-color: var(
+    --_chip-pressed-state-color,
+    var(--_chip-state-color)
+  );
   --_button-pressed-state-opacity: var(--_chip-pressed-state-opacity);
   --_button-state-color: var(--_chip-state-color);
   --_button-state-opacity: var(--_chip-state-opacity);
   --_button-rest-shape: var(--_chip-shape);
-  --_button-pressed-shape: var(--_chip-shape);
+  --_button-pressed-shape: var(--_chip-pressed-shape, var(--_chip-shape));
   position: relative;
   isolation: isolate;
   display: inline-flex;
@@ -249,9 +252,9 @@
   min-width: 0;
   max-width: 100%;
   min-height: var(--_chip-height);
-  padding-block: var(--md-sys-measurement-space50);
+  padding-block: var(--_chip-padding-block, var(--md-sys-measurement-space50));
   padding-inline: var(--_chip-padding-start) var(--_chip-padding-end);
-  gap: var(--md-sys-measurement-space100);
+  gap: var(--_chip-gap, var(--md-sys-measurement-space100));
   border: 0;
   border-radius: var(--_chip-shape);
   background: color-mix(
@@ -277,7 +280,7 @@
   > .md-chip-face {
   display: inline-flex;
   align-items: center;
-  gap: var(--md-sys-measurement-space100);
+  gap: var(--_chip-gap, var(--md-sys-measurement-space100));
   min-width: 0;
   overflow-wrap: anywhere;
 }
@@ -288,24 +291,35 @@
   > svg,
 :is(.md-filter-chip, .md-assist-chip, .md-suggestion-chip, .md-input-chip)
   > svg {
-  width: var(--_chip-icon-size);
-  height: var(--_chip-icon-size);
+  width: var(--_chip-leading-icon-size, var(--_chip-icon-size));
+  height: var(--_chip-leading-icon-size, var(--_chip-icon-size));
   color: color-mix(
     in srgb,
-    var(--_chip-icon) calc(var(--_chip-icon-opacity) * 100%),
+    var(--_chip-leading-icon, var(--_chip-icon))
+      calc(var(--_chip-leading-icon-opacity, var(--_chip-icon-opacity)) * 100%),
     transparent
   );
   flex: none;
 }
 :is(.md-filter-chip, .md-assist-chip, .md-suggestion-chip, .md-input-chip)
-  [data-slot="leading-icon"],
-:is(.md-filter-chip, .md-assist-chip, .md-suggestion-chip, .md-input-chip)
-  [data-slot="trailing-icon"] {
-  width: var(--_chip-icon-size);
-  height: var(--_chip-icon-size);
+  [data-slot="leading-icon"] {
+  width: var(--_chip-leading-icon-size, var(--_chip-icon-size));
+  height: var(--_chip-leading-icon-size, var(--_chip-icon-size));
   color: color-mix(
     in srgb,
-    var(--_chip-icon) calc(var(--_chip-icon-opacity) * 100%),
+    var(--_chip-leading-icon, var(--_chip-icon))
+      calc(var(--_chip-leading-icon-opacity, var(--_chip-icon-opacity)) * 100%),
+    transparent
+  );
+}
+:is(.md-filter-chip, .md-assist-chip, .md-suggestion-chip, .md-input-chip)
+  [data-slot="trailing-icon"] {
+  width: var(--_chip-trailing-icon-size, var(--_chip-icon-size));
+  height: var(--_chip-trailing-icon-size, var(--_chip-icon-size));
+  color: color-mix(
+    in srgb,
+    var(--_chip-trailing-icon, var(--_chip-icon))
+      calc(var(--_chip-trailing-icon-opacity, var(--_chip-icon-opacity)) * 100%),
     transparent
   );
 }
@@ -333,8 +347,7 @@
   cursor: default;
 }
 
-/* Untokenized chip measurements: 16dp label edges, 8dp at an icon edge.
-   Keep leading and trailing edges independent for dropdown and removable chips. */
+/* Keep leading and trailing edges independent for dropdown and removable chips. */
 :is(.md-filter-chip, .md-assist-chip, .md-suggestion-chip, .md-input-chip):has(
   [data-slot="leading-icon"]:not(.md-chip-check):not([hidden]),
   [data-slot="icon"]:not([hidden]),
@@ -342,12 +355,72 @@
 ),
 .md-filter-chip[data-selected="true"]:has(.md-chip-check),
 .md-filter-chip:has(> input:checked):has(> .md-chip-face > svg) {
-  --_chip-padding-start: var(--md-sys-measurement-space100);
+  --_chip-padding-start: var(
+    --_chip-leading-icon-padding-start,
+    var(--md-sys-measurement-space100)
+  );
 }
 :is(.md-filter-chip, .md-assist-chip, .md-suggestion-chip, .md-input-chip):has(
   [data-slot="trailing-icon"]:not([hidden])
 ) {
-  --_chip-padding-end: var(--md-sys-measurement-space100);
+  --_chip-padding-end: var(
+    --_chip-trailing-icon-padding-end,
+    var(--md-sys-measurement-space100)
+  );
+}
+
+:is(.md-filter-chip, .md-input-chip):where([data-control="expressive"]) {
+  --_button-spring-damping: var(--md-sys-motion-spring-fast-spatial-damping);
+  --_button-spring-stiffness: var(
+    --md-sys-motion-spring-fast-spatial-stiffness
+  );
+  font: var(--_chip-font);
+  letter-spacing: var(--_chip-tracking);
+}
+:is(.md-filter-chip, .md-input-chip):where([data-control="expressive"]):is(
+    :active,
+    [data-pressed],
+    [data-component-state="pressed"]
+  ):not(:disabled):not([aria-disabled="true"]):not(:has(> input:disabled)):not(
+    :has(> button:disabled)
+  ):not([data-button-cancelled]) {
+  border-radius: var(--_button-pressed-shape);
+}
+:is(.md-filter-chip, .md-input-chip):where([data-control="expressive"]):not(
+    [data-elevated="true"]
+  ):not(
+    :where(
+      :checked,
+      [aria-pressed="true"],
+      [aria-selected="true"],
+      [aria-current="page"],
+      [data-selected="true"],
+      :has(> input:checked)
+    )
+  ):not(:where([data-dragged="true"], [data-component-state="dragged"])) {
+  --_elevation-level: 0;
+}
+.md-filter-chip:where([data-control="expressive"]):where(
+    [data-elevated="true"]
+  ):is(:disabled, [aria-disabled="true"], :has(> input:disabled)) {
+  --_chip-elevation: 0;
+}
+.md-filter-chip:where([data-control="expressive"]):where(
+    [data-elevated="true"]
+  ):not(
+    :where(
+      :checked,
+      [aria-pressed="true"],
+      [aria-selected="true"],
+      [aria-current="page"],
+      [data-selected="true"],
+      :has(> input:checked)
+    )
+  ):is(:disabled, [aria-disabled="true"], :has(> input:disabled)) {
+  --_chip-container: var(--md-comp-chips-selected-disabled-container-color);
+  --_chip-container-opacity: var(
+    --md-comp-chips-selected-disabled-container-opacity
+  );
 }
 
 :is(.md-filter-chip, .md-assist-chip, .md-suggestion-chip, .md-input-chip)
@@ -1210,7 +1283,7 @@
 }
 
 @media (scripting: none) and (prefers-reduced-motion: no-preference) {
- .md-button,.md-icon-button { transition:border-radius var(--_motion-fast-spatial-duration,150ms) var(--_motion-fast-spatial-easing,ease-out); }
+ .md-button,.md-icon-button,:is(.md-filter-chip,.md-input-chip):where([data-control="expressive"]) { transition:border-radius var(--_motion-fast-spatial-duration,150ms) var(--_motion-fast-spatial-easing,ease-out); }
 }
 /* Native inputs handle selection. Mark geometry and handle travel are renderer anatomy. */
 .md-switch {
@@ -7653,7 +7726,7 @@ dialog.md-bottom-sheet[data-control="modal"][data-sheet-size="full"] {
 :is(.md-filter-chip, .md-assist-chip, .md-suggestion-chip, .md-input-chip) {
   box-sizing: border-box;
   min-inline-size: 0;
-  block-size: var(--_chip-height);
+  min-block-size: var(--_chip-height);
   white-space: nowrap;
   --_chip-shadow: var(--md-sys-color-shadow);
 }
@@ -7669,7 +7742,7 @@ dialog.md-bottom-sheet[data-control="modal"][data-sheet-size="full"] {
   align-items: center;
   justify-content: flex-start;
   align-self: stretch;
-  gap: var(--md-sys-measurement-space100);
+  gap: var(--_chip-gap, var(--md-sys-measurement-space100));
   box-sizing: border-box;
   min-inline-size: 0;
   margin: 0;
@@ -7688,10 +7761,13 @@ dialog.md-bottom-sheet[data-control="modal"][data-sheet-size="full"] {
   border-radius: inherit;
 }
 :is(.md-filter-chip, .md-input-chip):has(> .md-chip-remove) > .md-chip-primary {
-  padding-inline-end: var(--md-sys-measurement-space100);
+  padding-inline-end: var(--_chip-gap, var(--md-sys-measurement-space100));
 }
 .md-chip-remove {
-  padding-inline-end: var(--md-sys-measurement-space100);
+  padding-inline-end: var(
+    --_chip-trailing-icon-padding-end,
+    var(--md-sys-measurement-space100)
+  );
   border-start-end-radius: inherit;
   border-end-end-radius: inherit;
 }
@@ -7699,6 +7775,9 @@ dialog.md-bottom-sheet[data-control="modal"][data-sheet-size="full"] {
   overflow: hidden;
   text-overflow: ellipsis;
   min-inline-size: 0;
+}
+.md-chip-primary > .md-chip-label {
+  padding-block: var(--_chip-padding-block, var(--md-sys-measurement-space50));
 }
 .md-chip-icon {
   display: inline-flex;
@@ -7735,6 +7814,137 @@ dialog.md-bottom-sheet[data-control="modal"][data-sheet-size="full"] {
 .md-filter-chip:where([data-selected="true"]) .md-chip-leading {
   display: none;
 }
+.md-filter-chip {
+  --_chip-icon-expand-duration: var(--_motion-fast-spatial-duration);
+  --_chip-icon-expand-easing: var(--_motion-fast-spatial-easing);
+  --_chip-icon-shrink-duration: var(--_motion-default-effects-duration);
+  --_chip-icon-shrink-easing: var(--_motion-default-effects-easing);
+  --_chip-icon-fade-in-duration: var(--_motion-slow-effects-duration);
+  --_chip-icon-fade-in-easing: var(--_motion-slow-effects-easing);
+  --_chip-icon-fade-out-duration: var(--_motion-fast-effects-duration);
+  --_chip-icon-fade-out-easing: var(--_motion-fast-effects-easing);
+}
+.md-filter-chip:where([data-control="expressive"]) {
+  --_chip-icon-shrink-duration: var(--_motion-fast-spatial-duration);
+  --_chip-icon-shrink-easing: var(--_motion-fast-spatial-easing);
+  --_chip-icon-fade-in-duration: var(--_motion-default-effects-duration);
+  --_chip-icon-fade-in-easing: var(--_motion-default-effects-easing);
+}
+.md-filter-chip .md-chip-check {
+  justify-content: flex-start;
+  overflow: hidden;
+}
+.md-filter-chip .md-chip-check > svg {
+  flex: none;
+  inline-size: var(--_chip-leading-icon-size, var(--_chip-icon-size));
+  block-size: var(--_chip-leading-icon-size, var(--_chip-icon-size));
+}
+.md-filter-chip[data-chip-motion]:not(:has(.md-chip-leading))
+  > .md-chip-primary {
+  transition: padding-inline-start var(--_chip-icon-shrink-duration)
+    var(--_chip-icon-shrink-easing);
+}
+.md-filter-chip[data-chip-motion][data-selected="true"]:not(:has(.md-chip-leading))
+  > .md-chip-primary {
+  transition: padding-inline-start var(--_chip-icon-expand-duration)
+    var(--_chip-icon-expand-easing);
+}
+.md-filter-chip[data-chip-motion]:not(:has(> .md-chip-primary)):not(:has(.md-chip-leading)) {
+  transition:
+    background-color var(--_button-effects-duration) var(--_button-easing),
+    color var(--_button-effects-duration) var(--_button-easing),
+    border-color var(--_button-effects-duration) var(--_button-easing),
+    box-shadow var(--_button-effects-duration) var(--_button-easing),
+    padding-inline-start var(--_chip-icon-shrink-duration)
+      var(--_chip-icon-shrink-easing);
+}
+.md-filter-chip[data-chip-motion][data-selected="true"]:not(:has(> .md-chip-primary)):not(:has(.md-chip-leading)) {
+  transition:
+    background-color var(--_button-effects-duration) var(--_button-easing),
+    color var(--_button-effects-duration) var(--_button-easing),
+    border-color var(--_button-effects-duration) var(--_button-easing),
+    box-shadow var(--_button-effects-duration) var(--_button-easing),
+    padding-inline-start var(--_chip-icon-expand-duration)
+      var(--_chip-icon-expand-easing);
+}
+.md-filter-chip[data-chip-motion]:not(:has(.md-chip-leading)) .md-chip-check {
+  transition:
+    inline-size var(--_chip-icon-expand-duration) var(--_chip-icon-expand-easing),
+    margin-inline-end var(--_chip-icon-expand-duration)
+      var(--_chip-icon-expand-easing),
+    opacity var(--_chip-icon-fade-in-duration) var(--_chip-icon-fade-in-easing),
+    display var(--_chip-icon-expand-duration) allow-discrete;
+}
+.md-filter-chip[data-chip-motion]:not([data-selected="true"]):not(:has(.md-chip-leading))
+  .md-chip-check {
+  inline-size: 0;
+  margin-inline-end: calc(-1 * var(--_chip-gap, var(--md-sys-measurement-space100)));
+  opacity: 0;
+  transition:
+    inline-size var(--_chip-icon-shrink-duration) var(--_chip-icon-shrink-easing),
+    margin-inline-end var(--_chip-icon-shrink-duration)
+      var(--_chip-icon-shrink-easing),
+    opacity var(--_chip-icon-fade-out-duration) var(--_chip-icon-fade-out-easing),
+    display var(--_chip-icon-shrink-duration) allow-discrete;
+}
+.md-filter-chip[data-chip-motion]:has(.md-chip-leading)
+  :is(.md-chip-check, .md-chip-leading) {
+  transition:
+    opacity var(--_chip-icon-fade-in-duration) var(--_chip-icon-fade-in-easing),
+    display var(--_chip-icon-fade-in-duration) allow-discrete;
+}
+.md-filter-chip[data-chip-motion]:not([data-selected="true"]):has(.md-chip-leading)
+  .md-chip-check {
+  margin-inline-end: calc(
+    -1 *
+      (
+        var(--_chip-leading-icon-size, var(--_chip-icon-size)) +
+          var(--_chip-gap, var(--md-sys-measurement-space100))
+      )
+  );
+  opacity: 0;
+  transition:
+    opacity var(--_chip-icon-fade-out-duration) var(--_chip-icon-fade-out-easing),
+    display var(--_chip-icon-fade-out-duration) allow-discrete;
+}
+.md-filter-chip[data-chip-motion][data-selected="true"]:has(.md-chip-leading)
+  .md-chip-leading {
+  margin-inline-start: calc(
+    -1 *
+      (
+        var(--_chip-leading-icon-size, var(--_chip-icon-size)) +
+          var(--_chip-gap, var(--md-sys-measurement-space100))
+      )
+  );
+  opacity: 0;
+  transition:
+    opacity var(--_chip-icon-fade-out-duration) var(--_chip-icon-fade-out-easing),
+    display var(--_chip-icon-fade-out-duration) allow-discrete;
+}
+@starting-style {
+  .md-filter-chip[data-chip-motion][data-selected="true"]:not(:has(.md-chip-leading))
+    .md-chip-check {
+    inline-size: 0;
+    margin-inline-end: calc(
+      -1 * var(--_chip-gap, var(--md-sys-measurement-space100))
+    );
+    opacity: 0;
+  }
+  .md-filter-chip[data-chip-motion][data-selected="true"]:has(.md-chip-leading)
+    .md-chip-check,
+  .md-filter-chip[data-chip-motion]:not([data-selected="true"]):has(.md-chip-leading)
+    .md-chip-leading {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .md-filter-chip[data-chip-motion]:not(:has(> .md-chip-primary)),
+  .md-filter-chip[data-chip-motion] > .md-chip-primary,
+  .md-filter-chip[data-chip-motion] .md-chip-check,
+  .md-filter-chip[data-chip-motion] .md-chip-leading {
+    transition: none;
+  }
+}
 .md-chip-avatar {
   display: grid;
   place-items: center;
@@ -7747,7 +7957,10 @@ dialog.md-bottom-sheet[data-control="modal"][data-sheet-size="full"] {
   opacity: var(--_chip-avatar-opacity, 1);
 }
 .md-input-chip[data-shape="avatar"] > .md-chip-primary {
-  padding-inline-start: var(--md-sys-measurement-space50);
+  padding-inline-start: var(
+    --_chip-avatar-padding-start,
+    var(--md-sys-measurement-space50)
+  );
 }
 :is(.md-filter-chip, .md-input-chip):has(> button:focus-visible) {
   outline: var(--_chip-focus-width) solid var(--_chip-focus-color);
@@ -7783,15 +7996,16 @@ dialog.md-bottom-sheet[data-control="modal"][data-sheet-size="full"] {
 }
 
 /* Reserve separate horizontal targets so remove cannot intercept select. The
-   transparent vertical extension keeps the captured 32dp visible chip height. */
+   transparent extension keeps the captured 32dp visible chip height and tight
+   trailing icon spacing. */
 :is(.md-filter-chip, .md-input-chip):has(> .md-chip-remove) > .md-chip-primary {
   min-inline-size: var(--md-sys-measurement-space600);
 }
 .md-chip-remove {
   flex: none;
-  inline-size: var(--md-sys-measurement-space600);
-  justify-content: flex-end;
-  padding-inline: 0 var(--md-sys-measurement-space100);
+  justify-content: flex-start;
+  padding-inline: 0
+    var(--_chip-trailing-icon-padding-end, var(--md-sys-measurement-space100));
 }
 .md-chip-primary::before,
 .md-chip-remove::before {
@@ -7802,6 +8016,12 @@ dialog.md-bottom-sheet[data-control="modal"][data-sheet-size="full"] {
   min-block-size: var(--md-sys-measurement-space600);
   block-size: 100%;
   transform: translateY(-50%);
+}
+.md-chip-remove::before {
+  inset-inline-start: calc(
+    var(--_chip-gap, var(--md-sys-measurement-space100)) / -2
+  );
+  inset-inline-end: calc(-1 * var(--md-sys-measurement-space50));
 }
 /* Field content and popup positioning are renderer anatomy. Source sets supply their visual profiles. */
 :is(

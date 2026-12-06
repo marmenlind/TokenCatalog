@@ -166,6 +166,11 @@ func TokenSets(subject publish.SubjectView) []TokenSet {
 	sort.Slice(result, func(i, j int) bool {
 		left, right := result[i], result[j]
 		if left.SourceName != "" && right.SourceName != "" {
+			if left.SourceName == "md.comp.chips" || right.SourceName == "md.comp.chips" {
+				if left.SourceName != right.SourceName {
+					return right.SourceName == "md.comp.chips"
+				}
+			}
 			if left.Order != right.Order {
 				return left.Order < right.Order
 			}

@@ -33,5 +33,5 @@
 }
 
 @media (scripting: none) and (prefers-reduced-motion: no-preference) {
- .md-button,.md-icon-button { transition:border-radius var(--_motion-fast-spatial-duration,150ms) var(--_motion-fast-spatial-easing,ease-out); }
+ .md-button,.md-icon-button,:is(.md-filter-chip,.md-input-chip):where([data-control="expressive"]) { transition:border-radius var(--_motion-fast-spatial-duration,150ms) var(--_motion-fast-spatial-easing,ease-out); }
 }

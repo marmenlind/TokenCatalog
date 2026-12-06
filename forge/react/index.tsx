@@ -688,11 +688,12 @@ export type { SelectProps } from './select.js';
 export type FilterChipProps = NativeButton & {
   selected?: boolean;
   elevated?: boolean;
+  chipStyle?: 'expressive' | 'baseline';
   leading?: ReactNode;
 };
 
 export function FilterChip({
-  selected = false, elevated = false, leading, type = 'button',
+  selected = false, elevated = false, chipStyle, leading, type = 'button',
   className = '', children, ...props
 }: FilterChipProps) {
   return <button
@@ -701,6 +702,7 @@ export function FilterChip({
     className={`md-filter-chip ${className}`.trim()}
     data-family="chip"
     data-variant="filter"
+    data-control={chipStyle === 'expressive' ? 'expressive' : undefined}
     data-selected={String(selected)}
     data-elevated={String(elevated)}
     data-shape={leading != null ? 'icon' : 'label'}

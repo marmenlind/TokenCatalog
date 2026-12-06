@@ -41,6 +41,9 @@ func TokenTableQualifier(subject publish.SubjectView, set TokenSet) string {
 	if set.All {
 		return ""
 	}
+	if set.SourceName == "md.comp.chips" {
+		return "Expressive (preview)"
+	}
 	label := strings.TrimSpace(set.Label)
 	status := ""
 	if strings.HasPrefix(label, "[Deprecated] ") {
@@ -105,6 +108,13 @@ func DefaultTokenSet(subject publish.SubjectView, sets []TokenSet) TokenSet {
 	if subject.Key.Kind == publish.SubjectStyle && subject.Key.Slug == "color" {
 		for _, set := range sets {
 			if set.Key == "md.sys.color" {
+				return set
+			}
+		}
+	}
+	if subject.Key.Kind == publish.SubjectComponent && subject.Key.Slug == "chips" {
+		for _, set := range sets {
+			if set.SourceName != "md.comp.chips" {
 				return set
 			}
 		}

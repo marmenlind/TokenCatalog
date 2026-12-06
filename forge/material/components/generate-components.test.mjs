@@ -26,7 +26,7 @@ function fixture() {
         },
       };
       values[name.replaceAll(".", "-")] = "1";
-      if (["label-text", "menu-item.label-text", "label-text.font", "title.font", "subtitle.font", "search.label-text.font"].includes(suffix)) values[name.replaceAll(".", "-")+"-letter-spacing"] = "0px";
+      if (["label-text", "label-text.type", "menu-item.label-text", "label-text.font", "title.font", "subtitle.font", "search.label-text.font"].includes(suffix)) values[name.replaceAll(".", "-")+"-letter-spacing"] = "0px";
     }
   return { document, values };
 }
@@ -450,17 +450,39 @@ test("time pickers map separate clock, keyboard and period profiles",()=>{
  assert.match(css,/--_time-field-outline-width: var\(--md-comp-time-input-time-input-field-focus-outline-width\)/);
 });
 
-test('chip profiles keep separate icon slots, selection states and avatar geometry',()=>{
+test('chip profiles keep separate icon slots, selection states, baseline defaults, and expressive preview',()=>{
  const {document,values}=fixture(),{coverage,css}=generateComponents(document,values);
  for(const variant of ['assist','suggestion','input'])assert.ok(coverage.configurations.some(c=>c.family==='chip'&&c.variant===variant));
- assert.ok(!coverage.configurations.some(c=>c.family==='chip'&&['assist','suggestion'].includes(c.variant)&&c.selected));
+ for(const control of ['baseline','expressive']){
+  assert.ok(coverage.configurations.some(c=>c.family==='chip'&&c.variant==='filter'&&c.control===control));
+  assert.ok(coverage.configurations.some(c=>c.family==='chip'&&c.variant==='input'&&c.control===control));
+ }
+ assert.ok(!coverage.configurations.some(c=>c.family==='chip'&&['assist','suggestion'].includes(c.variant)&&(c.selected||c.control)));
  assert.ok(!coverage.configurations.some(c=>c.family==='chip'&&c.variant==='input'&&c.elevated));
  for(const slot of ['leading','trailing']) {
   const row=coverage.mapped.find(r=>r.token===`md.comp.input-chip.with-${slot}-icon.selected.hover.${slot}-icon.color`);
   assert.equal(row.property,`--_chip-${slot}-icon`);assert.match(row.selector,/data-selected/);assert.match(row.selector,/hover/);
+  assert.match(row.selector,/not\(\[data-control="expressive"\]\)/);
  }
  assert.match(css,/--_chip-avatar-shape: var\(--md-comp-input-chip-with-avatar-avatar-shape\)/);
  assert.match(css,/:has\(> button:focus-visible\)/);
+ const expressiveShape=coverage.mapped.find(r=>r.token==='md.comp.chips.unselected.container.shape');
+ assert.equal(expressiveShape.property,'--_chip-shape');
+ assert.match(expressiveShape.selector,/\[data-control="expressive"\]/);
+ assert.doesNotMatch(expressiveShape.selector,/not\(\[data-control="expressive"\]\)/);
+ const pressedShape=coverage.mapped.find(r=>r.token==='md.comp.chips.pressed.container.shape');
+ assert.equal(pressedShape.property,'--_chip-pressed-shape');
+ assert.doesNotMatch(pressedShape.selector,/data-component-state="pressed"/);
+ const focusRing=coverage.mapped.find(r=>r.token==='md.comp.chips.focused.indicator.color');
+ assert.equal(focusRing.property,'--_chip-focus-color');
+ assert.doesNotMatch(focusRing.selector,/data-component-state="focused"/);
+ assert.match(css,/--_chip-shape: var\(--md-comp-chips-selected-container-shape\)/);
+ assert.match(css,/--_chip-shape: var\(--md-comp-chips-input-with-avatar-unselected-container-shape\)/);
+ assert.match(css,/--_chip-padding-start: var\(--md-comp-chips-filter-padding-leading\)/);
+ assert.match(css,/--_chip-padding-start: var\(--md-comp-chips-input-padding-leading\)/);
+ assert.match(css,/--_chip-font: var\(--md-comp-chips-label-text-type\)/);
+ assert.match(css,/--_chip-tracking: var\(--md-comp-chips-label-text-type-letter-spacing\)/);
+ assert.equal(coverage.excluded.filter(r=>r.token.startsWith('md.comp.chips.')).length,17);
 });
 
 test('field profiles map filled indicators and custom popup geometry',()=>{

@@ -47,6 +47,9 @@ func TokenSetMenuGroups(subject publish.SubjectView, sets []TokenSet) []TokenSet
 		if subject.Key.Kind == publish.SubjectComponent {
 			label = ComponentName(set.Component)
 		}
+		if set.SourceName == "md.comp.chips" {
+			label = "Preview"
+		}
 		if label == "" {
 			label = "System"
 		}

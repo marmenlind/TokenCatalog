@@ -6,7 +6,7 @@
 :is(.md-filter-chip, .md-assist-chip, .md-suggestion-chip, .md-input-chip) {
   box-sizing: border-box;
   min-inline-size: 0;
-  block-size: var(--_chip-height);
+  min-block-size: var(--_chip-height);
   white-space: nowrap;
   --_chip-shadow: var(--md-sys-color-shadow);
 }
@@ -22,7 +22,7 @@
   align-items: center;
   justify-content: flex-start;
   align-self: stretch;
-  gap: var(--md-sys-measurement-space100);
+  gap: var(--_chip-gap, var(--md-sys-measurement-space100));
   box-sizing: border-box;
   min-inline-size: 0;
   margin: 0;
@@ -41,10 +41,13 @@
   border-radius: inherit;
 }
 :is(.md-filter-chip, .md-input-chip):has(> .md-chip-remove) > .md-chip-primary {
-  padding-inline-end: var(--md-sys-measurement-space100);
+  padding-inline-end: var(--_chip-gap, var(--md-sys-measurement-space100));
 }
 .md-chip-remove {
-  padding-inline-end: var(--md-sys-measurement-space100);
+  padding-inline-end: var(
+    --_chip-trailing-icon-padding-end,
+    var(--md-sys-measurement-space100)
+  );
   border-start-end-radius: inherit;
   border-end-end-radius: inherit;
 }
@@ -52,6 +55,9 @@
   overflow: hidden;
   text-overflow: ellipsis;
   min-inline-size: 0;
+}
+.md-chip-primary > .md-chip-label {
+  padding-block: var(--_chip-padding-block, var(--md-sys-measurement-space50));
 }
 .md-chip-icon {
   display: inline-flex;
@@ -88,6 +94,137 @@
 .md-filter-chip:where([data-selected="true"]) .md-chip-leading {
   display: none;
 }
+.md-filter-chip {
+  --_chip-icon-expand-duration: var(--_motion-fast-spatial-duration);
+  --_chip-icon-expand-easing: var(--_motion-fast-spatial-easing);
+  --_chip-icon-shrink-duration: var(--_motion-default-effects-duration);
+  --_chip-icon-shrink-easing: var(--_motion-default-effects-easing);
+  --_chip-icon-fade-in-duration: var(--_motion-slow-effects-duration);
+  --_chip-icon-fade-in-easing: var(--_motion-slow-effects-easing);
+  --_chip-icon-fade-out-duration: var(--_motion-fast-effects-duration);
+  --_chip-icon-fade-out-easing: var(--_motion-fast-effects-easing);
+}
+.md-filter-chip:where([data-control="expressive"]) {
+  --_chip-icon-shrink-duration: var(--_motion-fast-spatial-duration);
+  --_chip-icon-shrink-easing: var(--_motion-fast-spatial-easing);
+  --_chip-icon-fade-in-duration: var(--_motion-default-effects-duration);
+  --_chip-icon-fade-in-easing: var(--_motion-default-effects-easing);
+}
+.md-filter-chip .md-chip-check {
+  justify-content: flex-start;
+  overflow: hidden;
+}
+.md-filter-chip .md-chip-check > svg {
+  flex: none;
+  inline-size: var(--_chip-leading-icon-size, var(--_chip-icon-size));
+  block-size: var(--_chip-leading-icon-size, var(--_chip-icon-size));
+}
+.md-filter-chip[data-chip-motion]:not(:has(.md-chip-leading))
+  > .md-chip-primary {
+  transition: padding-inline-start var(--_chip-icon-shrink-duration)
+    var(--_chip-icon-shrink-easing);
+}
+.md-filter-chip[data-chip-motion][data-selected="true"]:not(:has(.md-chip-leading))
+  > .md-chip-primary {
+  transition: padding-inline-start var(--_chip-icon-expand-duration)
+    var(--_chip-icon-expand-easing);
+}
+.md-filter-chip[data-chip-motion]:not(:has(> .md-chip-primary)):not(:has(.md-chip-leading)) {
+  transition:
+    background-color var(--_button-effects-duration) var(--_button-easing),
+    color var(--_button-effects-duration) var(--_button-easing),
+    border-color var(--_button-effects-duration) var(--_button-easing),
+    box-shadow var(--_button-effects-duration) var(--_button-easing),
+    padding-inline-start var(--_chip-icon-shrink-duration)
+      var(--_chip-icon-shrink-easing);
+}
+.md-filter-chip[data-chip-motion][data-selected="true"]:not(:has(> .md-chip-primary)):not(:has(.md-chip-leading)) {
+  transition:
+    background-color var(--_button-effects-duration) var(--_button-easing),
+    color var(--_button-effects-duration) var(--_button-easing),
+    border-color var(--_button-effects-duration) var(--_button-easing),
+    box-shadow var(--_button-effects-duration) var(--_button-easing),
+    padding-inline-start var(--_chip-icon-expand-duration)
+      var(--_chip-icon-expand-easing);
+}
+.md-filter-chip[data-chip-motion]:not(:has(.md-chip-leading)) .md-chip-check {
+  transition:
+    inline-size var(--_chip-icon-expand-duration) var(--_chip-icon-expand-easing),
+    margin-inline-end var(--_chip-icon-expand-duration)
+      var(--_chip-icon-expand-easing),
+    opacity var(--_chip-icon-fade-in-duration) var(--_chip-icon-fade-in-easing),
+    display var(--_chip-icon-expand-duration) allow-discrete;
+}
+.md-filter-chip[data-chip-motion]:not([data-selected="true"]):not(:has(.md-chip-leading))
+  .md-chip-check {
+  inline-size: 0;
+  margin-inline-end: calc(-1 * var(--_chip-gap, var(--md-sys-measurement-space100)));
+  opacity: 0;
+  transition:
+    inline-size var(--_chip-icon-shrink-duration) var(--_chip-icon-shrink-easing),
+    margin-inline-end var(--_chip-icon-shrink-duration)
+      var(--_chip-icon-shrink-easing),
+    opacity var(--_chip-icon-fade-out-duration) var(--_chip-icon-fade-out-easing),
+    display var(--_chip-icon-shrink-duration) allow-discrete;
+}
+.md-filter-chip[data-chip-motion]:has(.md-chip-leading)
+  :is(.md-chip-check, .md-chip-leading) {
+  transition:
+    opacity var(--_chip-icon-fade-in-duration) var(--_chip-icon-fade-in-easing),
+    display var(--_chip-icon-fade-in-duration) allow-discrete;
+}
+.md-filter-chip[data-chip-motion]:not([data-selected="true"]):has(.md-chip-leading)
+  .md-chip-check {
+  margin-inline-end: calc(
+    -1 *
+      (
+        var(--_chip-leading-icon-size, var(--_chip-icon-size)) +
+          var(--_chip-gap, var(--md-sys-measurement-space100))
+      )
+  );
+  opacity: 0;
+  transition:
+    opacity var(--_chip-icon-fade-out-duration) var(--_chip-icon-fade-out-easing),
+    display var(--_chip-icon-fade-out-duration) allow-discrete;
+}
+.md-filter-chip[data-chip-motion][data-selected="true"]:has(.md-chip-leading)
+  .md-chip-leading {
+  margin-inline-start: calc(
+    -1 *
+      (
+        var(--_chip-leading-icon-size, var(--_chip-icon-size)) +
+          var(--_chip-gap, var(--md-sys-measurement-space100))
+      )
+  );
+  opacity: 0;
+  transition:
+    opacity var(--_chip-icon-fade-out-duration) var(--_chip-icon-fade-out-easing),
+    display var(--_chip-icon-fade-out-duration) allow-discrete;
+}
+@starting-style {
+  .md-filter-chip[data-chip-motion][data-selected="true"]:not(:has(.md-chip-leading))
+    .md-chip-check {
+    inline-size: 0;
+    margin-inline-end: calc(
+      -1 * var(--_chip-gap, var(--md-sys-measurement-space100))
+    );
+    opacity: 0;
+  }
+  .md-filter-chip[data-chip-motion][data-selected="true"]:has(.md-chip-leading)
+    .md-chip-check,
+  .md-filter-chip[data-chip-motion]:not([data-selected="true"]):has(.md-chip-leading)
+    .md-chip-leading {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .md-filter-chip[data-chip-motion]:not(:has(> .md-chip-primary)),
+  .md-filter-chip[data-chip-motion] > .md-chip-primary,
+  .md-filter-chip[data-chip-motion] .md-chip-check,
+  .md-filter-chip[data-chip-motion] .md-chip-leading {
+    transition: none;
+  }
+}
 .md-chip-avatar {
   display: grid;
   place-items: center;
@@ -100,7 +237,10 @@
   opacity: var(--_chip-avatar-opacity, 1);
 }
 .md-input-chip[data-shape="avatar"] > .md-chip-primary {
-  padding-inline-start: var(--md-sys-measurement-space50);
+  padding-inline-start: var(
+    --_chip-avatar-padding-start,
+    var(--md-sys-measurement-space50)
+  );
 }
 :is(.md-filter-chip, .md-input-chip):has(> button:focus-visible) {
   outline: var(--_chip-focus-width) solid var(--_chip-focus-color);
@@ -136,15 +276,16 @@
 }
 
 /* Reserve separate horizontal targets so remove cannot intercept select. The
-   transparent vertical extension keeps the captured 32dp visible chip height. */
+   transparent extension keeps the captured 32dp visible chip height and tight
+   trailing icon spacing. */
 :is(.md-filter-chip, .md-input-chip):has(> .md-chip-remove) > .md-chip-primary {
   min-inline-size: var(--md-sys-measurement-space600);
 }
 .md-chip-remove {
   flex: none;
-  inline-size: var(--md-sys-measurement-space600);
-  justify-content: flex-end;
-  padding-inline: 0 var(--md-sys-measurement-space100);
+  justify-content: flex-start;
+  padding-inline: 0
+    var(--_chip-trailing-icon-padding-end, var(--md-sys-measurement-space100));
 }
 .md-chip-primary::before,
 .md-chip-remove::before {
@@ -155,4 +296,10 @@
   min-block-size: var(--md-sys-measurement-space600);
   block-size: 100%;
   transform: translateY(-50%);
+}
+.md-chip-remove::before {
+  inset-inline-start: calc(
+    var(--_chip-gap, var(--md-sys-measurement-space100)) / -2
+  );
+  inset-inline-end: calc(-1 * var(--md-sys-measurement-space50));
 }
