@@ -12,6 +12,7 @@ import (
 	"sort"
 	"time"
 
+	"github.com/marmenlind/TokenCatalog/forge/audit"
 	"github.com/marmenlind/TokenCatalog/source/crawl"
 	"github.com/marmenlind/TokenCatalog/source/publish"
 )
@@ -50,6 +51,7 @@ type Report struct {
 	CandidateDigest   string              `json:"candidateDigest,omitempty"`
 	SnapshotDigest    string              `json:"snapshotDigest,omitempty"`
 	Summary           Summary             `json:"summary"`
+	ForgeImpact       *audit.ImpactSummary `json:"forgeImpact,omitempty"`
 	Capture           crawl.CaptureReport `json:"capture"`
 	Issues            []Issue             `json:"issues,omitempty"`
 	Error             string              `json:"error,omitempty"`

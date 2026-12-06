@@ -89,6 +89,27 @@ func emailMessage(config smtpConfig, root string, report Report) []byte {
 		if report.Summary.CoverageAdded+report.Summary.CoverageLost > 0 {
 			fmt.Fprintf(&body, "Source coverage: +%d -%d records.\n", report.Summary.CoverageAdded, report.Summary.CoverageLost)
 		}
+		if fi := report.ForgeImpact; fi != nil {
+			fmt.Fprintf(&body, "\nForge impact:\n")
+			fmt.Fprintf(&body, "- Added: %d mapped, %d excluded, %d unmapped\n", fi.AddedMapped, fi.AddedExcluded, fi.AddedUnmapped)
+			if len(fi.UnmappedPrefixes) > 0 {
+				var parts []string
+				for i, p := range fi.UnmappedPrefixes {
+					if i >= 5 {
+						break
+					}
+					parts = append(parts, fmt.Sprintf("%s (%d)", p.Prefix, p.Count))
+				}
+				fmt.Fprintf(&body, "  Unmapped prefixes: %s\n", strings.Join(parts, ", "))
+			}
+			fmt.Fprintf(&body, "- Removed: %d breaking mapped\n", fi.RemovedBreaking)
+			if len(fi.BreakingRemovedTokens) > 0 {
+				limit := min(len(fi.BreakingRemovedTokens), 10)
+				fmt.Fprintf(&body, "  Breaking tokens: %s\n", strings.Join(fi.BreakingRemovedTokens[:limit], ", "))
+			}
+			fmt.Fprintf(&body, "- Changed: %d mapped, %d override-masked\n", fi.ChangedMapped, fi.ChangedMasked)
+			fmt.Fprintf(&body, "- Newly deprecated: %d mapped\n", fi.NewlyDeprecatedMapped)
+		}
 		fmt.Fprintf(&body, "\nInspect on the host:\nsudo docker compose -f deploy/compose.yaml run --rm --no-deps updater update inspect %s --state-dir %s\n", report.ID, root)
 	}
 	if report.Error != "" {

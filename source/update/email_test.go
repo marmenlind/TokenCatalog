@@ -16,6 +16,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/marmenlind/TokenCatalog/forge/audit"
 )
 
 func TestEmailSMTP(t *testing.T) {
@@ -160,5 +162,68 @@ func TestEmailEnvironmentAndSavedDeliveryError(t *testing.T) {
 	saved, err := Read(root, report.ID)
 	if err != nil || saved.NotificationError == "" {
 		t.Fatalf("delivery error not recorded: %+v %v", saved, err)
+	}
+}
+
+func TestEmailMessageIncludesForgeImpact(t *testing.T) {
+	cfg := smtpConfig{
+		from: &mail.Address{Address: "tokens@example.test"},
+		to:   &mail.Address{Address: "admin@example.test"},
+	}
+
+	withoutImpact := Report{
+		ID:      "run-no-impact",
+		Status:  "needs_review",
+		Phase:   "review",
+		Summary: Summary{Added: 1, Updated: 2, Removed: 0},
+	}
+	msgPlain, err := mail.ReadMessage(strings.NewReader(string(emailMessage(cfg, "/var/lib/tokens", withoutImpact))))
+	if err != nil {
+		t.Fatal(err)
+	}
+	bodyPlainBytes, _ := io.ReadAll(quotedprintable.NewReader(msgPlain.Body))
+	if strings.Contains(string(bodyPlainBytes), "Forge impact:") {
+		t.Fatalf("unexpected Forge impact section when ForgeImpact is nil:\n%s", bodyPlainBytes)
+	}
+
+	withImpact := Report{
+		ID:      "run-with-impact",
+		Status:  "needs_review",
+		Phase:   "review",
+		Summary: Summary{Added: 76, Updated: 0, Removed: 1},
+		ForgeImpact: &audit.ImpactSummary{
+			AddedTotal:            76,
+			AddedMapped:           0,
+			AddedExcluded:         0,
+			AddedUnmapped:         76,
+			UnmappedPrefixes:      []audit.PrefixCount{{Prefix: "md.comp.chips", Count: 76}},
+			RemovedTotal:          1,
+			RemovedBreaking:       1,
+			BreakingRemovedTokens: []string{"md.comp.chip.old"},
+			ChangedTotal:          2,
+			ChangedMapped:         1,
+			ChangedMasked:         1,
+			NewlyDeprecatedTotal:  3,
+			NewlyDeprecatedMapped: 1,
+		},
+	}
+	msgImpact, err := mail.ReadMessage(strings.NewReader(string(emailMessage(cfg, "/var/lib/tokens", withImpact))))
+	if err != nil {
+		t.Fatal(err)
+	}
+	bodyImpactBytes, _ := io.ReadAll(quotedprintable.NewReader(msgImpact.Body))
+	body := string(bodyImpactBytes)
+	for _, want := range []string{
+		"Forge impact:",
+		"Added: 0 mapped, 0 excluded, 76 unmapped",
+		"Unmapped prefixes: md.comp.chips (76)",
+		"Removed: 1 breaking mapped",
+		"Breaking tokens: md.comp.chip.old",
+		"Changed: 1 mapped, 1 override-masked",
+		"Newly deprecated: 1 mapped",
+	} {
+		if !strings.Contains(body, want) {
+			t.Fatalf("expected %q in email body:\n%s", want, body)
+		}
 	}
 }

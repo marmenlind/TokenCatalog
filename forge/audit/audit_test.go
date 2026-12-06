@@ -372,3 +372,80 @@ func TestRunAuditEndToEnd(t *testing.T) {
 		t.Error("expected error for unknown section")
 	}
 }
+
+func TestAnalyzeUpdateImpact(t *testing.T) {
+	root := t.TempDir()
+	baseDir := filepath.Join(root, "base")
+	currDir := filepath.Join(root, "curr")
+	assetsDir := filepath.Join(root, "site-assets")
+	if err := os.MkdirAll(assetsDir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+
+	writeFixturePublication(t, baseDir, "pub-base", "snap-base", []fixtureToken{
+		{Name: "md.comp.chip.changed.mapped", Subject: "chips", ValueJSON: `{"length":{"value":12,"unit":"DIPS"}}`},
+		{Name: "md.comp.chip.changed.masked", Subject: "chips", ValueJSON: `{"length":{"value":10,"unit":"DIPS"}}`},
+		{Name: "md.comp.chip.removed.breaking", Subject: "chips"},
+		{Name: "md.comp.chip.will.deprecate", Subject: "chips"},
+	})
+	writeFixturePublication(t, currDir, "pub-curr", "snap-curr", []fixtureToken{
+		{Name: "md.comp.chip.changed.mapped", Subject: "chips", ValueJSON: `{"length":{"value":16,"unit":"DIPS"}}`},
+		{Name: "md.comp.chip.changed.masked", Subject: "chips", ValueJSON: `{"length":{"value":20,"unit":"DIPS"}}`},
+		{Name: "md.comp.chip.will.deprecate", Subject: "chips", Notice: &LifecycleNotice{State: "deprecated", Message: "Now deprecated."}},
+		{Name: "md.comp.chip.added.mapped", Subject: "chips"},
+		{Name: "md.comp.chip.added.excluded", Subject: "chips"},
+		{Name: "md.comp.chips.added.unmapped", Subject: "chips"},
+	})
+
+	// Test graceful nil when site-assets/components-coverage.json does not exist.
+	missing, err := AnalyzeUpdateImpact(currDir, baseDir, filepath.Join(root, "missing-assets"))
+	if err != nil || missing != nil {
+		t.Fatalf("expected (nil, nil) when coverage missing, got (%+v, %v)", missing, err)
+	}
+
+	writeJSON := func(name string, v any) {
+		b, _ := json.Marshal(v)
+		if err := os.WriteFile(filepath.Join(assetsDir, name), b, 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	writeJSON("buttons-coverage.json", map[string]any{"mapped": []any{}, "excluded": []any{}})
+	writeJSON("components-coverage.json", map[string]any{
+		"mapped": []map[string]any{
+			{"token": "md.comp.chip.changed.mapped", "selector": ".md-chip", "property": "--_chip-pad", "values": map[string]string{"light-default": "16px"}},
+			{"token": "md.comp.chip.removed.breaking", "selector": ".md-chip", "property": "--_chip-gone", "values": map[string]string{"light-default": "8px"}},
+			{"token": "md.comp.chip.will.deprecate", "selector": ".md-chip", "property": "--_chip-warn", "values": map[string]string{"light-default": "8px"}},
+			{"token": "md.comp.chip.added.mapped", "selector": ".md-chip", "property": "--_chip-new", "values": map[string]string{"light-default": "6px"}},
+		},
+		"excluded": []map[string]string{
+			{"token": "md.comp.chip.added.excluded", "reason": "Superseded."},
+		},
+	})
+	// site-assets/overrides.json uses array format [{token, value}].
+	writeJSON("overrides.json", []map[string]any{
+		{"token": "md.comp.chip.changed.masked", "value": 99},
+	})
+
+	summary, err := AnalyzeUpdateImpact(currDir, baseDir, assetsDir)
+	if err != nil {
+		t.Fatalf("AnalyzeUpdateImpact() error = %v", err)
+	}
+	if summary == nil {
+		t.Fatal("AnalyzeUpdateImpact() returned nil summary")
+	}
+	if summary.AddedTotal != 3 || summary.AddedMapped != 1 || summary.AddedExcluded != 1 || summary.AddedUnmapped != 1 {
+		t.Errorf("unexpected added counts: %+v", summary)
+	}
+	if len(summary.UnmappedPrefixes) != 1 || summary.UnmappedPrefixes[0] != (PrefixCount{Prefix: "md.comp.chips", Count: 1}) {
+		t.Errorf("UnmappedPrefixes = %+v", summary.UnmappedPrefixes)
+	}
+	if summary.RemovedBreaking != 1 || !slices.Equal(summary.BreakingRemovedTokens, []string{"md.comp.chip.removed.breaking"}) {
+		t.Errorf("unexpected removed fields: %+v", summary)
+	}
+	if summary.ChangedMapped != 1 || summary.ChangedMasked != 1 {
+		t.Errorf("unexpected changed counts: %+v", summary)
+	}
+	if summary.NewlyDeprecatedMapped != 1 {
+		t.Errorf("NewlyDeprecatedMapped = %d, want 1", summary.NewlyDeprecatedMapped)
+	}
+}

@@ -8,9 +8,11 @@ import (
 	"fmt"
 	"os"
 	"os/signal"
+	"path/filepath"
 	"syscall"
 	"time"
 
+	"github.com/marmenlind/TokenCatalog/forge/audit"
 	"github.com/marmenlind/TokenCatalog/source/crawl"
 	"github.com/marmenlind/TokenCatalog/source/update"
 )
@@ -104,6 +106,11 @@ func runUpdate(args []string) error {
 		report, err := update.Read(config.StateDir, id)
 		if err != nil {
 			return err
+		}
+		if report.ForgeImpact == nil && report.CandidatePath != "" && report.BaseGeneration != "" {
+			if impact, err := audit.AnalyzeUpdateImpact(report.CandidatePath, report.BaseGeneration, filepath.Join(config.StateDir, "site-assets")); err == nil && impact != nil {
+				report.ForgeImpact = impact
+			}
 		}
 		encoder := json.NewEncoder(os.Stdout)
 		encoder.SetIndent("", "  ")

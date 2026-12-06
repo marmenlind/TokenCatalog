@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 	"time"
 
+	"github.com/marmenlind/TokenCatalog/forge/audit"
 	"github.com/marmenlind/TokenCatalog/source/crawl"
 	"github.com/marmenlind/TokenCatalog/source/publish"
 	"github.com/marmenlind/TokenCatalog/source/tokensnapshot"
@@ -266,6 +267,11 @@ func run(ctx context.Context, config Config, capture func(context.Context, crawl
 	report.Summary, report.Issues, err = review(publication, report.BaseGeneration, config.MaxChangeFraction)
 	if err != nil {
 		return report, err
+	}
+	if report.BaseGeneration != "" {
+		if impact, err := audit.AnalyzeUpdateImpact(report.CandidatePath, report.BaseGeneration, filepath.Join(root, "site-assets")); err == nil && impact != nil {
+			report.ForgeImpact = impact
+		}
 	}
 	for _, previous := range reports {
 		if previous.CandidatePath != report.BaseGeneration || report.BaseGeneration == "" {
