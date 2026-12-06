@@ -202,7 +202,11 @@ func WriteTokenReferences(ctx context.Context, writer io.Writer, token TokenRow)
 		preview = popupPreview + `<span class="tokens-visually-hidden">` + html.EscapeString(label) + `</span>`
 	}
 	if token.ValueKind == "motionReference" {
-		popupPreview = `<span class="tokens-numeric-swatch">` + TokenTableSymbol("numbers") + `</span>`
+		if token.MotionCurve != nil && token.MotionCurve.Path != "" {
+			popupPreview = `<span class="tokens-motion-swatch" aria-hidden="true"><svg viewBox="0 0 96 48" width="96" height="48" focusable="false"><line class="tokens-motion-target" x1="6" y1="` + html.EscapeString(token.MotionCurve.TargetY) + `" x2="90" y2="` + html.EscapeString(token.MotionCurve.TargetY) + `"/><path class="tokens-motion-curve" d="` + html.EscapeString(token.MotionCurve.Path) + `"/></svg></span>`
+		} else {
+			popupPreview = `<span class="tokens-numeric-swatch">` + TokenTableSymbol("numbers") + `</span>`
+		}
 		preview = popupPreview + `<span class="tokens-visually-hidden">` + html.EscapeString(label) + `</span>`
 		popupClass += " tokens-popup-motion"
 	}

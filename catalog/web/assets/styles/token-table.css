@@ -902,6 +902,34 @@ button.md-icon-button.tokens-token-guidance-trigger {
   inline-size: var(--md-sys-measurement-space250);
   block-size: var(--md-sys-measurement-space250);
 }
+.tokens-motion-swatch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  inline-size: min(100%, calc(var(--md-sys-measurement-space800) + var(--md-sys-measurement-space400)));
+  block-size: var(--md-sys-measurement-space600);
+  border-radius: var(--md-sys-shape-corner-small);
+  background: var(--md-sys-color-surface-container-lowest);
+  color: var(--md-sys-color-primary);
+}
+.tokens-motion-swatch > svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+.tokens-motion-target {
+  stroke: var(--md-sys-color-outline-variant);
+  stroke-width: 1;
+  stroke-dasharray: 2 2;
+}
+.tokens-motion-curve {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
 .tokens-shape-swatch {
   display: block;

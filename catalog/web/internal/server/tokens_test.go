@@ -251,6 +251,29 @@ func TestSpringInspectorUsesCapturedParametersForTheSelectedContext(t *testing.T
 	if properties := springProperties(json.RawMessage(`"`+spring+`"`), tokens, map[string]string{"Motion scheme": "Unknown"}); len(properties) != 0 {
 		t.Fatalf("missing context must not invent spring parameters: %+v", properties)
 	}
+
+	stdCurve := springMotionCurve(json.RawMessage(`"`+spring+`"`), tokens, nil)
+	expCurve := springMotionCurve(json.RawMessage(`"`+spring+`"`), tokens, map[string]string{"Motion scheme": "Expressive"})
+	if stdCurve == nil || expCurve == nil || stdCurve.Path == expCurve.Path {
+		t.Fatalf("expected distinct plotted spring curves for Standard vs Expressive: std=%+v exp=%+v", stdCurve, expCurve)
+	}
+	var out bytes.Buffer
+	row := webview.TokenRow{
+		Name:            "Pressed motion",
+		SourceName:      "md.comp.chips.pressed.container.shape.motion",
+		Value:           spring,
+		HasValue:        true,
+		ValueKind:       "motionReference",
+		ValueProperties: properties,
+		MotionCurve:     expCurve,
+	}
+	if err := webview.WriteTokenReferences(t.Context(), &out, row); err != nil {
+		t.Fatal(err)
+	}
+	rendered := out.String()
+	if !strings.Contains(rendered, `class="tokens-motion-swatch"`) || !strings.Contains(rendered, `class="tokens-motion-curve"`) || !strings.Contains(rendered, expCurve.Path) {
+		t.Fatalf("expected plotted spring SVG in rendered motion cell:\n%s", rendered)
+	}
 }
 
 func TestReferenceArrowsConnectToAnotherAliasOrLiteral(t *testing.T) {

@@ -69,6 +69,7 @@ type TokenRow struct {
 	References      []publish.TokenReference
 	ValueKind       string                        `json:"-"`
 	ValueProperties []TokenProperty               `json:"-"`
+	MotionCurve     *MotionCurvePreview           `json:"-"`
 	Typography      *TypographyPreview            `json:"-"`
 	Notices         []publish.LifecycleNoticeView `json:"-"`
 	Search          []string                      `json:"-"`

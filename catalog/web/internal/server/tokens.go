@@ -105,6 +105,7 @@ func buildTokenBrowserView(subject publish.SubjectView, query url.Values, localS
 					}
 					if row.ValueKind == "motionReference" {
 						row.ValueProperties = springProperties(primitive["motionReference"], motionTokens, selectedFilters)
+						row.MotionCurve = springMotionCurve(primitive["motionReference"], motionTokens, selectedFilters)
 					}
 				}
 			}
@@ -216,14 +217,25 @@ func buildTokenBrowserView(subject publish.SubjectView, query url.Values, localS
 }
 
 func springProperties(raw json.RawMessage, tokens []publish.TokenView, filters map[string]string) []webview.TokenProperty {
+	properties, _ := springDetails(raw, tokens, filters)
+	return properties
+}
+
+func springMotionCurve(raw json.RawMessage, tokens []publish.TokenView, filters map[string]string) *webview.MotionCurvePreview {
+	_, curve := springDetails(raw, tokens, filters)
+	return curve
+}
+
+func springDetails(raw json.RawMessage, tokens []publish.TokenView, filters map[string]string) ([]webview.TokenProperty, *webview.MotionCurvePreview) {
 	var name string
 	if json.Unmarshal(raw, &name) != nil || !strings.HasPrefix(name, "md.sys.motion.spring.") {
-		return nil
+		return nil, nil
 	}
 	// The referencing token may omit a context axis used by its dependencies.
 	context := dtcg.DefaultContext()
 	maps.Copy(context, filters)
 	var properties []webview.TokenProperty
+	nums := make(map[string]float64, 2)
 	for _, key := range []string{"damping", "stiffness"} {
 		propertyName := name + "." + key
 		for _, token := range tokens {
@@ -236,6 +248,7 @@ func springProperties(raw json.RawMessage, tokens []publish.TokenView, filters m
 			}
 			var source struct{ Numeric *float64 }
 			if json.Unmarshal(value.Value, &source) == nil && source.Numeric != nil {
+				nums[key] = *source.Numeric
 				properties = append(properties, webview.TokenProperty{
 					Label: webview.DisplayWords(key), Value: webview.FormatNumber(*source.Numeric), Icon: "numbers",
 					References: []publish.TokenReference{{Name: name, References: []publish.TokenReference{{Name: propertyName, References: value.References}}}},
@@ -244,7 +257,13 @@ func springProperties(raw json.RawMessage, tokens []publish.TokenView, filters m
 			break
 		}
 	}
-	return properties
+	var curve *webview.MotionCurvePreview
+	if d, okD := nums["damping"]; okD {
+		if k, okK := nums["stiffness"]; okK {
+			curve = webview.BuildMotionCurve(d, k)
+		}
+	}
+	return properties, curve
 }
 
 func selectTokenValue(values []publish.TokenValueView, filters map[string]string) (publish.TokenValueView, bool) {
