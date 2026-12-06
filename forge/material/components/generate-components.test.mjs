@@ -200,9 +200,13 @@ test("selection controls map source states, errors, geometry and disabled opacit
   const {document, values} = fixture();
   const {coverage, css} = generateComponents(document, values);
   for (const family of ["checkbox", "switch"]) {
-    assert.equal(coverage.mapped.filter(row => row.token.startsWith(`md.comp.${family}.`)).length, contract[`md.comp.${family}`].length);
+    const excludedCount = family === "checkbox" ? 1 : 0;
+    assert.equal(coverage.mapped.filter(row => row.token.startsWith(`md.comp.${family}.`)).length, contract[`md.comp.${family}`].length - excludedCount);
     assert.ok(coverage.configurations.some(c => c.family === family && c.state === "disabled" && c.selected));
   }
+  assert.ok(coverage.excluded.some(r => r.token === "md.comp.checkbox.disabled.selected.icon.color"));
+  assert.ok(!coverage.mapped.some(r => r.token === "md.comp.checkbox.disabled.selected.icon.color"));
+  assert.ok(coverage.mapped.some(r => r.token === "md.comp.checkbox.selected.disabled.icon.color"));
   assert.ok(css.indexOf('var(--md-comp-switch-with-icon-handle-width)') > css.indexOf('var(--md-comp-switch-unselected-handle-width)'));
   assert.ok(css.indexOf('var(--md-comp-switch-pressed-handle-width)') > css.indexOf('var(--md-comp-switch-with-icon-handle-width)'));
   assert.match(css, /--_switch-handle-width: var\(--md-comp-switch-pressed-handle-width\)/);
@@ -274,7 +278,25 @@ test('tabs and segments map selection, state layers and source indicator geometr
 
 test('sliders map every current size, label style and native-input state',()=>{
  const {document,values}=fixture(),{coverage,css}=generateComponents(document,values);
- assert.equal(coverage.mapped.filter(r=>r.token.startsWith('md.comp.slider.')).length,124);
+ assert.equal(coverage.mapped.filter(r=>r.token.startsWith('md.comp.slider.')).length,121);
+ for (const excluded of [
+   'md.comp.slider.disabled.stop-indicator.color-selected',
+   'md.comp.slider.disabled.stop-indicator.color',
+   'md.comp.slider.disabled.stop-indicator.container.color',
+   'md.comp.filter-chip.with-leading-icon.leading-icon.unselected.color',
+   'md.comp.filter-chip.with-trailing-icon.trailing-icon.unselected.color',
+ ]) {
+   assert.ok(coverage.excluded.some(r => r.token === excluded), `expected excluded ${excluded}`);
+   assert.ok(!coverage.mapped.some(r => r.token === excluded), `unexpected mapped ${excluded}`);
+ }
+ for (const active of [
+   'md.comp.slider.disabled.active.stop-indicator.container.color',
+   'md.comp.slider.disabled.inactive.stop-indicator.container.color',
+   'md.comp.filter-chip.with-leading-icon.unselected.leading-icon.color',
+   'md.comp.filter-chip.with-trailing-icon.unselected.trailing-icon.color',
+ ]) {
+   assert.ok(coverage.mapped.some(r => r.token === active), `expected mapped ${active}`);
+ }
  assert.ok(coverage.configurations.some(c=>c.family==='slider'&&c.control==='range'&&c.size==='xlarge'&&c.orientation==='vertical'));
  for(const size of ['xsmall','small','medium','large','xlarge']) {
   const height=coverage.mapped.find(r=>r.token===`md.comp.slider.${size}.active.track.height`);

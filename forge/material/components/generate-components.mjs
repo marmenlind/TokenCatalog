@@ -369,6 +369,9 @@ function binding(set, suffix) {
     if(set !== "md.comp.slider") selector += `:where([data-size="${size}"])`;
     if (property.endsWith(".type")) return {excluded:"Individual source font metrics supply slider labels."};
     if (property === "label.label-text.font-size") return {excluded:"Duplicate size field; label.label-text.size supplies the label font size."};
+    if (set === "md.comp.slider" && ["disabled.stop-indicator.color-selected", "disabled.stop-indicator.color", "disabled.stop-indicator.container.color"].includes(suffix)) {
+      return { excluded: "Deprecated disabled stop-indicator duplicate superseded by disabled.active/inactive.stop-indicator.container.color." };
+    }
     if (property.startsWith("active.handle.")) property = property.slice(7);
     if (/^handle\.(color|width|opacity|elevation|shadow-color)$/.test(property) || /^state-layer\.(color|opacity)$/.test(property)) {
       family="slider-control"; selector+=" .md-slider-input";
@@ -517,6 +520,9 @@ function binding(set, suffix) {
     }
     return {excluded:"Older combined FAB set; the renderer uses the separate current size and color sets."};
   } else if (set === "md.comp.checkbox" || set === "md.comp.switch") {
+    if (set === "md.comp.checkbox" && suffix === "disabled.selected.icon.color") {
+      return { excluded: "Deprecated duplicate superseded by selected.disabled.icon.color." };
+    }
     family = set.slice("md.comp.".length);
     selector = `.md-${family}`;
     const error = property.startsWith("error.");
@@ -609,6 +615,9 @@ function binding(set, suffix) {
       };
     }
   } else if (/^md\.comp\.(?:filter|assist|suggestion|input)-chip$/.test(set)) {
+    if (set === "md.comp.filter-chip" && ["with-leading-icon.leading-icon.unselected.color", "with-trailing-icon.trailing-icon.unselected.color"].includes(suffix)) {
+      return { excluded: "Deprecated duplicate superseded by unselected.leading/trailing-icon.color." };
+    }
     family = "chip";
     selector = ".md-" + set.slice(8);
     if (set === "md.comp.filter-chip" || set === "md.comp.input-chip")
