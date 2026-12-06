@@ -51,3 +51,38 @@ test('ordinary list arrows wrap, include horizontal keys and skip unavailable it
  items[1].hidden=true;key(items[0],'ArrowDown');assert.equal(focused,items[2]);
  key(items[0],'End');assert.equal(focused,items[2]);key(items[2],'Home');assert.equal(focused,items[0]);
 });
+
+test('list expansion uses attached standard motion and subpixel target height', async()=>{
+ const events={},roles=[],animations=[];let finished;
+ const panel={hidden:true,inert:true,scrollHeight:124,style:{height:''},
+  getBoundingClientRect(){return this.hidden?{height:0}:{height:123.4};},
+  setAttribute(){},removeAttribute(){},
+  animate(frames,options){animations.push({frames,options});return {finished:new Promise(r=>{finished=r;}),cancel(){}};}};
+ const row={dataset:{listExpanded:'false'},querySelector:()=>null,closest:()=>({dataset:{control:'expand'}}),hasAttribute:()=>false};
+ const button={
+  disabled:false,attrs:{'aria-controls':'p1','aria-expanded':'false'},
+  closest:s=>s==='[data-list-row]'?row:(s==='button'?button:null),
+  hasAttribute:name=>name in button.attrs,
+  getAttribute:name=>button.attrs[name],
+  setAttribute:(name,val)=>{button.attrs[name]=val;},
+  matches:s=>s==='.md-list-item',
+ };
+ const globals={
+  document:{readyState:'loading',addEventListener:(n,fn)=>events[n]=fn,getElementById:id=>id==='p1'?panel:null},
+  window:{addEventListener(){}},matchMedia:()=>({matches:false,addEventListener(){}}),ResizeObserver:class{},
+  MaterialMotion:{
+   timing(){throw Error('expand should not use unbounded spatial timing');},
+   attachedTiming(_,role){roles.push(role);return {duration:316.667,easing:'cubic-bezier(0.2, 0, 0, 1)'};},
+  },
+ };
+ runInNewContext(readFileSync(`${__dirname}/../../generated/lists.js`,'utf8'),globals);
+ events.click({target:button,detail:1});
+ assert.deepEqual(roles,['standard-default-spatial']);
+ assert.equal(animations[0].frames[0].height,'0px');
+ assert.equal(animations[0].frames[1].height,'123.4px');
+ assert.equal(animations[0].options.duration,316.667);
+ assert.equal(animations[0].options.easing,'cubic-bezier(0.2, 0, 0, 1)');
+ assert.equal(animations[0].options.fill,'both');
+ finished();await Promise.resolve();
+ assert.equal(row.dataset.listExpanded,'true');assert.equal(panel.hidden,false);
+});

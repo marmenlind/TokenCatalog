@@ -58,7 +58,9 @@ test('popup fallback mirrors FAB item springs and removes copies on reopen or re
 
 test('attached motion keeps spatial duration but uses captured non-overshooting easing',()=>{
  const {runInNewContext}=require('node:vm'),{readFileSync}=require('node:fs'),out={exports:{}};
- runInNewContext(readFileSync(`${__dirname}/../../generated/motion.cjs`,'utf8'),{module:out,getComputedStyle:()=>({getPropertyValue:key=>({'--_motion-default-spatial-duration':'550ms','--_motion-default-spatial-easing':'linear(0,1.1,1)','--md-sys-motion-easing-standard':'cubic-bezier(0.2, 0, 0, 1)'}[key]||'')})});
+ runInNewContext(readFileSync(`${__dirname}/../../generated/motion.cjs`,'utf8'),{module:out,getComputedStyle:()=>({getPropertyValue:key=>({'--_motion-default-spatial-duration':'550ms','--_motion-default-spatial-easing':'linear(0,1.1,1)','--_motion-standard-default-spatial-duration':'316.667ms','--_motion-standard-default-spatial-easing':'linear(0,0.5,1)','--md-sys-motion-easing-standard':'cubic-bezier(0.2, 0, 0, 1)'}[key]||'')})});
  const timing=out.exports.attachedTiming({});
  assert.equal(timing.duration,550);assert.equal(timing.easing,'cubic-bezier(0.2, 0, 0, 1)');
+ const standard=out.exports.attachedTiming({},'standard-default-spatial');
+ assert.equal(standard.duration,316.667);assert.equal(standard.easing,'cubic-bezier(0.2, 0, 0, 1)');
 });

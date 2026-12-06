@@ -1351,14 +1351,18 @@
   isolation: isolate;
   border-radius: var(--_switch-handle-shape);
   transition:
-    left var(--_motion-fast-spatial-duration) var(--_motion-fast-spatial-easing),
-    width var(--_motion-fast-spatial-duration)
+    transform var(--_motion-fast-spatial-duration)
       var(--_motion-fast-spatial-easing),
-    height var(--_motion-fast-spatial-duration)
-      var(--_motion-fast-spatial-easing);
+    width var(--_motion-standard-fast-spatial-duration)
+      var(--_motion-standard-fast-spatial-easing),
+    height var(--_motion-standard-fast-spatial-duration)
+      var(--_motion-standard-fast-spatial-easing);
 }
 .md-switch:has(> input:checked) > .md-switch-handle {
-  left: calc(var(--_switch-track-width) - var(--_switch-track-height) / 2);
+  transform: translate(
+    calc(var(--_switch-track-width) - var(--_switch-track-height) - 50%),
+    -50%
+  );
 }
 .md-switch-handle::after {
   content: "";
@@ -2880,8 +2884,8 @@
   border-radius: var(--_slider-handle-shape);
   background: var(--_slider-control-color);
   opacity: var(--_slider-control-opacity);
-  transition: width var(--_motion-fast-spatial-duration)
-    var(--_motion-fast-spatial-easing);
+  transition: width var(--_motion-standard-fast-spatial-duration)
+    var(--_motion-standard-fast-spatial-easing);
 }
 .md-slider-state-layer {
   position: absolute;
@@ -4986,6 +4990,10 @@ dialog.md-bottom-sheet[data-control="modal"][data-sheet-size="full"] {
     transparent
   );
 }
+.md-list-expand-icon svg {
+  transition: rotate var(--_motion-standard-fast-spatial-duration)
+    var(--_motion-standard-fast-spatial-easing);
+}
 .md-list-expand-icon {
   position: relative;
   isolation: isolate;
@@ -5010,7 +5018,8 @@ dialog.md-bottom-sheet[data-control="modal"][data-sheet-size="full"] {
     background-color var(--_motion-fast-effects-duration) var(--_motion-fast-effects-easing);
 }
 @media (prefers-reduced-motion: reduce) {
-  .md-list-expand-icon::before { transition: none; }
+  .md-list-expand-icon::before,
+  .md-list-expand-icon svg { transition: none; }
 }
 .md-list-item[aria-expanded="true"] .md-list-expand-icon svg {
   rotate: 180deg;
@@ -5020,7 +5029,7 @@ dialog.md-bottom-sheet[data-control="modal"][data-sheet-size="full"] {
   --_list-expanded-surface: var(--md-comp-list-expand-expanded-list-item-container-color);
   transition:
     background-color var(--_motion-fast-effects-duration) var(--_motion-fast-effects-easing),
-    border-radius var(--_motion-fast-spatial-duration) var(--_motion-fast-spatial-easing);
+    border-radius var(--_motion-standard-fast-spatial-duration) var(--_motion-standard-fast-spatial-easing);
 }
 .md-list:where([data-control="expand"]) > li[data-list-expanded="true"] {
   overflow: clip;
@@ -5214,6 +5223,7 @@ dialog.md-bottom-sheet[data-control="modal"][data-sheet-size="full"] {
   --_carousel-gap: var(--md-sys-measurement-space100);
   --_carousel-aspect-ratio: 1;
   --_carousel-press-duration: var(--md-sys-motion-duration-medium3);
+  --_carousel-release-easing: var(--md-sys-motion-easing-standard-decelerate);
   inline-size: 100%;
   max-inline-size: 100%;
   min-inline-size: 0;
@@ -5407,6 +5417,14 @@ dialog.md-bottom-sheet[data-control="modal"][data-sheet-size="full"] {
 .md-carousel[data-carousel-dragging] .md-carousel-viewport {
   scroll-snap-type: none;
   cursor: grabbing;
+}
+@media (hover: none) and (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  /* Suppress iOS WebKit's sub-scroller (WKChildScrollView) pan holdback and integer
+     scroll quantization on touch-only carousels while keeping programmatic scroll
+     and native outer page scroll intact. */
+  .md-carousel[data-carousel-ready] .md-carousel-viewport {
+    overflow: hidden;
+  }
 }
 .md-carousel-viewport:focus-visible {
   outline: var(--md-sys-state-focus-indicator-thickness) solid
@@ -5721,8 +5739,8 @@ dialog.md-bottom-sheet[data-control="modal"][data-sheet-size="full"] {
   background: var(--_search-view-container);
   color: var(--md-sys-color-on-surface);
   overflow: visible;
-  --_search-spatial-duration: var(--_motion-fast-spatial-duration);
-  --_search-spatial-easing: var(--_motion-fast-spatial-easing);
+  --_search-spatial-duration: var(--_motion-standard-fast-spatial-duration);
+  --_search-spatial-easing: var(--_motion-standard-fast-spatial-easing);
   transition-property:
     top, left, width, height, border-radius, background-color, padding, gap;
   transition-duration:
@@ -5825,10 +5843,10 @@ dialog.md-bottom-sheet[data-control="modal"][data-sheet-size="full"] {
       2
   );
   transition:
-    padding var(--_motion-fast-spatial-duration)
-      var(--_motion-fast-spatial-easing),
-    border-radius var(--_motion-fast-spatial-duration)
-      var(--_motion-fast-spatial-easing);
+    padding var(--_motion-standard-fast-spatial-duration)
+      var(--_motion-standard-fast-spatial-easing),
+    border-radius var(--_motion-standard-fast-spatial-duration)
+      var(--_motion-standard-fast-spatial-easing);
 }
 .md-search-bar[data-control="contained"] {
   padding-inline: var(--_search-leading) var(--_search-trailing);
@@ -7815,18 +7833,22 @@ dialog.md-bottom-sheet[data-control="modal"][data-sheet-size="full"] {
   display: none;
 }
 .md-filter-chip {
-  --_chip-icon-expand-duration: var(--_motion-fast-spatial-duration);
-  --_chip-icon-expand-easing: var(--_motion-fast-spatial-easing);
+  --_chip-icon-expand-duration: var(--_motion-standard-fast-spatial-duration);
+  --_chip-icon-expand-easing: var(--_motion-standard-fast-spatial-easing);
   --_chip-icon-shrink-duration: var(--_motion-default-effects-duration);
   --_chip-icon-shrink-easing: var(--_motion-default-effects-easing);
+  --_chip-icon-scale-duration: var(--_motion-standard-fast-spatial-duration);
+  --_chip-icon-scale-easing: var(--_motion-standard-fast-spatial-easing);
   --_chip-icon-fade-in-duration: var(--_motion-slow-effects-duration);
   --_chip-icon-fade-in-easing: var(--_motion-slow-effects-easing);
   --_chip-icon-fade-out-duration: var(--_motion-fast-effects-duration);
   --_chip-icon-fade-out-easing: var(--_motion-fast-effects-easing);
 }
 .md-filter-chip:where([data-control="expressive"]) {
-  --_chip-icon-shrink-duration: var(--_motion-fast-spatial-duration);
-  --_chip-icon-shrink-easing: var(--_motion-fast-spatial-easing);
+  --_chip-icon-shrink-duration: var(--_motion-standard-fast-spatial-duration);
+  --_chip-icon-shrink-easing: var(--_motion-standard-fast-spatial-easing);
+  --_chip-icon-scale-duration: var(--_motion-fast-spatial-duration);
+  --_chip-icon-scale-easing: var(--_motion-fast-spatial-easing);
   --_chip-icon-fade-in-duration: var(--_motion-default-effects-duration);
   --_chip-icon-fade-in-easing: var(--_motion-default-effects-easing);
 }
@@ -7921,6 +7943,13 @@ dialog.md-bottom-sheet[data-control="modal"][data-sheet-size="full"] {
     opacity var(--_chip-icon-fade-out-duration) var(--_chip-icon-fade-out-easing),
     display var(--_chip-icon-fade-out-duration) allow-discrete;
 }
+.md-filter-chip[data-chip-motion] .md-chip-check > svg {
+  scale: 1;
+  transition: scale var(--_chip-icon-scale-duration) var(--_chip-icon-scale-easing);
+}
+.md-filter-chip[data-chip-motion]:not([data-selected="true"]) .md-chip-check > svg {
+  scale: 0.6;
+}
 @starting-style {
   .md-filter-chip[data-chip-motion][data-selected="true"]:not(:has(.md-chip-leading))
     .md-chip-check {
@@ -7929,6 +7958,9 @@ dialog.md-bottom-sheet[data-control="modal"][data-sheet-size="full"] {
       -1 * var(--_chip-gap, var(--md-sys-measurement-space100))
     );
     opacity: 0;
+  }
+  .md-filter-chip[data-chip-motion][data-selected="true"] .md-chip-check > svg {
+    scale: 0.6;
   }
   .md-filter-chip[data-chip-motion][data-selected="true"]:has(.md-chip-leading)
     .md-chip-check,
@@ -7941,6 +7973,7 @@ dialog.md-bottom-sheet[data-control="modal"][data-sheet-size="full"] {
   .md-filter-chip[data-chip-motion]:not(:has(> .md-chip-primary)),
   .md-filter-chip[data-chip-motion] > .md-chip-primary,
   .md-filter-chip[data-chip-motion] .md-chip-check,
+  .md-filter-chip[data-chip-motion] .md-chip-check > svg,
   .md-filter-chip[data-chip-motion] .md-chip-leading {
     transition: none;
   }
@@ -8337,14 +8370,13 @@ dialog.md-bottom-sheet[data-control="modal"][data-sheet-size="full"] {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  --_field-label-duration: var(--md-sys-motion-duration-short3);
+  --_field-label-easing: var(--md-sys-motion-easing-standard);
   transition:
-    top var(--_motion-fast-spatial-duration) var(--_motion-fast-spatial-easing),
-    font-size var(--_motion-fast-spatial-duration)
-      var(--_motion-fast-spatial-easing),
-    line-height var(--_motion-fast-spatial-duration)
-      var(--_motion-fast-spatial-easing),
-    transform var(--_motion-fast-spatial-duration)
-      var(--_motion-fast-spatial-easing);
+    top var(--_field-label-duration) var(--_field-label-easing),
+    font-size var(--_field-label-duration) var(--_field-label-easing),
+    line-height var(--_field-label-duration) var(--_field-label-easing),
+    transform var(--_field-label-duration) var(--_field-label-easing);
 }
 :is(
     .md-outlined-text-field,
@@ -9334,7 +9366,7 @@ html:has(dialog:modal) {
 .md-navigation-rail .md-nav-item[data-component-state="hovered"] .md-nav-icon > svg.tokens-material-symbol { stroke:currentColor;stroke-width:16;stroke-linejoin:round; }
 /* Animate the glyph only; notification badges keep their size and anchor. */
 .md-navigation-rail .md-nav-icon > svg {
- transition:inline-size var(--_motion-fast-spatial-duration) var(--_motion-fast-spatial-easing),block-size var(--_motion-fast-spatial-duration) var(--_motion-fast-spatial-easing);
+ transition:inline-size var(--_motion-standard-fast-spatial-duration) var(--_motion-standard-fast-spatial-easing),block-size var(--_motion-standard-fast-spatial-duration) var(--_motion-standard-fast-spatial-easing);
 }
 @media (hover:hover) {
  .md-navigation-rail .md-nav-item:hover:where(:not([data-touch])) .md-nav-icon > svg { inline-size:calc(var(--_nav-item-icon-size) + 2px);block-size:calc(var(--_nav-item-icon-size) + 2px); }
@@ -9525,8 +9557,8 @@ html:has(dialog:modal) {
   transition:
     opacity var(--_motion-fast-effects-duration)
       var(--_motion-fast-effects-easing),
-    transform var(--_motion-default-spatial-duration)
-      var(--_motion-default-spatial-easing);
+    transform var(--_motion-standard-default-spatial-duration)
+      var(--_motion-standard-default-spatial-easing);
 }
 .md-icon-button.md-rail-menu
   > [data-navigation-collapse-icon]:not(.md-button-ripple) {
@@ -9720,12 +9752,12 @@ html:has(dialog:modal) {
   }
 }
 .md-search-view[data-variant="full-screen"] {
-  --_search-spatial-duration: var(--_motion-default-spatial-duration);
-  --_search-spatial-easing: var(--_motion-default-spatial-easing);
+  --_search-spatial-duration: var(--_motion-standard-default-spatial-duration);
+  --_search-spatial-easing: var(--_motion-standard-default-spatial-easing);
 }
 .md-search-view[data-variant="full-screen"][data-open="true"] {
-  --_search-spatial-duration: var(--_motion-slow-spatial-duration);
-  --_search-spatial-easing: var(--_motion-slow-spatial-easing);
+  --_search-spatial-duration: var(--_motion-standard-slow-spatial-duration);
+  --_search-spatial-easing: var(--_motion-standard-slow-spatial-easing);
 }
 @media (prefers-reduced-motion: reduce) {
   .md-search-leading-slot > * {

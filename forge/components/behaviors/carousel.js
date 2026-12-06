@@ -151,20 +151,20 @@
       state.motion.clock.cancel();cancelAnimationFrame(state.motion.frame);state.motion=null;
     }
   }
-  function go(state,index,focus=false) {
+  function go(state,index,focus=false,startPosition,easing) {
     if(!state.buttons.length)return;
     index=clamp(index,0,state.buttons.length-1);
-    const from=state.motion?.position??offset(state);cancelMotion(state);
+    const from=startPosition??state.motion?.position??offset(state);cancelMotion(state);
     const requested=state.targets[index];state.requestedIndex=index;
     state.pendingFocus=focus&&!state.buttons[index].disabled?index:undefined;
     if(reduced.matches){
       state.viewport.style.removeProperty('scroll-snap-type');
       scrollTo(state,requested);settled(state);return;
     }
-    animateTo(state,requested);
+    animateTo(state,requested,undefined,easing,undefined,from);
   }
-  function animateTo(state,requested,duration,easing,decay) {
-    const from=state.motion?.position??offset(state);cancelMotion(state);
+  function animateTo(state,requested,duration,easing,decay,startPosition) {
+    const from=startPosition??state.motion?.position??offset(state);cancelMotion(state);
     state.viewport.style.scrollSnapType='none';
     delete state.root.dataset.carouselSettled;
     // Resolve the real snap offset through the browser once, including its scroll
@@ -192,7 +192,7 @@
     motion.frame=requestAnimationFrame(tick);
   }
   function settled(state) {
-    if(state.motion||drag?.state===state&&drag.moved)return;
+    if(state.motion||drag?.state===state&&drag.moved||touch?.state===state&&touch.moved)return;
     state.viewport.style.removeProperty('scroll-snap-type');
     paint(state);
     if(state.requestedIndex!==undefined){state.root.dataset.carouselIndex=String(state.requestedIndex);state.requestedIndex=undefined;}
@@ -215,7 +215,10 @@
     });
     state.captions.forEach((caption,i)=>{caption.style.opacity=String(opacity[i]);});
   }
-  function paint(state,scroll=offset(state)) {
+  function currentPosition(state) {
+    return state.motion?.position??(touch?.state===state&&touch.moved?touch.position:offset(state));
+  }
+  function paint(state,scroll=currentPosition(state)) {
     if(!state.plan||state.root.isConnected===false)return;
     if(state.lastPainted===scroll)return;
     state.lastPainted=scroll;
@@ -230,12 +233,12 @@
       slot?.style?.setProperty('--_carousel-caption-left',left+'px');
       slot?.style?.setProperty('--_carousel-caption-width',size+'px');
       const press=reduced.matches?0:state.press?.button===button?state.press.value:button.dataset?.componentState==='pressed'?5:0;
-      const raw=frames?state.starts[index]-scroll:0;
+      const raw=frames?state.starts[index]-offset(state):0;
       // The clipping viewport includes its padding and the pressed mask reveal.
       // Culling at the content edge makes a still-visible strip pop in or out.
       button.style.visibility=left+size+press<=-state.paddingStart||left-press>=width+state.paddingEnd?'hidden':'visible';
       button.style.width=(size+2*press)+'px';
-      button.style.transform=`translateX(${(state.rtl?-1:1)*(left-raw-press)}px)`;
+      button.style.transform=state.vertical?`translateY(${offset(state)-scroll}px)`:`translateX(${(state.rtl?-1:1)*(left-raw-press)}px)`;
       const art=state.art[index],media=(frame.media??plan.large)+(reduced.matches?0:10),shift=(size-media)/2+press;
       if(art){
         // Reserve the press reveal at rest: pressing must never expose an empty strip.
@@ -308,9 +311,13 @@
       if(roots.has(root))continue;
       const viewport=root.querySelector('.md-carousel-viewport'),buttons=items(root),state={root,viewport,buttons,captions:[...root.querySelectorAll('.md-carousel-caption')],art:buttons.map(button=>button.querySelector('.md-carousel-art'))};roots.set(root,state);
       root.dataset.carouselReady='';
-      viewport.addEventListener('scroll',()=>{if(!state.motion&&!(drag?.state===state&&drag.moved)){state.requestedIndex=undefined;paint(state);}},{passive:true});
+      viewport.addEventListener('scroll',()=>{if(!state.motion&&!(drag?.state===state&&drag.moved)&&!(touch?.state===state&&touch.moved)){state.requestedIndex=undefined;paint(state);}},{passive:true});
       viewport.addEventListener('wheel',()=>{cancelMotion(state);state.pendingFocus=undefined;},{passive:true});
       viewport.addEventListener('scrollend',()=>settled(state));
+      viewport.addEventListener('touchstart',event=>onTouchStart(state,event),{passive:true});
+      viewport.addEventListener('touchmove',onTouchMove,{passive:false});
+      viewport.addEventListener('touchend',event=>{if(!event.touches.length)finishTouch(event,false);},{passive:true});
+      viewport.addEventListener('touchcancel',event=>finishTouch(event,true),{passive:true});
       observer.observe(root);resize(root);
       document.fonts?.ready.then(()=>{state.lastPainted=undefined;paint(state);});
     }
@@ -366,13 +373,40 @@
     }),document.timeline);animation.play();
     function tick(){
       press.value=from+(to-from)*(animation.effect.getComputedTiming().progress??0);
-      state.lastPainted=undefined;paint(state,state.motion?.position??offset(state));
+      state.lastPainted=undefined;paint(state,currentPosition(state));
       if(animation.playState==='finished'){animation.cancel();press.animation=null;}
       else press.frame=requestAnimationFrame(tick);
     }
     press.frame=requestAnimationFrame(tick);
   });
-  let drag;
+  let drag,touch;
+  function releaseDrag(state,position,velocity,lastTime,origin,timeStamp,cancel) {
+    state.suppress=true;
+    if(state.root.dataset.variant.startsWith('uncontained')&&state.root.dataset.scrolling!=='snap'){
+      delete state.root.dataset.carouselDragging;
+      const speed=!cancel&&timeStamp-lastTime<80?velocity*(state.rtl?1:-1):0;
+      if(!reduced.matches&&Math.abs(speed)>.02){
+        // Mouse and owned touch drags have no browser inertia. A 250ms decay constant
+        // follows the measured reference tail; this is renderer physics, not a token override.
+        const decay=250,duration=Math.min(1500,decay*Math.log(Math.abs(speed)/.02));
+        const distance=speed*decay*(1-Math.exp(-duration/decay));
+        animateTo(state,position+distance,duration,'linear',decay,position);
+      }
+      else {if(Math.abs(offset(state)-position)>.01)scrollTo(state,position);settled(state);}
+      return;
+    }
+    // Keep snapping off through the smooth settle; restoring it first can snap immediately.
+    state.viewport.style.scrollSnapType='none';
+    delete state.root.dataset.carouselDragging;
+    const direction=state.vertical?-1:(state.rtl?1:-1);
+    const momentum=!cancel&&timeStamp-lastTime<80?velocity*direction*120:0;
+    const projected=position+momentum;
+    paintCaptions(state);
+    let index=state.flow?state.targets.reduce((best,target,i)=>Math.abs(target-projected)<Math.abs(state.targets[best]-projected)?i:best,0):Math.round(projected/(state.plan.large+state.plan.gap));
+    if(state.vertical||state.root.dataset.variant.includes('hero'))index=clamp(index,origin-1,origin+1);
+    const releaseEasing=getComputedStyle(state.root).getPropertyValue('--_carousel-release-easing').trim()||undefined;
+    go(state,index,false,position,releaseEasing);
+  }
   document.addEventListener('pointerdown',event=>{
     const root=event.target.closest?.('.md-carousel');if(!root||!event.target.closest('.md-carousel-viewport'))return;
     const state=roots.get(root);if(!state)return;cancelMotion(state);state.pendingFocus=undefined;state.suppress=false;
@@ -393,38 +427,55 @@
     if(!drag||event.pointerId!==drag.id)return;
     const {state,moved,id,velocity,lastTime,origin}=drag;drag=null;
     if(state.viewport.hasPointerCapture(id))state.viewport.releasePointerCapture(id);
-    if(moved){
-      state.suppress=true;
-      if(state.root.dataset.variant.startsWith('uncontained')&&state.root.dataset.scrolling!=='snap'){
-        delete state.root.dataset.carouselDragging;
-        const speed=!cancel&&event.timeStamp-lastTime<80?velocity*(state.rtl?1:-1):0;
-        if(!reduced.matches&&Math.abs(speed)>.02){
-          // Mouse dragging has no browser inertia. A 250ms decay constant follows
-          // the measured reference tail; this is renderer physics, not a token override.
-          const decay=250,duration=Math.min(1500,decay*Math.log(Math.abs(speed)/.02));
-          const distance=speed*decay*(1-Math.exp(-duration/decay));
-          animateTo(state,offset(state)+distance,duration,'linear',decay);
-        }
-        else settled(state);
-        return;
-      }
-      // Keep snapping off through the smooth settle; restoring it first can snap immediately.
-      state.viewport.style.scrollSnapType='none';
-      delete state.root.dataset.carouselDragging;
-      const momentum=!cancel&&event.timeStamp-lastTime<80?velocity*(state.rtl?1:-1)*120:0;
-      const position=offset(state)+momentum;
-      paintCaptions(state);
-    let index=state.flow?state.targets.reduce((best,target,i)=>Math.abs(target-position)<Math.abs(state.targets[best]-position)?i:best,0):Math.round(position/(state.plan.large+state.plan.gap));
-      if(state.vertical||state.root.dataset.variant.includes('hero'))index=clamp(index,origin-1,origin+1);
-      go(state,index);
+    if(moved)releaseDrag(state,offset(state),velocity,lastTime,origin,event.timeStamp,cancel);
+  }
+  const trackedTouch=event=>[...(event.touches||[])].find(t=>t.identifier===touch?.id);
+  function finishTouch(event,cancel=false) {
+    if(!touch)return;
+    const current=touch;touch=null;
+    if(current.moved)releaseDrag(current.state,current.position,current.velocity,current.lastTime,current.origin,event.timeStamp,cancel);
+  }
+  function onTouchStart(state,event) {
+    if(event.touches.length!==1){finishTouch(event,true);return;}
+    if(reduced.matches)return;
+    const start=state.motion?.position??offset(state);
+    cancelMotion(state);state.pendingFocus=undefined;state.suppress=false;
+    const t=event.touches[0],pointer=state.vertical?t.clientY:t.clientX;
+    touch={state,id:t.identifier,x:t.clientX,y:t.clientY,start,position:start,origin:Number(state.root.dataset.carouselIndex),button:event.target?.closest?.('.md-carousel-item'),axis:null,moved:false,lastPos:pointer,lastTime:event.timeStamp,velocity:0};
+  }
+  function onTouchMove(event) {
+    if(!touch)return;
+    if(event.touches.length!==1){finishTouch(event,true);return;}
+    const t=trackedTouch(event);if(!t)return;
+    const dx=t.clientX-touch.x,dy=t.clientY-touch.y;
+    if(!touch.axis){
+      if(Math.max(Math.abs(dx),Math.abs(dy))<2)return;
+      if(touch.state.vertical){
+        if(Math.abs(dy)>=Math.abs(dx)){
+          if((touch.start<=0&&dy>0)||(touch.start>=(touch.state.max??Infinity)&&dy<0)){touch=null;return;}
+          touch.axis='vertical';
+        } else {touch=null;return;}
+      } else if(Math.abs(dx)>=Math.abs(dy))touch.axis='horizontal';
+      else {touch=null;return;}
     }
+    if(event.cancelable)event.preventDefault();
+    if(!touch.moved){
+      touch.moved=true;touch.state.root.dataset.carouselDragging='';touch.state.viewport.style.scrollSnapType='none';
+      touch.button?.dispatchEvent(new Event('material:cancel-feedback',{bubbles:true}));
+    }
+    const pointer=touch.state.vertical?t.clientY:t.clientX,dt=event.timeStamp-touch.lastTime;
+    if(dt>0)touch.velocity=(pointer-touch.lastPos)/dt;
+    touch.lastPos=pointer;touch.lastTime=event.timeStamp;
+    const delta=touch.state.vertical?-(t.clientY-touch.y):(touch.state.rtl?1:-1)*(t.clientX-touch.x);
+    touch.position=clamp(touch.start+delta,0,touch.state.max??Infinity);
+    paint(touch.state,touch.position);
   }
   document.addEventListener('pointerup',finish);document.addEventListener('pointercancel',e=>finish(e,true));
-  window.addEventListener('blur',()=>{if(drag)finish({pointerId:drag.id},true);});
+  window.addEventListener('blur',()=>{if(drag)finish({pointerId:drag.id},true);if(touch)finishTouch({timeStamp:0},true);});
   document.addEventListener('htmx:beforeCleanupElement',event=>{
     const node=(event.detail?.elt || event.target);if(!node)return;
     const affected=[...(node.matches?.('.md-carousel')?[node]:[]),...node.querySelectorAll('.md-carousel')];
-    for(const root of affected){observer.unobserve(root);const state=roots.get(root);if(state){cancelMotion(state);state.press?.animation?.cancel();cancelAnimationFrame(state.press?.frame);}if(drag?.state===state)drag=null;roots.delete(root);}
+    for(const root of affected){observer.unobserve(root);const state=roots.get(root);if(state){cancelMotion(state);state.press?.animation?.cancel();cancelAnimationFrame(state.press?.frame);}if(drag?.state===state)drag=null;if(touch?.state===state)touch=null;roots.delete(root);}
   });
   reduced.addEventListener?.('change',()=>{for(const root of document.querySelectorAll('.md-carousel'))resize(root);});
   document.addEventListener('htmx:afterSwap',()=>init());

@@ -892,7 +892,7 @@ test('disclosure expansion retargets a reversed animation and honors reduced mot
  const summary={parentElement:detail,querySelector:()=>toggle,getBoundingClientRect:()=>({height:58})};detail.children=[summary,body];
  runScript('site-ui.js',{
   document:{readyState:'loading',addEventListener:(name,fn)=>(events[name]??=[]).push(fn)},window:{addEventListener(){}},
-  matchMedia:()=>({matches:reduced}),getComputedStyle:()=>({borderTopWidth:'1',borderBottomWidth:'1'}),MaterialMotion:{timing:()=>({duration:450,easing:'linear'})}
+  matchMedia:()=>({matches:reduced}),getComputedStyle:()=>({borderTopWidth:'1',borderBottomWidth:'1'}),MaterialMotion:{timing:()=>({duration:450,easing:'linear'}),attachedTiming:()=>({duration:316.667,easing:'cubic-bezier(0.2, 0, 0, 1)'})}
  });
  const click=(icon=true)=>events.click[0]({target:{closest:selector=>selector==='[data-disclosure-toggle]'?(icon?toggle:null):summary},preventDefault(){}});
  const opening=click(false);assert.equal(detail.open,true);assert.equal(animations[0].frames[1].height,'220px');

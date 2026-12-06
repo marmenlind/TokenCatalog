@@ -64,14 +64,18 @@
   isolation: isolate;
   border-radius: var(--_switch-handle-shape);
   transition:
-    left var(--_motion-fast-spatial-duration) var(--_motion-fast-spatial-easing),
-    width var(--_motion-fast-spatial-duration)
+    transform var(--_motion-fast-spatial-duration)
       var(--_motion-fast-spatial-easing),
-    height var(--_motion-fast-spatial-duration)
-      var(--_motion-fast-spatial-easing);
+    width var(--_motion-standard-fast-spatial-duration)
+      var(--_motion-standard-fast-spatial-easing),
+    height var(--_motion-standard-fast-spatial-duration)
+      var(--_motion-standard-fast-spatial-easing);
 }
 .md-switch:has(> input:checked) > .md-switch-handle {
-  left: calc(var(--_switch-track-width) - var(--_switch-track-height) / 2);
+  transform: translate(
+    calc(var(--_switch-track-width) - var(--_switch-track-height) - 50%),
+    -50%
+  );
 }
 .md-switch-handle::after {
   content: "";

@@ -126,3 +126,19 @@ test('reopening cancels a pending drawer exit; reduced motion closes immediately
   assert.equal(reduced.drawer.open,false);
   assert.equal(reduced.pending.length,0);
 });
+
+test('rail label phase sampling stays monotonic within [0, 1] and includes 0.5', () => {
+  const { sampleEasing } = drawerMotion();
+  const bezier = sampleEasing('cubic-bezier(0.2, 0, 0, 1)');
+  assert.equal(bezier[0].progress, 0);
+  assert.equal(bezier.at(-1).progress, 1);
+  assert.ok(bezier.some(({ progress }) => progress === 0.5));
+  for (let i = 1; i < bezier.length; i++) {
+    assert.ok(bezier[i].progress >= bezier[i - 1].progress);
+    assert.ok(bezier[i].progress >= 0 && bezier[i].progress <= 1);
+  }
+  const linear = sampleEasing('linear');
+  assert.equal(linear[0].progress, 0);
+  assert.equal(linear.at(-1).progress, 1);
+  assert.equal(linear.filter(({ progress }) => progress === 0.5).length, 1);
+});

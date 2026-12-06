@@ -45,7 +45,7 @@
   .tokens-site-group::details-content { block-size:0;overflow:clip;interpolate-size:allow-keywords; }
   .tokens-site-group[open]::details-content { block-size:auto; }
   .tokens-site-header:not([data-site-nav-swapping]) .tokens-site-group::details-content {
-   transition:block-size var(--_motion-default-spatial-duration,250ms) var(--_motion-default-spatial-easing),content-visibility var(--_motion-default-spatial-duration,250ms) allow-discrete;
+   transition:block-size var(--_motion-standard-default-spatial-duration,250ms) var(--_motion-standard-default-spatial-easing),content-visibility var(--_motion-standard-default-spatial-duration,250ms) allow-discrete;
   }
   .tokens-site-header:not([data-site-nav-swapping]) .tokens-site-group > summary > svg {
    transition:rotate var(--_motion-default-spatial-duration,250ms) var(--_motion-default-spatial-easing);

@@ -19,6 +19,7 @@ import { navigationIndex } from "../helpers/navigation.ts";
   }
   const announce=(list,text)=>{const host=list.closest('[data-list-host],.md-list-demo'),status=host?.querySelector('[data-list-status]');if(status)status.textContent=text;list.dispatchEvent(new CustomEvent('md-list-change',{bubbles:true,detail:{text}}));};
   const timing=element=>MaterialMotion.timing(element,'default-spatial');
+  const expandTiming=element=>MaterialMotion.attachedTiming(element,'standard-default-spatial');
   const cancelFeedback=button=>button.dispatchEvent(new CustomEvent('material:cancel-feedback',{bubbles:true}));
   // Baseline list measurements top-align content at 88dp, including rows
   // made taller by media or wrapped text. Keep captured padding unchanged.
@@ -48,9 +49,9 @@ import { navigationIndex } from "../helpers/navigation.ts";
     const panel=document.getElementById(button.getAttribute('aria-controls')),open=button.getAttribute('aria-expanded')!=='true';
     const from=panel.hidden?0:panel.getBoundingClientRect().height;
     const row=button.closest('[data-list-row]');
-    const motion=reduced.matches?null:timing(panel);
+    const motion=reduced.matches?null:expandTiming(panel);
     animations.get(panel)?.cancel();button.setAttribute('aria-expanded',String(open));row.dataset.listExpanded='true';panel.hidden=false;panel.inert=!open;
-    panel.style.height='';const to=open?panel.scrollHeight:0;
+    panel.style.height='';const to=open?(panel.getBoundingClientRect().height||panel.scrollHeight):0;
     if(!motion){panel.hidden=!open;panel.inert=!open;row.dataset.listExpanded=String(open);panel.removeAttribute('data-list-animating');return;}
     panel.setAttribute('data-list-animating','');
     const animation=panel.animate([{height:from+'px'},{height:to+'px'}],{...motion,fill:'both'});animations.set(panel,animation);

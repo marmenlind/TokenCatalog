@@ -95,18 +95,22 @@
   display: none;
 }
 .md-filter-chip {
-  --_chip-icon-expand-duration: var(--_motion-fast-spatial-duration);
-  --_chip-icon-expand-easing: var(--_motion-fast-spatial-easing);
+  --_chip-icon-expand-duration: var(--_motion-standard-fast-spatial-duration);
+  --_chip-icon-expand-easing: var(--_motion-standard-fast-spatial-easing);
   --_chip-icon-shrink-duration: var(--_motion-default-effects-duration);
   --_chip-icon-shrink-easing: var(--_motion-default-effects-easing);
+  --_chip-icon-scale-duration: var(--_motion-standard-fast-spatial-duration);
+  --_chip-icon-scale-easing: var(--_motion-standard-fast-spatial-easing);
   --_chip-icon-fade-in-duration: var(--_motion-slow-effects-duration);
   --_chip-icon-fade-in-easing: var(--_motion-slow-effects-easing);
   --_chip-icon-fade-out-duration: var(--_motion-fast-effects-duration);
   --_chip-icon-fade-out-easing: var(--_motion-fast-effects-easing);
 }
 .md-filter-chip:where([data-control="expressive"]) {
-  --_chip-icon-shrink-duration: var(--_motion-fast-spatial-duration);
-  --_chip-icon-shrink-easing: var(--_motion-fast-spatial-easing);
+  --_chip-icon-shrink-duration: var(--_motion-standard-fast-spatial-duration);
+  --_chip-icon-shrink-easing: var(--_motion-standard-fast-spatial-easing);
+  --_chip-icon-scale-duration: var(--_motion-fast-spatial-duration);
+  --_chip-icon-scale-easing: var(--_motion-fast-spatial-easing);
   --_chip-icon-fade-in-duration: var(--_motion-default-effects-duration);
   --_chip-icon-fade-in-easing: var(--_motion-default-effects-easing);
 }
@@ -201,6 +205,13 @@
     opacity var(--_chip-icon-fade-out-duration) var(--_chip-icon-fade-out-easing),
     display var(--_chip-icon-fade-out-duration) allow-discrete;
 }
+.md-filter-chip[data-chip-motion] .md-chip-check > svg {
+  scale: 1;
+  transition: scale var(--_chip-icon-scale-duration) var(--_chip-icon-scale-easing);
+}
+.md-filter-chip[data-chip-motion]:not([data-selected="true"]) .md-chip-check > svg {
+  scale: 0.6;
+}
 @starting-style {
   .md-filter-chip[data-chip-motion][data-selected="true"]:not(:has(.md-chip-leading))
     .md-chip-check {
@@ -209,6 +220,9 @@
       -1 * var(--_chip-gap, var(--md-sys-measurement-space100))
     );
     opacity: 0;
+  }
+  .md-filter-chip[data-chip-motion][data-selected="true"] .md-chip-check > svg {
+    scale: 0.6;
   }
   .md-filter-chip[data-chip-motion][data-selected="true"]:has(.md-chip-leading)
     .md-chip-check,
@@ -221,6 +235,7 @@
   .md-filter-chip[data-chip-motion]:not(:has(> .md-chip-primary)),
   .md-filter-chip[data-chip-motion] > .md-chip-primary,
   .md-filter-chip[data-chip-motion] .md-chip-check,
+  .md-filter-chip[data-chip-motion] .md-chip-check > svg,
   .md-filter-chip[data-chip-motion] .md-chip-leading {
     transition: none;
   }

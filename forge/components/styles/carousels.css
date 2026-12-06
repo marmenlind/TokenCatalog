@@ -7,6 +7,7 @@
   --_carousel-gap: var(--md-sys-measurement-space100);
   --_carousel-aspect-ratio: 1;
   --_carousel-press-duration: var(--md-sys-motion-duration-medium3);
+  --_carousel-release-easing: var(--md-sys-motion-easing-standard-decelerate);
   inline-size: 100%;
   max-inline-size: 100%;
   min-inline-size: 0;
@@ -200,6 +201,14 @@
 .md-carousel[data-carousel-dragging] .md-carousel-viewport {
   scroll-snap-type: none;
   cursor: grabbing;
+}
+@media (hover: none) and (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  /* Suppress iOS WebKit's sub-scroller (WKChildScrollView) pan holdback and integer
+     scroll quantization on touch-only carousels while keeping programmatic scroll
+     and native outer page scroll intact. */
+  .md-carousel[data-carousel-ready] .md-carousel-viewport {
+    overflow: hidden;
+  }
 }
 .md-carousel-viewport:focus-visible {
   outline: var(--md-sys-state-focus-indicator-thickness) solid

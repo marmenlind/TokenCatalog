@@ -312,14 +312,13 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  --_field-label-duration: var(--md-sys-motion-duration-short3);
+  --_field-label-easing: var(--md-sys-motion-easing-standard);
   transition:
-    top var(--_motion-fast-spatial-duration) var(--_motion-fast-spatial-easing),
-    font-size var(--_motion-fast-spatial-duration)
-      var(--_motion-fast-spatial-easing),
-    line-height var(--_motion-fast-spatial-duration)
-      var(--_motion-fast-spatial-easing),
-    transform var(--_motion-fast-spatial-duration)
-      var(--_motion-fast-spatial-easing);
+    top var(--_field-label-duration) var(--_field-label-easing),
+    font-size var(--_field-label-duration) var(--_field-label-easing),
+    line-height var(--_field-label-duration) var(--_field-label-easing),
+    transform var(--_field-label-duration) var(--_field-label-easing);
 }
 :is(
     .md-outlined-text-field,

@@ -1,10 +1,10 @@
 .md-search-view[data-variant="full-screen"] {
-  --_search-spatial-duration: var(--_motion-default-spatial-duration);
-  --_search-spatial-easing: var(--_motion-default-spatial-easing);
+  --_search-spatial-duration: var(--_motion-standard-default-spatial-duration);
+  --_search-spatial-easing: var(--_motion-standard-default-spatial-easing);
 }
 .md-search-view[data-variant="full-screen"][data-open="true"] {
-  --_search-spatial-duration: var(--_motion-slow-spatial-duration);
-  --_search-spatial-easing: var(--_motion-slow-spatial-easing);
+  --_search-spatial-duration: var(--_motion-standard-slow-spatial-duration);
+  --_search-spatial-easing: var(--_motion-standard-slow-spatial-easing);
 }
 @media (prefers-reduced-motion: reduce) {
   .md-search-leading-slot > * {

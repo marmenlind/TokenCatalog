@@ -325,8 +325,8 @@
   border-radius: var(--_slider-handle-shape);
   background: var(--_slider-control-color);
   opacity: var(--_slider-control-opacity);
-  transition: width var(--_motion-fast-spatial-duration)
-    var(--_motion-fast-spatial-easing);
+  transition: width var(--_motion-standard-fast-spatial-duration)
+    var(--_motion-standard-fast-spatial-easing);
 }
 .md-slider-state-layer {
   position: absolute;

@@ -47,7 +47,38 @@ import { navigationIndex } from "../helpers/navigation.ts";
     const target = trigger.getAttribute("aria-controls");
     return target ? doc.getElementById(target) : trigger.closest("[data-navigation-demo]")?.querySelector("dialog");
   }
-  if (typeof module !== "undefined") Object.assign(module.exports, { drawerDismissed, drawerForTrigger, openDrawer, closeDrawer });
+  function cubicBezier(t, a, b) {
+    return (((1 - 3 * b + 3 * a) * t + (3 * b - 6 * a)) * t + 3 * a) * t;
+  }
+  function sampleEasing(easing, steps = 20) {
+    const match = easing?.match(/cubic-bezier\(\s*([^,]+),\s*([^,]+),\s*([^,]+),\s*([^)]+)\)/);
+    const points = match?.slice(1).map(Number);
+    const phases = [];
+    for (let i = 0; i <= steps; i++) {
+      const offset = i / steps;
+      let progress = offset;
+      if (points && points.every(Number.isFinite) && i > 0 && i < steps) {
+        let lo = 0, hi = 1;
+        for (let k = 0; k < 16; k++) {
+          const mid = (lo + hi) / 2;
+          if (cubicBezier(mid, points[0], points[2]) < offset) lo = mid;
+          else hi = mid;
+        }
+        progress = cubicBezier((lo + hi) / 2, points[1], points[3]);
+      }
+      phases.push({ progress, offset });
+    }
+    const middle = phases.findIndex(({ progress }) => progress >= 0.5);
+    if (middle > 0 && phases[middle].progress > 0.5) {
+      const a = phases[middle - 1], b = phases[middle];
+      phases.splice(middle, 0, {
+        progress: 0.5,
+        offset: a.offset + ((0.5 - a.progress) / (b.progress - a.progress)) * (b.offset - a.offset),
+      });
+    }
+    return phases;
+  }
+  if (typeof module !== "undefined") Object.assign(module.exports, { drawerDismissed, drawerForTrigger, openDrawer, closeDrawer, sampleEasing });
   if (typeof document === "undefined") return;
   function selectNavigation(button) {
     const group = button.closest("[data-navigation-group]");
@@ -187,7 +218,7 @@ import { navigationIndex } from "../helpers/navigation.ts";
     const slotEnd = slot.getBoundingClientRect().width;
     const targetHidden = frame.dataset.railHidden === "true",
       end = targetHidden ? 0 : rail.getBoundingClientRect().width,
-      timing = MaterialMotion.timing(rail, "default-spatial"),
+      timing = MaterialMotion.attachedTiming(rail, "standard-default-spatial"),
       effects = MaterialMotion.timing(rail, "default-effects");
     const restoreFocus = () => {
       if (focus) {
@@ -224,39 +255,14 @@ import { navigationIndex } from "../helpers/navigation.ts";
     railFrames.set(frame, current);
     // Labels crossfade between layouts. Retain only the outgoing text, at its
     // current position and typography, while the real label takes its new slot.
-    // Label phase follows the spatial transition, adapted from AndroidX
+    // Label phase follows the attached spatial transition, adapted from AndroidX
     // NavigationItem.kt, Copyright 2024 The Android Open Source Project,
     // Apache-2.0. See THIRD_PARTY_NOTICES.md.
     const style = getComputedStyle(rail),
-      spring = MaterialMotion.springFrames(
-        Number(
-          style.getPropertyValue(
-            "--md-sys-motion-spring-default-spatial-damping",
-          ),
-        ),
-        Number(
-          style.getPropertyValue(
-            "--md-sys-motion-spring-default-spatial-stiffness",
-          ),
-        ),
-      );
-    const phases = spring.samples.map((progress, i) => ({
-        progress,
-        offset: i / (spring.samples.length - 1),
-      })),
+      phases = sampleEasing(timing.easing),
       textTiming = { duration: timing.duration, easing: "linear" },
       frameRect = frame.getBoundingClientRect(),
       sign = style.direction === "rtl" ? -1 : 1;
-    const middle = phases.findIndex(({ progress }) => progress >= 0.5),
-      a = phases[middle - 1],
-      b = phases[middle];
-    phases.splice(middle, 0, {
-      progress: 0.5,
-      offset:
-        a.offset +
-        ((0.5 - a.progress) / (b.progress - a.progress)) *
-          (b.offset - a.offset),
-    });
     for (const old of outgoing) {
       const copy = document.createElement("span");
       copy.textContent = old.text;

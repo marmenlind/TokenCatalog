@@ -1,7 +1,9 @@
 import { springState, springFrames, springTrack, cssTiming } from "./helpers/springs.ts";
 
 /* Material spring sampling and popup exit retention. Shared by the compiler and browser. */
-type MotionRole = `${'fast' | 'default' | 'slow'}-${'spatial' | 'effects'}`;
+type MotionRole =
+  | `${'fast' | 'default' | 'slow'}-${'spatial' | 'effects'}`
+  | `standard-${'fast' | 'default' | 'slow'}-spatial`;
 declare global { var MaterialMotion: ReturnType<typeof createMotion>; }
 function createMotion() {
   function timing(element: Element, role: MotionRole = 'fast-spatial') {

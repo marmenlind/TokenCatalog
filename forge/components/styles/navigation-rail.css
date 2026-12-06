@@ -33,7 +33,7 @@
 .md-navigation-rail .md-nav-item[data-component-state="hovered"] .md-nav-icon > svg.tokens-material-symbol { stroke:currentColor;stroke-width:16;stroke-linejoin:round; }
 /* Animate the glyph only; notification badges keep their size and anchor. */
 .md-navigation-rail .md-nav-icon > svg {
- transition:inline-size var(--_motion-fast-spatial-duration) var(--_motion-fast-spatial-easing),block-size var(--_motion-fast-spatial-duration) var(--_motion-fast-spatial-easing);
+ transition:inline-size var(--_motion-standard-fast-spatial-duration) var(--_motion-standard-fast-spatial-easing),block-size var(--_motion-standard-fast-spatial-duration) var(--_motion-standard-fast-spatial-easing);
 }
 @media (hover:hover) {
  .md-navigation-rail .md-nav-item:hover:where(:not([data-touch])) .md-nav-icon > svg { inline-size:calc(var(--_nav-item-icon-size) + 2px);block-size:calc(var(--_nav-item-icon-size) + 2px); }
@@ -224,8 +224,8 @@
   transition:
     opacity var(--_motion-fast-effects-duration)
       var(--_motion-fast-effects-easing),
-    transform var(--_motion-default-spatial-duration)
-      var(--_motion-default-spatial-easing);
+    transform var(--_motion-standard-default-spatial-duration)
+      var(--_motion-standard-default-spatial-easing);
 }
 .md-icon-button.md-rail-menu
   > [data-navigation-collapse-icon]:not(.md-button-ripple) {

@@ -30,7 +30,7 @@
       detail.removeAttribute('data-expanding');disclosures.delete(detail);return;
     }
     detail.setAttribute('data-expanding', String(opening));
-    const animation = detail.animate([{height:from+'px'}, {height:to+'px'}], {...MaterialMotion.timing(detail,'default-spatial'),fill:'both'});
+    const animation = detail.animate([{height:from+'px'}, {height:to+'px'}], {...MaterialMotion.attachedTiming(detail,'standard-default-spatial'),fill:'both'});
     disclosures.set(detail, {animation,opening});
     try {
       await animation.finished;

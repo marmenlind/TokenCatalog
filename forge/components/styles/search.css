@@ -168,8 +168,8 @@
   background: var(--_search-view-container);
   color: var(--md-sys-color-on-surface);
   overflow: visible;
-  --_search-spatial-duration: var(--_motion-fast-spatial-duration);
-  --_search-spatial-easing: var(--_motion-fast-spatial-easing);
+  --_search-spatial-duration: var(--_motion-standard-fast-spatial-duration);
+  --_search-spatial-easing: var(--_motion-standard-fast-spatial-easing);
   transition-property:
     top, left, width, height, border-radius, background-color, padding, gap;
   transition-duration:
@@ -272,10 +272,10 @@
       2
   );
   transition:
-    padding var(--_motion-fast-spatial-duration)
-      var(--_motion-fast-spatial-easing),
-    border-radius var(--_motion-fast-spatial-duration)
-      var(--_motion-fast-spatial-easing);
+    padding var(--_motion-standard-fast-spatial-duration)
+      var(--_motion-standard-fast-spatial-easing),
+    border-radius var(--_motion-standard-fast-spatial-duration)
+      var(--_motion-standard-fast-spatial-easing);
 }
 .md-search-bar[data-control="contained"] {
   padding-inline: var(--_search-leading) var(--_search-trailing);

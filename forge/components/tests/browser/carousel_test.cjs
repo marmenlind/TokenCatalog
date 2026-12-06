@@ -304,3 +304,53 @@ test('carousel resize and font callbacks wait for valid CSS and ignore detached 
  const before=reads;root.isConnected=false;
  observed([{target:root}]);assert.equal(reads,before,'queued callbacks must not measure a removed component');
 });
+
+test('horizontal touch drag prevents native scroll, paints fractional offsets, and preserves vertical scroll and pinch-zoom',()=>{
+ let nextFrame,clock;
+ const listeners={},scrollListeners={},calls=[],buttons=Array.from({length:6},()=>({style:{},disabled:false,querySelector:()=>({style:{}})}));
+ const snaps=buttons.map((_,i)=>({getBoundingClientRect:()=>({left:i*157.71875})}));
+ const output={},controls={},viewport={
+  clientWidth:656,scrollWidth:1445,scrollLeft:0,
+  style:{removeProperty(){delete this.scrollSnapType;}},
+  addEventListener:(name,fn)=>scrollListeners[name]=fn,
+  scrollTo(options){calls.push({...options,snap:this.style.scrollSnapType});this.scrollLeft=Math.round(options.left);},
+ };
+ const root={dataset:{variant:'multi-browse'},style:{setProperty(){}},
+  querySelectorAll:selector=>selector==='.md-carousel-caption'?[]:['.md-carousel-snap','.md-carousel-slot'].includes(selector)?snaps:buttons,
+  querySelector:selector=>selector==='.md-carousel-pagination'?null:selector==='.md-carousel-scroll-track'?{}:selector==='.md-carousel-viewport'?viewport:selector==='output'?output:controls[selector]??={},
+ };
+ const target={closest:selector=>selector==='.md-carousel'?root:selector==='.md-carousel-viewport'?viewport:null};
+ const document={readyState:'complete',querySelectorAll:()=>[root],addEventListener:(name,fn)=>listeners[name]=fn};
+ runInNewContext(readFileSync(`${__dirname}/../../generated/carousel.js`,'utf8'),{
+  document,matchMedia:()=>({matches:false}),window:{addEventListener(){}},
+  getComputedStyle:()=>({direction:'ltr',paddingInlineStart:'8px',paddingInlineEnd:'8px',getPropertyValue:name=>name==='--_carousel-maximum'?'':name==='--_carousel-preferred'?'160px':name==='--md-sys-motion-duration-medium2'?'300ms':name==='--md-sys-motion-easing-standard'?'cubic-bezier(0.2,0,0,1)':'8px'}),
+  Animation:class{constructor(effect){this.effect=effect;this.playState='running';clock=this;}play(){}cancel(){}},KeyframeEffect:class{getComputedTiming(){return{progress:clock.playState==='finished'?1:.5};}},requestAnimationFrame:fn=>{nextFrame=fn;return 1;},cancelAnimationFrame(){},
+  ResizeObserver:class{constructor(fn){this.fn=fn;}observe(t){this.fn([{target:t}]);}},
+ });
+ calls.length=0;
+ // Vertical swipe must never preventDefault or enter carousel dragging.
+ let prevented=false;
+ scrollListeners.touchstart({target,touches:[{identifier:1,clientX:200,clientY:200}],timeStamp:0});
+ scrollListeners.touchmove({touches:[{identifier:1,clientX:202,clientY:240}],timeStamp:16,cancelable:true,preventDefault(){prevented=true;}});
+ scrollListeners.touchend({touches:[],timeStamp:32});
+ assert.equal(prevented,false);assert.equal(root.dataset.carouselDragging,undefined);assert.equal(calls.length,0);
+ // Multi-touch (pinch-zoom) cancels tracking without preventDefault.
+ scrollListeners.touchstart({target,touches:[{identifier:2,clientX:200,clientY:200}],timeStamp:50});
+ scrollListeners.touchmove({touches:[{identifier:2,clientX:170,clientY:200},{identifier:3,clientX:230,clientY:200}],timeStamp:66,cancelable:true,preventDefault(){prevented=true;}});
+ assert.equal(prevented,false);assert.equal(root.dataset.carouselDragging,undefined);
+ // Horizontal swipe prevents native scroll, paints fractionally without writing scrollLeft, then settles via WAAPI.
+ const initialWidth=buttons[0].style.width;
+ scrollListeners.touchstart({target,touches:[{identifier:4,clientX:300,clientY:200}],timeStamp:100});
+ scrollListeners.touchmove({touches:[{identifier:4,clientX:296,clientY:200}],timeStamp:108,cancelable:true,preventDefault(){prevented=true;}});
+ scrollListeners.touchmove({touches:[{identifier:4,clientX:240.5,clientY:201}],timeStamp:160,cancelable:true,preventDefault(){prevented=true;}});
+ assert.equal(prevented,true);
+ assert.equal(root.dataset.carouselDragging,'');
+ assert.equal(viewport.scrollLeft,0,'owned touch drag must not depend on native scrollLeft writes');
+ assert.notEqual(buttons[0].style.width,initialWidth,'fractional touch position updates visible geometry');
+ scrollListeners.touchend({touches:[],timeStamp:170});
+ assert.equal(root.dataset.carouselDragging,undefined);
+ assert.equal(calls.length,2,'release resolves target and starts WAAPI clock');
+ clock.playState='finished';nextFrame();
+ assert.equal(calls.length,3);
+ assert.equal(viewport.scrollLeft,158);
+});

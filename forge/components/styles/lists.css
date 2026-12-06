@@ -373,6 +373,10 @@
     transparent
   );
 }
+.md-list-expand-icon svg {
+  transition: rotate var(--_motion-standard-fast-spatial-duration)
+    var(--_motion-standard-fast-spatial-easing);
+}
 .md-list-expand-icon {
   position: relative;
   isolation: isolate;
@@ -397,7 +401,8 @@
     background-color var(--_motion-fast-effects-duration) var(--_motion-fast-effects-easing);
 }
 @media (prefers-reduced-motion: reduce) {
-  .md-list-expand-icon::before { transition: none; }
+  .md-list-expand-icon::before,
+  .md-list-expand-icon svg { transition: none; }
 }
 .md-list-item[aria-expanded="true"] .md-list-expand-icon svg {
   rotate: 180deg;
@@ -407,7 +412,7 @@
   --_list-expanded-surface: var(--md-comp-list-expand-expanded-list-item-container-color);
   transition:
     background-color var(--_motion-fast-effects-duration) var(--_motion-fast-effects-easing),
-    border-radius var(--_motion-fast-spatial-duration) var(--_motion-fast-spatial-easing);
+    border-radius var(--_motion-standard-fast-spatial-duration) var(--_motion-standard-fast-spatial-easing);
 }
 .md-list:where([data-control="expand"]) > li[data-list-expanded="true"] {
   overflow: clip;

@@ -209,8 +209,7 @@ function bindTokenReferences(browser, signal) {
     if (!invoker || !popup.matches(':popover-open')) return;
     const bounds = invoker.getBoundingClientRect();
     const gap = parseFloat(getComputedStyle(browser).getPropertyValue('--md-sys-measurement-space200'));
-    const width = popup.offsetWidth;
-    const height = popup.offsetHeight;
+    const { width, height } = popup.getBoundingClientRect();
     let left = bounds.left - width - gap;
     if (left < gap) left = bounds.right + gap;
     if (left + width > innerWidth - gap) left = Math.max(gap, (innerWidth - width) / 2);

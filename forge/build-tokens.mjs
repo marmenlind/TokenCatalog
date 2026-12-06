@@ -380,17 +380,26 @@ async function main() {
         const timing = cssTiming(Number(compiled.values[`${name}-damping`]), Number(compiled.values[`${name}-stiffness`]));
         for (const property of ["duration", "easing"]) motionProperties.push(`  --_motion-${speed}-${type}-${property}: ${timing[property]};`);
       }
-      // The split-button chevron uses Standard motion regardless of the site scheme.
+      // Layout transitions use Standard motion regardless of the site scheme so pixel rounding never twitches in an undershoot tail.
       if (identity.context["Motion scheme"] !== "Standard")
-        throw new Error("Split-button chevron timing requires the Standard export context");
-      const chevronTiming = cssTiming(
-        Number(downloadable.values["md-sys-motion-spring-fast-spatial-damping"]),
-        Number(downloadable.values["md-sys-motion-spring-fast-spatial-stiffness"]),
-      );
-      motionProperties.push(
-        `  --_split-chevron-duration: ${chevronTiming.duration};`,
-        `  --_split-chevron-easing: ${chevronTiming.easing};`,
-      );
+        throw new Error("Standard spatial motion timing requires the Standard export context");
+      for (const speed of ["fast", "default", "slow"]) {
+        const name = `md-sys-motion-spring-${speed}-spatial`;
+        for (const property of ["damping", "stiffness"]) required.add(`${name}-${property}`);
+        const timing = cssTiming(
+          Number(downloadable.values[`${name}-damping`]),
+          Number(downloadable.values[`${name}-stiffness`]),
+        );
+        for (const property of ["duration", "easing"]) {
+          motionProperties.push(`  --_motion-standard-${speed}-spatial-${property}: ${timing[property]};`);
+        }
+        if (speed === "fast") {
+          motionProperties.push(
+            `  --_split-chevron-duration: ${timing.duration};`,
+            `  --_split-chevron-easing: ${timing.easing};`,
+          );
+        }
+      }
       const motionCSS = `:root {\n${motionProperties.join("\n")}\n}\n`;
       const generated = compactCSS(motionCSS + anatomy + "\n" + elevation + "\n" + components.css);
       if (componentCSS !== undefined && componentCSS !== generated)
