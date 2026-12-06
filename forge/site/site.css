@@ -7,7 +7,7 @@
 .tokens-brand-logo { inline-size:var(--md-sys-measurement-space500);block-size:var(--md-sys-measurement-space500);object-fit:contain;flex:none; }
 .tokens-drawer-brand { flex:1;min-inline-size:0;padding:var(--md-sys-measurement-space200);font:var(--md-sys-typescale-title-medium); }
 .tokens-site-header #tokens-site-menu[open] { display:flex;flex-direction:column;padding:0;overflow:hidden;background:var(--md-sys-color-surface-container-low); }
-.tokens-site-header .md-navigation-header { flex:none;margin:0; }
+.tokens-site-header .md-navigation-header { flex:none;margin:0;padding-inline-end:var(--md-sys-measurement-space200); }
 #tokens-site-destinations,.tokens-site-navigation { display:flex;flex:1;min-block-size:0;min-inline-size:0; }
 .tokens-site-navigation { flex-direction:column; }
 #tokens-site-rail { display:none; }
