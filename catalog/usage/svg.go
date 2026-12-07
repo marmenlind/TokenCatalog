@@ -75,7 +75,7 @@ func (r WeeklyReport) SVGTheme(appearance string) string {
 		current, previous int64
 		compare           bool
 	}{
-		{"Visits", displayCount(t.Visits), t.Visits, prior.Visits, t.Previous != nil},
+		{"Site visits", displayCount(t.Visits), t.Visits, prior.Visits, t.Previous != nil},
 		{"Page views", displayCount(t.Views), t.Views, prior.Views, t.Previous != nil},
 		{"Estimated tokens shared", tokenValue, tokens, priorTokens, compareTokens},
 		{"MCP tool calls", mcpValue, calls, previousCalls, r.PreviousLocal != nil && r.Local.Started != ""},
@@ -93,11 +93,14 @@ func (r WeeklyReport) SVGTheme(appearance string) string {
 			}
 			width := 16 + len([]rune(label))*6
 			badgeX, badgeY := x+14, 130
-			if i == 1 {
+			if i <= 1 {
 				badgeX, badgeY = x+187-width, 71
 			}
 			fmt.Fprintf(&b, `<rect x="%d" y="%d" width="%d" height="18" rx="9" class="%s"/>`, badgeX, badgeY, width, color)
 			text(badgeX+8, badgeY+13, "small "+ink, label)
+		}
+		if i == 0 {
+			text(x+14, 149, "small muted", "Direct and referred arrivals")
 		}
 		if i == 1 && t.Views > 0 && t.HTMLViews+t.MarkdownViews == t.Views {
 			for _, format := range []struct {
@@ -113,7 +116,8 @@ func (r WeeklyReport) SVGTheme(appearance string) string {
 		}
 	}
 	panel(20, 178, 260, 236)
-	text(34, 201, "title", "Daily requests")
+	text(34, 201, "title", "Daily HTTP requests")
+	text(34, 221, "small muted", "Pages, API, downloads and assets")
 	maxValue, total := int64(0), int64(0)
 	for _, day := range t.Days {
 		if day.Requests > maxValue {
@@ -125,8 +129,8 @@ func (r WeeklyReport) SVGTheme(appearance string) string {
 	if len(t.Days) > 0 {
 		average = float64(total) / float64(len(t.Days))
 	}
-	text(34, 221, "small muted", displayCount(t.Requests)+" total")
-	endText(266, 221, "small muted", "Avg "+displayCount(int64(math.Round(average)))+"/day")
+	text(34, 241, "small muted", displayCount(t.Requests)+" total")
+	endText(266, 241, "small muted", "Avg "+displayCount(int64(math.Round(average)))+"/day")
 	fmt.Fprintf(&b, `<path d="M34 257 H266 M34 317 H266 M34 377 H266" class="grid" fill="none"/>`)
 	if len(t.Days) == 0 {
 		text(34, 304, "label muted", "No traffic recorded.")
@@ -185,10 +189,10 @@ func (r WeeklyReport) SVGTheme(appearance string) string {
 		}
 	}
 	panel(652, 178, 208, 236)
-	text(666, 201, "title", "Local MCP activity")
-	text(666, 221, "small muted", "Successful calls")
+	text(666, 201, "title", "MCP activity")
+	text(666, 221, "small muted", "Successful tool calls")
 	if r.Local.Started == "" {
-		text(666, 260, "label muted", "Local data unavailable.")
+		text(666, 260, "label muted", "MCP data unavailable.")
 	} else {
 		names := ranked(tools, 3)
 		if len(names) == 0 {
