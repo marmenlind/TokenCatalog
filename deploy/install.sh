@@ -42,7 +42,9 @@ install -m 0644 /opt/tokens/deploy/systemd/tokens.service \
     /opt/tokens/deploy/systemd/tokens-update-failure.service \
     /opt/tokens/deploy/systemd/tokens-update.timer \
     /opt/tokens/deploy/systemd/tokens-usage.service \
-    /opt/tokens/deploy/systemd/tokens-usage.timer /etc/systemd/system/
+    /opt/tokens/deploy/systemd/tokens-usage.timer \
+    /opt/tokens/deploy/systemd/tokens-usage-graphic.service \
+    /opt/tokens/deploy/systemd/tokens-usage-graphic.timer /etc/systemd/system/
 systemctl daemon-reload
 echo 'Configuration: /etc/tokens/server.env, cloudflared.env, update.env'
 echo 'Setup instructions: /opt/tokens/deploy/README.md'

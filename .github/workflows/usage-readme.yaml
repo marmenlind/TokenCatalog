@@ -1,9 +1,8 @@
 name: Update usage graphic
 
+# Weekly updates run on sojupie via deploy/systemd/tokens-usage-graphic.timer (Sun 05:43 UTC).
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '15 9 * * 1'
 
 permissions:
   contents: write

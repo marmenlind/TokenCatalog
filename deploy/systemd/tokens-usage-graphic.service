@@ -1,0 +1,16 @@
+[Unit]
+Description=Update the TokenCatalog README monthly usage graphic
+Wants=network-online.target
+Requires=docker.service
+After=docker.service network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/tokens
+ExecStart=/bin/bash /opt/tokens/deploy/usage-graphic.sh
+Restart=on-failure
+RestartSec=1h
+TimeoutStartSec=5min
+TimeoutStopSec=30s
+UMask=0077
