@@ -472,10 +472,10 @@ test("time pickers map separate clock, keyboard and period profiles",()=>{
  assert.match(css,/--_time-field-outline-width: var\(--md-comp-time-input-time-input-field-focus-outline-width\)/);
 });
 
-test('chip profiles keep separate icon slots, selection states, baseline defaults, and expressive preview',()=>{
+test('chip profiles keep separate icon slots, selection states, expressive defaults, and baseline opt-in',()=>{
  const {document,values}=fixture(),{coverage,css}=generateComponents(document,values);
  for(const variant of ['assist','suggestion','input'])assert.ok(coverage.configurations.some(c=>c.family==='chip'&&c.variant===variant));
- for(const control of ['baseline','expressive']){
+ for(const control of ['expressive','baseline']){
   assert.ok(coverage.configurations.some(c=>c.family==='chip'&&c.variant==='filter'&&c.control===control));
   assert.ok(coverage.configurations.some(c=>c.family==='chip'&&c.variant==='input'&&c.control===control));
  }
@@ -484,14 +484,14 @@ test('chip profiles keep separate icon slots, selection states, baseline default
  for(const slot of ['leading','trailing']) {
   const row=coverage.mapped.find(r=>r.token===`md.comp.input-chip.with-${slot}-icon.selected.hover.${slot}-icon.color`);
   assert.equal(row.property,`--_chip-${slot}-icon`);assert.match(row.selector,/data-selected/);assert.match(row.selector,/hover/);
-  assert.match(row.selector,/not\(\[data-control="expressive"\]\)/);
+  assert.match(row.selector,/\[data-control="baseline"\]/);
+  assert.doesNotMatch(row.selector,/not\(\[data-control="baseline"\]\)/);
  }
  assert.match(css,/--_chip-avatar-shape: var\(--md-comp-input-chip-with-avatar-avatar-shape\)/);
  assert.match(css,/:has\(> button:focus-visible\)/);
  const expressiveShape=coverage.mapped.find(r=>r.token==='md.comp.chips.unselected.container.shape');
  assert.equal(expressiveShape.property,'--_chip-shape');
- assert.match(expressiveShape.selector,/\[data-control="expressive"\]/);
- assert.doesNotMatch(expressiveShape.selector,/not\(\[data-control="expressive"\]\)/);
+ assert.match(expressiveShape.selector,/not\(\[data-control="baseline"\]\)/);
  const pressedShape=coverage.mapped.find(r=>r.token==='md.comp.chips.pressed.container.shape');
  assert.equal(pressedShape.property,'--_chip-pressed-shape');
  assert.doesNotMatch(pressedShape.selector,/data-component-state="pressed"/);

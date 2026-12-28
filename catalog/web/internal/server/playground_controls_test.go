@@ -258,19 +258,19 @@ func TestChipActionsAndVariants(t *testing.T) {
 		}
 	}
 	cases := []webview.ComponentCase{
-		{Family: "chip", Variant: "filter", Control: "baseline", Shape: "icon", Width: "plain", State: "enabled"},
 		{Family: "chip", Variant: "filter", Control: "expressive", Shape: "icon", Width: "plain", State: "enabled"},
+		{Family: "chip", Variant: "filter", Control: "baseline", Shape: "icon", Width: "plain", State: "enabled"},
 		{Family: "chip", Variant: "assist", Shape: "icon", Width: "plain", State: "enabled"},
 		{Family: "chip", Variant: "suggestion", Shape: "icon", Width: "plain", State: "enabled"},
-		{Family: "chip", Variant: "input", Control: "baseline", Shape: "icon", Width: "removable", State: "enabled"},
 		{Family: "chip", Variant: "input", Control: "expressive", Shape: "icon", Width: "removable", State: "enabled"},
+		{Family: "chip", Variant: "input", Control: "baseline", Shape: "icon", Width: "removable", State: "enabled"},
 	}
 	preview, err := playground.SelectComponentPreview(cases, map[string][]string{"preview.compare": {"variants"}})
 	if err != nil || len(preview.Cases) != 4 {
 		t.Fatalf("variant comparison omitted a chip type: %v %v", preview, err)
 	}
-	if preview.Cases[0].Control != "baseline" || preview.Cases[3].Control != "baseline" {
-		t.Fatalf("expected filter and input chips to default to baseline, got %v", preview.Cases)
+	if preview.Cases[0].Control != "expressive" || preview.Cases[3].Control != "expressive" {
+		t.Fatalf("expected filter and input chips to default to expressive, got %v", preview.Cases)
 	}
 	var styleControl *webview.PreviewControl
 	for i := range preview.Controls {
@@ -279,15 +279,15 @@ func TestChipActionsAndVariants(t *testing.T) {
 			break
 		}
 	}
-	if styleControl == nil || styleControl.OptionLabel("baseline") != "Baseline" || styleControl.OptionLabel("expressive") != "Expressive (preview)" {
+	if styleControl == nil || styleControl.OptionLabel("expressive") != "Expressive" || styleControl.OptionLabel("baseline") != "Baseline" {
 		t.Fatalf("unexpected chip style control: %+v", styleControl)
 	}
-	expressivePreview, err := playground.SelectComponentPreview(cases, map[string][]string{"preview.compare": {"variants"}, "preview.control": {"expressive"}})
-	if err != nil || len(expressivePreview.Cases) != 4 {
-		t.Fatalf("expressive variant comparison failed: %v %v", expressivePreview, err)
+	baselinePreview, err := playground.SelectComponentPreview(cases, map[string][]string{"preview.compare": {"variants"}, "preview.control": {"baseline"}})
+	if err != nil || len(baselinePreview.Cases) != 4 {
+		t.Fatalf("baseline variant comparison failed: %v %v", baselinePreview, err)
 	}
-	if expressivePreview.Cases[0].Control != "expressive" || expressivePreview.Cases[3].Control != "expressive" {
-		t.Fatalf("expected filter and input chips to switch to expressive, got %v", expressivePreview.Cases)
+	if baselinePreview.Cases[0].Control != "baseline" || baselinePreview.Cases[3].Control != "baseline" {
+		t.Fatalf("expected filter and input chips to switch to baseline, got %v", baselinePreview.Cases)
 	}
 }
 

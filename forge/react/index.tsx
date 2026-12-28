@@ -702,7 +702,7 @@ export function FilterChip({
     className={`md-filter-chip ${className}`.trim()}
     data-family="chip"
     data-variant="filter"
-    data-control={chipStyle === 'expressive' ? 'expressive' : undefined}
+    data-control={chipStyle === 'baseline' ? 'baseline' : undefined}
     data-selected={String(selected)}
     data-elevated={String(elevated)}
     data-shape={leading != null ? 'icon' : 'label'}

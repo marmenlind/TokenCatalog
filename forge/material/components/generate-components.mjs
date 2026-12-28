@@ -621,7 +621,7 @@ function binding(set, suffix) {
     family = "chip";
     selector = ".md-" + set.slice(8);
     if (set === "md.comp.filter-chip" || set === "md.comp.input-chip")
-      selector += ':where(:not([data-control="expressive"]))';
+      selector += ':where([data-control="baseline"])';
     if (parsed.variant)
       selector += parsed.variant === "flat" ? ':where(:not([data-elevated="true"]))' : ':where([data-elevated="true"])';
     if(property.startsWith('with-avatar.')) {
@@ -658,8 +658,8 @@ function binding(set, suffix) {
     if (deprecated.has(suffix))
       return { excluded: "Deprecated upstream syntax duplicate in md.comp.chips." };
     family = "chip";
-    const expressiveFilter = '.md-filter-chip:where([data-control="expressive"])';
-    const expressiveInput = '.md-input-chip:where([data-control="expressive"])';
+    const expressiveFilter = '.md-filter-chip:where(:not([data-control="baseline"]))';
+    const expressiveInput = '.md-input-chip:where(:not([data-control="baseline"]))';
     selector = `${expressiveFilter}, ${expressiveInput}`;
     const restRoles = {
       "focused.indicator.color": [selector, "focus-color"],
@@ -1217,7 +1217,7 @@ export function generateComponents(document, values) {
                 state,
               });
   for(const variant of ['filter','assist','suggestion','input'])
-    for(const control of ['filter','input'].includes(variant)?['baseline','expressive']:[''])
+    for(const control of ['filter','input'].includes(variant)?['expressive','baseline']:[''])
       for(const elevated of variant==='input'?[false]:[false,true])
         for(const selected of ['filter','input'].includes(variant)?[false,true]:[false])
           for(const shape of variant==='input'?['icon','none','avatar']:['icon','none'])

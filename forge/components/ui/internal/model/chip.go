@@ -14,8 +14,8 @@ type ChipProps struct {
 func (p ChipProps) Attributes() templ.Attributes {
 	v := Fallback(p.Variant, "filter")
 	a := templ.Attributes{"class": "md-" + v + "-chip", "data-family": "chip", "data-variant": v, "data-selected": fmt.Sprint(p.Selected), "data-elevated": fmt.Sprint(p.Elevated), "data-shape": "label"}
-	if (v == "filter" || v == "input") && p.Style == "expressive" {
-		a["data-control"] = "expressive"
+	if (v == "filter" || v == "input") && p.Style == "baseline" {
+		a["data-control"] = "baseline"
 	}
 	if (v == "filter" || v == "input") && p.Disabled {
 		a["aria-disabled"] = "true"

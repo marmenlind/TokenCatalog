@@ -25,7 +25,7 @@
   --_button-state-color: var(--_chip-state-color);
   --_button-state-opacity: var(--_chip-state-opacity);
   --_button-rest-shape: var(--_chip-shape);
-  --_button-pressed-shape: var(--_chip-pressed-shape, var(--_chip-shape));
+  --_button-pressed-shape: var(--_chip-shape);
   position: relative;
   isolation: isolate;
   display: inline-flex;
@@ -154,7 +154,8 @@
   );
 }
 
-:is(.md-filter-chip, .md-input-chip):where([data-control="expressive"]) {
+:is(.md-filter-chip, .md-input-chip):where(:not([data-control="baseline"])) {
+  --_button-pressed-shape: var(--_chip-pressed-shape);
   --_button-spring-damping: var(--md-sys-motion-spring-fast-spatial-damping);
   --_button-spring-stiffness: var(
     --md-sys-motion-spring-fast-spatial-stiffness
@@ -162,16 +163,16 @@
   font: var(--_chip-font);
   letter-spacing: var(--_chip-tracking);
 }
-:is(.md-filter-chip, .md-input-chip):where([data-control="expressive"]):is(
+:is(.md-filter-chip, .md-input-chip):where(:not([data-control="baseline"])):is(
     :active,
     [data-pressed],
     [data-component-state="pressed"]
   ):not(:disabled):not([aria-disabled="true"]):not(:has(> input:disabled)):not(
     :has(> button:disabled)
   ):not([data-button-cancelled]) {
-  border-radius: var(--_button-pressed-shape);
+  border-radius: var(--_chip-pressed-shape);
 }
-:is(.md-filter-chip, .md-input-chip):where([data-control="expressive"]):not(
+:is(.md-filter-chip, .md-input-chip):where(:not([data-control="baseline"])):not(
     [data-elevated="true"]
   ):not(
     :where(
@@ -185,12 +186,12 @@
   ):not(:where([data-dragged="true"], [data-component-state="dragged"])) {
   --_elevation-level: 0;
 }
-.md-filter-chip:where([data-control="expressive"]):where(
+.md-filter-chip:where(:not([data-control="baseline"])):where(
     [data-elevated="true"]
   ):is(:disabled, [aria-disabled="true"], :has(> input:disabled)) {
   --_chip-elevation: 0;
 }
-.md-filter-chip:where([data-control="expressive"]):where(
+.md-filter-chip:where(:not([data-control="baseline"])):where(
     [data-elevated="true"]
   ):not(
     :where(

@@ -106,7 +106,7 @@
   --_chip-icon-fade-out-duration: var(--_motion-fast-effects-duration);
   --_chip-icon-fade-out-easing: var(--_motion-fast-effects-easing);
 }
-.md-filter-chip:where([data-control="expressive"]) {
+.md-filter-chip:where(:not([data-control="baseline"])) {
   --_chip-icon-shrink-duration: var(--_motion-standard-fast-spatial-duration);
   --_chip-icon-shrink-easing: var(--_motion-standard-fast-spatial-easing);
   --_chip-icon-scale-duration: var(--_motion-fast-spatial-duration);
@@ -236,7 +236,8 @@
   .md-filter-chip[data-chip-motion] > .md-chip-primary,
   .md-filter-chip[data-chip-motion] .md-chip-check,
   .md-filter-chip[data-chip-motion] .md-chip-check > svg,
-  .md-filter-chip[data-chip-motion] .md-chip-leading {
+  .md-filter-chip[data-chip-motion] .md-chip-leading,
+  .md-chip-remove > .md-chip-icon::before {
     transition: none;
   }
 }
@@ -293,7 +294,15 @@
 /* Reserve separate horizontal targets so remove cannot intercept select. The
    transparent extension keeps the captured 32dp visible chip height and tight
    trailing icon spacing. */
+:is(.md-filter-chip, .md-input-chip):where(:not([data-control="baseline"])):has(
+  > .md-chip-remove
+) {
+  min-inline-size: calc(
+    var(--md-sys-measurement-space600) + var(--md-sys-measurement-space500)
+  );
+}
 :is(.md-filter-chip, .md-input-chip):has(> .md-chip-remove) > .md-chip-primary {
+  flex: 1 1 auto;
   min-inline-size: var(--md-sys-measurement-space600);
 }
 .md-chip-remove {
@@ -301,6 +310,35 @@
   justify-content: flex-start;
   padding-inline: 0
     var(--_chip-trailing-icon-padding-end, var(--md-sys-measurement-space100));
+}
+.md-chip-remove > .md-chip-icon {
+  position: relative;
+  isolation: isolate;
+}
+.md-chip-remove > .md-chip-icon::before {
+  content: "";
+  position: absolute;
+  inset: 50%;
+  inline-size: var(--md-sys-measurement-space300);
+  block-size: var(--md-sys-measurement-space300);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--_chip-state-color);
+  opacity: 0;
+  z-index: -1;
+  pointer-events: none;
+  transition:
+    opacity 15ms linear,
+    background-color 15ms linear;
+}
+.md-chip-remove:not(:disabled):hover > .md-chip-icon::before {
+  opacity: var(--md-sys-state-hover-state-layer-opacity);
+}
+.md-chip-remove:not(:disabled):focus-visible > .md-chip-icon::before {
+  opacity: var(--md-sys-state-focus-state-layer-opacity);
+}
+.md-chip-remove:not(:disabled):active > .md-chip-icon::before {
+  opacity: var(--md-sys-state-pressed-state-layer-opacity);
 }
 .md-chip-primary::before,
 .md-chip-remove::before {

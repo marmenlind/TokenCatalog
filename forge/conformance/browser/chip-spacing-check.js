@@ -2,14 +2,14 @@
  await document.fonts.ready;
  const checks=[];
  const near=(name,actual,expected)=>checks.push({name,actual,expected,pass:Math.abs(actual-expected)<.1});
- for(const [id,start,end] of [['plain',16,16],['dropdown',16,8],['leading',8,16],['unchecked',16,16],['checked',8,16],['removable',16,8]]){
+ for(const [id,start,end,radius,gap] of [['plain',16,16,12,4],['dropdown',16,8,12,4],['leading',8,16,8,8],['unchecked',16,16,12,4],['checked',8,16,16,4],['removable',12,8,12,4]]){
   const chip=document.getElementById(id),primary=chip.querySelector('.md-chip-primary')||chip,cs=getComputedStyle(chip),ps=getComputedStyle(primary);
   near(id+' height',chip.getBoundingClientRect().height,32);
-  near(id+' radius',parseFloat(cs.borderTopLeftRadius),8);
+  near(id+' radius',parseFloat(cs.borderTopLeftRadius),radius);
   near(id+' leading padding',parseFloat(ps.paddingInlineStart),start);
   const endElement=chip.querySelector('.md-chip-remove')||primary;
   near(id+' trailing padding',parseFloat(getComputedStyle(endElement).paddingInlineEnd),end);
-  near(id+' gap',parseFloat(ps.columnGap),8);
+  near(id+' gap',parseFloat(ps.columnGap),gap);
   for(const icon of chip.querySelectorAll('[data-slot]')){
    if(getComputedStyle(icon).display==='none')continue;
    near(id+' icon size',icon.getBoundingClientRect().width,18);
