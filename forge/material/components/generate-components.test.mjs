@@ -26,7 +26,7 @@ function fixture() {
         },
       };
       values[name.replaceAll(".", "-")] = "1";
-      if (["label-text", "label-text.type", "menu-item.label-text", "label-text.font", "title.font", "subtitle.font", "search.label-text.font"].includes(suffix)) values[name.replaceAll(".", "-")+"-letter-spacing"] = "0px";
+      if (suffix.endsWith(".type") || ["label-text", "menu-item.label-text", "label-text.font", "title.font", "subtitle.font", "search.label-text.font"].includes(suffix)) values[name.replaceAll(".", "-")+"-letter-spacing"] = "0px";
     }
   return { document, values };
 }
@@ -507,12 +507,35 @@ test('chip profiles keep separate icon slots, selection states, expressive defau
  assert.equal(coverage.excluded.filter(r=>r.token.startsWith('md.comp.chips.')).length,17);
 });
 
-test('field profiles map filled indicators and custom popup geometry',()=>{
+test('field profiles map expressive defaults, baseline opt-in, and custom popup geometry',()=>{
  const {document,values}=fixture(),{coverage,css}=generateComponents(document,values);
  for(const variant of ['outlined','filled'])for(const family of ['field','select','autocomplete'])assert.ok(coverage.configurations.some(c=>c.family===family&&c.variant===variant));
+ for(const fieldStyle of ['expressive','baseline'])assert.ok(coverage.configurations.some(c=>c.family==='field'&&c.fieldStyle===fieldStyle));
+ assert.ok(!coverage.configurations.some(c=>['select','autocomplete'].includes(c.family)&&c.fieldStyle));
  for(const name of ['filled-select','outlined-select','filled-autocomplete','outlined-autocomplete']) {
   const row=coverage.mapped.find(r=>r.token===`md.comp.${name}.menu.list-item.selected.container.color`);assert.equal(row.property,'--_field-menu-selected-container');assert.doesNotMatch(row.selector,/data-selected|aria-selected/);
  }
+ const baselineFilled=coverage.mapped.find(r=>r.token==='md.comp.filled-text-field.focus.active-indicator.height');
+ assert.match(baselineFilled.selector,/\[data-control="baseline"\]/);
+ assert.doesNotMatch(baselineFilled.selector,/not\(\[data-control="baseline"\]\)/);
+ const expressiveShape=coverage.mapped.find(r=>r.token==='md.comp.text-fields.container.shape');
+ assert.equal(expressiveShape.property,'--_field-shape');
+ assert.match(expressiveShape.selector,/not\(\[data-control="baseline"\]\)/);
+ const expressiveError=coverage.mapped.find(r=>r.token==='md.comp.text-fields.error.container.color');
+ assert.equal(expressiveError.property,'--_field-container');
+ assert.match(expressiveError.selector,/\.md-filled-text-field:where\(:not\(\[data-control="baseline"\]\)\):where\(\[aria-invalid="true"/);
+ const expressiveOutlineErr=coverage.mapped.find(r=>r.token==='md.comp.text-fields.error.container.outline');
+ assert.equal(expressiveOutlineErr.property,'--_field-outline');
+ assert.match(expressiveOutlineErr.selector,/\.md-outlined-text-field:where\(:not\(\[data-control="baseline"\]\)\):where\(\[aria-invalid="true"/);
+ const expressiveFocusOffset=coverage.mapped.find(r=>r.token==='md.comp.text-fields.focused.indicator.outline.offset');
+ assert.equal(expressiveFocusOffset.property,'--_field-focus-offset');
+ assert.doesNotMatch(expressiveFocusOffset.selector,/data-component-state="focused"/);
+ assert.match(css,/--_field-input-font: var\(--md-comp-text-fields-input-text-type\)/);
+ assert.match(css,/--_field-input-tracking: var\(--md-comp-text-fields-input-text-type-letter-spacing\)/);
+ assert.match(css,/--_field-populated-label-font: var\(--md-comp-text-fields-label-text-type\)/);
+ assert.match(css,/--_field-label-font: var\(--md-comp-text-fields-label-text-without-placeholder-type\)/);
+ assert.match(css,/--_field-supporting-font: var\(--md-comp-text-fields-supporting-text-type\)/);
+ assert.equal(coverage.excluded.filter(r=>r.token.startsWith('md.comp.text-fields.')).length,1);
  assert.match(css,/--_field-indicator-height: var\(--md-comp-filled-text-field-focus-active-indicator-height\)/);
  assert.match(css,/--_field-focus-width: var\(--md-comp-filled-text-field-focus-active-indicator-thickness\)/);
  assert.ok(!coverage.excluded.some(r=>r.reason.includes('Native select popup')));

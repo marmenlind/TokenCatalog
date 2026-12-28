@@ -291,6 +291,32 @@ func TestChipActionsAndVariants(t *testing.T) {
 	}
 }
 
+func TestTextFieldStyleAndConnectedLayoutControls(t *testing.T) {
+	cases := []webview.ComponentCase{
+		{Family: "field", FieldStyle: "expressive", Variant: "filled", Shape: "plain", Width: "empty", State: "enabled"},
+		{Family: "field", FieldStyle: "expressive", Variant: "outlined", Shape: "plain", Width: "empty", State: "enabled"},
+		{Family: "field", FieldStyle: "baseline", Variant: "outlined", Shape: "plain", Width: "empty", State: "enabled"},
+		{Family: "field", FieldStyle: "baseline", Variant: "filled", Shape: "plain", Width: "empty", State: "enabled"},
+		{Family: "select", Variant: "outlined", Shape: "plain", Width: "empty", State: "enabled"},
+		{Family: "select", Variant: "filled", Shape: "plain", Width: "empty", State: "enabled"},
+	}
+	preview, err := playground.SelectComponentPreview(cases, url.Values{"preview.compare": {"states"}})
+	if err != nil || len(preview.Cases) != 1 {
+		t.Fatalf("default text field states failed: %v %+v", err, preview)
+	}
+	if preview.Cases[0].Family != "field" || preview.Cases[0].FieldStyle != "expressive" || preview.Cases[0].Variant != "filled" || preview.Cases[0].FieldLayout != "standard" {
+		t.Fatalf("expected expressive filled standard default, got %+v", preview.Cases[0])
+	}
+	connected, err := playground.SelectComponentPreview(cases, url.Values{"preview.compare": {"interactive"}, "preview.layout": {"connected"}})
+	if err != nil || len(connected.Cases) != 1 || connected.Cases[0].FieldLayout != "connected" {
+		t.Fatalf("connected layout selection failed: %v %+v", err, connected)
+	}
+	baseline, err := playground.SelectComponentPreview(cases, url.Values{"preview.compare": {"states"}, "preview.style": {"baseline"}})
+	if err != nil || len(baseline.Cases) != 1 || baseline.Cases[0].FieldStyle != "baseline" || baseline.Cases[0].FieldLayout != "" {
+		t.Fatalf("baseline style should omit connected layout, got %v %+v", err, baseline)
+	}
+}
+
 func TestButtonColorAndButtonGroupControlsAvoidSecretDefaults(t *testing.T) {
 	buttonCases := []webview.ComponentCase{
 		{Family: "button", Variant: "filled", Size: "small", Shape: "round", State: "enabled"},

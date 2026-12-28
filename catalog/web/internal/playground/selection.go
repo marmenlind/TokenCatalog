@@ -189,6 +189,12 @@ func SelectComponentPreview(cases []webview.ComponentCase, query url.Values) (*w
 		keys = []string{"variant", "control", "shape", "width", "selection", "elevation", "state"}
 		defaults["control"] = "expressive"
 	}
+	if len(cases) > 0 && (cases[0].Family == "field" || cases[0].Family == "select" || cases[0].Family == "autocomplete") {
+		keys = []string{"control", "style", "variant", "shape", "width", "error", "state"}
+		defaults["control"] = "field"
+		defaults["style"] = "expressive"
+		defaults["variant"] = "filled"
+	}
 	for _, key := range keys {
 		var values []string
 		for _, candidate := range cases {
@@ -351,6 +357,21 @@ func SelectComponentPreview(cases []webview.ComponentCase, query url.Values) (*w
 			if result.Controls[i].Name == "shape" {
 				result.Controls[i].Labels = map[string]string{"plain": "None", "icon": "Icon", "divided": "Dividers", "icon-divided": "Icon and dividers"}
 			}
+		}
+	}
+	if len(result.Cases) > 0 && result.Cases[0].Family == "field" && result.Cases[0].FieldStyle == "expressive" {
+		layout := query.Get("preview.layout")
+		if layout == "" {
+			layout = "standard"
+		}
+		if !ContainsPreview([]string{"standard", "connected"}, layout) {
+			return nil, fmt.Errorf("%w: layout %s", ErrPreviewInput, layout)
+		}
+		result.Controls = append(result.Controls, webview.PreviewControl{
+			Name: "layout", Label: "Layout", Selected: layout, Options: []string{"standard", "connected"},
+		})
+		for i := range result.Cases {
+			result.Cases[i].FieldLayout = layout
 		}
 	}
 	if len(result.Cases) > 0 && result.Cases[0].Family == "button" {
@@ -621,6 +642,12 @@ func PreviewControlLabel(family, key string) string {
 	}
 
 	if family == "field" || family == "select" || family == "autocomplete" {
+		if key == "style" {
+			return "Style"
+		}
+		if key == "layout" {
+			return "Layout"
+		}
 		if key == "shape" {
 			return "Content"
 		}

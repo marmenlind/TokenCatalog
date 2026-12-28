@@ -119,14 +119,8 @@ templ FieldOutline(label string) {
 
 templ TextField(p model.TextFieldProps) {
 	@model.Require("common")
-	{{
-		variant := "outlined"
-		if p.Filled {
-			variant = "filled"
-		}
-	}}
-	<div { model.Attributes(templ.Attributes{"class":"md-"+variant+"-text-field","data-invalid":p.Invalid},p.Attrs)... }>
-		if !p.Filled {
+	<div { p.Attributes()... }>
+		if !p.Filled && p.Style=="baseline" {
 			@FieldOutline(p.Label)
 		}
 		<label for={ fmt.Sprint(p.InputResolved()["id"]) } data-slot="label">{ p.Label }</label>
@@ -140,9 +134,22 @@ templ TextField(p model.TextFieldProps) {
 			<span data-slot="trailing-icon">
 				@p.Trailing
 			</span>
+		} else if p.Clearable && !p.ReadOnly {
+			<button type="button" class="md-field-clear" data-field-clear aria-label="Clear" tabindex="-1" disabled?={ p.Disabled }>
+				<span data-slot="trailing-icon" aria-hidden="true">
+					@model.Icon("cancel")
+				</span>
+			</button>
 		}
 		if p.Supporting!="" {
 			<small data-slot="supporting-text" id={ p.ID + "-help" }>{ p.Supporting }</small>
 		}
+	</div>
+}
+
+templ ConnectedFields(attrs templ.Attributes) {
+	@model.Require("common")
+	<div { model.Attributes(templ.Attributes{"class": "md-connected-fields"}, attrs)... }>
+		{ children... }
 	</div>
 }

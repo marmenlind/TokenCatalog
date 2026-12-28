@@ -4,31 +4,81 @@ import webview "github.com/marmenlind/TokenCatalog/catalog/web/internal/presenta
 
 import "github.com/marmenlind/TokenCatalog/forge/components/ui"
 
+func fieldSpecimenProps(c webview.ComponentCase) ui.FieldProps {
+	p := ui.FieldProps{
+		TextFieldProps: ui.TextFieldProps{
+			ID:         c.ID(),
+			Label:      c.FieldLabel(),
+			Supporting: c.FieldSupporting(),
+			Style:      c.FieldStyle,
+			Filled:     c.Variant == "filled",
+			Invalid:    c.Invalid,
+			Disabled:   c.State == "disabled",
+			Clearable:  c.Family == "field" && c.FieldStyle != "baseline" && !c.Invalid && c.Shape != "icons",
+			Attrs:      c.Attributes(),
+			InputAttrs: c.FieldInput(),
+		},
+		Kind:      map[bool]string{true: "text", false: c.Family}[c.Family == "field"],
+		MenuIcons: c.Shape == "icons",
+		HelpAttrs: c.FieldHelpAttributes(),
+	}
+	if c.Invalid {
+		p.Supporting = "Enter a valid value."
+	}
+	if c.Shape == "affixes" {
+		p.Prefix = "$"
+		p.Suffix = "/kg"
+		p.PrefixDescription = "US dollars"
+		p.SuffixDescription = "per kilogram"
+	}
+	for index, value := range webview.FieldOptions {
+		option := ui.Option{Value: value, Label: value, DividerBefore: index == 2}
+		if c.Shape == "icons" {
+			option.Leading = ui.Icon("star")
+		}
+		p.Options = append(p.Options, option)
+	}
+	if c.Width == "populated" {
+		p.Value = "Input text"
+		if c.Family != "field" {
+			p.Value = webview.FieldOptions[1]
+		}
+	}
+	return p
+}
+
 templ SpecimenField(c webview.ComponentCase) {
-	{{
-		p := ui.FieldProps{TextFieldProps: ui.TextFieldProps{ID: c.ID(), Label: c.FieldLabel(), Supporting: c.FieldSupporting(), Filled: c.Variant == "filled", Invalid: c.Invalid, Disabled: c.State == "disabled", Attrs: c.Attributes(), InputAttrs: c.FieldInput()}, Kind: map[bool]string{true: "text", false: c.Family}[c.Family == "field"], MenuIcons: c.Shape == "icons", HelpAttrs: c.FieldHelpAttributes()}
-		if c.Invalid {
-			p.Supporting = "Enter a valid value."
-		}
-		if c.Shape == "affixes" {
-			p.Prefix = "$"
-			p.Suffix = "/kg"
-			p.PrefixDescription = "US dollars"
-			p.SuffixDescription = "per kilogram"
-		}
-		for index, value := range webview.FieldOptions {
-			option := ui.Option{Value: value, Label: value, DividerBefore: index == 2}
-			if c.Shape == "icons" {
-				option.Leading = ui.Icon("star")
+	if c.Family == "field" && c.FieldLayout == "connected" {
+		@ui.ConnectedFields(nil) {
+			for i, entry := range []struct{ suffix, label, value, errText string }{
+				{"first", "First name", "Alex", "Enter a first name."},
+				{"last", "Last name", "Rivera", "Enter a valid last name."},
+				{"email", "Email", "alex@example.com", "Enter an email address."},
+			} {
+				{{
+					item := c
+					item.InstanceID = c.ID() + "-" + entry.suffix
+					item.IllustrationLabels[0] = entry.label
+					item.Invalid = c.Invalid && i == 1
+					if c.State != "interactive" && c.State != "disabled" && i != 1 {
+						item.State = "enabled"
+					}
+					fp := fieldSpecimenProps(item)
+					if item.Width == "populated" {
+						fp.Value = entry.value
+						fp.InputAttrs["value"] = entry.value
+					}
+					if item.Invalid {
+						fp.Supporting = entry.errText
+					} else {
+						fp.Supporting = ""
+					}
+				}}
+				@ui.Field(fp)
 			}
-			p.Options = append(p.Options, option)
 		}
-		if c.Width == "populated" {
-			p.Value = "Input text"
-			if c.Family != "field" {
-				p.Value = webview.FieldOptions[1]
-			}
-		}
-	}}
-	@ui.Field(p)
+	} else {
+		{{ p := fieldSpecimenProps(c) }}
+		@ui.Field(p)
+	}
 }

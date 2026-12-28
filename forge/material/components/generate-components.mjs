@@ -737,8 +737,80 @@ function binding(set, suffix) {
   } else if (set === "md.comp.radio-button") {
     family = "radio";
     selector = ".md-radio";
+  } else if (set === "md.comp.text-fields") {
+    if (suffix === "disabled.active-indicator.opacity")
+      return { excluded: "Expressive text fields omit the active indicator." };
+    family = "field";
+    const expressiveFilled = '.md-filled-text-field:where(:not([data-control="baseline"]))';
+    const expressiveOutlined = '.md-outlined-text-field:where(:not([data-control="baseline"]))';
+    const both = `${expressiveFilled}, ${expressiveOutlined}`;
+    const error = suffix.startsWith("error.");
+    const key = error ? suffix.slice(6) : suffix;
+    const withError = (sel) =>
+      error
+        ? sel
+            .split(", ")
+            .map((s) => `${s}:where([aria-invalid="true"],:has([aria-invalid="true"]))`)
+            .join(", ")
+        : sel;
+    const directRoles = {
+      "container.min-height": [both, "min-height"],
+      "container.shape": [both, "shape"],
+      "outline.width": [expressiveOutlined, "outline-width"],
+      "outline.color": [expressiveOutlined, "outline"],
+      "container.outline": [expressiveOutlined, "outline"],
+      "filled.container.color": [expressiveFilled, "container"],
+      "container.color": [expressiveFilled, "container"],
+      "caret.color": [both, "caret"],
+      "focused.indicator.color": [both, "focus-color"],
+      "focused.indicator.thickness": [both, "focus-width"],
+      "focused.indicator.outline.offset": [both, "focus-offset"],
+      "padding.horizontal": [both, "horizontal-padding"],
+      "padding.vertical": [both, "vertical-padding"],
+      "with-input-text.padding.vertical": [both, "single-padding-block"],
+      "gap.horizontal": [both, "horizontal-gap"],
+      "gap.container-supporting-text": [both, "supporting-gap"],
+      "supporting-text.padding.horizontal": [both, "supporting-padding-inline"],
+      "supporting-text.gap.horizontal": [both, "supporting-gap-inline"],
+      "leading-icon.size": [both, "leading-icon-size"],
+      "trailing-icon.size": [both, "trailing-icon-size"],
+      "input-text.color": [both, "input-text-color"],
+      "input-text.placeholder.color": [both, "placeholder"],
+      "input-text.prefix.color": [both, "prefix"],
+      "input-text.suffix.color": [both, "suffix"],
+      "label-text.color": [both, "label"],
+      "leading-icon.color": [both, "leading-icon-color"],
+      "trailing-icon.color": [both, "trailing-icon-color"],
+      "supporting-text.color": [both, "supporting-text-color"],
+      "state-layer.color": [both, "state-color"],
+      "input-text.type": [both, "input-font"],
+      "label-text.type": [both, "populated-label-font"],
+      "label-text.without-placeholder.type": [both, "label-font"],
+      "supporting-text.type": [both, "supporting-font"],
+    };
+    if (directRoles[key]) {
+      const [sel, prop] = directRoles[key];
+      return { family, selector: withError(sel), property: prop, state: "", selected: "", error };
+    }
+    const stateRoles = {
+      "hovered.state-layer.opacity": [both, "hovered", "state-opacity"],
+      "focused.state-layer.opacity": [both, "focused", "state-opacity"],
+      "disabled.container.opacity": [expressiveFilled, "disabled", "container-opacity"],
+      "disabled.input-text.opacity": [both, "disabled", "input-text-opacity"],
+      "disabled.label-text.opacity": [both, "disabled", "label-opacity"],
+      "disabled.leading-icon.opacity": [both, "disabled", "leading-icon-opacity"],
+      "disabled.supporting-text.opacity": [both, "disabled", "supporting-text-opacity"],
+      "disabled.trailing-icon.opacity": [both, "disabled", "trailing-icon-opacity"],
+    };
+    if (stateRoles[key]) {
+      const [sel, st, prop] = stateRoles[key];
+      return { family, selector: withError(sel), property: prop, state: st, selected: "", error };
+    }
+    throw new Error(`Unmapped expressive text-field token: ${set}.${suffix}`);
   } else if (/^md\.comp\.(?:filled|outlined)-(?:text-field|select|autocomplete)$/.test(set)) {
     family='field';selector='.md-'+set.slice(8);
+    if (set === "md.comp.filled-text-field" || set === "md.comp.outlined-text-field")
+      selector += ':where([data-control="baseline"])';
     if(suffix.startsWith('menu.')) {
       if(suffix.includes('cascading-menu-indicator'))return {excluded:'Cascading menu indicators do not belong to a single-choice listbox popup.'};
       if(suffix.endsWith('.type'))return{excluded:'Composite typography duplicates its individual font metrics.'};
@@ -923,7 +995,7 @@ export function generateComponents(document, values) {
     const set = meta.presentation?.setName;
     if (
       !set &&
-      /^md\.comp\.(?:elevated-card|filled-card|outlined-card|chips|filter-chip|assist-chip|suggestion-chip|input-chip|dialog|full-screen-dialog|radio-button|outlined-text-field|filled-text-field|outlined-select|filled-select|outlined-autocomplete|filled-autocomplete|icon-button|menu|menus|checkbox|switch|fab|extended-fab|badge|snackbar|plain-tooltip|rich-tooltip|nav-bar|nav-rail|navigation-drawer|primary-navigation-tab|secondary-navigation-tab|outlined-segmented-button|slider|progress-indicator|linear-progress-indicator|circular-progress-indicator|loading-indicator|app-bar|top-app-bar|bottom-app-bar|toolbar|sheet)\./.test(
+      /^md\.comp\.(?:elevated-card|filled-card|outlined-card|chips|filter-chip|assist-chip|suggestion-chip|input-chip|dialog|full-screen-dialog|radio-button|text-fields|outlined-text-field|filled-text-field|outlined-select|filled-select|outlined-autocomplete|filled-autocomplete|icon-button|menu|menus|checkbox|switch|fab|extended-fab|badge|snackbar|plain-tooltip|rich-tooltip|nav-bar|nav-rail|navigation-drawer|primary-navigation-tab|secondary-navigation-tab|outlined-segmented-button|slider|progress-indicator|linear-progress-indicator|circular-progress-indicator|loading-indicator|app-bar|top-app-bar|bottom-app-bar|toolbar|sheet)\./.test(
         name,
       )
     )
@@ -946,7 +1018,7 @@ export function generateComponents(document, values) {
         set?.startsWith("md.comp.icon-button.") ||
         set?.startsWith("md.comp.menus.") || set?.startsWith("md.comp.menu.") ||
         /^md\.comp\.nav-(?:bar|rail)(?:\.|$)/.test(set || "") ||
-        /^md\.comp\.(?:full-screen-dialog|(?:outlined|filled)-(?:text-field|select|autocomplete)|chips|assist-chip|suggestion-chip|input-chip|primary-navigation-tab|secondary-navigation-tab|outlined-segmented-button|slider|progress-indicator|linear-progress-indicator|circular-progress-indicator|loading-indicator|app-bar|top-app-bar|bottom-app-bar|toolbar|sheet|split-button|button-group|fab-menu|list|carousel-item|search-bar|search-view|date-picker|date-input|time-picker|time-input)(?:\.|$)/.test(set || "")
+        /^md\.comp\.(?:full-screen-dialog|text-fields|(?:outlined|filled)-(?:text-field|select|autocomplete)|chips|assist-chip|suggestion-chip|input-chip|primary-navigation-tab|secondary-navigation-tab|outlined-segmented-button|slider|progress-indicator|linear-progress-indicator|circular-progress-indicator|loading-indicator|app-bar|top-app-bar|bottom-app-bar|toolbar|sheet|split-button|button-group|fab-menu|list|carousel-item|search-bar|search-view|date-picker|date-input|time-picker|time-input)(?:\.|$)/.test(set || "")
       )
         throw new Error(`Unknown component set: ${set}`);
       continue;
@@ -1067,10 +1139,10 @@ export function generateComponents(document, values) {
         `${persistent} { ${property.replace("state-", "pressed-state-")}: var(--${b.variable}); }`,
       );
     }
-    if ((["fab", "nav-item", "fab-menu-item", "chip"].includes(b.family) && b.property === "font") || (b.family === "appbar" && b.property.endsWith("-font"))) {
+    if ((["fab", "nav-item", "fab-menu-item", "chip"].includes(b.family) && b.property === "font") || (["appbar", "field"].includes(b.family) && b.property.endsWith("-font"))) {
       const tracking = `${b.variable}-letter-spacing`;
       if (!(tracking in values)) throw new Error(`Missing composite typography tracking: ${tracking}`);
-      rules.push(`${selectors} { --_${b.family}-${b.family==="appbar"?b.property.replace(/font$/,"tracking"):"tracking"}: var(--${tracking}); }`);
+      rules.push(`${selectors} { --_${b.family}-${["appbar", "field"].includes(b.family)?b.property.replace(/font$/,"tracking"):"tracking"}: var(--${tracking}); }`);
       requiredNames.add(tracking);
     }
     const owned = moduleRules.get(b.family) ?? [];
@@ -1239,10 +1311,14 @@ export function generateComponents(document, values) {
         for (const variant of family === "switch" ? ["plain", "icon"] : selected ? ["checked", "indeterminate"] : ["unchecked"])
           for (const state of ["enabled", "hovered", "focused", "pressed", "disabled"])
             configurations.push({ family, selected, invalid, variant, state });
-  for(const family of ['field','select','autocomplete'])for(const variant of ['outlined','filled'])
-    for(const shape of family==='field'?['plain','icons','affixes']:['plain','icons'])for(const width of ['empty','populated'])
-      for(const invalid of [false,true])for(const state of ['enabled','hovered','focused','disabled'])
-        configurations.push({family,variant,shape,width,invalid,state});
+  for(const family of ['field','select','autocomplete'])
+    for(const fieldStyle of family==='field'?['expressive','baseline']:[''])
+      for(const variant of family==='field'&&fieldStyle==='expressive'?['filled','outlined']:['outlined','filled'])
+        for(const shape of family==='field'?['plain','icons','affixes']:['plain','icons'])
+          for(const width of ['empty','populated'])
+            for(const invalid of [false,true])
+              for(const state of ['enabled','hovered','focused','disabled'])
+                configurations.push({family,...(fieldStyle?{fieldStyle}:{}),variant,shape,width,invalid,state});
   for(const variant of ['standard','vibrant'])for(const orientation of ['vertical','horizontal'])
     for(const shape of orientation==='vertical'?['plain','supporting','cascade']:['plain','icon-only'])
     for(const selected of shape==='cascade'?[false]:[false,true])for(const expanded of shape==='cascade'?[false,true]:[false])

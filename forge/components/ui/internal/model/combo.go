@@ -24,7 +24,11 @@ func (p FieldProps) Attributes() templ.Attributes {
 	if kind == "text" {
 		kind = "text-field"
 	}
-	return Attributes(templ.Attributes{"class": "md-" + v + "-" + kind, "data-field-example": "", "data-variant": v, "data-populated": fmt.Sprint(p.Value != ""), "data-shape": map[bool]string{true: "icons", false: "label"}[p.MenuIcons]}, p.Attrs)
+	a := templ.Attributes{"class": "md-" + v + "-" + kind, "data-field-example": "", "data-variant": v, "data-populated": fmt.Sprint(p.Value != ""), "data-shape": map[bool]string{true: "icons", false: "label"}[p.MenuIcons]}
+	if kind == "text-field" && p.Style == "baseline" {
+		a["data-control"] = "baseline"
+	}
+	return Attributes(a, p.Attrs)
 }
 func (p FieldProps) FieldInput() templ.Attributes {
 	base := p.TextFieldProps

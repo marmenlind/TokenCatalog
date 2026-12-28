@@ -8,6 +8,8 @@ import (
 // componentCase configures Catalog specimens; it is not a public component API.
 type ComponentCase struct {
 	TimeStyle          string `json:"timeStyle,omitempty"`
+	FieldStyle         string `json:"fieldStyle,omitempty"`
+	FieldLayout        string `json:"fieldLayout,omitempty"`
 	TimePlacement      string `json:"timePlacement,omitempty"`
 	TimeContainer      bool
 	TimeWidth          string
@@ -100,6 +102,12 @@ func (c ComponentCase) ID() string {
 	}
 	if c.Control != "" {
 		id += "-" + c.Control
+	}
+	if c.Family == "field" && c.FieldStyle != "" {
+		id += "-" + c.FieldStyle
+	}
+	if c.Family == "field" && c.FieldLayout != "" && c.FieldLayout != "standard" {
+		id += "-" + c.FieldLayout
 	}
 	if c.Orientation != "" {
 		id += "-" + c.Orientation

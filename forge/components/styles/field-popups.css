@@ -68,9 +68,11 @@
       transparent
     );
 }
-:is(.md-filled-text-field, .md-filled-select, .md-filled-autocomplete):has(
-    > :is(input, textarea)
-  )::after {
+:is(
+    .md-filled-text-field[data-control="baseline"],
+    .md-filled-select,
+    .md-filled-autocomplete
+  ):has(> :is(input, textarea))::after {
   inset: auto 0 0;
   block-size: var(--_field-indicator-height);
   border: 0;
@@ -110,7 +112,11 @@
       var(--_field-gap) - var(--_field-padding-end)
   );
 }
-:is(.md-outlined-text-field, .md-outlined-select, .md-outlined-autocomplete):is(
+:is(
+    .md-outlined-text-field[data-control="baseline"],
+    .md-outlined-select,
+    .md-outlined-autocomplete
+  ):is(
     :focus-within,
     [data-component-state="focused"],
     :has(> :is(input, textarea):not(:placeholder-shown))
@@ -119,7 +125,11 @@
   inset-inline-start: var(--md-sys-measurement-space200);
   max-inline-size: calc(100% - 2 * var(--md-sys-measurement-space200));
 }
-:is(.md-filled-text-field, .md-filled-select, .md-filled-autocomplete):is(
+:is(
+    .md-filled-text-field[data-control="baseline"],
+    .md-filled-select,
+    .md-filled-autocomplete
+  ):is(
     :focus-within,
     [data-component-state="focused"],
     :has(> :is(input, textarea):not(:placeholder-shown))
@@ -132,7 +142,11 @@
   font-size: var(--_field-populated-label-size);
   line-height: var(--_field-populated-label-line-height);
 }
-:is(.md-filled-text-field, .md-filled-select, .md-filled-autocomplete):has(> [data-slot="label"]) {
+:is(
+    .md-filled-text-field[data-control="baseline"],
+    .md-filled-select,
+    .md-filled-autocomplete
+  ):has(> [data-slot="label"]) {
   --_field-label-padding: var(--forge-field-padding-block, var(--md-sys-measurement-space100));
   --_field-input-padding-top: calc(var(--_field-label-padding) + var(--_field-populated-label-line-height));
   --_field-input-padding-bottom: var(--_field-label-padding);
@@ -429,18 +443,23 @@
   > :is([data-slot="prefix"], [data-slot="suffix"]) {
   color: inherit;
 }
-:is(.md-filled-text-field, .md-filled-select, .md-filled-autocomplete):is(
+:is(
+    .md-filled-text-field,
+    .md-outlined-text-field:where(:not([data-control="baseline"])),
+    .md-filled-select,
+    .md-filled-autocomplete
+  ):is(
     :focus-within,
     [data-component-state="focused"],
     :has(> :is(input, textarea):not(:placeholder-shown))
   )
   > :is([data-slot="prefix"], [data-slot="suffix"]) {
   align-self: flex-end;
-  margin-block-end: var(--md-sys-measurement-space100);
+  margin-block-end: var(--_field-label-padding, var(--md-sys-measurement-space100));
 }
 
 :is(
-    .md-outlined-text-field,
+    .md-outlined-text-field[data-control="baseline"],
     .md-outlined-select,
     .md-outlined-autocomplete
   ):not(:has(> .md-field-outline)):is(

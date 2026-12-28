@@ -7,7 +7,7 @@ import "fmt"
 templ Field(p model.FieldProps) {
 	@model.Require("common")
 	<div { p.Attributes()... }>
-		if !p.Filled {
+		if !p.Filled && (p.Kind=="select"||p.Kind=="autocomplete"||p.Style=="baseline") {
 			@FieldOutline(p.Label)
 		}
 		<label for={ fmt.Sprint(p.FieldInput()["id"]) } data-slot="label">{ p.Label }</label>
@@ -27,6 +27,16 @@ templ Field(p model.FieldProps) {
 			<button type="button" class="md-field-toggle" data-field-toggle tabindex="-1" aria-label="Show options" aria-controls={ p.ID + "-options" } disabled?={ p.Disabled }>
 				<span data-slot="trailing-icon">
 					@model.Icon("expand_more")
+				</span>
+			</button>
+		} else if p.Invalid && (p.MenuIcons || p.Style!="baseline") {
+			<span data-slot="trailing-icon" aria-hidden="true">
+				@model.Icon("error")
+			</span>
+		} else if p.Clearable && !p.ReadOnly {
+			<button type="button" class="md-field-clear" data-field-clear aria-label="Clear" tabindex="-1" disabled?={ p.Disabled }>
+				<span data-slot="trailing-icon" aria-hidden="true">
+					@model.Icon("cancel")
 				</span>
 			</button>
 		} else if p.MenuIcons {

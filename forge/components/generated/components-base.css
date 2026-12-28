@@ -706,8 +706,8 @@
   letter-spacing: var(--_field-input-text-tracking);
 }
 :is(
-  .md-outlined-text-field,
-  .md-filled-text-field,
+  .md-outlined-text-field[data-control="baseline"],
+  .md-filled-text-field[data-control="baseline"],
   .md-outlined-select,
   .md-filled-select,
   .md-outlined-autocomplete,
@@ -716,8 +716,8 @@
   --_field-padding-start: var(--_field-icon-padding);
 }
 :is(
-  .md-outlined-text-field,
-  .md-filled-text-field,
+  .md-outlined-text-field[data-control="baseline"],
+  .md-filled-text-field[data-control="baseline"],
   .md-outlined-select:has(> input),
   .md-filled-select,
   .md-outlined-autocomplete,
@@ -731,8 +731,8 @@
   --_field-padding-end: var(--md-sys-measurement-space50);
 }
 :is(
-  .md-outlined-text-field,
-  .md-filled-text-field
+  .md-outlined-text-field[data-control="baseline"],
+  .md-filled-text-field[data-control="baseline"]
 ):focus-visible,
 :where(:root:not([data-pointer-focus])) :is(
   .md-outlined-select,
@@ -742,6 +742,18 @@
 ):is(:focus-visible, :has(> :is(input, textarea, select):focus-visible)) {
   outline: var(--_field-focus-width) solid var(--_field-focus-color);
   outline-offset: var(--md-sys-state-focus-indicator-outer-offset);
+}
+:is(.md-outlined-text-field, .md-filled-text-field):where(
+  :not([data-control="baseline"])
+):is(
+  :focus-visible,
+  :where(:root:not([data-pointer-focus]) *):has(
+    > :is(input, textarea):focus-visible
+  ),
+  [data-component-state="focused"]
+):not(:has(> :is(input, textarea):disabled)) {
+  outline: var(--_field-focus-width) solid var(--_field-focus-color);
+  outline-offset: var(--_field-focus-offset);
 }
 :is(
   .md-outlined-text-field,
@@ -1015,7 +1027,209 @@
     [data-component-state="focused"]
   ):has(> textarea:placeholder-shown)
   > [data-slot="label"] {
-  top: calc(var(--_field-input-padding-top) + var(--_field-input-text-line-height) / 2);
+  top: calc(
+    var(--_field-input-padding-top) +
+      var(--_field-input-text-line-height, var(--md-sys-typescale-body-large-line-height)) /
+      2
+  );
+}
+
+:is(.md-filled-text-field, .md-outlined-text-field):where(
+  :not([data-control="baseline"])
+) {
+  --_field-padding-start: var(
+    --forge-field-padding-inline,
+    var(--_field-horizontal-padding)
+  );
+  --_field-padding-end: var(
+    --forge-field-padding-inline,
+    var(--_field-horizontal-padding)
+  );
+  --_field-gap: var(--forge-field-gap, var(--_field-horizontal-gap));
+  --_field-input-padding-top: var(
+    --forge-field-padding-block,
+    var(--_field-single-padding-block)
+  );
+  --_field-input-padding-bottom: var(--_field-input-padding-top);
+  min-block-size: var(--_field-min-height);
+  font: var(--_field-input-font);
+  letter-spacing: var(--_field-input-tracking);
+}
+:is(.md-filled-text-field, .md-outlined-text-field):where(
+  :not([data-control="baseline"])
+):has(> [data-slot="label"]) {
+  --_field-label-padding: var(
+    --forge-field-padding-block,
+    var(--_field-vertical-padding)
+  );
+  --_field-input-padding-top: calc(
+    var(--_field-label-padding) +
+      var(--md-sys-typescale-label-small-line-height)
+  );
+  --_field-input-padding-bottom: var(--_field-label-padding);
+}
+:is(.md-filled-text-field, .md-outlined-text-field):where(
+  :not([data-control="baseline"])
+)
+  > [data-slot="label"] {
+  inset-inline-start: var(--_field-padding-start);
+  max-inline-size: calc(
+    100% - var(--_field-padding-start) - var(--_field-padding-end)
+  );
+  font: var(--_field-label-font);
+  letter-spacing: var(--_field-label-tracking);
+}
+:is(.md-filled-text-field, .md-outlined-text-field):where(
+  :not([data-control="baseline"])
+):has(> [data-slot="leading-icon"])
+  > [data-slot="label"] {
+  inset-inline-start: calc(
+    var(--_field-padding-start) + var(--_field-leading-size) + var(--_field-gap)
+  );
+  max-inline-size: calc(
+    100% - var(--_field-padding-start) - var(--_field-leading-size) -
+      var(--_field-gap) - var(--_field-padding-end)
+  );
+}
+:is(.md-filled-text-field, .md-outlined-text-field):where(
+  :not([data-control="baseline"])
+):is(
+  :focus-within,
+  [data-component-state="focused"],
+  :has(> :is(input, textarea):not(:placeholder-shown))
+)
+  > [data-slot="label"] {
+  top: var(--_field-label-padding);
+  transform: none;
+  background: transparent;
+  padding: 0;
+  font: var(--_field-populated-label-font);
+  letter-spacing: var(--_field-populated-label-tracking);
+}
+:is(.md-filled-text-field, .md-outlined-text-field):where(
+  :not([data-control="baseline"])
+):has(> [data-slot="supporting-text"]) {
+  margin-bottom: calc(
+    var(--md-sys-typescale-label-small-line-height) +
+      var(--_field-supporting-gap)
+  );
+}
+:is(.md-filled-text-field, .md-outlined-text-field):where(
+  :not([data-control="baseline"])
+)
+  > [data-slot="supporting-text"] {
+  top: calc(100% + var(--_field-supporting-gap));
+  left: auto;
+  right: auto;
+  inset-inline: var(--_field-supporting-padding-inline);
+  font: var(--_field-supporting-font);
+  letter-spacing: var(--_field-supporting-tracking);
+  display: flex;
+  gap: var(--_field-supporting-gap-inline);
+}
+.md-outlined-text-field:where(:not([data-control="baseline"])):has(
+  > :is(input, textarea):disabled
+) {
+  --_field-outline-opacity: var(--_field-input-text-opacity);
+}
+.md-field-clear {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.md-field-clear::before {
+  content: "";
+  position: absolute;
+  inset: 50%;
+  inline-size: var(--md-sys-measurement-space500);
+  block-size: var(--md-sys-measurement-space500);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--_field-state-color);
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 15ms linear;
+}
+.md-field-clear:not(:disabled):hover::before {
+  opacity: var(--md-sys-state-hover-state-layer-opacity);
+}
+.md-field-clear:not(:disabled):focus-visible::before {
+  opacity: var(--md-sys-state-focus-state-layer-opacity);
+}
+.md-field-clear:not(:disabled):active::before {
+  opacity: var(--md-sys-state-pressed-state-layer-opacity);
+}
+:is(.md-filled-text-field, .md-outlined-text-field):is(
+  :has(> :is(input, textarea):placeholder-shown),
+  :has(> :is(input, textarea):disabled),
+  :has(> :is(input, textarea):read-only)
+)
+  > .md-field-clear {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .md-field-clear::before {
+    transition: none;
+  }
+}
+
+.md-connected-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-sys-measurement-space25);
+  inline-size: 100%;
+}
+.md-connected-fields > :is(.md-filled-text-field, .md-outlined-text-field) {
+  inline-size: 100%;
+  --_connected-inner-radius: var(--md-sys-shape-corner-extra-small);
+}
+.md-connected-fields
+  > :is(.md-filled-text-field, .md-outlined-text-field):first-child:not(
+    :last-child
+  ) {
+  border-radius: var(--_field-shape) var(--_field-shape)
+    var(--_connected-inner-radius) var(--_connected-inner-radius);
+}
+.md-connected-fields
+  > :is(.md-filled-text-field, .md-outlined-text-field):not(:first-child):not(
+    :last-child
+  ) {
+  border-radius: var(--_connected-inner-radius);
+}
+.md-connected-fields
+  > :is(.md-filled-text-field, .md-outlined-text-field):last-child:not(
+    :first-child
+  ) {
+  border-radius: var(--_connected-inner-radius) var(--_connected-inner-radius)
+    var(--_field-shape) var(--_field-shape);
+}
+.md-connected-fields
+  > :is(.md-filled-text-field, .md-outlined-text-field):not(
+    [aria-invalid="true"]
+  ):not(:has([aria-invalid="true"])) {
+  margin-bottom: 0;
+}
+.md-connected-fields
+  > :is(.md-filled-text-field, .md-outlined-text-field)
+  > [data-slot="supporting-text"] {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.md-connected-fields
+  > :is(.md-filled-text-field, .md-outlined-text-field):not(
+    [aria-invalid="true"]
+  ):not(:has([aria-invalid="true"]))
+  > [data-slot="supporting-text"] {
+  display: none;
 }
 .md-menu {
   --_elevation-level: var(--_menu-elevation);
@@ -8165,9 +8379,11 @@ dialog.md-bottom-sheet[data-control="modal"][data-sheet-size="full"] {
       transparent
     );
 }
-:is(.md-filled-text-field, .md-filled-select, .md-filled-autocomplete):has(
-    > :is(input, textarea)
-  )::after {
+:is(
+    .md-filled-text-field[data-control="baseline"],
+    .md-filled-select,
+    .md-filled-autocomplete
+  ):has(> :is(input, textarea))::after {
   inset: auto 0 0;
   block-size: var(--_field-indicator-height);
   border: 0;
@@ -8207,7 +8423,11 @@ dialog.md-bottom-sheet[data-control="modal"][data-sheet-size="full"] {
       var(--_field-gap) - var(--_field-padding-end)
   );
 }
-:is(.md-outlined-text-field, .md-outlined-select, .md-outlined-autocomplete):is(
+:is(
+    .md-outlined-text-field[data-control="baseline"],
+    .md-outlined-select,
+    .md-outlined-autocomplete
+  ):is(
     :focus-within,
     [data-component-state="focused"],
     :has(> :is(input, textarea):not(:placeholder-shown))
@@ -8216,7 +8436,11 @@ dialog.md-bottom-sheet[data-control="modal"][data-sheet-size="full"] {
   inset-inline-start: var(--md-sys-measurement-space200);
   max-inline-size: calc(100% - 2 * var(--md-sys-measurement-space200));
 }
-:is(.md-filled-text-field, .md-filled-select, .md-filled-autocomplete):is(
+:is(
+    .md-filled-text-field[data-control="baseline"],
+    .md-filled-select,
+    .md-filled-autocomplete
+  ):is(
     :focus-within,
     [data-component-state="focused"],
     :has(> :is(input, textarea):not(:placeholder-shown))
@@ -8229,7 +8453,11 @@ dialog.md-bottom-sheet[data-control="modal"][data-sheet-size="full"] {
   font-size: var(--_field-populated-label-size);
   line-height: var(--_field-populated-label-line-height);
 }
-:is(.md-filled-text-field, .md-filled-select, .md-filled-autocomplete):has(> [data-slot="label"]) {
+:is(
+    .md-filled-text-field[data-control="baseline"],
+    .md-filled-select,
+    .md-filled-autocomplete
+  ):has(> [data-slot="label"]) {
   --_field-label-padding: var(--forge-field-padding-block, var(--md-sys-measurement-space100));
   --_field-input-padding-top: calc(var(--_field-label-padding) + var(--_field-populated-label-line-height));
   --_field-input-padding-bottom: var(--_field-label-padding);
@@ -8526,18 +8754,23 @@ dialog.md-bottom-sheet[data-control="modal"][data-sheet-size="full"] {
   > :is([data-slot="prefix"], [data-slot="suffix"]) {
   color: inherit;
 }
-:is(.md-filled-text-field, .md-filled-select, .md-filled-autocomplete):is(
+:is(
+    .md-filled-text-field,
+    .md-outlined-text-field:where(:not([data-control="baseline"])),
+    .md-filled-select,
+    .md-filled-autocomplete
+  ):is(
     :focus-within,
     [data-component-state="focused"],
     :has(> :is(input, textarea):not(:placeholder-shown))
   )
   > :is([data-slot="prefix"], [data-slot="suffix"]) {
   align-self: flex-end;
-  margin-block-end: var(--md-sys-measurement-space100);
+  margin-block-end: var(--_field-label-padding, var(--md-sys-measurement-space100));
 }
 
 :is(
-    .md-outlined-text-field,
+    .md-outlined-text-field[data-control="baseline"],
     .md-outlined-select,
     .md-outlined-autocomplete
   ):not(:has(> .md-field-outline)):is(

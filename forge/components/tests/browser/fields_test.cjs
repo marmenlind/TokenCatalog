@@ -70,3 +70,21 @@ test('chip option content can widen a popup without escaping the viewport',()=>{
  assert.equal(p.width,784);assert.equal(p.left,8);
  assert.equal(popupPosition(field,viewport,100,8,60).width,100);
 });
+
+test('clear button empties editable text fields and restores focus',()=>{
+ const listeners={},events=[];let focused=0,prevented=0;
+ const input={value:'Hello',disabled:false,readOnly:false,dispatchEvent:e=>events.push(e.type),focus(){focused++;}};
+ const field={dataset:{populated:'true'},querySelector:s=>s.includes('textarea')?input:null};
+ const button={closest:s=>s==='[data-field-clear]'?button:s.includes('.md-filled-text-field')?field:null};
+ runInNewContext(readFileSync(`${__dirname}/../../generated/fields.js`,'utf8'),{
+  document:{readyState:'complete',documentElement:{},querySelectorAll:()=>[],addEventListener:(name,fn)=>listeners[name]=fn},
+  Event:class {constructor(type){this.type=type;}},window:{addEventListener(){}}
+ });
+ listeners.pointerdown({target:button,preventDefault(){prevented++;}});
+ listeners.click({target:button,preventDefault(){prevented++;}});
+ assert.equal(input.value,'');
+ assert.equal(field.dataset.populated,'false');
+ assert.deepEqual(events,['input','change']);
+ assert.equal(focused,1);
+ assert.equal(prevented,2);
+});

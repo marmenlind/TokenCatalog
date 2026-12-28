@@ -90,6 +90,20 @@
  document.addEventListener('mousedown',suppressCompatibilityTap,true);
  document.addEventListener('click',suppressCompatibilityTap,true);
  document.addEventListener('click',event=>{
+  const clear=event.target.closest?.('[data-field-clear]');
+  if(clear){
+   const field=clear.closest('.md-filled-text-field,.md-outlined-text-field,[data-field-example]');
+   const input=field?.querySelector('input:not([type="hidden"]),textarea');
+   if(input&&!input.disabled&&!input.readOnly){
+    event.preventDefault();
+    input.value='';
+    field.dataset.populated='false';
+    input.dispatchEvent(new Event('input',{bubbles:true}));
+    input.dispatchEvent(new Event('change',{bubbles:true}));
+    input.focus({preventScroll:true});
+   }
+   return;
+  }
   const state=stateFor(event.target);if(!state||state.input.disabled)return;
   const option=event.target.closest('[data-field-option]');if(option){if(state.reactValue)event.preventDefault();if(state.touchCommitted===option){delete state.touchCommitted;return;}choose(state,option);return;}
   if(event.target.closest('[data-field-toggle]')||state.readOnly&&!event.target.closest('.md-field-menu')){
@@ -101,6 +115,7 @@
  });
  document.addEventListener('pointerdown',event=>{
   compatibilityTap=null;
+  if(event.target.closest?.('[data-field-clear]')){event.preventDefault();return;}
   const state=stateFor(event.target);
   if(state){delete state.touchCommitted;const option=event.target.closest('[data-field-option]');state.touchOption=(event.pointerType==='touch'||event.pointerType==='pen')&&option?{option,id:event.pointerId,x:event.clientX,y:event.clientY,moved:false}:null;if(state.touchOption)touchState=state;}
   if(state&&(event.target.closest('[data-field-toggle]')||state.readOnly&&!event.target.closest('.md-field-menu'))){state.pointerOpen=state.menu.matches(':popover-open');event.preventDefault();}
@@ -113,7 +128,7 @@
  // Native touch scrolling cancels the pointer; cancel the pending tap, keeping the menu open.
  document.addEventListener('pointercancel',event=>{const state=touchState;if(state?.touchOption?.id===event.pointerId){touchState=null;state.touchOption=null;}});
  document.addEventListener('input',event=>{
-  const root=rootFor(event.target);if(root)root.dataset.populated=String(event.target.value!=='');
+  const field=event.target.closest?.('.md-filled-text-field,.md-outlined-text-field,[data-field-example]');if(field)field.dataset.populated=String(event.target.value!=='');
   const state=stateFor(event.target);if(state&&event.target===state.input&&!state.readOnly&&!state.committing){const value=state.root.querySelector('[data-field-value]');if(value)value.value=state.input.value;open(state,state.input.value);}
  });
  function keydown(event,react){

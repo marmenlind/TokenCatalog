@@ -310,6 +310,9 @@ func PreviewDimensions(c ComponentCase) map[string]string {
 			}
 		}
 	}
+	if c.Family == "field" && c.FieldStyle != "" {
+		d["style"] = c.FieldStyle
+	}
 	if c.Family == "field" || c.Family == "select" || c.Family == "autocomplete" || c.Family == "checkbox" {
 		d["error"] = "normal"
 		if c.Invalid {

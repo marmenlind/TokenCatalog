@@ -6,10 +6,22 @@ import (
 )
 
 type TextFieldProps struct {
-	ID, Name, Label, Value, Type, Supporting, Placeholder string
-	Filled, Disabled, Required, ReadOnly, Invalid         bool
-	Leading, Trailing                                     templ.Component
-	Attrs, InputAttrs                                     templ.Attributes
+	ID, Name, Label, Value, Type, Supporting, Placeholder, Style string
+	Filled, Disabled, Required, ReadOnly, Invalid, Clearable     bool
+	Leading, Trailing                                            templ.Component
+	Attrs, InputAttrs                                            templ.Attributes
+}
+
+func (p TextFieldProps) Attributes() templ.Attributes {
+	variant := "outlined"
+	if p.Filled {
+		variant = "filled"
+	}
+	a := templ.Attributes{"class": "md-" + variant + "-text-field", "data-invalid": p.Invalid}
+	if p.Style == "baseline" {
+		a["data-control"] = "baseline"
+	}
+	return Attributes(a, p.Attrs)
 }
 
 func (p TextFieldProps) InputResolved() templ.Attributes {

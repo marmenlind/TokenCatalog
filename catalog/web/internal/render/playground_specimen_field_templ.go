@@ -15,6 +15,49 @@ import webview "github.com/marmenlind/TokenCatalog/catalog/web/internal/presenta
 
 import "github.com/marmenlind/TokenCatalog/forge/components/ui"
 
+func fieldSpecimenProps(c webview.ComponentCase) ui.FieldProps {
+	p := ui.FieldProps{
+		TextFieldProps: ui.TextFieldProps{
+			ID:         c.ID(),
+			Label:      c.FieldLabel(),
+			Supporting: c.FieldSupporting(),
+			Style:      c.FieldStyle,
+			Filled:     c.Variant == "filled",
+			Invalid:    c.Invalid,
+			Disabled:   c.State == "disabled",
+			Clearable:  c.Family == "field" && c.FieldStyle != "baseline" && !c.Invalid && c.Shape != "icons",
+			Attrs:      c.Attributes(),
+			InputAttrs: c.FieldInput(),
+		},
+		Kind:      map[bool]string{true: "text", false: c.Family}[c.Family == "field"],
+		MenuIcons: c.Shape == "icons",
+		HelpAttrs: c.FieldHelpAttributes(),
+	}
+	if c.Invalid {
+		p.Supporting = "Enter a valid value."
+	}
+	if c.Shape == "affixes" {
+		p.Prefix = "$"
+		p.Suffix = "/kg"
+		p.PrefixDescription = "US dollars"
+		p.SuffixDescription = "per kilogram"
+	}
+	for index, value := range webview.FieldOptions {
+		option := ui.Option{Value: value, Label: value, DividerBefore: index == 2}
+		if c.Shape == "icons" {
+			option.Leading = ui.Icon("star")
+		}
+		p.Options = append(p.Options, option)
+	}
+	if c.Width == "populated" {
+		p.Value = "Input text"
+		if c.Family != "field" {
+			p.Value = webview.FieldOptions[1]
+		}
+	}
+	return p
+}
+
 func SpecimenField(c webview.ComponentCase) templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
 		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
@@ -36,32 +79,58 @@ func SpecimenField(c webview.ComponentCase) templ.Component {
 			templ_7745c5c3_Var1 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		p := ui.FieldProps{TextFieldProps: ui.TextFieldProps{ID: c.ID(), Label: c.FieldLabel(), Supporting: c.FieldSupporting(), Filled: c.Variant == "filled", Invalid: c.Invalid, Disabled: c.State == "disabled", Attrs: c.Attributes(), InputAttrs: c.FieldInput()}, Kind: map[bool]string{true: "text", false: c.Family}[c.Family == "field"], MenuIcons: c.Shape == "icons", HelpAttrs: c.FieldHelpAttributes()}
-		if c.Invalid {
-			p.Supporting = "Enter a valid value."
-		}
-		if c.Shape == "affixes" {
-			p.Prefix = "$"
-			p.Suffix = "/kg"
-			p.PrefixDescription = "US dollars"
-			p.SuffixDescription = "per kilogram"
-		}
-		for index, value := range webview.FieldOptions {
-			option := ui.Option{Value: value, Label: value, DividerBefore: index == 2}
-			if c.Shape == "icons" {
-				option.Leading = ui.Icon("star")
+		if c.Family == "field" && c.FieldLayout == "connected" {
+			templ_7745c5c3_Var2 := templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
+				templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
+				templ_7745c5c3_Buffer, templ_7745c5c3_IsBuffer := templruntime.GetBuffer(templ_7745c5c3_W)
+				if !templ_7745c5c3_IsBuffer {
+					defer func() {
+						templ_7745c5c3_BufErr := templruntime.ReleaseBuffer(templ_7745c5c3_Buffer)
+						if templ_7745c5c3_Err == nil {
+							templ_7745c5c3_Err = templ_7745c5c3_BufErr
+						}
+					}()
+				}
+				ctx = templ.InitializeContext(ctx)
+				for i, entry := range []struct{ suffix, label, value, errText string }{
+					{"first", "First name", "Alex", "Enter a first name."},
+					{"last", "Last name", "Rivera", "Enter a valid last name."},
+					{"email", "Email", "alex@example.com", "Enter an email address."},
+				} {
+					item := c
+					item.InstanceID = c.ID() + "-" + entry.suffix
+					item.IllustrationLabels[0] = entry.label
+					item.Invalid = c.Invalid && i == 1
+					if c.State != "interactive" && c.State != "disabled" && i != 1 {
+						item.State = "enabled"
+					}
+					fp := fieldSpecimenProps(item)
+					if item.Width == "populated" {
+						fp.Value = entry.value
+						fp.InputAttrs["value"] = entry.value
+					}
+					if item.Invalid {
+						fp.Supporting = entry.errText
+					} else {
+						fp.Supporting = ""
+					}
+					templ_7745c5c3_Err = ui.Field(fp).Render(ctx, templ_7745c5c3_Buffer)
+					if templ_7745c5c3_Err != nil {
+						return templ_7745c5c3_Err
+					}
+				}
+				return nil
+			})
+			templ_7745c5c3_Err = ui.ConnectedFields(nil).Render(templ.WithChildren(ctx, templ_7745c5c3_Var2), templ_7745c5c3_Buffer)
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
 			}
-			p.Options = append(p.Options, option)
-		}
-		if c.Width == "populated" {
-			p.Value = "Input text"
-			if c.Family != "field" {
-				p.Value = webview.FieldOptions[1]
+		} else {
+			p := fieldSpecimenProps(c)
+			templ_7745c5c3_Err = ui.Field(p).Render(ctx, templ_7745c5c3_Buffer)
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
 			}
-		}
-		templ_7745c5c3_Err = ui.Field(p).Render(ctx, templ_7745c5c3_Buffer)
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
 		}
 		return nil
 	})

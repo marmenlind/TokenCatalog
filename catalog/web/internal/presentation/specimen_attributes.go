@@ -161,6 +161,9 @@ func (c ComponentCase) Attributes() templ.Attributes {
 		attrs["data-variant"] = c.Variant
 		attrs["data-populated"] = fmt.Sprint(c.Width == "populated")
 		attrs["data-shape"] = c.Shape
+		if c.Family == "field" && c.FieldStyle == "baseline" {
+			attrs["data-control"] = "baseline"
+		}
 	}
 	if c.Family == "switch" {
 		attrs["data-with-icon"] = fmt.Sprint(c.Variant == "icon")

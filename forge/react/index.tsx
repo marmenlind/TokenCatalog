@@ -499,6 +499,8 @@ export function Checkbox({ labelRef, ...props }: CheckboxProps) {
 type FieldOptions = {
   label?: string;
   variant?: 'outlined' | 'filled';
+  fieldStyle?: 'expressive' | 'baseline';
+  clearable?: boolean;
   invalid?: boolean;
   supporting?: ReactNode;
   leading?: ReactNode;
@@ -506,25 +508,40 @@ type FieldOptions = {
   containerClassName?: string;
 };
 
-type FieldControl = Pick<ComponentPropsWithRef<'input'>, 'id' | 'placeholder' | 'aria-invalid' | 'aria-describedby'>;
+type FieldControl = Pick<ComponentPropsWithRef<'input'>, 'id' | 'placeholder' | 'aria-invalid' | 'aria-describedby' | 'disabled' | 'readOnly'>;
 
 function Field({
-  label, variant = 'outlined', invalid, supporting, leading, trailing, containerClassName = '',
+  label, variant = 'outlined', fieldStyle, clearable, invalid, supporting, leading, trailing, containerClassName = '',
   control, children,
 }: FieldOptions & { control: FieldControl; children: (props: FieldControl) => ReactNode }) {
   const generatedId = useId();
   const id = control.id ?? generatedId;
   const invalidState = invalid ?? control['aria-invalid'] ?? false;
   const description = [control['aria-describedby'], supporting != null ? `${id}-help` : null].filter(Boolean).join(' ');
-  return <div className={`md-${variant}-text-field ${containerClassName}`.trim()} data-invalid={invalidState}>
-    {variant === 'outlined' && <>
+  return <div
+    className={`md-${variant}-text-field ${containerClassName}`.trim()}
+    data-control={fieldStyle === 'baseline' ? 'baseline' : undefined}
+    data-invalid={invalidState}
+  >
+    {variant === 'outlined' && fieldStyle === 'baseline' && <>
       <fieldset className="md-field-outline" aria-hidden="true"><legend>{label}</legend></fieldset>
       <fieldset className="md-field-outline md-field-focus-outline" aria-hidden="true"><legend>{label}</legend></fieldset>
     </>}
     {label && <label htmlFor={id} data-slot="label">{label}</label>}
     {leading != null && <span data-slot="leading-icon" aria-hidden="true">{leading}</span>}
     {children({ id, placeholder: control.placeholder ?? ' ', 'aria-invalid': invalidState, 'aria-describedby': description || undefined })}
-    {trailing != null && <span data-slot="trailing-icon">{trailing}</span>}
+    {trailing != null ? <span data-slot="trailing-icon">{trailing}</span> : clearable && !control.readOnly && <button
+      type="button"
+      className="md-field-clear"
+      data-field-clear=""
+      aria-label="Clear"
+      tabIndex={-1}
+      disabled={control.disabled}
+    >
+      <span data-slot="trailing-icon" aria-hidden="true">
+        <svg viewBox="0 -960 960 960" width="24" height="24" fill="currentColor"><path d="m336-280 144-144 144 144 56-56-144-144 144-144-56-56-144 144-144-144-56 56 144 144-144 144 56 56ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z" /></svg>
+      </span>
+    </button>}
     {supporting != null && <small data-slot="supporting-text" id={`${id}-help`}>{supporting}</small>}
   </div>;
 }
@@ -532,9 +549,9 @@ function Field({
 export type TextFieldProps = ComponentPropsWithRef<'input'> & FieldOptions & { label: string };
 
 export function TextField({
-  label, variant, invalid, supporting, leading, trailing, containerClassName, ...props
+  label, variant, fieldStyle, clearable, invalid, supporting, leading, trailing, containerClassName, ...props
 }: TextFieldProps) {
-  return <Field {...{ label, variant, invalid, supporting, leading, trailing, containerClassName }} control={props}>
+  return <Field {...{ label, variant, fieldStyle, clearable, invalid, supporting, leading, trailing, containerClassName }} control={props}>
     {control => <input {...props} {...control} />}
   </Field>;
 }
@@ -542,13 +559,17 @@ export function TextField({
 export type TextAreaProps = ComponentPropsWithRef<'textarea'> & FieldOptions;
 
 export function TextArea({
-  label, variant, invalid, supporting, leading, trailing, containerClassName,
+  label, variant, fieldStyle, clearable, invalid, supporting, leading, trailing, containerClassName,
   rows = 2, style, ...props
 }: TextAreaProps) {
   const sizingStyle = { ...style, '--_field-rows': rows };
-  return <Field {...{ label, variant, invalid, supporting, leading, trailing, containerClassName }} control={props}>
+  return <Field {...{ label, variant, fieldStyle, clearable, invalid, supporting, leading, trailing, containerClassName }} control={props}>
     {control => <textarea {...props} {...control} rows={rows} style={sizingStyle} />}
   </Field>;
+}
+
+export function ConnectedFields({ className = '', ...props }: ComponentPropsWithRef<'div'>) {
+  return <div {...props} className={`md-connected-fields ${className}`.trim()} />;
 }
 
 interface SnackbarController {

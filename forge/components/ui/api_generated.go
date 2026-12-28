@@ -99,6 +99,7 @@ func CheckboxControl(p model.ChoiceProps) templ.Component       { return render.
 func CheckboxField(p model.ChoiceProps) templ.Component         { return render.CheckboxField(p) }
 func Chip(p model.ChipProps) templ.Component                    { return render.Chip(p) }
 func ChipLeading(p model.ChipProps) templ.Component             { return render.ChipLeading(p) }
+func ConnectedFields(attrs templ.Attributes) templ.Component    { return render.ConnectedFields(attrs) }
 func DateCalendar(p model.DatePickerProps, month time.Time) templ.Component {
 	return render.DateCalendar(p, month)
 }
