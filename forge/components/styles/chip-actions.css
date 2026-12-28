@@ -258,17 +258,9 @@
     var(--md-sys-measurement-space50)
   );
 }
-:is(.md-filter-chip, .md-input-chip):has(> button:focus-visible) {
+:is(.md-filter-chip, .md-input-chip):has(> .md-chip-primary:focus-visible) {
   outline: var(--_chip-focus-width) solid var(--_chip-focus-color);
   outline-offset: var(--_chip-focus-offset);
-}
-.md-chip-remove:focus-visible::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: var(--_chip-focus-width) solid var(--_chip-focus-color);
-  border-radius: inherit;
-  pointer-events: none;
 }
 
 :is(
@@ -336,6 +328,18 @@
 }
 .md-chip-remove:not(:disabled):focus-visible > .md-chip-icon::before {
   opacity: var(--md-sys-state-focus-state-layer-opacity);
+}
+.md-chip-remove:not(:disabled):focus-visible > .md-chip-icon::after {
+  content: "";
+  position: absolute;
+  inset: 50%;
+  inline-size: var(--md-sys-measurement-space300);
+  block-size: var(--md-sys-measurement-space300);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  outline: var(--_chip-focus-width) solid var(--_chip-focus-color);
+  outline-offset: var(--_chip-focus-offset);
+  pointer-events: none;
 }
 .md-chip-remove:not(:disabled):active > .md-chip-icon::before {
   opacity: var(--md-sys-state-pressed-state-layer-opacity);

@@ -114,6 +114,17 @@
   outline: var(--_field-focus-width) solid var(--_field-focus-color);
   outline-offset: var(--_field-focus-offset);
 }
+:is(.md-outlined-text-field, .md-filled-text-field):where(
+  :not([data-control="baseline"])
+):where([aria-invalid="true"], :has([aria-invalid="true"])):is(
+  :focus-visible,
+  :where(:root:not([data-pointer-focus]) *):has(
+    > :is(input, textarea):focus-visible
+  ),
+  [data-component-state="focused"]
+):not(:has(> :is(input, textarea):disabled)) {
+  outline-color: var(--_field-caret);
+}
 :is(
   .md-outlined-text-field,
   .md-filled-text-field,
