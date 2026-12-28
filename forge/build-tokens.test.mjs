@@ -48,6 +48,76 @@ test("v5 resolves aliases, object dimensions/durations, colors, typography and $
   assert.match(values.typography, /16px\/1.5/);
 });
 
+test("appTheme composite typography references captured typeface tokens", async () => {
+  const document = {
+    md: {
+      ref: {
+        typeface: {
+          plain: {
+            $type: "fontFamily",
+            $value: ["Roboto"],
+            $extensions: meta("fontNames", { values: ["Roboto"] }),
+          },
+        },
+      },
+      sys: {
+        typescale: {
+          "label-large": {
+            font: {
+              $type: "fontFamily",
+              $value: "{md.ref.typeface.plain}",
+              $extensions: meta("fontNames", { values: ["Roboto"] }),
+            },
+          },
+        },
+      },
+      comp: {
+        chips: {
+          "label-text": {
+            type: {
+              $type: "typography",
+              $value: {
+                fontFamily: ["Roboto"],
+                fontSize: { value: 14, unit: "px" },
+                fontWeight: 500,
+                letterSpacing: { value: 0.1, unit: "px" },
+                lineHeight: 1.4285714285714286,
+              },
+              $extensions: {
+                "dev.tokencatalog.material": {
+                  sourceType: "type",
+                  references: [
+                    {
+                      name: "md.sys.typescale.label-large",
+                      references: [
+                        {
+                          name: "md.sys.typescale.label-large.font",
+                          references: [{ name: "md.ref.typeface.plain" }],
+                        },
+                      ],
+                    },
+                  ],
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+  };
+  const exported = await compile(document);
+  assert.match(exported.values["md-comp-chips-label-text-type"], /Roboto/);
+  const app = await compile(document, ":root", { appTheme: true });
+  assert.equal(
+    app.values["md-comp-chips-label-text-type"],
+    "500 14px/1.4285714285714286 var(--md-sys-typescale-label-large-font)",
+  );
+  assert.equal(
+    app.values["md-ref-typeface-plain"],
+    "Roboto, sans-serif",
+  );
+});
+
 test("shape corners, circular shapes and elevation have explicit CSS policies", async () => {
   const corner = (value) => ({
     $type: "dimension",

@@ -115,6 +115,22 @@ export function applyOverrides(document, overrides) {
   return result;
 }
 
+function typographyFontReference(references, values) {
+  for (const ref of references ?? []) {
+    const name = ref?.name?.replaceAll(".", "-");
+    if (
+      name &&
+      name in values &&
+      (name.endsWith("-font") ||
+        (name.startsWith("md-ref-typeface-") && !name.includes("-weight-")))
+    )
+      return name;
+    const nested = typographyFontReference(ref?.references, values);
+    if (nested) return nested;
+  }
+  return null;
+}
+
 export async function compile(
   document,
   selector = ":root",
@@ -166,6 +182,14 @@ export async function compile(
       }
       if (source?.sourceType === "fontNames")
         values[t.path.join("-")] += ", sans-serif";
+      if (t.$type === "typography") {
+        const name = t.path.join("-");
+        const fontRef = typographyFontReference(source?.references, values);
+        if (fontRef) {
+          const { fontWeight, fontSize, lineHeight } = tokens[name].$value;
+          values[name] = `${fontWeight} ${fontSize.value}${fontSize.unit}/${lineHeight} var(--${fontRef})`;
+        }
+      }
     }
   }
   for (const [name, value] of Object.entries(percentages)) {

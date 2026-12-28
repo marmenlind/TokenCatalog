@@ -606,32 +606,36 @@ func TestSelectorDistinguishesSourceFamiliesAndVariants(t *testing.T) {
 	}
 }
 
-func TestChipsExpressiveSetAppearsLastAsPreviewAndNotDefault(t *testing.T) {
-	subject := publish.SubjectView{
-		Key:  publish.SubjectKey{Kind: publish.SubjectComponent, Slug: "chips"},
-		Name: "Chips",
-		Tokens: []publish.TokenView{
-			{SourceName: "md.comp.chips.container.height", Presentation: &publish.TokenPresentation{SetName: "md.comp.chips", SetLabel: "Chips", SetOrder: 1, Order: 1}},
-			{SourceName: "md.comp.input-chip.container.height", Presentation: &publish.TokenPresentation{SetName: "md.comp.input-chip", SetLabel: "Chip - Input", SetOrder: 86, Order: 1}},
-			{SourceName: "md.comp.filter-chip.container.height", Presentation: &publish.TokenPresentation{SetName: "md.comp.filter-chip", SetLabel: "Chip - Filter", SetOrder: 103, Order: 1}},
-		},
+func TestExpressiveTokenSetsAppearFirstAndDefault(t *testing.T) {
+	cases := []struct {
+		slug, name, group, expressive, expressiveLabel, baseline, baselineLabel string
+	}{
+		{"chips", "Chips", "Chip", "md.comp.chips", "Chips", "md.comp.input-chip", "Chip - Input"},
+		{"text-fields", "Text fields", "Text Field", "md.comp.text-fields", "Text fields", "md.comp.filled-text-field", "Text field - Filled"},
 	}
-	sets := webview.TokenSets(subject)
-	if len(sets) != 3 {
-		t.Fatalf("len(sets) = %d, want 3", len(sets))
-	}
-	if sets[0].SourceName != "md.comp.input-chip" || sets[2].SourceName != "md.comp.chips" {
-		t.Fatalf("unexpected set order: %+v", sets)
-	}
-	if got := webview.TokenTableQualifier(subject, sets[2]); got != "Expressive (preview)" {
-		t.Fatalf("TokenTableQualifier(md.comp.chips) = %q, want %q", got, "Expressive (preview)")
-	}
-	if def := webview.DefaultTokenSet(subject, sets); def.SourceName != "md.comp.input-chip" {
-		t.Fatalf("DefaultTokenSet = %q, want %q", def.SourceName, "md.comp.input-chip")
-	}
-	groups := webview.TokenSetMenuGroups(subject, sets)
-	if len(groups) != 2 || groups[0].Label != "Chip" || groups[1].Label != "Preview" {
-		t.Fatalf("unexpected menu groups: %+v", groups)
+	for _, tc := range cases {
+		subject := publish.SubjectView{
+			Key:  publish.SubjectKey{Kind: publish.SubjectComponent, Slug: tc.slug},
+			Name: tc.name,
+			Tokens: []publish.TokenView{
+				{SourceName: tc.expressive + ".container.height", Presentation: &publish.TokenPresentation{SetName: tc.expressive, SetLabel: tc.expressiveLabel, SetOrder: 1, Order: 1}},
+				{SourceName: tc.baseline + ".container.height", Presentation: &publish.TokenPresentation{SetName: tc.baseline, SetLabel: tc.baselineLabel, SetOrder: 57, Order: 1}},
+			},
+		}
+		sets := webview.TokenSets(subject)
+		if len(sets) != 2 || sets[0].SourceName != tc.expressive {
+			t.Fatalf("%s: unexpected set order: %+v", tc.slug, sets)
+		}
+		if got := webview.TokenTableQualifier(subject, sets[0]); got != "Expressive" {
+			t.Fatalf("%s: TokenTableQualifier = %q, want %q", tc.slug, got, "Expressive")
+		}
+		if def := webview.DefaultTokenSet(subject, sets); def.SourceName != tc.expressive {
+			t.Fatalf("%s: DefaultTokenSet = %q, want %q", tc.slug, def.SourceName, tc.expressive)
+		}
+		groups := webview.TokenSetMenuGroups(subject, sets)
+		if len(groups) != 1 || groups[0].Label != tc.group {
+			t.Fatalf("%s: unexpected menu groups: %+v", tc.slug, groups)
+		}
 	}
 }
 
