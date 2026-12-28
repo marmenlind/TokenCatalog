@@ -5,8 +5,8 @@
   "sources": [
     {
       "url": "https://m3.material.io/components/chips/overview",
-      "capture": "snapshots/material-guidance/20261025T165330.671481872Z-1549084769/capture.json",
-      "markdownSha256": "6e20e307e32dc58ebf98e513bbf81e81ede252ed3331da01a13018b8cecf47a8",
+      "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+      "markdownSha256": "930922a7250fd5814785a50fcd5b96592290ca861621ce536b7c4ff62c69df5a",
       "extractorVersion": 2,
       "sections": [
         {
@@ -19,149 +19,287 @@
           "id": "5e30d365-636f-4638-97f4-4fd25222b843",
           "title": "Availability & resources",
           "status": "no-requirements",
-          "notes": "No additional independent requirement is stated beyond the checks mapped in the specific child sections."
+          "notes": "Platform implementation availability and design kit links only."
+        },
+        {
+          "id": "ea3b54d1-ba28-41df-b322-0c1bc739113e",
+          "title": "M3 Expressive update",
+          "status": "mapped",
+          "notes": "Expressive chip shapes, color changes, people chips, and assist/suggestion migration to XS buttons are mapped in linked checks."
         },
         {
           "id": "cf4cc1e7-1259-441b-83db-dad800e23cab",
-          "title": "Updates",
+          "title": "Previous updates",
           "status": "no-requirements",
-          "notes": "No additional independent requirement is stated beyond the checks mapped in the specific child sections."
+          "notes": "Parent heading for historical changelog entries; stroke color update is noted in its child section."
+        },
+        {
+          "id": "d6d7b443-7b36-444a-9f62-b99f72983cd8",
+          "title": "Stroke color softened to improve hierarchy",
+          "status": "no-requirements",
+          "notes": "Historical Aug 2024 changelog entry noting stroke color moved from outline to outline-variant; current color roles are mapped in specs."
         },
         {
           "id": "efcb23ed-8e3f-49af-9a0f-17d7887ba7ac",
-          "title": "Differences from M2",
+          "title": "Differences from M2 to M3 baseline",
           "status": "no-requirements",
-          "notes": "No additional independent requirement is stated beyond the checks mapped in the specific child sections."
+          "notes": "Historical M2-to-M3 comparison summary without standalone requirements beyond current specs and guidelines."
+        },
+        {
+          "id": "5cefc9fa-5380-40c1-b952-27e99acec024",
+          "title": "People chips",
+          "status": "no-requirements",
+          "notes": "Descriptive summary of people chips; avatar corner shape requirements are mapped under Input chip: default or avatar and Input chip measurements."
         }
       ]
     },
     {
       "url": "https://m3.material.io/components/chips/specs",
-      "capture": "snapshots/material-guidance/20261025T165330.671481872Z-1549084769/capture.json",
-      "markdownSha256": "94b5bccd3ad76886b36620ba5ef6e2564b7adbc9248eea25b6df91049395c198",
+      "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+      "markdownSha256": "94f3923cd713d3c37c245fc4b2fec67754a6151f37c411c740b2fba457a5767e",
       "extractorVersion": 2,
       "sections": [
         {
           "id": "page",
           "title": "Chips",
           "status": "no-requirements",
-          "notes": "Token/color or variant/state reference data without an independent behavioral instruction; variant behavior is curated from the guideline and accessibility sections."
+          "notes": "Repeated title and summary only."
+        },
+        {
+          "id": "4bcde79d-13c3-487e-9755-27f961ad1a12",
+          "title": "Variants",
+          "status": "mapped",
+          "notes": "Expressive filter and input variants and deprecation of assist and suggestion chips in favor of XS buttons are mapped."
+        },
+        {
+          "id": "a39caa6d-30e3-40e3-8550-17977dd06791",
+          "title": "Baseline variants: Filter, suggestion, assist, & input chips",
+          "status": "no-requirements",
+          "notes": "Baseline-vs-Expressive variant availability table and jump link; requirements are mapped in Variants and M3 Expressive update."
+        },
+        {
+          "id": "decb7988-dc4b-4ba7-9d0e-f469a426369e",
+          "title": "Configurations",
+          "status": "no-requirements",
+          "notes": "Parent heading for expressive chip configuration subsections."
+        },
+        {
+          "id": "d52e35e0-c18e-4ae4-8b95-b35442531c69",
+          "title": "Filter chip: elevated or outlined",
+          "status": "no-requirements",
+          "notes": "Configuration illustration only; elevation usage rules are mapped in guidelines Shadows & elevation."
+        },
+        {
+          "id": "9c2d5bf3-28a3-40dc-a7a2-88f7303e88b6",
+          "title": "Input chip: default or avatar",
+          "status": "mapped",
+          "notes": "Avatar / people chip rounded shape and leading image configuration is mapped."
+        },
+        {
+          "id": "662d46ce-a9e2-480a-b455-4560d0d7eecb",
+          "title": "Tokens & specs",
+          "status": "no-requirements",
+          "notes": "Interactive token browser reference for expressive chips."
+        },
+        {
+          "id": "aef6c184-3862-43fb-93e1-75c60fab7083",
+          "title": "Anatomy",
+          "status": "no-requirements",
+          "notes": "Parent heading for expressive chip anatomy."
+        },
+        {
+          "id": "479eda67-2622-43d2-9be5-788dc213cfd3",
+          "title": "Filter & input chip",
+          "status": "no-requirements",
+          "notes": "Anatomy illustration numbering container, label text, trailing icon, and leading icon; behavior is mapped in guidelines."
+        },
+        {
+          "id": "5aacd015-b1a3-4fc9-ac69-8547fbf90ae6",
+          "title": "Color",
+          "status": "no-requirements",
+          "notes": "Parent heading for expressive chip color roles."
+        },
+        {
+          "id": "a5291ee1-b924-4f85-870d-685b4614d763",
+          "title": "Filter & input chip",
+          "status": "mapped",
+          "notes": "Inspected expressive color diagram (2026-12-28) mapping outline-variant, on-surface-variant, secondary-container, on-secondary-container, and optional surface-container-low."
+        },
+        {
+          "id": "d4e8d2f5-296a-4063-9656-c14c78a0be27",
+          "title": "States",
+          "status": "no-requirements",
+          "notes": "Parent heading for expressive chip state illustrations."
+        },
+        {
+          "id": "f81b2db4-6aa2-404c-be7b-45e6bad0c425",
+          "title": "Filter chip",
+          "status": "no-requirements",
+          "notes": "State reference diagram enumerating enabled, disabled, hovered, focused, pressed, and dragged; token-driven."
+        },
+        {
+          "id": "b1a45bcc-c774-48d2-9d8c-0837f3cffd25",
+          "title": "Input chip",
+          "status": "no-requirements",
+          "notes": "State reference diagram enumerating enabled, disabled, hovered, focused, pressed, and dragged; token-driven."
+        },
+        {
+          "id": "417d5f48-4929-4952-a47f-e1344e6aa021",
+          "title": "Measurements",
+          "status": "no-requirements",
+          "notes": "Parent heading for expressive chip measurement subsections."
+        },
+        {
+          "id": "764077e6-dd13-4bfb-abc2-17a76f85f68b",
+          "title": "Filter chip measurements",
+          "status": "mapped",
+          "notes": "Inspected expressive filter chip measurement diagram (2026-12-28): 32dp height, 18dp icons, 16dp horizontal padding without icon, 8dp edge padding with icon, 4dp icon-to-label gap."
+        },
+        {
+          "id": "408d6ee6-8de2-422d-b075-c58f4dc5976c",
+          "title": "Input chip measurements",
+          "status": "mapped",
+          "notes": "Inspected expressive input chip measurement diagram (2026-12-28): 32dp height, 24dp avatar with 4dp leading edge and 4dp gap, 18dp trailing icon with 4dp gap and 8dp trailing edge, 12dp leading padding without leading element; people chips fully rounded."
+        },
+        {
+          "id": "4e6e7711-0aa3-449e-8196-4bca8793c4d4",
+          "title": "Multi-action component",
+          "status": "mapped",
+          "notes": "Separate 48x48dp tap targets for primary and trailing actions on filter and input chips are mapped."
+        },
+        {
+          "id": "0f4f7421-7fa7-4f4e-bfc1-202d37a584c6",
+          "title": "Baseline chips",
+          "status": "no-requirements",
+          "notes": "Parent heading for baseline chip specifications."
         },
         {
           "id": "0712b915-5d5b-4c1e-a023-ab28519003ad",
           "title": "Tokens & specs",
           "status": "no-requirements",
-          "notes": "Token/color or variant/state reference data without an independent behavioral instruction; variant behavior is curated from the guideline and accessibility sections."
+          "notes": "Interactive token browser reference for baseline chips."
+        },
+        {
+          "id": "12fb9984-71a8-4878-b61c-a5275b2cfde3",
+          "title": "Configurations",
+          "status": "no-requirements",
+          "notes": "Parent heading for baseline chip configurations."
+        },
+        {
+          "id": "c10c15b2-eff1-415c-b90e-ce3910c6c23a",
+          "title": "Elevated or outlined",
+          "status": "no-requirements",
+          "notes": "Baseline elevated/outlined configuration illustration only."
+        },
+        {
+          "id": "fcc7afd7-7e71-4248-b205-f636d506b450",
+          "title": "Input chip: default or avatar",
+          "status": "no-requirements",
+          "notes": "Baseline input chip default/avatar illustration only."
         },
         {
           "id": "a144389c-9478-4fe4-9bd8-ca9f7dd830eb",
-          "title": "Assist chip",
+          "title": "Anatomy",
           "status": "no-requirements",
-          "notes": "Token/color or variant/state reference data without an independent behavioral instruction; variant behavior is curated from the guideline and accessibility sections."
+          "notes": "Parent heading for baseline anatomy."
+        },
+        {
+          "id": "5fa117f9-44f1-4904-af37-4dfa496232b4",
+          "title": "Suggestion & assist chips",
+          "status": "no-requirements",
+          "notes": "Baseline suggestion and assist chip anatomy illustration only."
         },
         {
           "id": "3d802cfb-5e29-4dfc-889a-e6d3e99e4aa1",
-          "title": "Assist chip color",
+          "title": "Color",
           "status": "no-requirements",
-          "notes": "Token/color or variant/state reference data without an independent behavioral instruction; variant behavior is curated from the guideline and accessibility sections."
+          "notes": "Parent heading for baseline chip color reference diagrams."
+        },
+        {
+          "id": "8557ab77-312e-494c-9201-b3023e3032d8",
+          "title": "Filter chip",
+          "status": "no-requirements",
+          "notes": "Baseline filter chip color reference diagram; token-driven."
+        },
+        {
+          "id": "e4307b77-4a5f-4e10-af04-f892f94d2932",
+          "title": "Input chip",
+          "status": "no-requirements",
+          "notes": "Baseline input chip color reference diagram; token-driven."
+        },
+        {
+          "id": "dac014ab-aba4-4021-b6be-b55e8d5ca90d",
+          "title": "Assist chip",
+          "status": "no-requirements",
+          "notes": "Baseline assist chip color reference diagram; token-driven."
+        },
+        {
+          "id": "674fef52-7af4-43cd-8e1b-4e3b120e3bdf",
+          "title": "Suggestion chip",
+          "status": "no-requirements",
+          "notes": "Baseline suggestion chip color reference diagram; token-driven."
         },
         {
           "id": "2a845552-8503-4bfe-8b61-8eaab1842bb4",
-          "title": "Assist chip states",
+          "title": "States",
           "status": "no-requirements",
-          "notes": "Token/color or variant/state reference data without an independent behavioral instruction; variant behavior is curated from the guideline and accessibility sections."
+          "notes": "Parent heading for baseline chip state diagrams."
+        },
+        {
+          "id": "7a2ccb4d-cb61-4f45-a6e0-0079ef1facdd",
+          "title": "Assist chip",
+          "status": "no-requirements",
+          "notes": "Baseline assist chip interaction state diagram; token-driven."
+        },
+        {
+          "id": "f0458317-65e6-4d0b-9b83-90e9394d68b2",
+          "title": "Suggestion chip",
+          "status": "no-requirements",
+          "notes": "Baseline suggestion chip interaction state diagram; token-driven."
         },
         {
           "id": "9faeb601-c522-4a5a-a263-f1b1ac7504d6",
-          "title": "Assist chip measurements",
+          "title": "Measurements",
+          "status": "no-requirements",
+          "notes": "Parent heading for baseline chip measurements and comparison tables."
+        },
+        {
+          "id": "2281a992-b657-442e-b552-6b776f7feb28",
+          "title": "Filter chip",
           "status": "unclear",
-          "notes": "Exact chip dimensions appear only in image diagrams that have not been inspected; values remain unresolved."
+          "notes": "Upstream conflict: the Baseline-vs-Expressive comparison table writes 'Left/right padding with icon: M3 Expressive 4dp', contradicting both the Expressive Filter chip measurements diagram (8dp) and captured tokens md.comp.chips.with-leading-icon.padding.left and md.comp.chips.with-trailing-icon.padding.right (space100 = 8dp). Baseline diagram image was not separately inspected."
         },
         {
           "id": "e900592f-75a4-4298-853c-bedd8f462f83",
-          "title": "Filter chip",
-          "status": "no-requirements",
-          "notes": "Token/color or variant/state reference data without an independent behavioral instruction; variant behavior is curated from the guideline and accessibility sections."
-        },
-        {
-          "id": "e4b4a2f5-fdfe-478b-afe8-2c6187564fa7",
-          "title": "Filter chip color",
-          "status": "no-requirements",
-          "notes": "Token/color or variant/state reference data without an independent behavioral instruction; variant behavior is curated from the guideline and accessibility sections."
-        },
-        {
-          "id": "4fafac3b-6d84-468b-9e1e-c949bebe306e",
-          "title": "Filter chip states",
-          "status": "no-requirements",
-          "notes": "Token/color or variant/state reference data without an independent behavioral instruction; variant behavior is curated from the guideline and accessibility sections."
-        },
-        {
-          "id": "97696cf5-a6e3-40fa-ba56-641b4bcaad50",
-          "title": "Filter chip measurements",
-          "status": "unclear",
-          "notes": "Exact chip dimensions appear only in image diagrams that have not been inspected; values remain unresolved."
-        },
-        {
-          "id": "facb7c02-74c4-4b81-bd52-6ad10ce351eb",
           "title": "Input chip",
           "status": "no-requirements",
-          "notes": "Token/color or variant/state reference data without an independent behavioral instruction; variant behavior is curated from the guideline and accessibility sections."
+          "notes": "Baseline-vs-Expressive comparison table confirms 4dp space between elements, 4dp avatar edge padding, and 12dp expressive corner radius; expressive input dimensions are mapped in Input chip measurements."
         },
         {
-          "id": "b411b902-6981-4b79-ba15-310ad6fb4234",
-          "title": "Input chip color",
+          "id": "559ad295-d92a-4589-ae15-44d12435ee00",
+          "title": "Assist chip",
           "status": "no-requirements",
-          "notes": "Token/color or variant/state reference data without an independent behavioral instruction; variant behavior is curated from the guideline and accessibility sections."
+          "notes": "Baseline assist chip measurements table (32dp height, 8dp radius, 18dp icon, 16dp/8dp padding, 8dp gap) is token-driven; assist chips are baseline-only."
         },
         {
-          "id": "4d4c1079-e4e7-4e03-9a17-9a8f09c06e85",
-          "title": "Input chip states",
-          "status": "no-requirements",
-          "notes": "Token/color or variant/state reference data without an independent behavioral instruction; variant behavior is curated from the guideline and accessibility sections."
-        },
-        {
-          "id": "a1c754fe-5538-4c94-92ed-8d5fc7c8a491",
-          "title": "Input chip measurements",
-          "status": "unclear",
-          "notes": "Exact chip dimensions appear only in image diagrams that have not been inspected; values remain unresolved."
-        },
-        {
-          "id": "67a358c0-c370-4bf1-b410-7f8dd3f1a60c",
+          "id": "ab9ef12d-439a-498b-9cd3-3644185ce046",
           "title": "Suggestion chip",
           "status": "no-requirements",
-          "notes": "Token/color or variant/state reference data without an independent behavioral instruction; variant behavior is curated from the guideline and accessibility sections."
-        },
-        {
-          "id": "4f90d355-f1b0-447b-afeb-54f1ae5ad009",
-          "title": "Suggestion chip color",
-          "status": "no-requirements",
-          "notes": "Token/color or variant/state reference data without an independent behavioral instruction; variant behavior is curated from the guideline and accessibility sections."
-        },
-        {
-          "id": "6d132500-e4b5-4656-a8e0-3bdb4e3aacd2",
-          "title": "Suggestion chip states",
-          "status": "no-requirements",
-          "notes": "Token/color or variant/state reference data without an independent behavioral instruction; variant behavior is curated from the guideline and accessibility sections."
-        },
-        {
-          "id": "107ca644-a0a3-4435-a386-a90e9188990a",
-          "title": "Suggestion chip measurements",
-          "status": "unclear",
-          "notes": "Exact chip dimensions appear only in image diagrams that have not been inspected; values remain unresolved."
+          "notes": "Baseline suggestion chip measurements table (32dp height, 8dp radius, 18dp icon, 16dp/8dp padding, 8dp gap) is token-driven; suggestion chips are baseline-only."
         }
       ]
     },
     {
       "url": "https://m3.material.io/components/chips/guidelines",
-      "capture": "snapshots/material-guidance/20261025T165330.671481872Z-1549084769/capture.json",
-      "markdownSha256": "779be87f782713de632264874acd626b3e996c6c566721b4ef5341ff55672cf2",
+      "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+      "markdownSha256": "a0c625b6a3962009aa366321b126100a3ba9e9d6bc831f76551fbb48795618ab",
       "extractorVersion": 2,
       "sections": [
         {
           "id": "page",
           "title": "Chips",
           "status": "no-requirements",
-          "notes": "Repeated title, descriptive anatomy, or parent heading; actionable details are mapped in the specific child sections."
+          "notes": "Introductory summary and hero image only."
         },
         {
           "id": "ab3aa6ae-ab4c-42bd-a6a1-41858c6a6244",
@@ -171,101 +309,89 @@
         },
         {
           "id": "fed264a2-025e-4464-9e57-48c668abcec7",
-          "title": "Chips aren’t buttons",
+          "title": "Choosing a chip",
           "status": "mapped",
-          "notes": "All actionable instructions in this section are represented by the linked checks."
+          "notes": "Variant selection guidance by purpose and author is mapped."
         },
         {
-          "id": "295a6e5e-a1c1-42db-a3f2-fca3f103838a",
-          "title": "Variants",
+          "id": "6b157787-ef24-4a7d-a76f-159e999c2b85",
+          "title": "Filter chips",
           "status": "mapped",
-          "notes": "All actionable instructions in this section are represented by the linked checks."
+          "notes": "All actionable filter-chip instructions are represented by the linked checks."
         },
         {
-          "id": "ba2e35f7-7771-42fb-afad-e774229295e3",
-          "title": "Anatomy",
-          "status": "no-requirements",
-          "notes": "Repeated title, descriptive anatomy, or parent heading; actionable details are mapped in the specific child sections."
-        },
-        {
-          "id": "a6907332-a39d-4cc7-9f94-65cc1e424ac1",
-          "title": "Container",
+          "id": "bf0c55df-8d60-4fc1-b760-b641f2f35f0e",
+          "title": "Input chips",
           "status": "mapped",
-          "notes": "All actionable instructions in this section are represented by the linked checks."
+          "notes": "All actionable input-chip instructions are represented by the linked checks."
         },
         {
           "id": "1716ba42-2b8f-40af-9505-e25fc35665fd",
-          "title": "Label text",
+          "title": "Chips vs. buttons in expressive",
           "status": "mapped",
-          "notes": "All actionable instructions in this section are represented by the linked checks."
+          "notes": "Migration of single-action assist and suggestion chips to XS buttons and retention of multi-action filter/input chips are mapped."
         },
         {
           "id": "4b43bd12-f08e-434c-8ce7-3c9bef7acda7",
-          "title": "Leading icon or image (optional)",
+          "title": "Trailing icon",
           "status": "mapped",
-          "notes": "All actionable instructions in this section are represented by the linked checks."
+          "notes": "Input chip required remove icon, optional filter trailing icon, 48x48dp target, and 88dp minimum multi-action width are mapped."
         },
         {
-          "id": "103fb323-eda2-4885-9c8a-aaa5f37ba8dd",
-          "title": "Trailing icon (optional, input and filter chips only)",
+          "id": "4b8bd756-6e2e-4f05-9012-7a3449a50426",
+          "title": "Leading icon or image (optional)",
           "status": "mapped",
-          "notes": "All actionable instructions in this section are represented by the linked checks."
+          "notes": "Leading 24dp circular image vs 18dp system icon guidance is mapped."
+        },
+        {
+          "id": "80972a40-3f2f-409a-9042-2d5368d7b929",
+          "title": "Shadows & elevation",
+          "status": "mapped",
+          "notes": "Outlined default on plain pages, elevated on images/dynamic backgrounds, and no elevation for pressed feedback are mapped."
+        },
+        {
+          "id": "20247279-dc31-4bd4-86fe-92b294298356",
+          "title": "Label text",
+          "status": "mapped",
+          "notes": "20-character maximum and concise grammar rules are mapped."
         },
         {
           "id": "5dd1928c-1476-4029-bdc5-fde66fc0dcb1",
-          "title": "Assist chips",
+          "title": "Placement",
           "status": "mapped",
-          "notes": "All actionable instructions in this section are represented by the linked checks."
+          "notes": "Chip set usage, 8dp gap, 48dp targets, wrapping/scrolling, truncation, and text-field overflow behavior are mapped."
+        },
+        {
+          "id": "a759d6b5-cded-4a7b-b69c-bd17d82fa903",
+          "title": "RTL languages",
+          "status": "mapped",
+          "notes": "Trailing icon logical end-edge placement in LTR and RTL is mapped."
         },
         {
           "id": "8d453d50-8d8e-43aa-9ae3-87ed134d2e64",
-          "title": "Filter chips",
+          "title": "Assist chips (baseline)",
           "status": "mapped",
-          "notes": "All actionable instructions in this section are represented by the linked checks."
-        },
-        {
-          "id": "4d2d5ef5-3fcd-46e9-99f2-067747b2393f",
-          "title": "Input chips",
-          "status": "mapped",
-          "notes": "All actionable instructions in this section are represented by the linked checks."
-        },
-        {
-          "id": "537ae990-3407-4004-b9bb-6577c97da482",
-          "title": "Placement",
-          "status": "mapped",
-          "notes": "All actionable instructions in this section are represented by the linked checks."
-        },
-        {
-          "id": "ba7578d7-7061-4cbf-ba70-705cc43e064a",
-          "title": "Icons & images",
-          "status": "mapped",
-          "notes": "All actionable instructions in this section are represented by the linked checks."
+          "notes": "Baseline assist chip wording, feedback, and placement guidance is mapped."
         },
         {
           "id": "36d7bb16-a9bf-4cf6-a73d-8e05510d66a7",
-          "title": "Suggestion chips",
+          "title": "Suggestion chips (baseline)",
           "status": "mapped",
-          "notes": "All actionable instructions in this section are represented by the linked checks."
-        },
-        {
-          "id": "ce5b21e5-27cf-4144-a222-34cfc3415fcf",
-          "title": "Placement",
-          "status": "mapped",
-          "notes": "All actionable instructions in this section are represented by the linked checks."
+          "notes": "Baseline suggestion chip wording guidance is mapped."
         }
       ]
     },
     {
       "url": "https://m3.material.io/components/chips/accessibility",
-      "capture": "snapshots/material-guidance/20261025T165330.671481872Z-1549084769/capture.json",
-      "markdownSha256": "86916f18ce2c84c351bb160fcd91bff61656c006d442e792d67a7add11e7a91b",
+      "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+      "markdownSha256": "c7527e90775b32a70d54c39b3323df6978cd1904cd7b171b74a430ceb308f596",
       "extractorVersion": 2,
       "sections": [
         {
           "id": "page",
           "title": "Chips",
           "status": "no-requirements",
-          "notes": "Repeated title, descriptive anatomy, or parent heading; actionable details are mapped in the specific child sections."
+          "notes": "Repeated title and summary only."
         },
         {
           "id": "c5cc4397-4781-4211-a878-b4125ab845dc",
@@ -277,55 +403,49 @@
           "id": "dd20c9e1-6d1d-4319-95ec-5291fe91e2c2",
           "title": "Interaction & style",
           "status": "mapped",
-          "notes": "All actionable instructions in this section are represented by the linked checks."
+          "notes": "Minimum 3:1 chip label contrast requirement is mapped."
         },
         {
           "id": "824f8be6-cc5a-4e7d-953f-1b6231eb19a8",
-          "title": "Horizontal overflow",
+          "title": "Reflow methods",
           "status": "mapped",
-          "notes": "All actionable instructions in this section are represented by the linked checks."
+          "notes": "Leading Show all button reflow and menu overflow methods are mapped."
         },
         {
           "id": "83c35f63-de2d-494c-bb11-52465303ae87",
           "title": "Avoid applying density by default",
           "status": "mapped",
-          "notes": "All actionable instructions in this section are represented by the linked checks."
+          "notes": "Density default and 48x48 CSS pixel revert control target rules are mapped."
         },
         {
           "id": "ac07be63-3071-41fe-aef3-ccce6bdaf7a4",
           "title": "Keyboard navigation",
           "status": "mapped",
-          "notes": "Tab focus, arrow navigation, activation/selection, and input-chip removal are represented by chip-keyboard-tab-entry, chip-keyboard-arrow-navigation, chip-keyboard-activate, and chip-keyboard-delete-input."
+          "notes": "All four rows of the captured keyboard navigation table (Tab, Space/Enter, Backspace/Delete, Arrows) are mapped."
         },
         {
           "id": "fbf902bf-4a4a-456e-ae48-f5e8f6cd1786",
           "title": "Labeling elements",
           "status": "mapped",
-          "notes": "The table’s image handling, content labels, separate remove label and Web/Android Views/Jetpack Compose role differences are represented by chip-hide-decorative-image, basic-chip-platform-roles, selectable-chip-platform-roles, chip-remove-only-action-label, and chip-select-and-remove-platform-roles; chip-label-and-action-labels captures the prose rule."
+          "notes": "Accessible label text, separate action labels, and Button vs single-select Radio button roles are mapped; upstream removed the legacy Web/Android/Compose platform table."
         },
         {
           "id": "5796aea3-b279-4e0e-8018-1b01a6bdfdbf",
-          "title": "Multi-select",
+          "title": "Selection",
           "status": "mapped",
-          "notes": "All actionable instructions in this section are represented by the linked checks."
+          "notes": "Space/Enter toggling and single-select vs multi-select focus and selection rules are mapped."
         },
         {
           "id": "cb98bcee-b10e-420f-9dcc-3bf807215811",
-          "title": "Drop-down list",
-          "status": "mapped",
-          "notes": "All actionable instructions in this section are represented by the linked checks."
-        },
-        {
-          "id": "ac48adbb-8adc-4398-83d7-3a758e4e01c0",
           "title": "Input chip remove action",
           "status": "mapped",
-          "notes": "All actionable instructions in this section are represented by the linked checks."
+          "notes": "Two removal paths (trailing close focus/select and Delete key) are mapped."
         },
         {
           "id": "24803f58-d678-456b-a4bf-b56115deba46",
           "title": "Showing chip interactivity",
           "status": "mapped",
-          "notes": "All actionable instructions in this section are represented by the linked checks."
+          "notes": "Secondary interactivity cue methods are mapped."
         }
       ]
     }
@@ -333,7 +453,7 @@
   "checks": [
     {
       "id": "contextual-options",
-      "statement": "Use chips for contextual options that help with the current task; group multiple chips together rather than displaying a single chip alone.",
+      "statement": "Use chips to allow user input or to filter information; expressive provides filter and input variants while baseline also includes assist and suggestion, with optional elevation for visual separation.",
       "condition": "When presenting chips.",
       "basis": "explicit",
       "notes": "",
@@ -347,11 +467,21 @@
           "markdownSha256": "6e20e307e32dc58ebf98e513bbf81e81ede252ed3331da01a13018b8cecf47a8",
           "extractorVersion": 2,
           "summary": "Curated from the captured Chips guidance."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/overview",
+          "section": "page",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "930922a7250fd5814785a50fcd5b96592290ca861621ce536b7c4ff62c69df5a",
+          "extractorVersion": 2,
+          "summary": "Updated overview intro bullets for M3 Expressive (two expressive variants, four baseline variants, elevation configuration)."
         }
       ],
       "implementation": {
         "status": "not-applicable",
-        "sourceRevision": 1,
+        "sourceRevision": 2,
         "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
         "evidence": [
           {
@@ -366,7 +496,7 @@
     },
     {
       "id": "chips-vs-buttons",
-      "statement": "Use chips for contextual supplemental choices, not major actions that finish or advance a task; use buttons for those persistent progression actions.",
+      "statement": "Use buttons for primary choices like starting or ending tasks, and use chips for secondary choices like refining results or offering additional options.",
       "condition": "When choosing between chips and buttons.",
       "basis": "explicit",
       "notes": "",
@@ -380,11 +510,21 @@
           "markdownSha256": "779be87f782713de632264874acd626b3e996c6c566721b4ef5341ff55672cf2",
           "extractorVersion": 2,
           "summary": "Curated from the captured Chips aren’t buttons guidance."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/guidelines",
+          "section": "ab3aa6ae-ab4c-42bd-a6a1-41858c6a6244",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "a0c625b6a3962009aa366321b126100a3ba9e9d6bc831f76551fbb48795618ab",
+          "extractorVersion": 2,
+          "summary": "Moved from Chips aren't buttons into Usage and updated wording."
         }
       ],
       "implementation": {
         "status": "not-applicable",
-        "sourceRevision": 1,
+        "sourceRevision": 2,
         "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
         "evidence": [
           {
@@ -413,26 +553,36 @@
           "markdownSha256": "779be87f782713de632264874acd626b3e996c6c566721b4ef5341ff55672cf2",
           "extractorVersion": 2,
           "summary": "Curated from the captured Variants guidance."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/guidelines",
+          "section": "fed264a2-025e-4464-9e57-48c668abcec7",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "a0c625b6a3962009aa366321b126100a3ba9e9d6bc831f76551fbb48795618ab",
+          "extractorVersion": 2,
+          "summary": "Section renamed to Choosing a chip under Usage and notes filter and input as the two expressive variants."
         }
       ],
       "implementation": {
         "status": "implemented",
-        "sourceRevision": 1,
-        "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
+        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
         "evidence": [
           {
             "kind": "code",
-            "location": "catalog/web/specimen_chip.templ:5-17; catalog/web/chips.go:3-14",
-            "result": "Renderer exposes separate assist, filter, suggestion and input markup/configuration paths with variant-specific sample labels."
+            "location": "forge/components/ui/templates/chip.templ; catalog/web/templates/playground/specimen_chip.templ; catalog/web/internal/presentation/chips.go",
+            "result": "Forge exposes Filter, Input, Assist, and Suggestion chip primitives; Filter and Input default to Expressive while Assist and Suggestion stay baseline."
           }
         ],
-        "notes": "Renderer exposes separate assist, filter, suggestion and input markup/configuration paths with variant-specific sample labels."
+        "notes": "",
+        "sourceRevision": 2
       },
       "fixes": []
     },
     {
       "id": "chip-elevation",
-      "statement": "Use an outline on ordinary backgrounds; elevation may separate chips from images or dynamic backgrounds, but do not use elevation to show a pressed state.",
+      "statement": "Use the outlined configuration directly on plain pages; use elevated containers on top of images or dynamic backgrounds, and do not use elevation to indicate a pressed state.",
       "condition": "When styling chip containers.",
       "basis": "explicit",
       "notes": "",
@@ -446,20 +596,30 @@
           "markdownSha256": "779be87f782713de632264874acd626b3e996c6c566721b4ef5341ff55672cf2",
           "extractorVersion": 2,
           "summary": "Curated from the captured Container guidance."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/guidelines",
+          "section": "80972a40-3f2f-409a-9042-2d5368d7b929",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "a0c625b6a3962009aa366321b126100a3ba9e9d6bc831f76551fbb48795618ab",
+          "extractorVersion": 2,
+          "summary": "Moved from Container into Shadows & elevation."
         }
       ],
       "implementation": {
         "status": "implemented",
-        "sourceRevision": 1,
-        "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
+        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
         "evidence": [
           {
             "kind": "code",
-            "location": "forge/components/styles/chips.css:1-25; catalog/web/specimen_attributes.go:153-162",
-            "result": "Chip styles map elevation/container separately from pressed state; case attributes select elevated independently."
+            "location": "forge/components/styles/chips.css; forge/components/ui/internal/model/chip.go",
+            "result": "Elevated configuration is opt-in via Elevated / data-elevated=\"true\" and remains separate from pressed state feedback."
           }
         ],
-        "notes": "Chip styles map elevation/container separately from pressed state; case attributes select elevated independently."
+        "notes": "",
+        "sourceRevision": 2
       },
       "fixes": []
     },
@@ -479,11 +639,21 @@
           "markdownSha256": "779be87f782713de632264874acd626b3e996c6c566721b4ef5341ff55672cf2",
           "extractorVersion": 2,
           "summary": "Curated from the captured Label text guidance."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/guidelines",
+          "section": "20247279-dc31-4bd4-86fe-92b294298356",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "a0c625b6a3962009aa366321b126100a3ba9e9d6bc831f76551fbb48795618ab",
+          "extractorVersion": 2,
+          "summary": "Section UUID changed in M3 Expressive guidelines rewrite."
         }
       ],
       "implementation": {
         "status": "implemented",
-        "sourceRevision": 1,
+        "sourceRevision": 2,
         "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
         "evidence": [
           {
@@ -498,7 +668,7 @@
     },
     {
       "id": "chip-remove-target",
-      "statement": "Provide a trailing remove icon on input chips because it is required to remove the chip.",
+      "statement": "On input chips, the trailing remove icon is required and must be used to remove the chip.",
       "condition": "When chips have trailing actions.",
       "basis": "explicit",
       "notes": "",
@@ -522,27 +692,53 @@
           "markdownSha256": "779be87f782713de632264874acd626b3e996c6c566721b4ef5341ff55672cf2",
           "extractorVersion": 2,
           "summary": "Split the original combined record into separate input-chip, filter-chip, and secondary-target requirements; this check now covers the required input-chip removal affordance."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/guidelines",
+          "section": "4b43bd12-f08e-434c-8ce7-3c9bef7acda7",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "a0c625b6a3962009aa366321b126100a3ba9e9d6bc831f76551fbb48795618ab",
+          "extractorVersion": 2,
+          "summary": "Section moved to Trailing icon; states input chip trailing icon is required to remove the chip."
         }
       ],
       "implementation": {
-        "status": "unclear",
-        "sourceRevision": 2,
-        "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
+        "status": "verified",
+        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
         "evidence": [
           {
             "kind": "code",
-            "location": "catalog/web/specimen_chip.templ:18-22; forge/components/styles/chips.css:121-136",
-            "result": "Input chips always render a trailing remove control; removable filter chips render it conditionally. The control is separate but no minimum 48dp action hit area is declared here."
+            "location": "forge/components/ui/templates/chip.templ; forge/components/styles/chip-actions.css",
+            "result": "Input chips render a dedicated .md-chip-remove trailing button with circular 24px hover/focus/press state layer and separate 48px touch target."
+          },
+          {
+            "kind": "browser",
+            "location": "http://100.81.58.21:8087/components/chips (Chromium 1280x900)",
+            "result": "Verified Expressive Input chip renders trailing remove button; ArrowRight focuses .md-chip-remove with a 24px circular focus ring and circular state layer while hiding the outer chip ring."
           }
         ],
-        "notes": "Input chips always render a trailing remove control; removable filter chips render it conditionally. The control is separate but no minimum 48dp action hit area is declared here."
+        "notes": "",
+        "sourceRevision": 3
       },
-      "fixes": []
+      "fixes": [
+        {
+          "commit": "839af1a55990dabad781b00a70f850fa88fd3cc3",
+          "sourceRevision": 3,
+          "summary": "Make expressive chips default, add circular remove-icon state layer, and enforce 88dp multi-action min-width"
+        },
+        {
+          "commit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
+          "sourceRevision": 3,
+          "summary": "Isolate circular 24px focus ring on .md-chip-remove without triggering the outer chip focus ring"
+        }
+      ]
     },
     {
       "id": "assist-verb-context",
       "statement": "Write assist chips like buttons with a short leading verb, update labels as state changes, and show them after primary content.",
-      "condition": "For assist chips.",
+      "condition": "For baseline assist chips.",
       "basis": "explicit",
       "notes": "",
       "sourceHistory": [
@@ -555,11 +751,21 @@
           "markdownSha256": "779be87f782713de632264874acd626b3e996c6c566721b4ef5341ff55672cf2",
           "extractorVersion": 2,
           "summary": "Curated from the captured Assist chips guidance."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/guidelines",
+          "section": "8d453d50-8d8e-43aa-9ae3-87ed134d2e64",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "a0c625b6a3962009aa366321b126100a3ba9e9d6bc831f76551fbb48795618ab",
+          "extractorVersion": 2,
+          "summary": "Moved to Assist chips (baseline); expressive recommends XS buttons instead."
         }
       ],
       "implementation": {
         "status": "unclear",
-        "sourceRevision": 1,
+        "sourceRevision": 2,
         "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
         "evidence": [
           {
@@ -588,11 +794,21 @@
           "markdownSha256": "779be87f782713de632264874acd626b3e996c6c566721b4ef5341ff55672cf2",
           "extractorVersion": 2,
           "summary": "Curated from the captured Filter chips guidance."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/guidelines",
+          "section": "6b157787-ef24-4a7d-a76f-159e999c2b85",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "a0c625b6a3962009aa366321b126100a3ba9e9d6bc831f76551fbb48795618ab",
+          "extractorVersion": 2,
+          "summary": "Section UUID changed in M3 Expressive guidelines rewrite."
         }
       ],
       "implementation": {
         "status": "unclear",
-        "sourceRevision": 1,
+        "sourceRevision": 2,
         "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
         "evidence": [
           {
@@ -640,7 +856,7 @@
     },
     {
       "id": "input-chip-focus-semantics",
-      "statement": "Show the remove icon when a chip can be removed, except on mobile when removal is its only action; each chip is focusable, with separate focus targets when selection and removal are separate actions.",
+      "statement": "Support two ways to remove an input chip: focusing and activating the trailing close button, and pressing Delete to remove the focused chip.",
       "condition": "For removable input chips.",
       "basis": "explicit",
       "notes": "",
@@ -654,22 +870,43 @@
           "markdownSha256": "86916f18ce2c84c351bb160fcd91bff61656c006d442e792d67a7add11e7a91b",
           "extractorVersion": 2,
           "summary": "Curated from the captured Input chip remove action guidance."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/accessibility",
+          "section": "cb98bcee-b10e-420f-9dcc-3bf807215811",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "c7527e90775b32a70d54c39b3323df6978cd1904cd7b171b74a430ceb308f596",
+          "extractorVersion": 2,
+          "summary": "Section UUID changed and wording simplified to the two-way removal rule (focus/activate trailing close icon or press Delete)."
         }
       ],
       "implementation": {
-        "status": "implemented",
-        "sourceRevision": 1,
-        "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
+        "status": "verified",
+        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
         "evidence": [
           {
             "kind": "code",
-            "location": "catalog/web/specimen_chip.templ:13-23; forge/components/behaviors/chips.js:32-63",
-            "result": "Input chip has separate selection and remove controls; removal becomes keyboard reachable when selected/focused and primary/remove focus is managed."
+            "location": "forge/components/behaviors/chips.ts; forge/components/styles/chip-actions.css",
+            "result": "ArrowLeft/ArrowRight moves keyboard focus between .md-chip-primary and .md-chip-remove; Backspace/Delete activates removal on focused input chips."
+          },
+          {
+            "kind": "browser",
+            "location": "http://100.81.58.21:8087/components/chips (Chromium 1280x900)",
+            "result": "Verified Tab focuses .md-chip-primary, ArrowRight moves focus to .md-chip-remove with isolated circular focus ring, and ArrowLeft returns focus to .md-chip-primary."
           }
         ],
-        "notes": "Input chip has separate selection and remove controls; removal becomes keyboard reachable when selected/focused and primary/remove focus is managed."
+        "notes": "",
+        "sourceRevision": 2
       },
-      "fixes": []
+      "fixes": [
+        {
+          "commit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
+          "sourceRevision": 2,
+          "summary": "Render a dedicated circular focus ring on .md-chip-remove when focused via keyboard"
+        }
+      ]
     },
     {
       "id": "chips-current-task",
@@ -706,7 +943,7 @@
     },
     {
       "id": "chip-set-not-single",
-      "statement": "Present chips together as an interactive set; do not display a single chip alone.",
+      "statement": "Use chips together in a set rather than as an isolated single chip.",
       "condition": "When using chips.",
       "basis": "explicit",
       "notes": "",
@@ -720,11 +957,21 @@
           "markdownSha256": "779be87f782713de632264874acd626b3e996c6c566721b4ef5341ff55672cf2",
           "extractorVersion": 2,
           "summary": "Curated from the captured Chips aren’t buttons instructions."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/guidelines",
+          "section": "5dd1928c-1476-4029-bdc5-fde66fc0dcb1",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "a0c625b6a3962009aa366321b126100a3ba9e9d6bc831f76551fbb48795618ab",
+          "extractorVersion": 2,
+          "summary": "Moved from Chips aren't buttons to Placement."
         }
       ],
       "implementation": {
         "status": "not-applicable",
-        "sourceRevision": 1,
+        "sourceRevision": 2,
         "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
         "evidence": [
           {
@@ -738,42 +985,9 @@
       "fixes": []
     },
     {
-      "id": "chip-action-count",
-      "statement": "Use chips for contextual supplemental options and buttons for actions that progress or finish a task; keep a button arrangement to no more than three buttons.",
-      "condition": "When selecting between chips and buttons.",
-      "basis": "explicit",
-      "notes": "",
-      "sourceHistory": [
-        {
-          "change": "added",
-          "date": "2026-10-25",
-          "url": "https://m3.material.io/components/chips/guidelines",
-          "section": "fed264a2-025e-4464-9e57-48c668abcec7",
-          "capture": "snapshots/material-guidance/20261025T165330.671481872Z-1549084769/capture.json",
-          "markdownSha256": "779be87f782713de632264874acd626b3e996c6c566721b4ef5341ff55672cf2",
-          "extractorVersion": 2,
-          "summary": "Curated from the captured Chips aren’t buttons instructions."
-        }
-      ],
-      "implementation": {
-        "status": "not-applicable",
-        "sourceRevision": 1,
-        "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
-        "evidence": [
-          {
-            "kind": "code",
-            "location": "catalog/web/specimen_chip.templ:5-27",
-            "result": "No page action flow or button arrangement is represented by one chip specimen."
-          }
-        ],
-        "notes": "No page action flow or button arrangement is represented by one chip specimen."
-      },
-      "fixes": []
-    },
-    {
       "id": "chip-corner-outline-elevation",
-      "statement": "Use an 8dp corner radius and an outline on ordinary backgrounds; elevation may separate chips from images or dynamic backgrounds, but do not use elevation for pressed feedback.",
-      "condition": "When styling chip containers.",
+      "statement": "In M3 Expressive, use 12dp corner radius on unselected filter and input chips and fully rounded corners when selected (with 8dp corner radius retained for baseline chips); people chips stay fully rounded in both unselected and selected states.",
+      "condition": "When styling filter and input chip container corners.",
       "basis": "explicit",
       "notes": "",
       "sourceHistory": [
@@ -786,26 +1000,47 @@
           "markdownSha256": "779be87f782713de632264874acd626b3e996c6c566721b4ef5341ff55672cf2",
           "extractorVersion": 2,
           "summary": "Curated from the captured Container instructions."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/overview",
+          "section": "ea3b54d1-ba28-41df-b322-0c1bc739113e",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "930922a7250fd5814785a50fcd5b96592290ca861621ce536b7c4ff62c69df5a",
+          "extractorVersion": 2,
+          "summary": "Updated from 8dp baseline radius to M3 Expressive 12dp unselected, full selected, and always-full people chips (with 8dp retained for baseline)."
         }
       ],
       "implementation": {
-        "status": "unclear",
-        "sourceRevision": 1,
-        "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
+        "status": "verified",
+        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
         "evidence": [
           {
             "kind": "code",
-            "location": "forge/components/styles/chips.css:1-25; forge/material/generate-components.mjs:572-590",
-            "result": "Shape, outline, and elevation are token-backed; the specified 8dp radius and when-to-elevate rule depend on resolved values and host background."
+            "location": "forge/material/components/generate-components.mjs; forge/components/styles/chips.css",
+            "result": "Expressive filter and input chips default to md.comp.chips shape tokens (12dp unselected, full selected, 8dp pressed); baseline chips opt in via data-control=\"baseline\"."
+          },
+          {
+            "kind": "browser",
+            "location": "http://100.81.58.21:8087/components/chips and forge/conformance/browser/chip-spacing-check.js",
+            "result": "Chromium verified Expressive filter/input chips render 12px border-radius unselected and 9999px/16px pill radius selected; Baseline toggle restores 8px radius."
           }
         ],
-        "notes": "Shape, outline, and elevation are token-backed; the specified 8dp radius and when-to-elevate rule depend on resolved values and host background."
+        "notes": "",
+        "sourceRevision": 2
       },
-      "fixes": []
+      "fixes": [
+        {
+          "commit": "839af1a55990dabad781b00a70f850fa88fd3cc3",
+          "sourceRevision": 2,
+          "summary": "Graduate Expressive Chips (12dp unselected, full selected, 8dp pressed) to default and keep baseline 8dp opt-in via data-control=\"baseline\""
+        }
+      ]
     },
     {
       "id": "chip-label-typography",
-      "statement": "Use the same typography style as buttons and keep labels brief, omitting conventional grammar when needed to fit the short label.",
+      "statement": "Keep chip labels brief and skip conventional grammar such as articles to save space.",
       "condition": "For chip labels.",
       "basis": "explicit",
       "notes": "",
@@ -819,11 +1054,21 @@
           "markdownSha256": "779be87f782713de632264874acd626b3e996c6c566721b4ef5341ff55672cf2",
           "extractorVersion": 2,
           "summary": "Curated from the captured Label text instructions."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/guidelines",
+          "section": "20247279-dc31-4bd4-86fe-92b294298356",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "a0c625b6a3962009aa366321b126100a3ba9e9d6bc831f76551fbb48795618ab",
+          "extractorVersion": 2,
+          "summary": "Section UUID changed and wording simplified (removed explicit comparison to button typography style)."
         }
       ],
       "implementation": {
         "status": "implemented",
-        "sourceRevision": 1,
+        "sourceRevision": 2,
         "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
         "evidence": [
           {
@@ -838,8 +1083,8 @@
     },
     {
       "id": "chip-leading-icon-colors",
-      "statement": "Use a system icon to identify a chip category; unselected icon color may use primary by default or on-surface-variant for less emphasis.",
-      "condition": "When a chip has a leading icon.",
+      "statement": "In M3 Expressive, use on-surface-variant instead of primary for unselected icon color on filter chips (and on-surface-variant for updated assist/suggestion styling), using a system icon to identify a chip category.",
+      "condition": "When styling leading icons on expressive chips.",
       "basis": "explicit",
       "notes": "",
       "sourceHistory": [
@@ -852,26 +1097,47 @@
           "markdownSha256": "779be87f782713de632264874acd626b3e996c6c566721b4ef5341ff55672cf2",
           "extractorVersion": 2,
           "summary": "Curated from the captured Leading icon or image (optional) instructions."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/overview",
+          "section": "ea3b54d1-ba28-41df-b322-0c1bc739113e",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "930922a7250fd5814785a50fcd5b96592290ca861621ce536b7c4ff62c69df5a",
+          "extractorVersion": 2,
+          "summary": "M3 Expressive updated unselected chip icon color from primary to on-surface-variant."
         }
       ],
       "implementation": {
-        "status": "unclear",
-        "sourceRevision": 1,
-        "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
+        "status": "verified",
+        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
         "evidence": [
           {
             "kind": "code",
-            "location": "catalog/web/specimen_chip.templ:30-44; forge/components/styles/chips.css:76-95",
-            "result": "Category icons are provided as check/star SVGs and use tokenized icon color; primary vs on-surface-variant role depends on variant/state resolution."
+            "location": "forge/material/components/generate-components.mjs; forge/components/styles/chips.css",
+            "result": "Expressive filter and input chips map unselected icon color from md.comp.chips.unselected.icon.color (on-surface-variant)."
+          },
+          {
+            "kind": "test",
+            "location": "forge/material/components/generate-components.test.mjs",
+            "result": "Token contract and npm run test:tokens (65/65) verify md.comp.chips default mapping; tokens forge audit --component chips reports 0 unmapped, 0 unresolved, 0 collisions."
           }
         ],
-        "notes": "Category icons are provided as check/star SVGs and use tokenized icon color; primary vs on-surface-variant role depends on variant/state resolution."
+        "notes": "",
+        "sourceRevision": 2
       },
-      "fixes": []
+      "fixes": [
+        {
+          "commit": "839af1a55990dabad781b00a70f850fa88fd3cc3",
+          "sourceRevision": 2,
+          "summary": "Make Expressive md.comp.chips color tokens default on filter and input chips"
+        }
+      ]
     },
     {
       "id": "chip-leading-image-size",
-      "statement": "Make a leading circular image larger than a leading icon or logo so it can show more detail; keep icons legible at small sizes.",
+      "statement": "Leading circular images are larger than leading icons, at 24dp rather than 18dp; use a system icon to identify a chip category.",
       "condition": "When a chip has a leading image or icon.",
       "basis": "explicit",
       "notes": "",
@@ -885,20 +1151,30 @@
           "markdownSha256": "779be87f782713de632264874acd626b3e996c6c566721b4ef5341ff55672cf2",
           "extractorVersion": 2,
           "summary": "Curated from the captured Leading icon or image (optional) instructions."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/guidelines",
+          "section": "4b8bd756-6e2e-4f05-9012-7a3449a50426",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "a0c625b6a3962009aa366321b126100a3ba9e9d6bc831f76551fbb48795618ab",
+          "extractorVersion": 2,
+          "summary": "Section UUID changed and explicit 24dp circular image vs 18dp leading icon sizes added."
         }
       ],
       "implementation": {
-        "status": "not-applicable",
-        "sourceRevision": 1,
-        "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
+        "status": "implemented",
+        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
         "evidence": [
           {
             "kind": "code",
-            "location": "catalog/web/specimen_chip.templ:30-44",
-            "result": "The preview uses an initial avatar letter and vector icons, not a leading image asset whose larger circular size can be judged."
+            "location": "forge/components/styles/chip-actions.css; forge/material/components/generate-components.mjs",
+            "result": ".md-chip-avatar binds --_chip-avatar-size (24dp) and leading icons bind --_chip-leading-icon-size (18dp) from captured tokens."
           }
         ],
-        "notes": "The preview uses an initial avatar letter and vector icons, not a leading image asset whose larger circular size can be judged."
+        "notes": "",
+        "sourceRevision": 2
       },
       "fixes": []
     },
@@ -918,11 +1194,21 @@
           "markdownSha256": "779be87f782713de632264874acd626b3e996c6c566721b4ef5341ff55672cf2",
           "extractorVersion": 2,
           "summary": "Curated from the captured Trailing icon (optional, input and filter chips only) instructions."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/guidelines",
+          "section": "4b43bd12-f08e-434c-8ce7-3c9bef7acda7",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "a0c625b6a3962009aa366321b126100a3ba9e9d6bc831f76551fbb48795618ab",
+          "extractorVersion": 2,
+          "summary": "Moved to Trailing icon."
         }
       ],
       "implementation": {
         "status": "implemented",
-        "sourceRevision": 1,
+        "sourceRevision": 2,
         "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
         "evidence": [
           {
@@ -937,7 +1223,7 @@
     },
     {
       "id": "chip-secondary-action-target",
-      "statement": "Keep a trailing secondary action at least 48×48dp without interfering with the chip’s primary action; use at least 88dp chip width or 42dp label width as needed.",
+      "statement": "Trailing icons must have a 48x48dp target that does not interfere with the chip's primary action; set a minimum container width of 88dp for multi-action chips.",
       "condition": "When a chip has a separate trailing action.",
       "basis": "explicit",
       "notes": "",
@@ -951,38 +1237,53 @@
           "markdownSha256": "779be87f782713de632264874acd626b3e996c6c566721b4ef5341ff55672cf2",
           "extractorVersion": 2,
           "summary": "Curated from the captured Trailing icon (optional, input and filter chips only) instructions."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/guidelines",
+          "section": "4b43bd12-f08e-434c-8ce7-3c9bef7acda7",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "a0c625b6a3962009aa366321b126100a3ba9e9d6bc831f76551fbb48795618ab",
+          "extractorVersion": 2,
+          "summary": "Moved to Trailing icon and updated wording to require 88dp minimum width for multi-action chips."
         }
       ],
       "implementation": {
         "status": "verified",
-        "sourceRevision": 1,
+        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
         "evidence": [
           {
             "kind": "code",
             "location": "forge/components/styles/chip-actions.css",
-            "result": "Separate primary/remove targets reserve at least 48px each horizontally and extend to 48px vertically without overlapping. The visible chip remains 32px tall, with an 8px trailing icon inset."
+            "result": "Expressive multi-action chips with .md-chip-remove enforce min-inline-size: calc(space600 + space500) (88px) alongside separate 48px primary and remove touch targets."
           },
           {
             "kind": "browser",
-            "location": "forge/conformance/chip-targets.html",
-            "result": "Chromium: ten assertions pass, including elementFromPoint hit testing above/below each action and independent select/remove activation."
+            "location": "http://100.81.58.21:8087/components/chips (Chromium 1280x900) and forge/conformance/chip-targets.html",
+            "result": "Chromium verified removable expressive Input chip ('Alex') maintains width >= 88px (88.45px) and separate primary/remove activation targets."
           }
         ],
         "notes": "",
-        "assessedBaseline": "b2434146c760cf45797c18d8f1bf700c2c41428e"
+        "sourceRevision": 2
       },
       "fixes": [
         {
           "commit": "c352d462ab8583273b494e673a2b991dfe0138cc",
           "sourceRevision": 1,
           "summary": "Give removable chips separate 48px touch targets"
+        },
+        {
+          "commit": "839af1a55990dabad781b00a70f850fa88fd3cc3",
+          "sourceRevision": 2,
+          "summary": "Enforce 88dp (space600 + space500) min-inline-size on expressive multi-action chips with trailing remove buttons"
         }
       ]
     },
     {
       "id": "assist-chip-action-feedback",
       "statement": "Assist chips may open a modal, full-screen content, or inline results; provide progress or confirmation feedback when the action needs it.",
-      "condition": "When an assist-chip action changes or takes time.",
+      "condition": "When a baseline assist-chip action changes or takes time.",
       "basis": "explicit",
       "notes": "",
       "sourceHistory": [
@@ -995,11 +1296,21 @@
           "markdownSha256": "779be87f782713de632264874acd626b3e996c6c566721b4ef5341ff55672cf2",
           "extractorVersion": 2,
           "summary": "Curated from the captured Assist chips instructions."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/guidelines",
+          "section": "8d453d50-8d8e-43aa-9ae3-87ed134d2e64",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "a0c625b6a3962009aa366321b126100a3ba9e9d6bc831f76551fbb48795618ab",
+          "extractorVersion": 2,
+          "summary": "Moved to Assist chips (baseline)."
         }
       ],
       "implementation": {
         "status": "unclear",
-        "sourceRevision": 1,
+        "sourceRevision": 2,
         "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
         "evidence": [
           {
@@ -1028,11 +1339,21 @@
           "markdownSha256": "779be87f782713de632264874acd626b3e996c6c566721b4ef5341ff55672cf2",
           "extractorVersion": 2,
           "summary": "Curated from the captured Filter chips instructions."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/guidelines",
+          "section": "6b157787-ef24-4a7d-a76f-159e999c2b85",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "a0c625b6a3962009aa366321b126100a3ba9e9d6bc831f76551fbb48795618ab",
+          "extractorVersion": 2,
+          "summary": "Section UUID changed in M3 Expressive guidelines rewrite."
         }
       ],
       "implementation": {
         "status": "implemented",
-        "sourceRevision": 1,
+        "sourceRevision": 2,
         "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
         "evidence": [
           {
@@ -1061,11 +1382,21 @@
           "markdownSha256": "779be87f782713de632264874acd626b3e996c6c566721b4ef5341ff55672cf2",
           "extractorVersion": 2,
           "summary": "Curated from the captured Filter chips instructions."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/guidelines",
+          "section": "6b157787-ef24-4a7d-a76f-159e999c2b85",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "a0c625b6a3962009aa366321b126100a3ba9e9d6bc831f76551fbb48795618ab",
+          "extractorVersion": 2,
+          "summary": "Section UUID changed in M3 Expressive guidelines rewrite."
         }
       ],
       "implementation": {
         "status": "not-applicable",
-        "sourceRevision": 1,
+        "sourceRevision": 2,
         "evidence": [
           {
             "kind": "code",
@@ -1094,11 +1425,21 @@
           "markdownSha256": "779be87f782713de632264874acd626b3e996c6c566721b4ef5341ff55672cf2",
           "extractorVersion": 2,
           "summary": "Curated from the captured Filter chips instructions."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/guidelines",
+          "section": "6b157787-ef24-4a7d-a76f-159e999c2b85",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "a0c625b6a3962009aa366321b126100a3ba9e9d6bc831f76551fbb48795618ab",
+          "extractorVersion": 2,
+          "summary": "Section UUID changed in M3 Expressive guidelines rewrite."
         }
       ],
       "implementation": {
         "status": "not-applicable",
-        "sourceRevision": 1,
+        "sourceRevision": 2,
         "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
         "evidence": [
           {
@@ -1127,11 +1468,21 @@
           "markdownSha256": "779be87f782713de632264874acd626b3e996c6c566721b4ef5341ff55672cf2",
           "extractorVersion": 2,
           "summary": "Curated from the captured Input chips instructions."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/guidelines",
+          "section": "bf0c55df-8d60-4fc1-b760-b641f2f35f0e",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "a0c625b6a3962009aa366321b126100a3ba9e9d6bc831f76551fbb48795618ab",
+          "extractorVersion": 2,
+          "summary": "Section UUID changed in M3 Expressive guidelines rewrite."
         }
       ],
       "implementation": {
         "status": "not-applicable",
-        "sourceRevision": 1,
+        "sourceRevision": 2,
         "assessedBaseline": "6d00d0e3d2a1bfe19e5188b656ff13f0bd5d20c2",
         "evidence": [
           {
@@ -1160,11 +1511,21 @@
           "markdownSha256": "779be87f782713de632264874acd626b3e996c6c566721b4ef5341ff55672cf2",
           "extractorVersion": 2,
           "summary": "Curated from the captured Input chips instructions."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/guidelines",
+          "section": "bf0c55df-8d60-4fc1-b760-b641f2f35f0e",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "a0c625b6a3962009aa366321b126100a3ba9e9d6bc831f76551fbb48795618ab",
+          "extractorVersion": 2,
+          "summary": "Section UUID changed in M3 Expressive guidelines rewrite."
         }
       ],
       "implementation": {
         "status": "not-applicable",
-        "sourceRevision": 1,
+        "sourceRevision": 2,
         "assessedBaseline": "6d00d0e3d2a1bfe19e5188b656ff13f0bd5d20c2",
         "evidence": [
           {
@@ -1193,11 +1554,21 @@
           "markdownSha256": "779be87f782713de632264874acd626b3e996c6c566721b4ef5341ff55672cf2",
           "extractorVersion": 2,
           "summary": "Curated from the captured Placement instructions."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/guidelines",
+          "section": "5dd1928c-1476-4029-bdc5-fde66fc0dcb1",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "a0c625b6a3962009aa366321b126100a3ba9e9d6bc831f76551fbb48795618ab",
+          "extractorVersion": 2,
+          "summary": "Merged into top-level Placement section."
         }
       ],
       "implementation": {
         "status": "not-applicable",
-        "sourceRevision": 1,
+        "sourceRevision": 2,
         "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
         "evidence": [
           {
@@ -1212,8 +1583,8 @@
     },
     {
       "id": "input-chip-trailing-rtl",
-      "statement": "Align the input-chip trailing icon to the container’s ending edge (right in LTR and left in RTL); overflowed text-field chips should behave like regular text, showing the beginning unfocused and moving the cursor to the end when focused.",
-      "condition": "For input chips in text fields.",
+      "statement": "Align the trailing icon to the ending edge of the container (right in LTR languages and left in RTL languages).",
+      "condition": "For chips with trailing icons in LTR and RTL layouts.",
       "basis": "explicit",
       "notes": "",
       "sourceHistory": [
@@ -1226,11 +1597,21 @@
           "markdownSha256": "779be87f782713de632264874acd626b3e996c6c566721b4ef5341ff55672cf2",
           "extractorVersion": 2,
           "summary": "Curated from the captured Icons & images instructions."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/guidelines",
+          "section": "a759d6b5-cded-4a7b-b69c-bd17d82fa903",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "a0c625b6a3962009aa366321b126100a3ba9e9d6bc831f76551fbb48795618ab",
+          "extractorVersion": 2,
+          "summary": "Moved to RTL languages subsection under Placement; text-field overflow behavior stays in Placement."
         }
       ],
       "implementation": {
         "status": "implemented",
-        "sourceRevision": 1,
+        "sourceRevision": 2,
         "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
         "evidence": [
           {
@@ -1292,11 +1673,21 @@
           "markdownSha256": "779be87f782713de632264874acd626b3e996c6c566721b4ef5341ff55672cf2",
           "extractorVersion": 2,
           "summary": "Curated from the captured Placement instructions."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/guidelines",
+          "section": "5dd1928c-1476-4029-bdc5-fde66fc0dcb1",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "a0c625b6a3962009aa366321b126100a3ba9e9d6bc831f76551fbb48795618ab",
+          "extractorVersion": 2,
+          "summary": "Moved to top-level Placement section."
         }
       ],
       "implementation": {
         "status": "unclear",
-        "sourceRevision": 1,
+        "sourceRevision": 2,
         "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
         "evidence": [
           {
@@ -1325,11 +1716,21 @@
           "markdownSha256": "779be87f782713de632264874acd626b3e996c6c566721b4ef5341ff55672cf2",
           "extractorVersion": 2,
           "summary": "Curated from the captured Placement instructions."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/guidelines",
+          "section": "5dd1928c-1476-4029-bdc5-fde66fc0dcb1",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "a0c625b6a3962009aa366321b126100a3ba9e9d6bc831f76551fbb48795618ab",
+          "extractorVersion": 2,
+          "summary": "Moved to top-level Placement section."
         }
       ],
       "implementation": {
         "status": "unclear",
-        "sourceRevision": 1,
+        "sourceRevision": 2,
         "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
         "evidence": [
           {
@@ -1377,7 +1778,7 @@
     },
     {
       "id": "chip-contrast-role-semantics",
-      "statement": "Maintain at least 3:1 contrast between the chip label and background; expose action chips with button semantics through the platform accessibility API.",
+      "statement": "Maintain at least 3:1 contrast between the chip label and its background.",
       "condition": "For actionable chips.",
       "basis": "explicit",
       "notes": "",
@@ -1391,11 +1792,21 @@
           "markdownSha256": "86916f18ce2c84c351bb160fcd91bff61656c006d442e792d67a7add11e7a91b",
           "extractorVersion": 2,
           "summary": "Curated from the captured Interaction & style instructions."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/accessibility",
+          "section": "dd20c9e1-6d1d-4319-95ec-5291fe91e2c2",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "c7527e90775b32a70d54c39b3323df6978cd1904cd7b171b74a430ceb308f596",
+          "extractorVersion": 2,
+          "summary": "Role semantics moved to Labeling elements; Interaction & style retains the 3:1 label contrast rule."
         }
       ],
       "implementation": {
         "status": "unclear",
-        "sourceRevision": 1,
+        "sourceRevision": 2,
         "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
         "evidence": [
           {
@@ -1410,7 +1821,7 @@
     },
     {
       "id": "chip-overflow-reflow",
-      "statement": "When a row has too many chips, offer a Show all filter chip that expands the list and shifts following content down.",
+      "statement": "When too many chips fit on one row, offer a leading Show all button to reflow the set and push down following content.",
       "condition": "When chip rows overflow and reflow is appropriate.",
       "basis": "explicit",
       "notes": "",
@@ -1424,11 +1835,21 @@
           "markdownSha256": "86916f18ce2c84c351bb160fcd91bff61656c006d442e792d67a7add11e7a91b",
           "extractorVersion": 2,
           "summary": "Curated from the captured Horizontal overflow instructions."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/accessibility",
+          "section": "824f8be6-cc5a-4e7d-953f-1b6231eb19a8",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "c7527e90775b32a70d54c39b3323df6978cd1904cd7b171b74a430ceb308f596",
+          "extractorVersion": 2,
+          "summary": "Section renamed Reflow methods and Show all element changed from filter chip to leading button."
         }
       ],
       "implementation": {
         "status": "not-applicable",
-        "sourceRevision": 1,
+        "sourceRevision": 2,
         "assessedBaseline": "6d00d0e3d2a1bfe19e5188b656ff13f0bd5d20c2",
         "evidence": [
           {
@@ -1443,7 +1864,7 @@
     },
     {
       "id": "chip-overflow-menu",
-      "statement": "Alternatively, offer a leading button to show all chip options in a menu without moving following content; do not use this menu method for chips with a second action such as removal.",
+      "statement": "Alternatively, provide a leading Show all button that previews all chip options in a menu without shifting the position of content below.",
       "condition": "When chip rows overflow and content position should remain fixed.",
       "basis": "explicit",
       "notes": "",
@@ -1457,11 +1878,21 @@
           "markdownSha256": "86916f18ce2c84c351bb160fcd91bff61656c006d442e792d67a7add11e7a91b",
           "extractorVersion": 2,
           "summary": "Curated from the captured Horizontal overflow instructions."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/accessibility",
+          "section": "824f8be6-cc5a-4e7d-953f-1b6231eb19a8",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "c7527e90775b32a70d54c39b3323df6978cd1904cd7b171b74a430ceb308f596",
+          "extractorVersion": 2,
+          "summary": "Section renamed Reflow methods and removed the secondary-action menu caveat."
         }
       ],
       "implementation": {
         "status": "not-applicable",
-        "sourceRevision": 1,
+        "sourceRevision": 2,
         "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
         "evidence": [
           {
@@ -1509,7 +1940,7 @@
     },
     {
       "id": "chip-label-and-action-labels",
-      "statement": "Use the chip’s visible label as its accessibility label and label additional actions such as removal separately.",
+      "statement": "Use the chip's visible label text as its accessibility label, label additional actions such as Remove separately, and expose chips with a Button role except single-select chips which use a Radio button role.",
       "condition": "For screen-reader output.",
       "basis": "explicit",
       "notes": "",
@@ -1523,27 +1954,37 @@
           "markdownSha256": "86916f18ce2c84c351bb160fcd91bff61656c006d442e792d67a7add11e7a91b",
           "extractorVersion": 2,
           "summary": "Curated from the captured Labeling elements instructions."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/accessibility",
+          "section": "fbf902bf-4a4a-456e-ae48-f5e8f6cd1786",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "c7527e90775b32a70d54c39b3323df6978cd1904cd7b171b74a430ceb308f596",
+          "extractorVersion": 2,
+          "summary": "Updated Labeling elements to specify Button role by default and Radio button role for single-select chips, replacing the prior platform role table."
         }
       ],
       "implementation": {
         "status": "implemented",
-        "sourceRevision": 1,
-        "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
+        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
         "evidence": [
           {
             "kind": "code",
-            "location": "catalog/web/specimen_chip.templ:14-20; catalog/web/chips.go:3-14",
-            "result": "Visible chip label supplies the primary control name; remove button has a separate “Remove {chip label}” aria-label."
+            "location": "forge/components/ui/templates/chip.templ; forge/components/ui/internal/model/chip.go",
+            "result": "Chips render native button elements named by visible label text and separate 'Remove <label>' aria-labels for trailing remove buttons; single-select radio chip groups are host-composed."
           }
         ],
-        "notes": "Visible chip label supplies the primary control name; remove button has a separate “Remove {chip label}” aria-label."
+        "notes": "",
+        "sourceRevision": 2
       },
       "fixes": []
     },
     {
       "id": "chip-multiselect-keyboard",
-      "statement": "In multi-select sets, Space or Enter selects or deselects the focused chip; allow only one chip to hold focus at a time.",
-      "condition": "For multi-select chip sets.",
+      "statement": "Space or Enter toggles selection on the focused chip; single-select sets allow only one selected chip at a time while multi-select sets allow multiple selected chips focused and selected one at a time.",
+      "condition": "For single-select and multi-select chip sets.",
       "basis": "explicit",
       "notes": "",
       "sourceHistory": [
@@ -1556,11 +1997,21 @@
           "markdownSha256": "86916f18ce2c84c351bb160fcd91bff61656c006d442e792d67a7add11e7a91b",
           "extractorVersion": 2,
           "summary": "Curated from the captured Multi-select instructions."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/accessibility",
+          "section": "5796aea3-b279-4e0e-8018-1b01a6bdfdbf",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "c7527e90775b32a70d54c39b3323df6978cd1904cd7b171b74a430ceb308f596",
+          "extractorVersion": 2,
+          "summary": "Section renamed Selection and expanded to cover both single-select and multi-select chip sets."
         }
       ],
       "implementation": {
         "status": "unclear",
-        "sourceRevision": 1,
+        "sourceRevision": 2,
         "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
         "evidence": [
           {
@@ -1570,72 +2021,6 @@
           }
         ],
         "notes": "Each filter chip exposes a native selection button and Space/Enter activation; no one-tab-stop roving focus or chip-set keyboard controller exists."
-      },
-      "fixes": []
-    },
-    {
-      "id": "chip-dropdown-accessible-label",
-      "statement": "Match each dropdown list item’s accessibility label to its text; mark a redundant icon decorative when the text already conveys its meaning.",
-      "condition": "For chip dropdown lists.",
-      "basis": "explicit",
-      "notes": "",
-      "sourceHistory": [
-        {
-          "change": "added",
-          "date": "2026-10-25",
-          "url": "https://m3.material.io/components/chips/accessibility",
-          "section": "cb98bcee-b10e-420f-9dcc-3bf807215811",
-          "capture": "snapshots/material-guidance/20261025T165330.671481872Z-1549084769/capture.json",
-          "markdownSha256": "86916f18ce2c84c351bb160fcd91bff61656c006d442e792d67a7add11e7a91b",
-          "extractorVersion": 2,
-          "summary": "Curated from the captured Drop-down list instructions."
-        }
-      ],
-      "implementation": {
-        "status": "not-applicable",
-        "sourceRevision": 1,
-        "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
-        "evidence": [
-          {
-            "kind": "code",
-            "location": "catalog/web/specimen_chip.templ:5-27",
-            "result": "No chip dropdown list is rendered."
-          }
-        ],
-        "notes": "No chip dropdown list is rendered."
-      },
-      "fixes": []
-    },
-    {
-      "id": "input-chip-remove-keyboard-focus",
-      "statement": "On mobile, when removal is the only chip action, removal may use selection plus Delete without a remove icon; make each chip focusable, combining focus for a remove-only chip and separating focus for chip content and removal when it has a second action.",
-      "condition": "For removable input chips.",
-      "basis": "explicit",
-      "notes": "",
-      "sourceHistory": [
-        {
-          "change": "added",
-          "date": "2026-10-25",
-          "url": "https://m3.material.io/components/chips/accessibility",
-          "section": "ac48adbb-8adc-4398-83d7-3a758e4e01c0",
-          "capture": "snapshots/material-guidance/20261025T165330.671481872Z-1549084769/capture.json",
-          "markdownSha256": "86916f18ce2c84c351bb160fcd91bff61656c006d442e792d67a7add11e7a91b",
-          "extractorVersion": 2,
-          "summary": "Curated from the captured Input chip remove action instructions."
-        }
-      ],
-      "implementation": {
-        "status": "unclear",
-        "sourceRevision": 1,
-        "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
-        "evidence": [
-          {
-            "kind": "code",
-            "location": "catalog/web/specimen_chip.templ:18-22; forge/components/behaviors/chips.js:32-63",
-            "result": "Remove-only/mobile combined focus mode is absent; two-action chips use separate controls and arrow movement, but the current template sets the remove button tabindex=-1 until focus management changes."
-          }
-        ],
-        "notes": "Remove-only/mobile combined focus mode is absent; two-action chips use separate controls and arrow movement, but the current template sets the remove button tabindex=-1 until focus management changes."
       },
       "fixes": []
     },
@@ -1772,169 +2157,288 @@
       "fixes": []
     },
     {
-      "id": "chip-hide-decorative-image",
-      "statement": "Hide an image or icon within a chip from accessibility announcements.",
-      "condition": "When an image/icon is decorative within the chip.",
+      "id": "expressive-chip-variants",
+      "statement": "M3 Expressive includes filter and input chip variants only; assist and suggestion chips are baseline-only and should be replaced with extra-small buttons in expressive designs.",
+      "condition": "When choosing chip variants for an M3 Expressive UI.",
       "basis": "explicit",
-      "notes": "The chip accessibility table assigns “Hide image” to images/icons within a chip.",
+      "notes": "",
       "sourceHistory": [
         {
           "change": "added",
-          "date": "2026-10-25",
-          "url": "https://m3.material.io/components/chips/accessibility",
-          "section": "fbf902bf-4a4a-456e-ae48-f5e8f6cd1786",
-          "capture": "snapshots/material-guidance/20261025T165330.671481872Z-1549084769/capture.json",
-          "markdownSha256": "86916f18ce2c84c351bb160fcd91bff61656c006d442e792d67a7add11e7a91b",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/specs",
+          "section": "4bcde79d-13c3-487e-9755-27f961ad1a12",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "94f3923cd713d3c37c245fc4b2fec67754a6151f37c411c740b2fba457a5767e",
           "extractorVersion": 2,
-          "summary": "The chip accessibility table assigns “Hide image” to images/icons within a chip."
+          "summary": "Curated from M3 Expressive Chips specs Variants section."
+        }
+      ],
+      "implementation": {
+        "status": "verified",
+        "sourceRevision": 1,
+        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
+        "evidence": [
+          {
+            "kind": "code",
+            "location": "forge/material/components/generate-components.mjs; forge/components/ui/internal/model/chip.go; catalog/web/internal/playground/selection.go",
+            "result": "Filter and Input chips default to Expressive (md.comp.chips) with Baseline opt-in; Assist and Suggestion chips remain baseline-only."
+          },
+          {
+            "kind": "browser",
+            "location": "http://100.81.58.21:8087/components/chips (Chromium 1280x900)",
+            "result": "Verified Variants view renders Expressive Filter (12px radius) and Input chips alongside Baseline Assist/Suggestion (8px radius)."
+          }
+        ],
+        "notes": ""
+      },
+      "fixes": [
+        {
+          "commit": "839af1a55990dabad781b00a70f850fa88fd3cc3",
+          "sourceRevision": 1,
+          "summary": "Make Expressive Filter and Input chips default while keeping Assist and Suggestion baseline-only"
+        }
+      ]
+    },
+    {
+      "id": "expressive-replace-assist-suggestion-with-buttons",
+      "statement": "In M3 Expressive, replace single-action assist and suggestion chips with extra-small buttons, and keep multi-action filter and input chips.",
+      "condition": "When migrating single-action chips to M3 Expressive.",
+      "basis": "explicit",
+      "notes": "",
+      "sourceHistory": [
+        {
+          "change": "added",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/guidelines",
+          "section": "1716ba42-2b8f-40af-9505-e25fc35665fd",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "a0c625b6a3962009aa366321b126100a3ba9e9d6bc831f76551fbb48795618ab",
+          "extractorVersion": 2,
+          "summary": "Curated from Chips vs. buttons in expressive guidelines."
+        }
+      ],
+      "implementation": {
+        "status": "not-applicable",
+        "sourceRevision": 1,
+        "evidence": [],
+        "notes": "Choosing extra-small buttons instead of legacy assist or suggestion chips is an application composition choice; Forge provides both XS buttons and baseline assist/suggestion chips."
+      },
+      "fixes": []
+    },
+    {
+      "id": "input-chip-avatar-people-shape",
+      "statement": "Use the input chip avatar configuration for people chips, adding a leading circular image and keeping fully rounded corners in both unselected and selected states.",
+      "condition": "For input chips representing people.",
+      "basis": "explicit",
+      "notes": "",
+      "sourceHistory": [
+        {
+          "change": "added",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/specs",
+          "section": "9c2d5bf3-28a3-40dc-a7a2-88f7303e88b6",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "94f3923cd713d3c37c245fc4b2fec67754a6151f37c411c740b2fba457a5767e",
+          "extractorVersion": 2,
+          "summary": "Curated from Input chip: default or avatar specs configuration."
         }
       ],
       "implementation": {
         "status": "implemented",
         "sourceRevision": 1,
-        "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
+        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
         "evidence": [
           {
             "kind": "code",
-            "location": "catalog/web/specimen_chip.templ:30-42",
-            "result": "Leading avatar and icon spans are visual affordances; they are not assigned accessible names and share the control’s text label."
+            "location": "forge/material/components/generate-components.mjs; forge/components/styles/chip-actions.css",
+            "result": ".md-input-chip[data-shape=\"avatar\"] binds avatar shape and 24dp circular avatar slot with 4dp leading padding."
           }
         ],
-        "notes": "Leading avatar and icon spans are visual affordances; they are not assigned accessible names and share the control’s text label."
+        "notes": ""
       },
       "fixes": []
     },
     {
-      "id": "basic-chip-platform-roles",
-      "statement": "Label a basic one-action chip as “{chip content}”; expose it as a gridcell on Web and a button in Android Views and Jetpack Compose.",
-      "condition": "For a basic chip with one action.",
+      "id": "expressive-chip-color-roles",
+      "statement": "Expressive filter and input chips map unselected stroke to outline-variant, unselected label and icons to on-surface-variant, selected container to secondary-container, selected label and icons to on-secondary-container, and optional outlined/elevated container to surface-container-low.",
+      "condition": "When styling expressive filter and input chip colors.",
       "basis": "explicit",
-      "notes": "Preserves the basic-chip table row and its Web, Android Views, and Jetpack Compose role mapping.",
+      "notes": "Color roles verified from the inspected Color diagram (2026-12-28).",
       "sourceHistory": [
         {
           "change": "added",
-          "date": "2026-10-25",
-          "url": "https://m3.material.io/components/chips/accessibility",
-          "section": "fbf902bf-4a4a-456e-ae48-f5e8f6cd1786",
-          "capture": "snapshots/material-guidance/20261025T165330.671481872Z-1549084769/capture.json",
-          "markdownSha256": "86916f18ce2c84c351bb160fcd91bff61656c006d442e792d67a7add11e7a91b",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/specs",
+          "section": "a5291ee1-b924-4f85-870d-685b4614d763",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "94f3923cd713d3c37c245fc4b2fec67754a6151f37c411c740b2fba457a5767e",
           "extractorVersion": 2,
-          "summary": "Preserves the basic-chip table row and its Web, Android Views, and Jetpack Compose role mapping."
+          "summary": "Curated from inspected Expressive Filter & input chip Color diagram."
         }
       ],
       "implementation": {
-        "status": "unclear",
+        "status": "verified",
         "sourceRevision": 1,
-        "assessedBaseline": "6d00d0e3d2a1bfe19e5188b656ff13f0bd5d20c2",
+        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
         "evidence": [
           {
             "kind": "code",
-            "location": "catalog/web/specimen_chip.templ",
-            "result": "Standalone chips use native action buttons. The source lists gridcell for Web, which requires a grid and row ownership pattern absent from these individual specimens."
+            "location": "forge/material/components/generate-components.mjs",
+            "result": "All md.comp.chips color tokens map directly to --_chip-* custom properties for unselected, selected, and elevated states."
+          },
+          {
+            "kind": "test",
+            "location": "forge/material/components/generate-components.test.mjs",
+            "result": "tokens forge audit --component chips passes with 0 unmapped, 0 unresolved, and 0 collisions; npm run test:tokens passes 65/65."
           }
         ],
-        "notes": "Resolve the intended chip-set/grid composition before replacing native button roles. An orphan gridcell is not a valid correction; Android and Compose mappings do not apply to this web renderer."
+        "notes": ""
       },
-      "fixes": []
+      "fixes": [
+        {
+          "commit": "839af1a55990dabad781b00a70f850fa88fd3cc3",
+          "sourceRevision": 1,
+          "summary": "Make Expressive md.comp.chips color mappings the default for filter and input chips"
+        }
+      ]
     },
     {
-      "id": "selectable-chip-platform-roles",
-      "statement": "Label a selectable chip as “{chip content}”; expose it as a gridcell on Web, a radio button in Android Views, and a checkbox in Jetpack Compose.",
-      "condition": "For a selectable chip.",
+      "id": "expressive-filter-chip-measurements",
+      "statement": "Expressive filter chips use 32dp height, 18dp leading and trailing icons, 16dp horizontal padding on icon-free edges, 8dp edge padding adjacent to an icon, and 4dp gap between icon and label.",
+      "condition": "When laying out expressive filter chips.",
       "basis": "explicit",
-      "notes": "Preserves the selectable-chip table row, including platform-specific role differences.",
+      "notes": "Inspected Expressive Filter chip measurements diagram (2026-12-28) shows 8dp icon edge padding, matching captured tokens md.comp.chips.with-leading-icon.padding.left and md.comp.chips.with-trailing-icon.padding.right (space100 = 8dp). The baseline-vs-expressive comparison table further down the page erroneously writes 4dp for icon edge padding; Forge follows the tokens and diagram (8dp).",
       "sourceHistory": [
         {
           "change": "added",
-          "date": "2026-10-25",
-          "url": "https://m3.material.io/components/chips/accessibility",
-          "section": "fbf902bf-4a4a-456e-ae48-f5e8f6cd1786",
-          "capture": "snapshots/material-guidance/20261025T165330.671481872Z-1549084769/capture.json",
-          "markdownSha256": "86916f18ce2c84c351bb160fcd91bff61656c006d442e792d67a7add11e7a91b",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/specs",
+          "section": "764077e6-dd13-4bfb-abc2-17a76f85f68b",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "94f3923cd713d3c37c245fc4b2fec67754a6151f37c411c740b2fba457a5767e",
           "extractorVersion": 2,
-          "summary": "Preserves the selectable-chip table row, including platform-specific role differences."
+          "summary": "Curated from inspected Expressive Filter chip measurements diagram."
         }
       ],
       "implementation": {
-        "status": "unclear",
+        "status": "verified",
         "sourceRevision": 1,
-        "assessedBaseline": "6d00d0e3d2a1bfe19e5188b656ff13f0bd5d20c2",
+        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
         "evidence": [
           {
             "kind": "code",
-            "location": "catalog/web/specimen_chip.templ",
-            "result": "Standalone chips use native action buttons. The source lists gridcell for Web, which requires a grid and row ownership pattern absent from these individual specimens."
+            "location": "forge/components/styles/chips.css; forge/material/components/generate-components.mjs",
+            "result": "Expressive filter chips map 32dp height, 18dp icon size, 16dp plain edge padding, 8dp icon edge padding, and 4dp icon-label gap from md.comp.chips tokens."
+          },
+          {
+            "kind": "test",
+            "location": "forge/conformance/browser/chip-spacing-check.js",
+            "result": "Conformance script asserts 32px height, 16px/8px edge padding, 18px icon size, and 4px gap on expressive filter chips."
           }
         ],
-        "notes": "Resolve the intended chip-set/grid composition before replacing native button roles. An orphan gridcell is not a valid correction; Android and Compose mappings do not apply to this web renderer."
+        "notes": ""
       },
-      "fixes": []
+      "fixes": [
+        {
+          "commit": "839af1a55990dabad781b00a70f850fa88fd3cc3",
+          "sourceRevision": 1,
+          "summary": "Make expressive filter chip dimensions and 4dp spacing default"
+        }
+      ]
     },
     {
-      "id": "chip-remove-only-action-label",
-      "statement": "Label a remove-only chip action “Remove {chip content}”; the table assigns no separate role for this row.",
-      "condition": "For a chip whose only action is removal.",
+      "id": "expressive-input-chip-measurements",
+      "statement": "Expressive input chips use 32dp height, 24dp leading avatar with 4dp leading edge and 4dp gap, 18dp trailing remove icon with 4dp gap and 8dp trailing edge, and 12dp leading padding when no leading icon or avatar is present; people chips stay fully rounded in both states.",
+      "condition": "When laying out expressive input chips.",
       "basis": "explicit",
-      "notes": "Preserves the remove-only label and the role cells marked with dashes.",
+      "notes": "Verified from inspected Expressive Input chip measurements diagram (2026-12-28).",
       "sourceHistory": [
         {
           "change": "added",
-          "date": "2026-10-25",
-          "url": "https://m3.material.io/components/chips/accessibility",
-          "section": "fbf902bf-4a4a-456e-ae48-f5e8f6cd1786",
-          "capture": "snapshots/material-guidance/20261025T165330.671481872Z-1549084769/capture.json",
-          "markdownSha256": "86916f18ce2c84c351bb160fcd91bff61656c006d442e792d67a7add11e7a91b",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/specs",
+          "section": "408d6ee6-8de2-422d-b075-c58f4dc5976c",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "94f3923cd713d3c37c245fc4b2fec67754a6151f37c411c740b2fba457a5767e",
           "extractorVersion": 2,
-          "summary": "Preserves the remove-only label and the role cells marked with dashes."
+          "summary": "Curated from inspected Expressive Input chip measurements diagram."
         }
       ],
       "implementation": {
-        "status": "implemented",
+        "status": "verified",
         "sourceRevision": 1,
-        "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
+        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
         "evidence": [
           {
             "kind": "code",
-            "location": "catalog/web/specimen_chip.templ:18-20",
-            "result": "Remove action uses the exact accessible label pattern “Remove ” plus the visible chip content; source table assigns no separate role for this row."
+            "location": "forge/components/styles/chips.css; forge/components/styles/chip-actions.css",
+            "result": "Expressive input chips use 32dp height, 12dp leading padding without leading content, 4dp avatar leading padding, 24dp avatar, 18dp trailing icon, 4dp gaps, and 8dp trailing padding."
+          },
+          {
+            "kind": "test",
+            "location": "forge/conformance/browser/chip-spacing-check.js",
+            "result": "Conformance check verifies removable expressive input chip geometry (32px height, 12px leading, 8px trailing, 12px radius, 4px gap, 18px icon)."
           }
         ],
-        "notes": "Remove action uses the exact accessible label pattern “Remove ” plus the visible chip content; source table assigns no separate role for this row."
+        "notes": ""
       },
-      "fixes": []
+      "fixes": [
+        {
+          "commit": "839af1a55990dabad781b00a70f850fa88fd3cc3",
+          "sourceRevision": 1,
+          "summary": "Make expressive input chip measurements default"
+        }
+      ]
     },
     {
-      "id": "chip-select-and-remove-platform-roles",
-      "statement": "For a chip with selection and removal actions, announce “{chip content}” followed by “Remove {chip content}”; expose the actions as button or checkbox roles in Web, Android Views, and Jetpack Compose.",
-      "condition": "For a chip that supports both selection and removal.",
+      "id": "chip-multi-action-targets",
+      "statement": "Multi-action filter and input chips must provide separate at least 48x48dp tap targets for their primary selection action and trailing secondary action (menu on filter chips, removal on input chips).",
+      "condition": "When a filter or input chip exposes two actions.",
       "basis": "explicit",
-      "notes": "Preserves the separate content/action labels and the button-or-checkbox role options across all three platform columns.",
+      "notes": "",
       "sourceHistory": [
         {
           "change": "added",
-          "date": "2026-10-25",
-          "url": "https://m3.material.io/components/chips/accessibility",
-          "section": "fbf902bf-4a4a-456e-ae48-f5e8f6cd1786",
-          "capture": "snapshots/material-guidance/20261025T165330.671481872Z-1549084769/capture.json",
-          "markdownSha256": "86916f18ce2c84c351bb160fcd91bff61656c006d442e792d67a7add11e7a91b",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/specs",
+          "section": "4e6e7711-0aa3-449e-8196-4bca8793c4d4",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "94f3923cd713d3c37c245fc4b2fec67754a6151f37c411c740b2fba457a5767e",
           "extractorVersion": 2,
-          "summary": "Preserves the separate content/action labels and the button-or-checkbox role options across all three platform columns."
+          "summary": "Curated from Multi-action component specs section."
         }
       ],
       "implementation": {
-        "status": "implemented",
+        "status": "verified",
         "sourceRevision": 1,
-        "assessedBaseline": "6d00d0e3d2a1bfe19e5188b656ff13f0bd5d20c2",
+        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
         "evidence": [
           {
             "kind": "code",
-            "location": "catalog/web/specimen_chip.templ",
-            "result": "Primary selection and Remove controls are native buttons. The primary accessible name is its label and Remove has its own Remove {label} name. This matches the captured Web table choice button or checkbox."
+            "location": "forge/components/styles/chip-actions.css",
+            "result": "Multi-action chips reserve separate 48px primary and trailing hit areas via ::before hit extensions and 88px minimum total width."
+          },
+          {
+            "kind": "browser",
+            "location": "http://100.81.58.21:8087/components/chips and forge/conformance/chip-targets.html",
+            "result": "Chromium verified independent primary and trailing remove targets with isolated keyboard focus rings and >= 88px multi-action width."
           }
         ],
-        "notes": "The prior finding wrongly treated Android and Compose mappings as missing Web behavior. Those platforms are outside this implementation. Actual screen-reader order has not been listened to."
+        "notes": ""
       },
-      "fixes": []
+      "fixes": [
+        {
+          "commit": "839af1a55990dabad781b00a70f850fa88fd3cc3",
+          "sourceRevision": 1,
+          "summary": "Enforce 88dp minimum width and add circular trailing remove state layer on expressive multi-action chips"
+        },
+        {
+          "commit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
+          "sourceRevision": 1,
+          "summary": "Isolate circular focus ring on .md-chip-remove from outer chip focus outline"
+        }
+      ]
     }
   ]
 }

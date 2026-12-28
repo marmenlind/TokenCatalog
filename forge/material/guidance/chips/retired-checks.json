@@ -1,0 +1,351 @@
+{
+  "schemaVersion": 1,
+  "designSystem": "material",
+  "component": "chips",
+  "checks": [
+    {
+      "id": "chip-action-count",
+      "statement": "Use chips for contextual supplemental options and buttons for actions that progress or finish a task; keep a button arrangement to no more than three buttons.",
+      "condition": "When selecting between chips and buttons.",
+      "basis": "explicit",
+      "notes": "",
+      "sourceHistory": [
+        {
+          "change": "added",
+          "date": "2026-10-25",
+          "url": "https://m3.material.io/components/chips/guidelines",
+          "section": "fed264a2-025e-4464-9e57-48c668abcec7",
+          "capture": "snapshots/material-guidance/20261025T165330.671481872Z-1549084769/capture.json",
+          "markdownSha256": "779be87f782713de632264874acd626b3e996c6c566721b4ef5341ff55672cf2",
+          "extractorVersion": 2,
+          "summary": "Curated from the captured Chips aren’t buttons instructions."
+        },
+        {
+          "change": "removed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/guidelines",
+          "section": "1716ba42-2b8f-40af-9505-e25fc35665fd",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "a0c625b6a3962009aa366321b126100a3ba9e9d6bc831f76551fbb48795618ab",
+          "extractorVersion": 2,
+          "summary": "Upstream removed the 'no more than three buttons' rule when rewriting Chips aren't buttons into Chips vs. buttons in expressive."
+        }
+      ],
+      "implementation": {
+        "status": "not-applicable",
+        "sourceRevision": 1,
+        "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
+        "evidence": [
+          {
+            "kind": "code",
+            "location": "catalog/web/specimen_chip.templ:5-27",
+            "result": "No page action flow or button arrangement is represented by one chip specimen."
+          }
+        ],
+        "notes": "No page action flow or button arrangement is represented by one chip specimen."
+      },
+      "fixes": []
+    },
+    {
+      "id": "chip-dropdown-accessible-label",
+      "statement": "Match each dropdown list item’s accessibility label to its text; mark a redundant icon decorative when the text already conveys its meaning.",
+      "condition": "For chip dropdown lists.",
+      "basis": "explicit",
+      "notes": "",
+      "sourceHistory": [
+        {
+          "change": "added",
+          "date": "2026-10-25",
+          "url": "https://m3.material.io/components/chips/accessibility",
+          "section": "cb98bcee-b10e-420f-9dcc-3bf807215811",
+          "capture": "snapshots/material-guidance/20261025T165330.671481872Z-1549084769/capture.json",
+          "markdownSha256": "86916f18ce2c84c351bb160fcd91bff61656c006d442e792d67a7add11e7a91b",
+          "extractorVersion": 2,
+          "summary": "Curated from the captured Drop-down list instructions."
+        },
+        {
+          "change": "removed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/accessibility",
+          "section": "fbf902bf-4a4a-456e-ae48-f5e8f6cd1786",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "c7527e90775b32a70d54c39b3323df6978cd1904cd7b171b74a430ceb308f596",
+          "extractorVersion": 2,
+          "summary": "Upstream removed the Drop-down list subsection from Chips accessibility."
+        }
+      ],
+      "implementation": {
+        "status": "not-applicable",
+        "sourceRevision": 1,
+        "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
+        "evidence": [
+          {
+            "kind": "code",
+            "location": "catalog/web/specimen_chip.templ:5-27",
+            "result": "No chip dropdown list is rendered."
+          }
+        ],
+        "notes": "No chip dropdown list is rendered."
+      },
+      "fixes": []
+    },
+    {
+      "id": "input-chip-remove-keyboard-focus",
+      "statement": "On mobile, when removal is the only chip action, removal may use selection plus Delete without a remove icon; make each chip focusable, combining focus for a remove-only chip and separating focus for chip content and removal when it has a second action.",
+      "condition": "For removable input chips.",
+      "basis": "explicit",
+      "notes": "",
+      "sourceHistory": [
+        {
+          "change": "added",
+          "date": "2026-10-25",
+          "url": "https://m3.material.io/components/chips/accessibility",
+          "section": "ac48adbb-8adc-4398-83d7-3a758e4e01c0",
+          "capture": "snapshots/material-guidance/20261025T165330.671481872Z-1549084769/capture.json",
+          "markdownSha256": "86916f18ce2c84c351bb160fcd91bff61656c006d442e792d67a7add11e7a91b",
+          "extractorVersion": 2,
+          "summary": "Curated from the captured Input chip remove action instructions."
+        },
+        {
+          "change": "removed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/accessibility",
+          "section": "cb98bcee-b10e-420f-9dcc-3bf807215811",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "c7527e90775b32a70d54c39b3323df6978cd1904cd7b171b74a430ceb308f596",
+          "extractorVersion": 2,
+          "summary": "Upstream removed the mobile remove-only icon omission and combined-focus rule, replacing Input chip remove action with the two-way removal instruction in input-chip-focus-semantics."
+        }
+      ],
+      "implementation": {
+        "status": "unclear",
+        "sourceRevision": 1,
+        "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
+        "evidence": [
+          {
+            "kind": "code",
+            "location": "catalog/web/specimen_chip.templ:18-22; forge/components/behaviors/chips.js:32-63",
+            "result": "Remove-only/mobile combined focus mode is absent; two-action chips use separate controls and arrow movement, but the current template sets the remove button tabindex=-1 until focus management changes."
+          }
+        ],
+        "notes": "Remove-only/mobile combined focus mode is absent; two-action chips use separate controls and arrow movement, but the current template sets the remove button tabindex=-1 until focus management changes."
+      },
+      "fixes": []
+    },
+    {
+      "id": "chip-hide-decorative-image",
+      "statement": "Hide an image or icon within a chip from accessibility announcements.",
+      "condition": "When an image/icon is decorative within the chip.",
+      "basis": "explicit",
+      "notes": "The chip accessibility table assigns “Hide image” to images/icons within a chip.",
+      "sourceHistory": [
+        {
+          "change": "added",
+          "date": "2026-10-25",
+          "url": "https://m3.material.io/components/chips/accessibility",
+          "section": "fbf902bf-4a4a-456e-ae48-f5e8f6cd1786",
+          "capture": "snapshots/material-guidance/20261025T165330.671481872Z-1549084769/capture.json",
+          "markdownSha256": "86916f18ce2c84c351bb160fcd91bff61656c006d442e792d67a7add11e7a91b",
+          "extractorVersion": 2,
+          "summary": "The chip accessibility table assigns “Hide image” to images/icons within a chip."
+        },
+        {
+          "change": "removed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/accessibility",
+          "section": "fbf902bf-4a4a-456e-ae48-f5e8f6cd1786",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "c7527e90775b32a70d54c39b3323df6978cd1904cd7b171b74a430ceb308f596",
+          "extractorVersion": 2,
+          "summary": "Upstream removed the multi-platform labeling table (including the Hide image row) from Chips accessibility."
+        }
+      ],
+      "implementation": {
+        "status": "implemented",
+        "sourceRevision": 1,
+        "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
+        "evidence": [
+          {
+            "kind": "code",
+            "location": "catalog/web/specimen_chip.templ:30-42",
+            "result": "Leading avatar and icon spans are visual affordances; they are not assigned accessible names and share the control’s text label."
+          }
+        ],
+        "notes": "Leading avatar and icon spans are visual affordances; they are not assigned accessible names and share the control’s text label."
+      },
+      "fixes": []
+    },
+    {
+      "id": "basic-chip-platform-roles",
+      "statement": "Label a basic one-action chip as “{chip content}”; expose it as a gridcell on Web and a button in Android Views and Jetpack Compose.",
+      "condition": "For a basic chip with one action.",
+      "basis": "explicit",
+      "notes": "Preserves the basic-chip table row and its Web, Android Views, and Jetpack Compose role mapping.",
+      "sourceHistory": [
+        {
+          "change": "added",
+          "date": "2026-10-25",
+          "url": "https://m3.material.io/components/chips/accessibility",
+          "section": "fbf902bf-4a4a-456e-ae48-f5e8f6cd1786",
+          "capture": "snapshots/material-guidance/20261025T165330.671481872Z-1549084769/capture.json",
+          "markdownSha256": "86916f18ce2c84c351bb160fcd91bff61656c006d442e792d67a7add11e7a91b",
+          "extractorVersion": 2,
+          "summary": "Preserves the basic-chip table row and its Web, Android Views, and Jetpack Compose role mapping."
+        },
+        {
+          "change": "removed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/accessibility",
+          "section": "fbf902bf-4a4a-456e-ae48-f5e8f6cd1786",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "c7527e90775b32a70d54c39b3323df6978cd1904cd7b171b74a430ceb308f596",
+          "extractorVersion": 2,
+          "summary": "Upstream removed the Web gridcell / Android Views / Compose platform role table and replaced it with Button / Radio button prose in chip-label-and-action-labels."
+        }
+      ],
+      "implementation": {
+        "status": "unclear",
+        "sourceRevision": 1,
+        "assessedBaseline": "6d00d0e3d2a1bfe19e5188b656ff13f0bd5d20c2",
+        "evidence": [
+          {
+            "kind": "code",
+            "location": "catalog/web/specimen_chip.templ",
+            "result": "Standalone chips use native action buttons. The source lists gridcell for Web, which requires a grid and row ownership pattern absent from these individual specimens."
+          }
+        ],
+        "notes": "Resolve the intended chip-set/grid composition before replacing native button roles. An orphan gridcell is not a valid correction; Android and Compose mappings do not apply to this web renderer."
+      },
+      "fixes": []
+    },
+    {
+      "id": "selectable-chip-platform-roles",
+      "statement": "Label a selectable chip as “{chip content}”; expose it as a gridcell on Web, a radio button in Android Views, and a checkbox in Jetpack Compose.",
+      "condition": "For a selectable chip.",
+      "basis": "explicit",
+      "notes": "Preserves the selectable-chip table row, including platform-specific role differences.",
+      "sourceHistory": [
+        {
+          "change": "added",
+          "date": "2026-10-25",
+          "url": "https://m3.material.io/components/chips/accessibility",
+          "section": "fbf902bf-4a4a-456e-ae48-f5e8f6cd1786",
+          "capture": "snapshots/material-guidance/20261025T165330.671481872Z-1549084769/capture.json",
+          "markdownSha256": "86916f18ce2c84c351bb160fcd91bff61656c006d442e792d67a7add11e7a91b",
+          "extractorVersion": 2,
+          "summary": "Preserves the selectable-chip table row, including platform-specific role differences."
+        },
+        {
+          "change": "removed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/accessibility",
+          "section": "fbf902bf-4a4a-456e-ae48-f5e8f6cd1786",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "c7527e90775b32a70d54c39b3323df6978cd1904cd7b171b74a430ceb308f596",
+          "extractorVersion": 2,
+          "summary": "Upstream removed the Web gridcell / Android Views / Compose selectable-chip role table and replaced it with Button / Radio button prose in chip-label-and-action-labels."
+        }
+      ],
+      "implementation": {
+        "status": "unclear",
+        "sourceRevision": 1,
+        "assessedBaseline": "6d00d0e3d2a1bfe19e5188b656ff13f0bd5d20c2",
+        "evidence": [
+          {
+            "kind": "code",
+            "location": "catalog/web/specimen_chip.templ",
+            "result": "Standalone chips use native action buttons. The source lists gridcell for Web, which requires a grid and row ownership pattern absent from these individual specimens."
+          }
+        ],
+        "notes": "Resolve the intended chip-set/grid composition before replacing native button roles. An orphan gridcell is not a valid correction; Android and Compose mappings do not apply to this web renderer."
+      },
+      "fixes": []
+    },
+    {
+      "id": "chip-remove-only-action-label",
+      "statement": "Label a remove-only chip action “Remove {chip content}”; the table assigns no separate role for this row.",
+      "condition": "For a chip whose only action is removal.",
+      "basis": "explicit",
+      "notes": "Preserves the remove-only label and the role cells marked with dashes.",
+      "sourceHistory": [
+        {
+          "change": "added",
+          "date": "2026-10-25",
+          "url": "https://m3.material.io/components/chips/accessibility",
+          "section": "fbf902bf-4a4a-456e-ae48-f5e8f6cd1786",
+          "capture": "snapshots/material-guidance/20261025T165330.671481872Z-1549084769/capture.json",
+          "markdownSha256": "86916f18ce2c84c351bb160fcd91bff61656c006d442e792d67a7add11e7a91b",
+          "extractorVersion": 2,
+          "summary": "Preserves the remove-only label and the role cells marked with dashes."
+        },
+        {
+          "change": "removed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/accessibility",
+          "section": "fbf902bf-4a4a-456e-ae48-f5e8f6cd1786",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "c7527e90775b32a70d54c39b3323df6978cd1904cd7b171b74a430ceb308f596",
+          "extractorVersion": 2,
+          "summary": "Upstream removed the multi-platform labeling table containing the remove-only chip row from Chips accessibility."
+        }
+      ],
+      "implementation": {
+        "status": "implemented",
+        "sourceRevision": 1,
+        "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
+        "evidence": [
+          {
+            "kind": "code",
+            "location": "catalog/web/specimen_chip.templ:18-20",
+            "result": "Remove action uses the exact accessible label pattern “Remove ” plus the visible chip content; source table assigns no separate role for this row."
+          }
+        ],
+        "notes": "Remove action uses the exact accessible label pattern “Remove ” plus the visible chip content; source table assigns no separate role for this row."
+      },
+      "fixes": []
+    },
+    {
+      "id": "chip-select-and-remove-platform-roles",
+      "statement": "For a chip with selection and removal actions, announce “{chip content}” followed by “Remove {chip content}”; expose the actions as button or checkbox roles in Web, Android Views, and Jetpack Compose.",
+      "condition": "For a chip that supports both selection and removal.",
+      "basis": "explicit",
+      "notes": "Preserves the separate content/action labels and the button-or-checkbox role options across all three platform columns.",
+      "sourceHistory": [
+        {
+          "change": "added",
+          "date": "2026-10-25",
+          "url": "https://m3.material.io/components/chips/accessibility",
+          "section": "fbf902bf-4a4a-456e-ae48-f5e8f6cd1786",
+          "capture": "snapshots/material-guidance/20261025T165330.671481872Z-1549084769/capture.json",
+          "markdownSha256": "86916f18ce2c84c351bb160fcd91bff61656c006d442e792d67a7add11e7a91b",
+          "extractorVersion": 2,
+          "summary": "Preserves the separate content/action labels and the button-or-checkbox role options across all three platform columns."
+        },
+        {
+          "change": "removed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/accessibility",
+          "section": "fbf902bf-4a4a-456e-ae48-f5e8f6cd1786",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "c7527e90775b32a70d54c39b3323df6978cd1904cd7b171b74a430ceb308f596",
+          "extractorVersion": 2,
+          "summary": "Upstream removed the multi-platform labeling table containing the select-and-remove row from Chips accessibility."
+        }
+      ],
+      "implementation": {
+        "status": "implemented",
+        "sourceRevision": 1,
+        "assessedBaseline": "6d00d0e3d2a1bfe19e5188b656ff13f0bd5d20c2",
+        "evidence": [
+          {
+            "kind": "code",
+            "location": "catalog/web/specimen_chip.templ",
+            "result": "Primary selection and Remove controls are native buttons. The primary accessible name is its label and Remove has its own Remove {label} name. This matches the captured Web table choice button or checkbox."
+          }
+        ],
+        "notes": "The prior finding wrongly treated Android and Compose mappings as missing Web behavior. Those platforms are outside this implementation. Actual screen-reader order has not been listened to."
+      },
+      "fixes": []
+    }
+  ]
+}

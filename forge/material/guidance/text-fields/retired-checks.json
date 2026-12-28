@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "designSystem": "material",
+  "component": "text-fields",
+  "checks": [
+    {
+      "id": "outlined-field-emphasis",
+      "statement": "Outlined fields have less visual emphasis than filled fields and can simplify forms containing many fields.",
+      "condition": "When selecting a lower-emphasis style for a dense form.",
+      "basis": "explicit",
+      "notes": "",
+      "sourceHistory": [
+        {
+          "change": "added",
+          "date": "2026-10-25",
+          "url": "https://m3.material.io/components/text-fields/guidelines",
+          "section": "1206edf3-4472-4c05-90e7-8efe7e409ea2",
+          "capture": "snapshots/material-guidance/20261025T165950.438436046Z-1975238135/capture.json",
+          "markdownSha256": "938cdd23fab56e899075680275c04443c64bf4e72b9c442fafe1eb7ca204d985",
+          "extractorVersion": 2,
+          "summary": "Guidance describes outlined fields' relative emphasis and form use."
+        },
+        {
+          "change": "removed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/text-fields/guidelines",
+          "section": "c9cc8472-c2c4-4801-8aea-924b2064940c",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "3f0248852fd1bc9ed7c47ffa81256fc4b99b0f51a448257b2a335186c6fe9bc2",
+          "extractorVersion": 2,
+          "summary": "Upstream removed the Outlined text fields lower-emphasis guidance and replaced it in Usage with filled-by-default and outlined only when filled has low contrast."
+        }
+      ],
+      "implementation": {
+        "status": "not-applicable",
+        "sourceRevision": 1,
+        "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
+        "evidence": [],
+        "notes": "Choosing the relative visual emphasis of outlined fields in a form is a product design decision."
+      },
+      "fixes": []
+    },
+    {
+      "id": "text-field-adjacent-label",
+      "statement": "A field may omit its internal label when a separate adjacent label identifies its purpose; align that label to the container's leading edge.",
+      "condition": "When a text field uses an external label.",
+      "basis": "explicit",
+      "notes": "",
+      "sourceHistory": [
+        {
+          "change": "added",
+          "date": "2026-10-25",
+          "url": "https://m3.material.io/components/text-fields/guidelines",
+          "section": "a2c6b301-66b1-412f-991a-bf9b7ad0a012",
+          "capture": "snapshots/material-guidance/20261025T165950.438436046Z-1975238135/capture.json",
+          "markdownSha256": "938cdd23fab56e899075680275c04443c64bf4e72b9c442fafe1eb7ca204d985",
+          "extractorVersion": 2,
+          "summary": "Adjacent-label guidance defines the valid exception and alignment."
+        },
+        {
+          "change": "removed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/text-fields/guidelines",
+          "section": "d65e62c9-97a4-437c-a099-23acea26e68a",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "3f0248852fd1bc9ed7c47ffa81256fc4b99b0f51a448257b2a335186c6fe9bc2",
+          "extractorVersion": 2,
+          "summary": "Upstream removed the Adjacent label subsection from Text fields guidelines."
+        }
+      ],
+      "implementation": {
+        "status": "not-applicable",
+        "sourceRevision": 1,
+        "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
+        "evidence": [],
+        "notes": "The specimen always uses an internal visible label; no separate adjacent-label form layout is present."
+      },
+      "fixes": []
+    },
+    {
+      "id": "text-field-density-target",
+      "statement": "Do not apply density by default if it lowers targets below 48×48 CSS pixels. If offering density control, keep the controls at least 48×48 CSS pixels so the setting can be reversed.",
+      "condition": "When offering compact text fields or a density option.",
+      "basis": "explicit",
+      "notes": "",
+      "sourceHistory": [
+        {
+          "change": "added",
+          "date": "2026-10-25",
+          "url": "https://m3.material.io/components/text-fields/guidelines",
+          "section": "3a7ddda6-8c13-4168-8a39-c8af6c4fd6f8",
+          "capture": "snapshots/material-guidance/20261025T165950.438436046Z-1975238135/capture.json",
+          "markdownSha256": "938cdd23fab56e899075680275c04443c64bf4e72b9c442fafe1eb7ca204d985",
+          "extractorVersion": 2,
+          "summary": "Density guidance sets default behavior and reversible control targets."
+        },
+        {
+          "change": "removed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/text-fields/guidelines",
+          "section": "page",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "3f0248852fd1bc9ed7c47ffa81256fc4b99b0f51a448257b2a335186c6fe9bc2",
+          "extractorVersion": 2,
+          "summary": "Upstream removed the Density / Avoid applying density by default sections from Text fields guidelines."
+        }
+      ],
+      "implementation": {
+        "status": "not-applicable",
+        "sourceRevision": 1,
+        "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
+        "evidence": [],
+        "notes": "No density control is offered for text fields in this implementation."
+      },
+      "fixes": []
+    }
+  ]
+}

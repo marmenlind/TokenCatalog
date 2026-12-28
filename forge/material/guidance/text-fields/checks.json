@@ -5,25 +5,31 @@
   "sources": [
     {
       "url": "https://m3.material.io/components/text-fields/overview",
-      "capture": "snapshots/material-guidance/20261025T165950.438436046Z-1975238135/capture.json",
-      "markdownSha256": "62be912cc567de48fe39ecaeaf93ef33943543f78aba6d9f2c394424d27a2fe9",
+      "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+      "markdownSha256": "756b4a02f1427e53c390a9115901021b8bd97a20cb3b1f3ada42c49298eb51fe",
       "extractorVersion": 2,
       "sections": [
         {
           "id": "page",
           "title": "Text fields",
           "status": "no-requirements",
-          "notes": "Introductory overview; container shape and label requirements are covered by text-field-container-shape and text-field-label; validated-field error guidance is covered by text-field-error-message."
+          "notes": "Introductory overview; states, labels, errors, and variants are mapped in specs and guidelines."
         },
         {
           "id": "8068ccb5-0cef-4cfb-85d8-fe1e33c363dd",
           "title": "Availability & resources",
           "status": "no-requirements",
-          "notes": "Platform implementation availability only."
+          "notes": "Platform implementation availability and design kit links only."
+        },
+        {
+          "id": "8d59be8f-f5fa-4342-9f2a-f21b7e5ab97c",
+          "title": "M3 Expressive update",
+          "status": "mapped",
+          "notes": "Removed active indicator, rounded corners, internal outlined label placement, and updated surface/label color tokens are mapped."
         },
         {
           "id": "e0ad92c3-25cb-4afb-9d95-9680fb3d5fe5",
-          "title": "Differences from M2",
+          "title": "Differences from M2 to M3 baseline",
           "status": "mapped",
           "notes": ""
         }
@@ -31,8 +37,8 @@
     },
     {
       "url": "https://m3.material.io/components/text-fields/specs",
-      "capture": "snapshots/material-guidance/20261025T165950.438436046Z-1975238135/capture.json",
-      "markdownSha256": "e802e5c7f6d5f63a28f2630eda1317f46a05fee0539c69bbab1304b9e13ca921",
+      "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+      "markdownSha256": "31a9c8ba2648c4f163530503a04d408abad7a5d2a6d78803ba4c1f82f47281f6",
       "extractorVersion": 2,
       "sections": [
         {
@@ -42,150 +48,150 @@
           "notes": "Repeated component description only."
         },
         {
+          "id": "754056c9-0f97-4c82-bf13-6cc475a4c831",
+          "title": "Variants",
+          "status": "no-requirements",
+          "notes": "Expressive filled and outlined overview illustration; geometry and behavior are mapped in Measurements and guidelines."
+        },
+        {
+          "id": "b9e85f9d-8474-4632-9e2f-b99351324d21",
+          "title": "Baseline variants",
+          "status": "no-requirements",
+          "notes": "Availability table noting baseline filled and outlined remain supported while expressive is recommended for new designs."
+        },
+        {
+          "id": "950f86e4-bffe-419c-855b-575fd42854b4",
+          "title": "Tokens & specs",
+          "status": "no-requirements",
+          "notes": "Interactive token browser reference for expressive text fields (md.comp.text-fields)."
+        },
+        {
+          "id": "b7aa6fae-3e53-4900-bf24-ea3c50994dd3",
+          "title": "Anatomy",
+          "status": "no-requirements",
+          "notes": "Expressive filled and outlined anatomy illustrations listing 10 parts; behavior is mapped in guidelines."
+        },
+        {
+          "id": "7f05962d-487c-40a9-9628-fde71f3e5fde",
+          "title": "Optional anatomy & layout",
+          "status": "no-requirements",
+          "notes": "Illustration showing optional supporting text, icons, prefix, suffix, and multi-line layouts; behavior is mapped in guidelines."
+        },
+        {
+          "id": "d7db8579-d2ae-4d1a-9990-55e000a7bddf",
+          "title": "Color",
+          "status": "mapped",
+          "notes": "Inspected expressive Color diagram (2026-12-28) and recorded upstream discrepancy between caption item 8 ('outline') and captured md.comp.text-fields.outline.color token ('outline-variant')."
+        },
+        {
+          "id": "fcfc8e1c-0236-4947-8e8d-66d7801276aa",
+          "title": "States",
+          "status": "no-requirements",
+          "notes": "Parent heading for expressive text field state matrices."
+        },
+        {
+          "id": "98dc96a1-6565-4cb9-84aa-61f00a24ac60",
+          "title": "Filled text field",
+          "status": "mapped",
+          "notes": "Empty and populated enabled, focused, hovered, error, and disabled states are mapped."
+        },
+        {
+          "id": "9340a4a3-9041-4a4c-a502-11030c371df9",
+          "title": "Outlined text field",
+          "status": "mapped",
+          "notes": "Empty and populated enabled, focused, hovered, error, and disabled states are mapped."
+        },
+        {
+          "id": "d5478e60-87a9-48cb-b19b-3c45fa80d9ff",
+          "title": "Measurements",
+          "status": "mapped",
+          "notes": "Inspected expressive Measurements diagram (2026-12-28) and recorded upstream token-vs-diagram discrepancies (12dp token vs 16dp diagram corner radius; label-small 11/16 token vs 12dp diagram supporting text height)."
+        },
+        {
+          "id": "16b6bc9b-f29c-4f24-8067-8accb48e8aff",
+          "title": "Customizing text fields",
+          "status": "mapped",
+          "notes": "Inspected connected vs standard diagram (2026-12-28): 2dp vertical gap and 4dp inner corners for connected fields, 20dp gap for standard fields."
+        },
+        {
+          "id": "2eefa57b-bf5f-4018-a0b3-68cce9b1f2be",
+          "title": "Baseline text fields",
+          "status": "no-requirements",
+          "notes": "Parent heading for baseline text field specs."
+        },
+        {
           "id": "88df6a4f-73b9-4b2d-8c19-353ad6cf6c74",
           "title": "Tokens & specs",
           "status": "no-requirements",
-          "notes": "Token browser reference only."
+          "notes": "Interactive token browser reference for baseline filled and outlined text fields."
         },
         {
           "id": "6d654d1d-262e-4697-858c-9a75e8e7c81d",
-          "title": "Filled text field",
+          "title": "Anatomy",
           "status": "no-requirements",
-          "notes": "Anatomy illustration lists optional and state-dependent elements; usage details are in guidelines."
+          "notes": "Baseline filled and outlined anatomy illustrations listing 9 parts."
         },
         {
           "id": "6c3985d7-37d9-4aaa-b03e-7fa616bb009c",
-          "title": "Filled text field color",
+          "title": "Color",
           "status": "unclear",
-          "notes": "Color roles are embedded in an uninspected diagram; role-to-element mapping cannot be confirmed."
+          "notes": "Baseline 12-item color mapping diagram image was not separately inspected; baseline color roles are token-driven."
         },
         {
           "id": "dbc210fc-c916-4d28-8541-f3ecdb954a62",
-          "title": "Filled text field states",
-          "status": "mapped",
-          "notes": ""
+          "title": "States",
+          "status": "no-requirements",
+          "notes": "Parent heading for baseline text field state diagrams."
+        },
+        {
+          "id": "544d001a-e0ce-49eb-b77b-89fe08acccc5",
+          "title": "Filled text field",
+          "status": "no-requirements",
+          "notes": "Baseline filled state illustration enumerating enabled, focused, hovered, error, and disabled for empty and populated; default states are mapped under expressive Filled text field."
         },
         {
           "id": "a3fc535d-b5c5-405d-9293-4671340d7411",
-          "title": "Filled text field error states",
-          "status": "mapped",
-          "notes": ""
+          "title": "Outlined text field",
+          "status": "no-requirements",
+          "notes": "Baseline outlined state illustration enumerating enabled, focused, hovered, error, and disabled for empty and populated; default states are mapped under expressive Outlined text field."
         },
         {
           "id": "8c032848-e442-46df-b25d-28f1315f234b",
-          "title": "Filled text field measurements",
+          "title": "Measurements",
           "status": "mapped",
-          "notes": ""
-        },
-        {
-          "id": "7022e83a-2ca6-4e3d-b3d8-788180258fd3",
-          "title": "Filled text field configurations",
-          "status": "no-requirements",
-          "notes": "Illustration lists supported optional content and multiline configuration; content behavior is specified in guidelines."
-        },
-        {
-          "id": "68b00bd6-ab40-4b4f-93d9-ed1fbbc5d06e",
-          "title": "Outlined text field",
-          "status": "no-requirements",
-          "notes": "Anatomy illustration lists optional and state-dependent elements; usage details are in guidelines."
-        },
-        {
-          "id": "09bbf086-55ac-47d0-ad4c-d4a4f53b0f96",
-          "title": "Outlined text field color",
-          "status": "unclear",
-          "notes": "Color roles are embedded in an uninspected diagram; role-to-element mapping cannot be confirmed."
-        },
-        {
-          "id": "28125724-06e2-48bc-ab9f-da8428190a14",
-          "title": "Outlined text field states",
-          "status": "mapped",
-          "notes": ""
-        },
-        {
-          "id": "cf537769-a896-47b0-b56b-8da09e0e00c2",
-          "title": "Outlined text field error states",
-          "status": "mapped",
-          "notes": ""
-        },
-        {
-          "id": "3a56b7a8-3a45-4d27-b95a-644fe38864e1",
-          "title": "Outlined text field measurements",
-          "status": "mapped",
-          "notes": ""
-        },
-        {
-          "id": "ac785109-eb13-48bb-b621-e5aad80444d7",
-          "title": "Outlined text field configurations",
-          "status": "no-requirements",
-          "notes": "Illustration lists supported optional content and multiline configuration; content behavior is specified in guidelines."
+          "notes": "Baseline measurements and Baseline-vs-Expressive comparison table are mapped."
         }
       ]
     },
     {
       "url": "https://m3.material.io/components/text-fields/guidelines",
-      "capture": "snapshots/material-guidance/20261025T165950.438436046Z-1975238135/capture.json",
-      "markdownSha256": "938cdd23fab56e899075680275c04443c64bf4e72b9c442fafe1eb7ca204d985",
+      "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+      "markdownSha256": "3f0248852fd1bc9ed7c47ffa81256fc4b99b0f51a448257b2a335186c6fe9bc2",
       "extractorVersion": 2,
       "sections": [
         {
           "id": "page",
           "title": "Text fields",
           "status": "no-requirements",
-          "notes": "Introductory description only."
+          "notes": "Introductory description and hero image only."
         },
         {
           "id": "c9cc8472-c2c4-4801-8aea-924b2064940c",
           "title": "Usage",
           "status": "mapped",
-          "notes": ""
-        },
-        {
-          "id": "1206edf3-4472-4c05-90e7-8efe7e409ea2",
-          "title": "Outlined text fields",
-          "status": "mapped",
-          "notes": ""
+          "notes": "Purpose, filled default vs outlined low-contrast exception, and single-variant-per-form rule are mapped."
         },
         {
           "id": "83956188-4d8f-4c11-9389-aaba30b10214",
-          "title": "Choosing text fields",
-          "status": "no-requirements",
-          "notes": "Parent heading; selection criteria and mixed-variant constraints appear in child sections."
-        },
-        {
-          "id": "41739469-aef7-4cb0-b0b4-45aea6141c84",
-          "title": "Choosing text fields",
+          "title": "Layout",
           "status": "mapped",
-          "notes": ""
-        },
-        {
-          "id": "7719e269-eeea-4be8-8c03-510e0b52ba75",
-          "title": "Using both text field variants on the same screen",
-          "status": "mapped",
-          "notes": ""
+          "notes": "Single-line, multi-line, and fixed-height layouts are mapped."
         },
         {
           "id": "6be8deda-2eed-4765-9e32-98c2563d6c1c",
-          "title": "Anatomy",
-          "status": "no-requirements",
-          "notes": "Parent heading; behavior of anatomy elements is described in its child sections."
-        },
-        {
-          "id": "258c28a6-f70e-4441-8c3d-30d0ad007a11",
-          "title": "Filled text field",
-          "status": "no-requirements",
-          "notes": "Anatomy illustration only; its elements and behavior are specified by the focused child sections."
-        },
-        {
-          "id": "d3b11e27-316f-4faf-9a1a-0ffd243a0ea8",
-          "title": "Outlined text field",
-          "status": "no-requirements",
-          "notes": "Anatomy illustration only; its elements and behavior are specified by the focused child sections."
-        },
-        {
-          "id": "2c4fc9be-b266-4975-bdef-968ead47736e",
-          "title": "Containers",
+          "title": "Space for text between standard fields",
           "status": "mapped",
-          "notes": ""
+          "notes": "Minimum 20dp vertical spacing between standard text fields is mapped."
         },
         {
           "id": "d65e62c9-97a4-437c-a099-23acea26e68a",
@@ -194,38 +200,26 @@
           "notes": ""
         },
         {
-          "id": "a2c6b301-66b1-412f-991a-bf9b7ad0a012",
-          "title": "Adjacent label",
-          "status": "mapped",
-          "notes": ""
-        },
-        {
           "id": "6c36a812-273d-4f5d-9102-2f00386c9145",
-          "title": "Required text indicator",
-          "status": "mapped",
-          "notes": ""
-        },
-        {
-          "id": "caf14aa9-26ce-48cc-9076-3a383a9ad679",
-          "title": "Input text",
+          "title": "Indicating required text fields",
           "status": "mapped",
           "notes": ""
         },
         {
           "id": "b1b1614b-6780-4ffe-bd9a-d3f4002940b2",
-          "title": "Prefix text",
+          "title": "Prefix & suffix text",
           "status": "mapped",
-          "notes": ""
-        },
-        {
-          "id": "bf5a00a9-9882-447b-a5fb-4e1e05ac77fa",
-          "title": "Suffix text",
-          "status": "mapped",
-          "notes": ""
+          "notes": "Prefix and suffix usage and optional right-alignment with suffix are mapped."
         },
         {
           "id": "6aeaf1ef-d864-455d-9758-d0a0a6c0269e",
-          "title": "Supporting text & character counter",
+          "title": "Supporting text & counters",
+          "status": "mapped",
+          "notes": ""
+        },
+        {
+          "id": "f572b53d-1a15-4ede-881a-80adbbdc24a5",
+          "title": "Read-only fields",
           "status": "mapped",
           "notes": ""
         },
@@ -245,38 +239,50 @@
           "id": "5c8a5f07-b1a5-455f-bf76-7ff0d724f6b0",
           "title": "Icons & images",
           "status": "mapped",
-          "notes": ""
-        },
-        {
-          "id": "f572b53d-1a15-4ede-881a-80adbbdc24a5",
-          "title": "Read-only fields",
-          "status": "mapped",
-          "notes": ""
+          "notes": "Nested icon buttons, default clear icon button, status/voice/dropdown icons, and 24dp images are mapped."
         },
         {
           "id": "e02794db-ef97-4d04-a9bc-3226e28d37b0",
           "title": "Adaptive design",
+          "status": "no-requirements",
+          "notes": "Parent heading for large-screen and RTL subsections."
+        },
+        {
+          "id": "c4f232ff-3e4e-4388-9af2-0aa0bc763885",
+          "title": "Large screen layouts",
           "status": "mapped",
           "notes": ""
         },
         {
           "id": "9524b560-c6e3-4287-a47d-77e13469be36",
-          "title": "Density",
-          "status": "no-requirements",
-          "notes": "Parent heading; default and reversible density constraints are mapped in the child section."
+          "title": "RTL languages",
+          "status": "mapped",
+          "notes": "Reversing field layout and directional icon mirroring in RTL are mapped."
         },
         {
           "id": "3a7ddda6-8c13-4168-8a39-c8af6c4fd6f8",
-          "title": "Avoid applying density by default",
+          "title": "Connected text fields",
           "status": "mapped",
-          "notes": ""
+          "notes": "Opt-in connected grouping and 3-field maximum are mapped."
+        },
+        {
+          "id": "163bcd20-9483-425e-b244-107e911b6dad",
+          "title": "Don’t group error text for multiple connected fields",
+          "status": "mapped",
+          "notes": "Per-field error push-down and reconnection upon resolution are mapped."
+        },
+        {
+          "id": "449b03e9-dfe6-4a10-8e46-732a20656474",
+          "title": "Connected text fields only have one line of error text",
+          "status": "mapped",
+          "notes": "Single-line error constraint on connected fields is mapped."
         }
       ]
     },
     {
       "url": "https://m3.material.io/components/text-fields/accessibility",
-      "capture": "snapshots/material-guidance/20261025T165950.438436046Z-1975238135/capture.json",
-      "markdownSha256": "ac9c49149cc59a6e6a01718743e95dc0ab5723fb410f08c4915028d705d665b4",
+      "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+      "markdownSha256": "367a4cb6fa035279f8bd22706733c71428b2324c8bf438f4101e4a542e2bf869",
       "extractorVersion": 2,
       "sections": [
         {
@@ -295,17 +301,47 @@
           "id": "bed72f5e-f232-40c9-b215-2fdc2fefdf45",
           "title": "Interaction & style",
           "status": "mapped",
-          "notes": ""
+          "notes": "Active state cues and 4.5:1 text / 3:1 icon contrast thresholds are mapped."
         },
         {
           "id": "9d3e14a2-64f1-4236-bed0-edacd06b490e",
           "title": "Keyboard navigation",
           "status": "mapped",
-          "notes": ""
+          "notes": "Tab entry through optional leading icon button to enabled text field is mapped."
         },
         {
           "id": "101b7337-c788-41c8-8027-7884da77bc89",
           "title": "Labeling elements",
+          "status": "mapped",
+          "notes": "Field label and Input field role are mapped here; adornment and state subsections are mapped in their child sections."
+        },
+        {
+          "id": "269880b5-9a83-4509-9c02-d836cdd7538f",
+          "title": "Icons & buttons",
+          "status": "mapped",
+          "notes": ""
+        },
+        {
+          "id": "524c687e-3726-49d5-9f2c-67d0ae1499b2",
+          "title": "Supporting text",
+          "status": "mapped",
+          "notes": ""
+        },
+        {
+          "id": "20694376-8235-4b06-9d0d-94f4e504a612",
+          "title": "Errors",
+          "status": "mapped",
+          "notes": ""
+        },
+        {
+          "id": "9c1d6843-636d-4041-adb9-f4a365a3184f",
+          "title": "Counters",
+          "status": "mapped",
+          "notes": ""
+        },
+        {
+          "id": "c27882a3-48e3-49c8-8760-8cd0602b935c",
+          "title": "Asterisks in required fields",
           "status": "mapped",
           "notes": ""
         }
@@ -348,7 +384,7 @@
     },
     {
       "id": "filled-text-field-states",
-      "statement": "Represent enabled, focused, hovered, and disabled states for both empty and populated filled fields.",
+      "statement": "Represent enabled, focused, hovered, error, and disabled states for both empty and populated expressive filled text fields.",
       "condition": "For filled text fields in empty and populated states.",
       "basis": "explicit",
       "notes": "",
@@ -362,26 +398,47 @@
           "markdownSha256": "e802e5c7f6d5f63a28f2630eda1317f46a05fee0539c69bbab1304b9e13ca921",
           "extractorVersion": 2,
           "summary": "State diagram enumerates four interaction states for empty and populated filled fields."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/text-fields/specs",
+          "section": "98dc96a1-6565-4cb9-84aa-61f00a24ac60",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "31a9c8ba2648c4f163530503a04d408abad7a5d2a6d78803ba4c1f82f47281f6",
+          "extractorVersion": 2,
+          "summary": "Updated for M3 Expressive Filled text field 10-state matrix (enabled, focused, hovered, error, disabled for empty and populated)."
         }
       ],
       "implementation": {
-        "status": "unclear",
-        "sourceRevision": 1,
-        "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
+        "status": "verified",
+        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
         "evidence": [
           {
             "kind": "code",
-            "location": "forge/components/styles/text-fields.css:1-78",
-            "result": "Filled fields share state/outline variables and an explicit focus ring; enabled, hover and disabled populated/empty states are not fully evidenced in this CSS excerpt."
+            "location": "forge/material/components/generate-components.mjs; forge/components/styles/text-fields.css",
+            "result": "Expressive Filled maps all 49 active md.comp.text-fields tokens across enabled, hovered, focused, error, and disabled states."
+          },
+          {
+            "kind": "browser",
+            "location": "http://100.81.58.21:8087/components/text-fields (Chromium 1280x900 and 390x844)",
+            "result": "Verified Expressive Filled Enabled, Hovered, Focused (3px primary inner outline at -3px offset), and Disabled tiles across empty and populated states with no bottom active indicator."
           }
         ],
-        "notes": "The full state matrix was not exercised."
+        "notes": "",
+        "sourceRevision": 2
       },
-      "fixes": []
+      "fixes": [
+        {
+          "commit": "af21a37c22d61fddcf02944995815e610d01d652",
+          "sourceRevision": 2,
+          "summary": "Implement Expressive Filled text field states using md.comp.text-fields tokens with 3dp inner focus ring and no bottom active indicator"
+        }
+      ]
     },
     {
       "id": "filled-text-field-error-states",
-      "statement": "Represent enabled, focused, and hovered error states for both empty and populated filled fields. Keep the error message below the field as supporting text until corrected.",
+      "statement": "Represent error states for both empty and populated expressive filled text fields (using error-container fill, error label/icon/supporting text, and error focus outline when focused) and keep the error message below the field until corrected.",
       "condition": "For filled text fields with invalid input.",
       "basis": "explicit",
       "notes": "",
@@ -395,27 +452,53 @@
           "markdownSha256": "e802e5c7f6d5f63a28f2630eda1317f46a05fee0539c69bbab1304b9e13ca921",
           "extractorVersion": 2,
           "summary": "Error-state section lists states and specifies error-message placement and duration."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/text-fields/specs",
+          "section": "98dc96a1-6565-4cb9-84aa-61f00a24ac60",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "31a9c8ba2648c4f163530503a04d408abad7a5d2a6d78803ba4c1f82f47281f6",
+          "extractorVersion": 2,
+          "summary": "Error states moved into expressive Filled text field states with error-container fill and error focus styling."
         }
       ],
       "implementation": {
-        "status": "unclear",
-        "sourceRevision": 1,
-        "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
+        "status": "verified",
+        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
         "evidence": [
           {
             "kind": "code",
-            "location": "forge/components/styles/text-fields.css:1-78",
-            "result": "The field style has state variables but this specimen does not render an error message state or prove the required empty/populated error variants."
+            "location": "forge/components/styles/text-fields.css; forge/material/components/generate-components.mjs",
+            "result": "Invalid expressive filled fields render error-container surface fill, error label/icon/supporting colors, and var(--_field-caret) (error) inner focus outline when focused."
+          },
+          {
+            "kind": "browser",
+            "location": "http://100.81.58.21:8087/components/text-fields (Chromium 1280x900)",
+            "result": "Verified Filled Error Enabled, Hovered, Focused (rgb(186, 26, 26) 3px inner ring), and Disabled tiles render error-container fill, trailing error icon, and error message below the field."
           }
         ],
-        "notes": "The error-state implementation path needs further inspection."
+        "notes": "",
+        "sourceRevision": 2
       },
-      "fixes": []
+      "fixes": [
+        {
+          "commit": "af21a37c22d61fddcf02944995815e610d01d652",
+          "sourceRevision": 2,
+          "summary": "Apply error-container fill and error token colors on invalid expressive filled text fields"
+        },
+        {
+          "commit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
+          "sourceRevision": 2,
+          "summary": "Use error caret token color for the 3dp inner focus outline on invalid expressive text fields"
+        }
+      ]
     },
     {
       "id": "filled-text-field-measurements",
-      "statement": "Use 56dp container and target heights, 8dp top/bottom padding, vertically centered empty label and icons, 16dp side padding without icons or 12dp with icons, 16dp icon/text gap, 4dp supporting-text/counter top padding, and 16dp gap between supporting text and counter.",
-      "condition": "When sizing and laying out filled text fields.",
+      "statement": "Baseline filled text fields use 56dp height, 4dp top corner radius, 12dp horizontal padding and supporting text inset, 4dp supporting-text top padding, and 16dp supporting-text height.",
+      "condition": "When sizing and laying out baseline filled text fields.",
       "basis": "explicit",
       "notes": "",
       "sourceHistory": [
@@ -428,11 +511,21 @@
           "markdownSha256": "e802e5c7f6d5f63a28f2630eda1317f46a05fee0539c69bbab1304b9e13ca921",
           "extractorVersion": 2,
           "summary": "Measurements table specifies filled-field dimensions and spacing."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/text-fields/specs",
+          "section": "8c032848-e442-46df-b25d-28f1315f234b",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "31a9c8ba2648c4f163530503a04d408abad7a5d2a6d78803ba4c1f82f47281f6",
+          "extractorVersion": 2,
+          "summary": "Scoped to Baseline text fields Measurements table; expressive dimensions are tracked separately in expressive-text-field-measurements."
         }
       ],
       "implementation": {
         "status": "unclear",
-        "sourceRevision": 1,
+        "sourceRevision": 2,
         "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
         "evidence": [
           {
@@ -447,7 +540,7 @@
     },
     {
       "id": "outlined-text-field-states",
-      "statement": "Represent enabled, focused, hovered, and disabled states for both empty and populated outlined fields.",
+      "statement": "Represent enabled, focused, hovered, error, and disabled states for both empty and populated expressive outlined text fields.",
       "condition": "For outlined text fields in empty and populated states.",
       "basis": "explicit",
       "notes": "",
@@ -461,26 +554,47 @@
           "markdownSha256": "e802e5c7f6d5f63a28f2630eda1317f46a05fee0539c69bbab1304b9e13ca921",
           "extractorVersion": 2,
           "summary": "State diagram enumerates four interaction states for empty and populated outlined fields."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/text-fields/specs",
+          "section": "9340a4a3-9041-4a4c-a502-11030c371df9",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "31a9c8ba2648c4f163530503a04d408abad7a5d2a6d78803ba4c1f82f47281f6",
+          "extractorVersion": 2,
+          "summary": "Updated for M3 Expressive Outlined text field 10-state matrix."
         }
       ],
       "implementation": {
-        "status": "unclear",
-        "sourceRevision": 1,
-        "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
+        "status": "verified",
+        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
         "evidence": [
           {
             "kind": "code",
-            "location": "forge/components/styles/text-fields.css:1-78",
-            "result": "Outlined fields share state/outline variables and an explicit focus ring; enabled, hover and disabled populated/empty states are not fully evidenced in this CSS excerpt."
+            "location": "forge/components/ui/templates/fields.templ; forge/components/styles/text-fields.css",
+            "result": "Expressive Outlined renders without a fieldset border notch, uses internal label placement, and applies 1dp outline-variant stroke plus 3dp inner focus outline."
+          },
+          {
+            "kind": "browser",
+            "location": "http://100.81.58.21:8087/components/text-fields (Chromium 1280x900)",
+            "result": "Verified Expressive Outlined Enabled, Hovered, Focused (3px primary inner outline), and Disabled states render cleanly with internal floating label and no border notch."
           }
         ],
-        "notes": "The full state matrix was not exercised."
+        "notes": "",
+        "sourceRevision": 2
       },
-      "fixes": []
+      "fixes": [
+        {
+          "commit": "af21a37c22d61fddcf02944995815e610d01d652",
+          "sourceRevision": 2,
+          "summary": "Implement Expressive Outlined text field states with internal floating label (no fieldset notch) and 3dp inner focus outline"
+        }
+      ]
     },
     {
       "id": "outlined-text-field-error-states",
-      "statement": "Represent enabled, focused, and hovered error states for both empty and populated outlined fields. Keep the error message below the field as supporting text until corrected.",
+      "statement": "Represent error states for both empty and populated expressive outlined text fields (with error stroke, error label/icon/supporting text, and error focus outline when focused) and keep the error message below the field until corrected.",
       "condition": "For outlined text fields with invalid input.",
       "basis": "explicit",
       "notes": "",
@@ -494,27 +608,53 @@
           "markdownSha256": "e802e5c7f6d5f63a28f2630eda1317f46a05fee0539c69bbab1304b9e13ca921",
           "extractorVersion": 2,
           "summary": "Error-state section lists states and specifies error-message placement and duration."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/text-fields/specs",
+          "section": "9340a4a3-9041-4a4c-a502-11030c371df9",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "31a9c8ba2648c4f163530503a04d408abad7a5d2a6d78803ba4c1f82f47281f6",
+          "extractorVersion": 2,
+          "summary": "Error states moved into expressive Outlined text field states."
         }
       ],
       "implementation": {
-        "status": "unclear",
-        "sourceRevision": 1,
-        "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
+        "status": "verified",
+        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
         "evidence": [
           {
             "kind": "code",
-            "location": "forge/components/styles/text-fields.css:1-78",
-            "result": "The field style has state variables but this specimen does not render an error message state or prove the required empty/populated error variants."
+            "location": "forge/components/styles/text-fields.css",
+            "result": "Invalid expressive outlined fields use error outline, error label/icon/supporting colors, and var(--_field-caret) (error) 3dp inner focus outline when focused."
+          },
+          {
+            "kind": "browser",
+            "location": "http://100.81.58.21:8087/components/text-fields (Chromium 1280x900)",
+            "result": "Verified Outlined Error Enabled, Hovered, Focused (rgb(186, 26, 26) 3px inner ring), and Disabled tiles render red outline, trailing error icon, and error message below the field."
           }
         ],
-        "notes": "The error-state implementation path needs further inspection."
+        "notes": "",
+        "sourceRevision": 2
       },
-      "fixes": []
+      "fixes": [
+        {
+          "commit": "af21a37c22d61fddcf02944995815e610d01d652",
+          "sourceRevision": 2,
+          "summary": "Apply md.comp.text-fields error tokens on invalid expressive outlined text fields"
+        },
+        {
+          "commit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
+          "sourceRevision": 2,
+          "summary": "Use error caret token color for the 3dp inner focus outline on invalid expressive outlined text fields"
+        }
+      ]
     },
     {
       "id": "outlined-text-field-measurements",
-      "statement": "Use a 56dp container and target height; 16dp side padding without icons or 12dp with icons, 16dp icon/text spacing, vertically centered icons and label, 4dp supporting-text/counter top padding, and 16dp gap between supporting text and counter. With populated label text use 4dp left/right padding.",
-      "condition": "When sizing and laying out outlined text fields.",
+      "statement": "Baseline outlined text fields use 56dp height, 4dp corner radius, 12dp horizontal padding and supporting text inset, 4dp supporting-text top padding, and 16dp supporting-text height.",
+      "condition": "When sizing and laying out baseline outlined text fields.",
       "basis": "explicit",
       "notes": "",
       "sourceHistory": [
@@ -527,11 +667,21 @@
           "markdownSha256": "e802e5c7f6d5f63a28f2630eda1317f46a05fee0539c69bbab1304b9e13ca921",
           "extractorVersion": 2,
           "summary": "Measurements table specifies outlined-field dimensions and spacing."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/text-fields/specs",
+          "section": "8c032848-e442-46df-b25d-28f1315f234b",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "31a9c8ba2648c4f163530503a04d408abad7a5d2a6d78803ba4c1f82f47281f6",
+          "extractorVersion": 2,
+          "summary": "Merged into Baseline text fields Measurements table; expressive dimensions are tracked in expressive-text-field-measurements."
         }
       ],
       "implementation": {
         "status": "unclear",
-        "sourceRevision": 1,
+        "sourceRevision": 2,
         "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
         "evidence": [
           {
@@ -572,35 +722,8 @@
       "fixes": []
     },
     {
-      "id": "outlined-field-emphasis",
-      "statement": "Outlined fields have less visual emphasis than filled fields and can simplify forms containing many fields.",
-      "condition": "When selecting a lower-emphasis style for a dense form.",
-      "basis": "explicit",
-      "notes": "",
-      "sourceHistory": [
-        {
-          "change": "added",
-          "date": "2026-10-25",
-          "url": "https://m3.material.io/components/text-fields/guidelines",
-          "section": "1206edf3-4472-4c05-90e7-8efe7e409ea2",
-          "capture": "snapshots/material-guidance/20261025T165950.438436046Z-1975238135/capture.json",
-          "markdownSha256": "938cdd23fab56e899075680275c04443c64bf4e72b9c442fafe1eb7ca204d985",
-          "extractorVersion": 2,
-          "summary": "Guidance describes outlined fields' relative emphasis and form use."
-        }
-      ],
-      "implementation": {
-        "status": "not-applicable",
-        "sourceRevision": 1,
-        "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
-        "evidence": [],
-        "notes": "Choosing the relative visual emphasis of outlined fields in a form is a product design decision."
-      },
-      "fixes": []
-    },
-    {
       "id": "text-field-variant-choice",
-      "statement": "Choose filled or outlined style based on the app's visual style and goals and the need to remain distinct from other components and surrounding content.",
+      "statement": "Use filled text fields by default; only use outlined text fields when filled text fields have low contrast against the surrounding background surface.",
       "condition": "When choosing a text-field variant.",
       "basis": "explicit",
       "notes": "",
@@ -614,20 +737,47 @@
           "markdownSha256": "938cdd23fab56e899075680275c04443c64bf4e72b9c442fafe1eb7ca204d985",
           "extractorVersion": 2,
           "summary": "Variant choice guidance gives visual-style, UI-goal, and distinction criteria."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/text-fields/guidelines",
+          "section": "c9cc8472-c2c4-4801-8aea-924b2064940c",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "3f0248852fd1bc9ed7c47ffa81256fc4b99b0f51a448257b2a335186c6fe9bc2",
+          "extractorVersion": 2,
+          "summary": "Moved into Usage and changed from neutral visual-style choice to filled-by-default with outlined reserved for low-contrast backgrounds."
         }
       ],
       "implementation": {
-        "status": "not-applicable",
-        "sourceRevision": 1,
-        "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
-        "evidence": [],
-        "notes": "Selecting filled versus outlined for the app visual style is a product design decision; both variants are implemented."
+        "status": "verified",
+        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
+        "evidence": [
+          {
+            "kind": "code",
+            "location": "forge/components/ui/internal/model/field.go; catalog/web/internal/playground/selection.go",
+            "result": "TextField defaults to Expressive Filled while keeping Variant: Outlined and Style: Baseline opt-in."
+          },
+          {
+            "kind": "browser",
+            "location": "http://100.81.58.21:8087/components/text-fields (Chromium 1280x900)",
+            "result": "Verified default /components/text-fields load opens with Style: Expressive and Variant: Filled."
+          }
+        ],
+        "notes": "",
+        "sourceRevision": 2
       },
-      "fixes": []
+      "fixes": [
+        {
+          "commit": "af21a37c22d61fddcf02944995815e610d01d652",
+          "sourceRevision": 2,
+          "summary": "Default Expressive text fields and the Catalog text-fields playground to Filled with Outlined opt-in"
+        }
+      ]
     },
     {
       "id": "text-field-region-consistency",
-      "statement": "If both variants appear in one UI, use them consistently in separate regions; do not intermingle them in the same region or form.",
+      "statement": "Use only one kind of text field variant per form; do not mix filled and outlined text fields on the same page.",
       "condition": "When a screen uses filled and outlined fields together.",
       "basis": "explicit",
       "notes": "",
@@ -641,11 +791,21 @@
           "markdownSha256": "938cdd23fab56e899075680275c04443c64bf4e72b9c442fafe1eb7ca204d985",
           "extractorVersion": 2,
           "summary": "Mixed-variant guidance restricts the variants to separate regions."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/text-fields/guidelines",
+          "section": "c9cc8472-c2c4-4801-8aea-924b2064940c",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "3f0248852fd1bc9ed7c47ffa81256fc4b99b0f51a448257b2a335186c6fe9bc2",
+          "extractorVersion": 2,
+          "summary": "Moved into Usage and tightened wording to disallow mixing filled and outlined variants on the same page/form."
         }
       ],
       "implementation": {
         "status": "not-applicable",
-        "sourceRevision": 1,
+        "sourceRevision": 2,
         "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
         "evidence": [],
         "notes": "Whether variants are mixed within the same product region is host form composition."
@@ -654,10 +814,10 @@
     },
     {
       "id": "text-field-container-shape",
-      "statement": "Use a fill and stroke around the whole container or just its bottom edge; vary stroke color or thickness to show active state. Outlined containers have rounded corners; filled containers have rounded top and square bottom corners.",
-      "condition": "When styling filled or outlined text-field containers.",
+      "statement": "Expressive filled and outlined text fields remove the bottom active indicator and round all four container corners (with baseline filled retaining square bottom corners and an active indicator).",
+      "condition": "When styling expressive or baseline text-field containers.",
       "basis": "explicit",
-      "notes": "",
+      "notes": "Upstream discrepancy: M3 Expressive specs diagrams and comparison table depict a 16dp corner radius while captured token md.comp.text-fields.container.shape resolves to corner.medium (12dp). Forge follows the captured 12dp token without adding a local override.",
       "sourceHistory": [
         {
           "change": "added",
@@ -668,26 +828,47 @@
           "markdownSha256": "938cdd23fab56e899075680275c04443c64bf4e72b9c442fafe1eb7ca204d985",
           "extractorVersion": 2,
           "summary": "Container guidance specifies fill/stroke, active cue, and variant corner shapes."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/text-fields/overview",
+          "section": "8d59be8f-f5fa-4342-9f2a-f21b7e5ab97c",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "756b4a02f1427e53c390a9115901021b8bd97a20cb3b1f3ada42c49298eb51fe",
+          "extractorVersion": 2,
+          "summary": "M3 Expressive removed the active indicator and updated both filled and outlined containers to all-four rounded corners."
         }
       ],
       "implementation": {
-        "status": "implemented",
-        "sourceRevision": 1,
-        "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
+        "status": "verified",
+        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
         "evidence": [
           {
             "kind": "code",
-            "location": "forge/components/styles/text-fields.css:24-47",
-            "result": "Field shape and fill/stroke are token-bound, supporting separate outlined and filled containers."
+            "location": "forge/material/components/generate-components.mjs; forge/components/styles/text-fields.css",
+            "result": "Expressive filled and outlined fields bind md.comp.text-fields.container.shape (12dp) on all four corners with no bottom active indicator; baseline fields retain 4dp top corners and active indicator under data-control=\"baseline\"."
+          },
+          {
+            "kind": "browser",
+            "location": "http://100.81.58.21:8087/components/text-fields (Chromium 1280x900)",
+            "result": "Verified Expressive Filled and Outlined render 12px border-radius on all four corners with zero bottom active indicator, and Baseline toggle restores 4px corners, bottom indicator, and outlined notch."
           }
         ],
-        "notes": ""
+        "notes": "Follows captured md.comp.text-fields.container.shape (corner.medium = 12dp) rather than the 16dp spec diagram illustration.",
+        "sourceRevision": 2
       },
-      "fixes": []
+      "fixes": [
+        {
+          "commit": "af21a37c22d61fddcf02944995815e610d01d652",
+          "sourceRevision": 2,
+          "summary": "Remove filled bottom active indicator and apply all-four rounded container shape token on expressive text fields while preserving baseline styles under data-control=\"baseline\""
+        }
+      ]
     },
     {
       "id": "text-field-label",
-      "statement": "Every field must have a short, clear, fully visible label describing requested information. Align it with input text, keep it on one line without truncation, and keep it visible; when focused, move it from the middle to the top of the container.",
+      "statement": "Every text field needs short, clear, always-visible single-line label text aligned with input text without truncation or wrapping; when focused or filled, the label moves from the vertical center to the top inside the container on both filled and outlined expressive fields.",
       "condition": "When labeling an editable text field.",
       "basis": "explicit",
       "notes": "",
@@ -701,53 +882,47 @@
           "markdownSha256": "938cdd23fab56e899075680275c04443c64bf4e72b9c442fafe1eb7ca204d985",
           "extractorVersion": 2,
           "summary": "Label guidance specifies presence, alignment, visibility, brevity, and focused movement."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/text-fields/guidelines",
+          "section": "d65e62c9-97a4-437c-a099-23acea26e68a",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "3f0248852fd1bc9ed7c47ffa81256fc4b99b0f51a448257b2a335186c6fe9bc2",
+          "extractorVersion": 2,
+          "summary": "Updated label guidance for M3 Expressive: outlined label now moves to the internal top of the container matching filled placement."
         }
       ],
       "implementation": {
-        "status": "implemented",
-        "sourceRevision": 1,
-        "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
+        "status": "verified",
+        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
         "evidence": [
           {
             "kind": "code",
-            "location": "catalog/web/specimen_field.templ:7-18",
-            "result": "Each input has a visible associated label, and CSS moves it from center to the top when focused or populated."
+            "location": "forge/components/ui/templates/fields.templ; forge/components/styles/text-fields.css",
+            "result": "Both expressive filled and expressive outlined text fields float the label from center to internal top inside the container with no border cutout."
+          },
+          {
+            "kind": "browser",
+            "location": "http://100.81.58.21:8087/components/text-fields (Chromium 1280x900)",
+            "result": "Verified empty labels sit vertically centered and populated/focused labels sit cleanly at the internal top on both Filled and Outlined expressive fields."
           }
         ],
-        "notes": ""
+        "notes": "",
+        "sourceRevision": 2
       },
-      "fixes": []
-    },
-    {
-      "id": "text-field-adjacent-label",
-      "statement": "A field may omit its internal label when a separate adjacent label identifies its purpose; align that label to the container's leading edge.",
-      "condition": "When a text field uses an external label.",
-      "basis": "explicit",
-      "notes": "",
-      "sourceHistory": [
+      "fixes": [
         {
-          "change": "added",
-          "date": "2026-10-25",
-          "url": "https://m3.material.io/components/text-fields/guidelines",
-          "section": "a2c6b301-66b1-412f-991a-bf9b7ad0a012",
-          "capture": "snapshots/material-guidance/20261025T165950.438436046Z-1975238135/capture.json",
-          "markdownSha256": "938cdd23fab56e899075680275c04443c64bf4e72b9c442fafe1eb7ca204d985",
-          "extractorVersion": 2,
-          "summary": "Adjacent-label guidance defines the valid exception and alignment."
+          "commit": "af21a37c22d61fddcf02944995815e610d01d652",
+          "sourceRevision": 2,
+          "summary": "Render expressive outlined labels internally at the top of the container without a fieldset notch"
         }
-      ],
-      "implementation": {
-        "status": "not-applicable",
-        "sourceRevision": 1,
-        "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
-        "evidence": [],
-        "notes": "The specimen always uses an internal visible label; no separate adjacent-label form layout is present."
-      },
-      "fixes": []
+      ]
     },
     {
       "id": "text-field-required-mark",
-      "statement": "Mark required fields with an asterisk next to the field label and explain that asterisks mean required using supporting text or one note at the form start. Mark all required fields and use the required-text color for the asterisk when applicable.",
+      "statement": "Clearly identify all required fields using a form-level note, 'Required' or 'Optional' supporting text, or an asterisk next to the label with an explanation ideally in the same color.",
       "condition": "When a form contains required fields.",
       "basis": "explicit",
       "notes": "",
@@ -761,11 +936,21 @@
           "markdownSha256": "938cdd23fab56e899075680275c04443c64bf4e72b9c442fafe1eb7ca204d985",
           "extractorVersion": 2,
           "summary": "Required-field guidance specifies marker, explanation options, completeness, and color consistency."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/text-fields/guidelines",
+          "section": "6c36a812-273d-4f5d-9102-2f00386c9145",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "3f0248852fd1bc9ed7c47ffa81256fc4b99b0f51a448257b2a335186c6fe9bc2",
+          "extractorVersion": 2,
+          "summary": "Section renamed Indicating required text fields and expanded to explicitly include 'Required'/'Optional' supporting text."
         }
       ],
       "implementation": {
         "status": "unclear",
-        "sourceRevision": 1,
+        "sourceRevision": 2,
         "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
         "evidence": [
           {
@@ -780,7 +965,7 @@
     },
     {
       "id": "text-field-input-modes",
-      "statement": "Use single-line fields for one line of input; overflow scrolls horizontally and they are unsuitable for long responses. Multi-line fields grow and wrap as text is entered. Text areas are fixed-height, wrap, and scroll vertically; use them instead of multiline fields on web and size them to fit mobile screens.",
+      "statement": "Use single-line fields (horizontal scroll) for short inputs, growing multi-line fields to keep initial layouts compact, and fixed-height vertically scrolling fields on web to encourage longer responses.",
       "condition": "When selecting or configuring an input field for expected response length and platform.",
       "basis": "explicit",
       "notes": "",
@@ -794,11 +979,21 @@
           "markdownSha256": "938cdd23fab56e899075680275c04443c64bf4e72b9c442fafe1eb7ca204d985",
           "extractorVersion": 2,
           "summary": "Input guidance distinguishes single-line, growing multiline, and fixed-height text-area behavior and platform use."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/text-fields/guidelines",
+          "section": "83956188-4d8f-4c11-9389-aaba30b10214",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "3f0248852fd1bc9ed7c47ffa81256fc4b99b0f51a448257b2a335186c6fe9bc2",
+          "extractorVersion": 2,
+          "summary": "Moved from Input text into Layout and renamed text areas to fixed-height text."
         }
       ],
       "implementation": {
         "status": "not-applicable",
-        "sourceRevision": 1,
+        "sourceRevision": 2,
         "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
         "evidence": [],
         "notes": "This package renders single-line text fields; multiline and textarea mode selection is a separate form control choice."
@@ -840,7 +1035,7 @@
     },
     {
       "id": "text-field-suffix",
-      "statement": "Use suffix text for a unit, limit, or domain that follows the entered value, such as a measurement unit, maximum, or email domain.",
+      "statement": "Use suffix text for a unit, entry limit, or fixed detail following the entered value; input text may be right-aligned when using a suffix.",
       "condition": "When an input value needs a contextual suffix.",
       "basis": "explicit",
       "notes": "",
@@ -854,11 +1049,21 @@
           "markdownSha256": "938cdd23fab56e899075680275c04443c64bf4e72b9c442fafe1eb7ca204d985",
           "extractorVersion": 2,
           "summary": "Suffix section gives unit, limit, and domain examples."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/text-fields/guidelines",
+          "section": "b1b1614b-6780-4ffe-bd9a-d3f4002940b2",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "3f0248852fd1bc9ed7c47ffa81256fc4b99b0f51a448257b2a335186c6fe9bc2",
+          "extractorVersion": 2,
+          "summary": "Merged into Prefix & suffix text and added optional right-alignment of input text with a suffix."
         }
       ],
       "implementation": {
         "status": "implemented",
-        "sourceRevision": 1,
+        "sourceRevision": 2,
         "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
         "evidence": [
           {
@@ -873,7 +1078,7 @@
     },
     {
       "id": "text-field-supporting-counter",
-      "statement": "Use supporting text to explain field use; keep it to one line when possible, but allow wrapping or persistent/on-focus-only display. If there is a character or word limit, show the used/total counter.",
+      "statement": "Keep supporting text always visible (ideally one line, wrapping when needed), and show a character or word counter whenever the field enforces a length limit.",
       "condition": "When providing field guidance or enforcing a length limit.",
       "basis": "explicit",
       "notes": "",
@@ -887,11 +1092,21 @@
           "markdownSha256": "938cdd23fab56e899075680275c04443c64bf4e72b9c442fafe1eb7ca204d985",
           "extractorVersion": 2,
           "summary": "Supporting text and counter guidance specifies purpose, length/display, and limit feedback."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/text-fields/guidelines",
+          "section": "6aeaf1ef-d864-455d-9758-d0a0a6c0269e",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "3f0248852fd1bc9ed7c47ffa81256fc4b99b0f51a448257b2a335186c6fe9bc2",
+          "extractorVersion": 2,
+          "summary": "Updated Supporting text & counters wording to require always-visible supporting text (removed on-focus-only option)."
         }
       ],
       "implementation": {
         "status": "unclear",
-        "sourceRevision": 1,
+        "sourceRevision": 2,
         "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
         "evidence": [
           {
@@ -950,7 +1165,7 @@
     },
     {
       "id": "text-field-error-icon",
-      "statement": "Strongly consider an error icon in error state to provide a second sensory indication, including for people with visual impairments.",
+      "statement": "Use an error icon when showing an error state to provide a second visual indicator.",
       "condition": "When indicating a text-field error.",
       "basis": "explicit",
       "notes": "",
@@ -964,20 +1179,47 @@
           "markdownSha256": "938cdd23fab56e899075680275c04443c64bf4e72b9c442fafe1eb7ca204d985",
           "extractorVersion": 2,
           "summary": "Error-icon guidance strongly recommends a second visual indicator."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/text-fields/guidelines",
+          "section": "9d39c75d-9a82-41b0-a25f-6b57d83ed89c",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "3f0248852fd1bc9ed7c47ffa81256fc4b99b0f51a448257b2a335186c6fe9bc2",
+          "extractorVersion": 2,
+          "summary": "Strengthened wording from 'Strongly consider' to 'Use an error icon when showing an error state'."
         }
       ],
       "implementation": {
-        "status": "not-applicable",
-        "sourceRevision": 1,
-        "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
-        "evidence": [],
-        "notes": "The example has no error state or error icon; the source only recommends the icon conditionally."
+        "status": "verified",
+        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
+        "evidence": [
+          {
+            "kind": "code",
+            "location": "forge/components/ui/templates/fields.templ; catalog/web/templates/playground/specimen_field.templ",
+            "result": "Invalid text fields render a trailing error status icon colored with error tokens."
+          },
+          {
+            "kind": "browser",
+            "location": "http://100.81.58.21:8087/components/text-fields (Chromium 1280x900)",
+            "result": "Verified Error state renders the trailing red exclamation icon on both Filled and Outlined expressive fields."
+          }
+        ],
+        "notes": "",
+        "sourceRevision": 2
       },
-      "fixes": []
+      "fixes": [
+        {
+          "commit": "af21a37c22d61fddcf02944995815e610d01d652",
+          "sourceRevision": 2,
+          "summary": "Render trailing error icon on invalid expressive text fields"
+        }
+      ]
     },
     {
       "id": "text-field-icons-images",
-      "statement": "Icons are optional and may identify input type, expose a nested action such as clear or date-picker access, indicate valid/error input, voice input, or dropdown selection. Clear icons appear only when input exists. Leading/trailing icons mirror in RTL. Images inside fields should be 24dp high. Choose meaningful imagery for the required input.",
+      "statement": "Text fields may include nested icon buttons (meeting minimum tap targets), success/error icons, a default clear icon button, voice input icons, dropdown arrows, or 24dp-tall contextual images.",
       "condition": "When adding icons or images inside a text field.",
       "basis": "explicit",
       "notes": "",
@@ -991,26 +1233,47 @@
           "markdownSha256": "938cdd23fab56e899075680275c04443c64bf4e72b9c442fafe1eb7ca204d985",
           "extractorVersion": 2,
           "summary": "Icon/image guidance lists functions, clear-icon condition, RTL behavior, and image height."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/text-fields/guidelines",
+          "section": "5c8a5f07-b1a5-455f-bf76-7ff0d724f6b0",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "3f0248852fd1bc9ed7c47ffa81256fc4b99b0f51a448257b2a335186c6fe9bc2",
+          "extractorVersion": 2,
+          "summary": "Updated Icons & images to state that a clear icon button is part of the text field by default and nested buttons must meet minimum tap targets."
         }
       ],
       "implementation": {
-        "status": "unclear",
-        "sourceRevision": 1,
-        "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
+        "status": "verified",
+        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
         "evidence": [
           {
             "kind": "code",
-            "location": "catalog/web/specimen_field.templ:11-27",
-            "result": "Leading and trailing icon slots are present, but the example has no clear action gated by input content, no RTL mirroring rule shown here, and no image slot."
+            "location": "forge/components/ui/internal/model/field.go; forge/components/ui/templates/fields.templ; forge/components/behaviors/fields.js",
+            "result": "TextField supports Clearable (rendering the trailing cancel button when populated and editable), leading/trailing icons, and error icons."
+          },
+          {
+            "kind": "test",
+            "location": "forge/components/tests/browser/fields_test.cjs",
+            "result": "Unit test verifies clear button empties editable fields, flips populated state, dispatches input/change events, and restores focus; Chromium verified live interactive clearing on /components/text-fields."
           }
         ],
-        "notes": "Optional icon configuration coverage is partial."
+        "notes": "",
+        "sourceRevision": 2
       },
-      "fixes": []
+      "fixes": [
+        {
+          "commit": "af21a37c22d61fddcf02944995815e610d01d652",
+          "sourceRevision": 2,
+          "summary": "Add Clearable trailing cancel button with controller, keyboard/pointer focus restoration, and unit/browser verification"
+        }
+      ]
     },
     {
       "id": "text-field-read-only",
-      "statement": "Style read-only fields like regular text fields while clearly identifying them as read-only.",
+      "statement": "Read-only text fields display non-editable prefilled text and use supporting text to mark the field as read-only.",
       "condition": "When presenting prefilled, non-editable text.",
       "basis": "explicit",
       "notes": "",
@@ -1024,11 +1287,21 @@
           "markdownSha256": "938cdd23fab56e899075680275c04443c64bf4e72b9c442fafe1eb7ca204d985",
           "extractorVersion": 2,
           "summary": "Read-only guidance specifies regular styling and clear status."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/text-fields/guidelines",
+          "section": "f572b53d-1a15-4ede-881a-80adbbdc24a5",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "3f0248852fd1bc9ed7c47ffa81256fc4b99b0f51a448257b2a335186c6fe9bc2",
+          "extractorVersion": 2,
+          "summary": "Updated Read-only fields to specifically instruct using supporting text to mark read-only status."
         }
       ],
       "implementation": {
         "status": "implemented",
-        "sourceRevision": 1,
+        "sourceRevision": 2,
         "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
         "evidence": [
           {
@@ -1043,7 +1316,7 @@
     },
     {
       "id": "text-field-adaptive-size",
-      "statement": "Use flexible dimensions and set minimum/maximum margins, padding, and container size as layouts grow. Compact fields may span the display width; medium/expanded fields should use flexible margins or containers and must not span the full large screen. Avoid fixed margins/typography in fluid layouts that create excessively long fields.",
+      "statement": "At compact breakpoints text fields may span the full display width; at expanded, large, and extra-large breakpoints limit field width with columns, multi-pane layouts, containers, or flexible margins.",
       "condition": "When text fields adapt to larger windows or breakpoints.",
       "basis": "explicit",
       "notes": "",
@@ -1057,11 +1330,21 @@
           "markdownSha256": "938cdd23fab56e899075680275c04443c64bf4e72b9c442fafe1eb7ca204d985",
           "extractorVersion": 2,
           "summary": "Adaptive guidance maps compact and larger layouts to width and margin constraints."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/text-fields/guidelines",
+          "section": "c4f232ff-3e4e-4388-9af2-0aa0bc763885",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "3f0248852fd1bc9ed7c47ffa81256fc4b99b0f51a448257b2a335186c6fe9bc2",
+          "extractorVersion": 2,
+          "summary": "Moved under Adaptive design -> Large screen layouts."
         }
       ],
       "implementation": {
         "status": "unclear",
-        "sourceRevision": 1,
+        "sourceRevision": 2,
         "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
         "evidence": [
           {
@@ -1071,33 +1354,6 @@
           }
         ],
         "notes": "No responsive breakpoint layout was observed."
-      },
-      "fixes": []
-    },
-    {
-      "id": "text-field-density-target",
-      "statement": "Do not apply density by default if it lowers targets below 48×48 CSS pixels. If offering density control, keep the controls at least 48×48 CSS pixels so the setting can be reversed.",
-      "condition": "When offering compact text fields or a density option.",
-      "basis": "explicit",
-      "notes": "",
-      "sourceHistory": [
-        {
-          "change": "added",
-          "date": "2026-10-25",
-          "url": "https://m3.material.io/components/text-fields/guidelines",
-          "section": "3a7ddda6-8c13-4168-8a39-c8af6c4fd6f8",
-          "capture": "snapshots/material-guidance/20261025T165950.438436046Z-1975238135/capture.json",
-          "markdownSha256": "938cdd23fab56e899075680275c04443c64bf4e72b9c442fafe1eb7ca204d985",
-          "extractorVersion": 2,
-          "summary": "Density guidance sets default behavior and reversible control targets."
-        }
-      ],
-      "implementation": {
-        "status": "not-applicable",
-        "sourceRevision": 1,
-        "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
-        "evidence": [],
-        "notes": "No density control is offered for text fields in this implementation."
       },
       "fixes": []
     },
@@ -1136,10 +1392,10 @@
     },
     {
       "id": "text-field-contrast",
-      "statement": "Use fill/stroke changes in both variants to distinguish interaction states. In contexts where needed, ensure an outlined container has at least 3:1 contrast with its background.",
-      "condition": "When a field's visual state or outline contrast needs to be perceived.",
+      "statement": "Label and input text must provide at least 4.5:1 contrast with the background and container color, and icons must provide at least 3:1 contrast.",
+      "condition": "For all visible text-field text and icons.",
       "basis": "explicit",
-      "notes": "",
+      "notes": "Upstream prose writes '4:5:1' as a typographical variant of 4.5:1.",
       "sourceHistory": [
         {
           "change": "added",
@@ -1150,26 +1406,35 @@
           "markdownSha256": "ac9c49149cc59a6e6a01718743e95dc0ab5723fb410f08c4915028d705d665b4",
           "extractorVersion": 2,
           "summary": "Accessibility guidance describes state cues and the conditional 3:1 outline contrast target."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/text-fields/accessibility",
+          "section": "bed72f5e-f232-40c9-b215-2fdc2fefdf45",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "367a4cb6fa035279f8bd22706733c71428b2324c8bf438f4101e4a542e2bf869",
+          "extractorVersion": 2,
+          "summary": "Replaced conditional 3:1 outline contrast note with explicit 4.5:1 text contrast and 3:1 icon contrast thresholds."
         }
       ],
       "implementation": {
         "status": "unclear",
-        "sourceRevision": 1,
-        "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
         "evidence": [
           {
             "kind": "code",
-            "location": "forge/components/styles/text-fields.css:24-53",
-            "result": "Outline/fill/text colors are token-bound and state-dependent, but outlined-container contrast against its rendered background was not measured."
+            "location": "forge/components/styles/text-fields.css; forge/material/components/generate-components.mjs",
+            "result": "Colors resolve from captured Material expressive tokens; automated 4.5:1 text and 3:1 icon contrast ratios across light/dark and custom themes have not been computed."
           }
         ],
-        "notes": "The 3:1 conditional threshold needs resolved color measurement."
+        "notes": "Resolved contrast ratios across all states and themes have not been measured.",
+        "sourceRevision": 2
       },
       "fixes": []
     },
     {
       "id": "text-field-keyboard",
-      "statement": "Tab moves focus to a non-disabled text field.",
+      "statement": "Tab moves focus to a leading icon button if present, then to the text field, skipping disabled fields.",
       "condition": "When keyboard-navigating a form.",
       "basis": "explicit",
       "notes": "",
@@ -1183,27 +1448,37 @@
           "markdownSha256": "ac9c49149cc59a6e6a01718743e95dc0ab5723fb410f08c4915028d705d665b4",
           "extractorVersion": 2,
           "summary": "Keyboard table specifies Tab behavior."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/text-fields/accessibility",
+          "section": "9d3e14a2-64f1-4236-bed0-edacd06b490e",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "367a4cb6fa035279f8bd22706733c71428b2324c8bf438f4101e4a542e2bf869",
+          "extractorVersion": 2,
+          "summary": "Updated Keyboard navigation table to specify landing on leading icon button before the text field and skipping disabled fields."
         }
       ],
       "implementation": {
         "status": "implemented",
-        "sourceRevision": 1,
-        "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
+        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
         "evidence": [
           {
             "kind": "code",
-            "location": "catalog/web/specimen_field.templ:10-18",
-            "result": "The enabled field is a native text input with an associated label and ordinary sequential keyboard focus."
+            "location": "forge/components/ui/templates/fields.templ",
+            "result": "Leading interactive controls precede the native input in DOM order; disabled inputs are skipped by native Tab order."
           }
         ],
-        "notes": ""
+        "notes": "",
+        "sourceRevision": 2
       },
       "fixes": []
     },
     {
       "id": "text-field-accessible-labeling",
-      "statement": "Use the field label as the accessibility label and expose the textbox role. Label interactive trailing icons by their function and role; label non-actionable error icons as Error. Give prefix/suffix labels unique IDs and meaningful spoken values. For errors, expose an alert role and include supporting text before error text when both are present. Identify counters with a character-count label and use supporting text as its accessibility label. Include a required-field asterisk in the accessibility label.",
-      "condition": "When exposing text fields, adornments, supporting text, counters, and errors to assistive technology.",
+      "statement": "Use the text field's visible label text as its accessibility label and expose the Input field (textbox) role.",
+      "condition": "For every text field.",
       "basis": "explicit",
       "notes": "",
       "sourceHistory": [
@@ -1216,25 +1491,35 @@
           "markdownSha256": "ac9c49149cc59a6e6a01718743e95dc0ab5723fb410f08c4915028d705d665b4",
           "extractorVersion": 2,
           "summary": "Labeling guidance specifies field and adornment labels, roles, IDs, errors, counter, supporting text, and required marker."
+        },
+        {
+          "change": "changed",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/text-fields/accessibility",
+          "section": "101b7337-c788-41c8-8027-7884da77bc89",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "367a4cb6fa035279f8bd22706733c71428b2324c8bf438f4101e4a542e2bf869",
+          "extractorVersion": 2,
+          "summary": "Split adornment, supporting text, error, counter, and asterisk rules into dedicated child subsections; top-level Labeling elements states label text and Input field role."
         }
       ],
       "implementation": {
-        "status": "implemented",
-        "sourceRevision": 1,
-        "assessedBaseline": "6d00d0e3d2a1bfe19e5188b656ff13f0bd5d20c2",
+        "status": "verified",
+        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
         "evidence": [
           {
             "kind": "code",
-            "location": "catalog/web/specimen_field.templ; catalog/web/fields.go",
-            "result": "Native label/for names the textbox. Prefix and suffix have unique IDs, meaningful spoken units and explicit described-by references. Invalid supporting content has an alert role. Existing toggle button retains its functional accessible name."
+            "location": "forge/components/ui/templates/fields.templ",
+            "result": "Native <label for=...> names each native <input> textbox control."
           },
           {
             "kind": "test",
-            "location": "catalog/web/field_accessibility_test.go",
-            "result": "Go render test checks distinct affix IDs, spoken values, description order, alert markup and the unadorned field description."
+            "location": "catalog/web/internal/presentation/field_accessibility_test.go",
+            "result": "Go render tests confirm native label association and aria-describedby bindings."
           }
         ],
-        "notes": "The current specimen has no required marker, counter or separate non-actionable error icon, so those conditional naming rules do not apply. Actual screen-reader speech has not been tested."
+        "notes": "",
+        "sourceRevision": 2
       },
       "fixes": [
         {
@@ -1248,6 +1533,517 @@
           "summary": "Associate each field affix with its spoken unit label"
         }
       ]
+    },
+    {
+      "id": "expressive-text-field-color-roles",
+      "statement": "Expressive text fields map filled container to surface-container, leading/trailing icons, label, placeholder, and supporting text to on-surface-variant, input text to on-surface, and caret/focus to primary.",
+      "condition": "When styling expressive filled and outlined text-field colors.",
+      "basis": "explicit",
+      "notes": "Upstream discrepancies recorded from 2026-12-28 inspection: (1) Color diagram caption item 8 lists 'Outline', whereas captured token md.comp.text-fields.outline.color resolves to outline-variant; Forge follows the captured token. (2) Upstream token descriptions mislabel several tokens as 'Trailing icon button ...' in the Carbon database.",
+      "sourceHistory": [
+        {
+          "change": "added",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/text-fields/specs",
+          "section": "d7db8579-d2ae-4d1a-9990-55e000a7bddf",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "31a9c8ba2648c4f163530503a04d408abad7a5d2a6d78803ba4c1f82f47281f6",
+          "extractorVersion": 2,
+          "summary": "Curated from inspected Expressive text field Color diagram and captured md.comp.text-fields tokens."
+        }
+      ],
+      "implementation": {
+        "status": "verified",
+        "sourceRevision": 1,
+        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
+        "evidence": [
+          {
+            "kind": "code",
+            "location": "forge/material/components/generate-components.mjs; forge/components/styles/text-fields.css",
+            "result": "All 49 active md.comp.text-fields tokens are mapped to --_field-* custom properties (1 excluded: disabled.active-indicator.opacity)."
+          },
+          {
+            "kind": "test",
+            "location": "forge/material/components/generate-components.test.mjs",
+            "result": "tokens forge audit --component text-fields passes with 49 mapped, 1 excluded, 0 unmapped, 0 collisions; npm run test:tokens passes 65/65."
+          }
+        ],
+        "notes": ""
+      },
+      "fixes": [
+        {
+          "commit": "af21a37c22d61fddcf02944995815e610d01d652",
+          "sourceRevision": 1,
+          "summary": "Map all active md.comp.text-fields expressive tokens for filled and outlined text fields"
+        }
+      ]
+    },
+    {
+      "id": "expressive-text-field-measurements",
+      "statement": "Expressive filled and outlined text fields use 56dp container height, 8dp top and bottom padding, 24dp leading and trailing icons, 16dp leading/trailing padding and icon-to-text gap, 2dp supporting-text top gap, and 16dp supporting-text horizontal insets and counter gap.",
+      "condition": "When sizing and laying out expressive text fields.",
+      "basis": "explicit",
+      "notes": "Upstream discrepancies recorded from 2026-12-28 inspection: (1) Spec diagram and Baseline-vs-Expressive table show 12dp supporting text height, while captured token md.comp.text-fields.supporting-text.type resolves to label-small (11dp size / 16dp line-height). (2) Spec diagram and table show 16dp corner radius, while captured token md.comp.text-fields.container.shape resolves to corner.medium (12dp). Forge follows the captured tokens.",
+      "sourceHistory": [
+        {
+          "change": "added",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/text-fields/specs",
+          "section": "d5478e60-87a9-48cb-b19b-3c45fa80d9ff",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "31a9c8ba2648c4f163530503a04d408abad7a5d2a6d78803ba4c1f82f47281f6",
+          "extractorVersion": 2,
+          "summary": "Curated from inspected Expressive text field Measurements diagram."
+        }
+      ],
+      "implementation": {
+        "status": "verified",
+        "sourceRevision": 1,
+        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
+        "evidence": [
+          {
+            "kind": "code",
+            "location": "forge/components/styles/text-fields.css; forge/material/components/generate-components.mjs",
+            "result": "Expressive fields bind 56dp height, 8dp block padding, 16dp inline padding and gaps, 24dp icons, and 2dp supporting-text top spacing."
+          },
+          {
+            "kind": "browser",
+            "location": "http://100.81.58.21:8087/components/text-fields (Chromium 1280x900 and 390x844)",
+            "result": "Verified 56px container height, 16px horizontal padding, 24px icons, and 2px supporting-text gap across Expressive Filled and Outlined fields."
+          }
+        ],
+        "notes": ""
+      },
+      "fixes": [
+        {
+          "commit": "af21a37c22d61fddcf02944995815e610d01d652",
+          "sourceRevision": 1,
+          "summary": "Implement expressive text field 16dp padding/gap, 2dp supporting gap, and 56dp geometry"
+        }
+      ]
+    },
+    {
+      "id": "connected-text-fields-geometry",
+      "statement": "Connected text fields group related fields with a 2dp vertical gap, 4dp inner corner radii on shared adjacent edges, and full outer corner radii on the top of the first field and bottom of the last field; standard stacked fields use 20dp vertical spacing.",
+      "condition": "When arranging connected or standard vertical stacks of text fields.",
+      "basis": "explicit",
+      "notes": "Outer corners inherit the expressive container shape token (12dp captured corner.medium vs 16dp in the diagram); inner corners use corner.extra-small (4dp) and gap uses 2dp.",
+      "sourceHistory": [
+        {
+          "change": "added",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/text-fields/specs",
+          "section": "16b6bc9b-f29c-4f24-8067-8accb48e8aff",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "31a9c8ba2648c4f163530503a04d408abad7a5d2a6d78803ba4c1f82f47281f6",
+          "extractorVersion": 2,
+          "summary": "Curated from inspected Customizing text fields connected vs standard diagram."
+        }
+      ],
+      "implementation": {
+        "status": "verified",
+        "sourceRevision": 1,
+        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
+        "evidence": [
+          {
+            "kind": "code",
+            "location": "forge/components/styles/text-fields.css; forge/components/ui/templates/fields.templ; forge/react/index.tsx",
+            "result": ".md-connected-fields sets row-gap: 2px and overrides adjacent inner corners to corner-extra-small (4px) while preserving outer expressive container corners."
+          },
+          {
+            "kind": "browser",
+            "location": "http://100.81.58.21:8087/components/text-fields (Layout: Connected, Chromium 1280x900 and 390x844)",
+            "result": "Verified 3-field connected stack renders 2px vertical gaps, 12px top/bottom outer corners, and 4px inner shared corners on both Filled and Outlined variants."
+          }
+        ],
+        "notes": ""
+      },
+      "fixes": [
+        {
+          "commit": "af21a37c22d61fddcf02944995815e610d01d652",
+          "sourceRevision": 1,
+          "summary": "Add .md-connected-fields CSS, Go ConnectedFields component, React ConnectedFields adapter, and Catalog Layout: Connected toggle"
+        }
+      ]
+    },
+    {
+      "id": "text-field-standard-spacing",
+      "statement": "Maintain at least 20dp vertical spacing between standard text fields so supporting text and error messages can appear without shifting surrounding content.",
+      "condition": "When stacking standard (non-connected) text fields.",
+      "basis": "explicit",
+      "notes": "",
+      "sourceHistory": [
+        {
+          "change": "added",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/text-fields/guidelines",
+          "section": "6be8deda-2eed-4765-9e32-98c2563d6c1c",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "3f0248852fd1bc9ed7c47ffa81256fc4b99b0f51a448257b2a335186c6fe9bc2",
+          "extractorVersion": 2,
+          "summary": "Curated from Space for text between standard fields guidelines."
+        }
+      ],
+      "implementation": {
+        "status": "not-applicable",
+        "sourceRevision": 1,
+        "evidence": [],
+        "notes": "Vertical spacing between separate standalone fields is controlled by host form layout rather than inside a single TextField primitive."
+      },
+      "fixes": []
+    },
+    {
+      "id": "text-field-rtl-mirroring",
+      "statement": "Reverse all text field elements—text entry direction, leading/trailing icon placement, and supporting text alignment—in RTL languages, reversing icon glyphs only according to bidirectionality guidelines.",
+      "condition": "When rendering text fields in right-to-left (RTL) locales.",
+      "basis": "explicit",
+      "notes": "",
+      "sourceHistory": [
+        {
+          "change": "added",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/text-fields/guidelines",
+          "section": "9524b560-c6e3-4287-a47d-77e13469be36",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "3f0248852fd1bc9ed7c47ffa81256fc4b99b0f51a448257b2a335186c6fe9bc2",
+          "extractorVersion": 2,
+          "summary": "Curated from Adaptive design -> RTL languages guidelines."
+        }
+      ],
+      "implementation": {
+        "status": "implemented",
+        "sourceRevision": 1,
+        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
+        "evidence": [
+          {
+            "kind": "code",
+            "location": "forge/components/styles/text-fields.css",
+            "result": "Field padding, text alignment, and flex flow use CSS logical properties (padding-inline, inset-inline, text-align: start) so RTL mirrors layout automatically."
+          }
+        ],
+        "notes": "RTL rendering has not been visually verified in a dir=\"rtl\" browser run."
+      },
+      "fixes": []
+    },
+    {
+      "id": "connected-text-fields-max-count",
+      "statement": "Connected text field groups are opt-in per form use and should group at most three related text fields; use dropdown fields if more options are needed.",
+      "condition": "When grouping related fields as connected text fields.",
+      "basis": "explicit",
+      "notes": "",
+      "sourceHistory": [
+        {
+          "change": "added",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/text-fields/guidelines",
+          "section": "3a7ddda6-8c13-4168-8a39-c8af6c4fd6f8",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "3f0248852fd1bc9ed7c47ffa81256fc4b99b0f51a448257b2a335186c6fe9bc2",
+          "extractorVersion": 2,
+          "summary": "Curated from Connected text fields guidelines."
+        }
+      ],
+      "implementation": {
+        "status": "verified",
+        "sourceRevision": 1,
+        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
+        "evidence": [
+          {
+            "kind": "code",
+            "location": "forge/components/ui/templates/fields.templ; catalog/web/templates/playground/specimen_field.templ",
+            "result": "ConnectedFields is an explicit opt-in wrapper, and the Catalog connected preview groups three related fields."
+          },
+          {
+            "kind": "browser",
+            "location": "http://100.81.58.21:8087/components/text-fields (Layout: Connected)",
+            "result": "Verified Catalog Layout: Connected showcases a 3-field connected group while Standard remains default."
+          }
+        ],
+        "notes": ""
+      },
+      "fixes": [
+        {
+          "commit": "af21a37c22d61fddcf02944995815e610d01d652",
+          "sourceRevision": 1,
+          "summary": "Provide opt-in ConnectedFields wrapper and 3-field Catalog connected preview"
+        }
+      ]
+    },
+    {
+      "id": "connected-text-fields-error-placement",
+      "statement": "Show error text directly below the impacted connected field, pushing down the next connected field rather than grouping errors below the whole stack, and reconnect the fields once the error is resolved.",
+      "condition": "When a field inside a connected text field group is invalid.",
+      "basis": "explicit",
+      "notes": "",
+      "sourceHistory": [
+        {
+          "change": "added",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/text-fields/guidelines",
+          "section": "163bcd20-9483-425e-b244-107e911b6dad",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "3f0248852fd1bc9ed7c47ffa81256fc4b99b0f51a448257b2a335186c6fe9bc2",
+          "extractorVersion": 2,
+          "summary": "Curated from Don't group error text for multiple connected fields guidelines."
+        }
+      ],
+      "implementation": {
+        "status": "implemented",
+        "sourceRevision": 1,
+        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
+        "evidence": [
+          {
+            "kind": "code",
+            "location": "forge/components/styles/text-fields.css; forge/components/ui/templates/fields.templ",
+            "result": "Each field in .md-connected-fields owns its own below-field supporting/error slot in normal flex flow, naturally pushing subsequent fields down when an error renders and reconnecting when cleared."
+          }
+        ],
+        "notes": "Per-field connected error push-down/reconnect interaction has not yet been browser-tested with live validation toggling."
+      },
+      "fixes": [
+        {
+          "commit": "af21a37c22d61fddcf02944995815e610d01d652",
+          "sourceRevision": 1,
+          "summary": "Keep per-field error slots in flow inside .md-connected-fields"
+        }
+      ]
+    },
+    {
+      "id": "connected-text-fields-single-line-error",
+      "statement": "Error text on connected text fields must fit on one line; use standard text fields instead whenever an error message may wrap to a second line.",
+      "condition": "When writing or displaying error text for connected text fields.",
+      "basis": "explicit",
+      "notes": "",
+      "sourceHistory": [
+        {
+          "change": "added",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/text-fields/guidelines",
+          "section": "449b03e9-dfe6-4a10-8e46-732a20656474",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "3f0248852fd1bc9ed7c47ffa81256fc4b99b0f51a448257b2a335186c6fe9bc2",
+          "extractorVersion": 2,
+          "summary": "Curated from Connected text fields only have one line of error text guidelines."
+        }
+      ],
+      "implementation": {
+        "status": "not-applicable",
+        "sourceRevision": 1,
+        "evidence": [],
+        "notes": "Choosing connected vs standard layout based on expected error copy length is a host form copy and composition decision."
+      },
+      "fixes": []
+    },
+    {
+      "id": "text-field-active-state-cues",
+      "statement": "Indicate an active text field by moving the label upward to the top of the container and showing the caret and cancel/clear icon button when input exists.",
+      "condition": "When an editable text field is focused or active.",
+      "basis": "explicit",
+      "notes": "",
+      "sourceHistory": [
+        {
+          "change": "added",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/text-fields/accessibility",
+          "section": "bed72f5e-f232-40c9-b215-2fdc2fefdf45",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "367a4cb6fa035279f8bd22706733c71428b2324c8bf438f4101e4a542e2bf869",
+          "extractorVersion": 2,
+          "summary": "Curated from Text fields accessibility Interaction & style active-state cues."
+        }
+      ],
+      "implementation": {
+        "status": "verified",
+        "sourceRevision": 1,
+        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
+        "evidence": [
+          {
+            "kind": "code",
+            "location": "forge/components/styles/text-fields.css; forge/components/ui/templates/fields.templ",
+            "result": "Focused/populated fields float the label to the top, show the tokenized caret and 3dp inner focus outline, and display the clear button when Clearable is populated."
+          },
+          {
+            "kind": "browser",
+            "location": "http://100.81.58.21:8087/components/text-fields (Show: Interactive, Chromium 1280x900)",
+            "result": "Verified focusing and typing floats the label to the top, shows the clear button, and clicking Clear empties the field and retains focus."
+          }
+        ],
+        "notes": ""
+      },
+      "fixes": [
+        {
+          "commit": "af21a37c22d61fddcf02944995815e610d01d652",
+          "sourceRevision": 1,
+          "summary": "Float label internally and wire Clearable cancel icon button on active expressive text fields"
+        }
+      ]
+    },
+    {
+      "id": "text-field-accessible-icon-labels",
+      "statement": "Label interactive icon buttons inside a text field with their action and button role (such as Clear or Show password), and label non-interactive status icons by intent (such as Error).",
+      "condition": "When a text field contains interactive or status icons.",
+      "basis": "explicit",
+      "notes": "",
+      "sourceHistory": [
+        {
+          "change": "added",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/text-fields/accessibility",
+          "section": "269880b5-9a83-4509-9c02-d836cdd7538f",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "367a4cb6fa035279f8bd22706733c71428b2324c8bf438f4101e4a542e2bf869",
+          "extractorVersion": 2,
+          "summary": "Curated from Text fields accessibility Labeling elements -> Icons & buttons."
+        }
+      ],
+      "implementation": {
+        "status": "implemented",
+        "sourceRevision": 1,
+        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
+        "evidence": [
+          {
+            "kind": "code",
+            "location": "forge/components/ui/templates/fields.templ; forge/components/ui/internal/model/field.go",
+            "result": "Clear control renders as a native <button type=\"button\"> with a functional aria-label (Clear <label>); decorative leading icons are hidden from assistive technology."
+          }
+        ],
+        "notes": "Non-actionable error status icons rely on the error message alert role rather than a separate 'Error' icon accessible name."
+      },
+      "fixes": [
+        {
+          "commit": "af21a37c22d61fddcf02944995815e610d01d652",
+          "sourceRevision": 1,
+          "summary": "Add accessible native button semantics and action label to the Clearable trailing control"
+        }
+      ]
+    },
+    {
+      "id": "text-field-accessible-supporting-text",
+      "statement": "Expose supporting text as the text field's helper description (such as aria-describedby on web), or include it in the main accessibility label as a fallback.",
+      "condition": "When a text field displays supporting text.",
+      "basis": "explicit",
+      "notes": "",
+      "sourceHistory": [
+        {
+          "change": "added",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/text-fields/accessibility",
+          "section": "524c687e-3726-49d5-9f2c-67d0ae1499b2",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "367a4cb6fa035279f8bd22706733c71428b2324c8bf438f4101e4a542e2bf869",
+          "extractorVersion": 2,
+          "summary": "Curated from Text fields accessibility Labeling elements -> Supporting text."
+        }
+      ],
+      "implementation": {
+        "status": "verified",
+        "sourceRevision": 1,
+        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
+        "evidence": [
+          {
+            "kind": "code",
+            "location": "forge/components/ui/templates/fields.templ; catalog/web/internal/presentation/fields.go",
+            "result": "Supporting text element ID is linked to the input via aria-describedby."
+          },
+          {
+            "kind": "test",
+            "location": "catalog/web/internal/presentation/field_accessibility_test.go",
+            "result": "TestFieldAffixesAndErrorsAreDescribed verifies aria-describedby includes the supporting-text ID."
+          }
+        ],
+        "notes": ""
+      },
+      "fixes": []
+    },
+    {
+      "id": "text-field-accessible-error-alert",
+      "statement": "When a text field has an error, expose the error message with an Alert role and replace supporting text with the error message.",
+      "condition": "When a text field is in an error state.",
+      "basis": "explicit",
+      "notes": "",
+      "sourceHistory": [
+        {
+          "change": "added",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/text-fields/accessibility",
+          "section": "20694376-8235-4b06-9d0d-94f4e504a612",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "367a4cb6fa035279f8bd22706733c71428b2324c8bf438f4101e4a542e2bf869",
+          "extractorVersion": 2,
+          "summary": "Curated from Text fields accessibility Labeling elements -> Errors."
+        }
+      ],
+      "implementation": {
+        "status": "verified",
+        "sourceRevision": 1,
+        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
+        "evidence": [
+          {
+            "kind": "code",
+            "location": "forge/components/ui/templates/fields.templ; catalog/web/internal/presentation/fields.go",
+            "result": "Invalid fields replace supporting text with error text rendered with role=\"alert\" and linked via aria-describedby."
+          },
+          {
+            "kind": "test",
+            "location": "catalog/web/internal/presentation/field_accessibility_test.go",
+            "result": "TestFieldAffixesAndErrorsAreDescribed verifies role=\"alert\" and error replacement in the supporting-text slot."
+          }
+        ],
+        "notes": ""
+      },
+      "fixes": []
+    },
+    {
+      "id": "text-field-accessible-counter-label",
+      "statement": "Give a character counter an accessibility label stating both the current character count and total allowed characters.",
+      "condition": "When a text field includes a character counter.",
+      "basis": "explicit",
+      "notes": "",
+      "sourceHistory": [
+        {
+          "change": "added",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/text-fields/accessibility",
+          "section": "9c1d6843-636d-4041-adb9-f4a365a3184f",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "367a4cb6fa035279f8bd22706733c71428b2324c8bf438f4101e4a542e2bf869",
+          "extractorVersion": 2,
+          "summary": "Curated from Text fields accessibility Labeling elements -> Counters."
+        }
+      ],
+      "implementation": {
+        "status": "not-applicable",
+        "sourceRevision": 1,
+        "evidence": [],
+        "notes": "The Forge TextField primitive does not currently render a character counter slot."
+      },
+      "fixes": []
+    },
+    {
+      "id": "text-field-accessible-required-asterisk",
+      "statement": "When using an asterisk in visible label text to mark a required field, include the asterisk in the accessibility label.",
+      "condition": "When a required text field displays an asterisk in its label.",
+      "basis": "explicit",
+      "notes": "",
+      "sourceHistory": [
+        {
+          "change": "added",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/text-fields/accessibility",
+          "section": "c27882a3-48e3-49c8-8760-8cd0602b935c",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "367a4cb6fa035279f8bd22706733c71428b2324c8bf438f4101e4a542e2bf869",
+          "extractorVersion": 2,
+          "summary": "Curated from Text fields accessibility Labeling elements -> Asterisks in required fields."
+        }
+      ],
+      "implementation": {
+        "status": "not-applicable",
+        "sourceRevision": 1,
+        "evidence": [],
+        "notes": "Because native <label> text directly supplies the accessible name, any host-supplied asterisk in Label is naturally included; no required-asterisk specimen exists yet."
+      },
+      "fixes": []
     }
   ]
 }
