@@ -1208,6 +1208,8 @@
   .md-filled-text-field:where(:not([data-control="baseline"])):where(
     [aria-invalid="true"],
     :has([aria-invalid="true"])
+  ):not(:disabled):not([aria-disabled="true"]):not(
+    :has(> :is(input, textarea):disabled)
   ) {
   --_field-label: var(--md-sys-color-on-error-container);
   --_field-input-text-color: var(--md-sys-color-on-error-container);
@@ -1217,6 +1219,22 @@
   --_field-leading-icon-color: var(--md-sys-color-on-error-container);
   --_field-trailing-icon-color: var(--md-sys-color-on-error-container);
   --_field-caret: var(--md-sys-color-on-error-container);
+}
+:root:is([data-contrast="medium"], [data-contrast="high"])
+  .md-filled-text-field:where(:not([data-control="baseline"])):where(
+    [aria-invalid="true"],
+    :has([aria-invalid="true"])
+  ):is(
+    :focus-visible,
+    :where(:root:not([data-pointer-focus]) *):has(
+      > :is(input, textarea):focus-visible
+    ),
+    [data-component-state="focused"]
+  ):not(:disabled):not([aria-disabled="true"]):not(
+    :has(> :is(input, textarea):disabled)
+  ) {
+  outline-color: var(--md-sys-color-error);
+  outline-offset: var(--md-sys-state-focus-indicator-outer-offset);
 }
 
 .md-connected-fields {

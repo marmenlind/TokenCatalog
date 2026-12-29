@@ -535,6 +535,10 @@ test('field profiles map expressive defaults, baseline opt-in, and custom popup 
  const expressiveFocusOffset=coverage.mapped.find(r=>r.token==='md.comp.text-fields.focused.indicator.outline.offset');
  assert.equal(expressiveFocusOffset.property,'--_field-focus-offset');
  assert.doesNotMatch(expressiveFocusOffset.selector,/data-component-state="focused"/);
+ const expressiveDisabledInput=coverage.mapped.find(r=>r.token==='md.comp.text-fields.disabled.input-text.opacity');
+ assert.match(expressiveDisabledInput.selector,/:is\(input, textarea, select\):disabled/);
+ const expressiveFocusedState=coverage.mapped.find(r=>r.token==='md.comp.text-fields.focused.state-layer.opacity');
+ assert.match(expressiveFocusedState.selector,/:focus-within/);
  assert.match(css,/--_field-input-font: var\(--md-comp-text-fields-input-text-type\)/);
  assert.match(css,/--_field-input-tracking: var\(--md-comp-text-fields-input-text-type-letter-spacing\)/);
  assert.match(css,/--_field-populated-label-font: var\(--md-comp-text-fields-label-text-type\)/);
@@ -551,8 +555,9 @@ test(
   { skip: !capturedAssets && 'local publication assets are not present' },
   async () => {
     const css = await readFile('forge/components/styles/text-fields.css', 'utf8');
-    assert.match(css, /:root:is\(\[data-contrast="medium"\],\s*\[data-contrast="high"\]\)[\s\S]*--_field-label:\s*var\(--md-sys-color-on-error-container\)/);
-    assert.match(css, /:root:is\(\[data-contrast="medium"\],\s*\[data-contrast="high"\]\)[\s\S]*--_field-input-text-color:\s*var\(--md-sys-color-on-error-container\)/);
+    assert.match(css, /:root:is\(\[data-contrast="medium"\],\s*\[data-contrast="high"\]\)[\s\S]*?:not\(\s*:has\(\s*>\s*:is\(input,\s*textarea\):disabled\)\s*\)[\s\S]*?--_field-label:\s*var\(--md-sys-color-on-error-container\)/);
+    assert.match(css, /:root:is\(\[data-contrast="medium"\],\s*\[data-contrast="high"\]\)[\s\S]*?--_field-input-text-color:\s*var\(--md-sys-color-on-error-container\)/);
+    assert.match(css, /:root:is\(\[data-contrast="medium"\],\s*\[data-contrast="high"\]\)[\s\S]*?outline-color:\s*var\(--md-sys-color-error\);[\s\S]*?outline-offset:\s*var\(--md-sys-state-focus-indicator-outer-offset\);/);
     const lum = (hex) => {
       const rgb = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
       return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
@@ -565,6 +570,7 @@ test(
       const document = JSON.parse(await readFile(`${capturedAssets}/dtcg/${appearance}/tokens.tokens.json`, 'utf8'));
       const compiled = await compile(document, ':root', { appTheme: true });
       const bg = compiled.values['md-comp-text-fields-error-container-color'];
+      const surface = compiled.values['md-sys-color-surface'];
       const highOrMed = !appearance.endsWith('-default');
       const label = highOrMed ? compiled.values['md-sys-color-on-error-container'] : compiled.values['md-comp-text-fields-error-label-text-color'];
       const input = highOrMed ? compiled.values['md-sys-color-on-error-container'] : compiled.values['md-comp-text-fields-error-input-text-color'];
@@ -572,6 +578,10 @@ test(
       assert.ok(ratio(label, bg) >= 4.5, `${appearance} label contrast ${ratio(label, bg).toFixed(2)}`);
       assert.ok(ratio(input, bg) >= 4.5, `${appearance} input contrast ${ratio(input, bg).toFixed(2)}`);
       assert.ok(ratio(icon, bg) >= 3.0, `${appearance} icon contrast ${ratio(icon, bg).toFixed(2)}`);
+      if (highOrMed) {
+        const focusRing = compiled.values['md-sys-color-error'];
+        assert.ok(ratio(focusRing, surface) >= 4.5, `${appearance} outer error focus ring contrast ${ratio(focusRing, surface).toFixed(2)}`);
+      }
     }
   },
 );
