@@ -231,7 +231,7 @@
         cap.max = width.max = String(Math.max(Number(width.max), minimum + 160));
         cap.min = width.min = String(minimum);
       }
-    } else if (width) {
+    } else if (width && (family === 'time' || family === 'scroll-field')) {
       preview.style.setProperty('--_preview-dimension-width', '0px');
       const widths = family === 'time'
         ? Array.from(preview.querySelectorAll('[data-time-inline]'), panel => panel.offsetWidth)
@@ -256,7 +256,7 @@
     for (const control of controls.querySelectorAll('[data-preview-dimension]')) {
       const input = control.querySelector('input');
       const saved = previewDimensions[family + ':' + control.dataset.previewDimension];
-      const initial = family === 'search' ? input.defaultValue : input.min;
+      const initial = ['search', 'field', 'chip'].includes(family) ? input.defaultValue : input.min;
       input.value = saved === 'none' ? input.max : saved ?? initial;
       input.dispatchEvent(new Event('input', {bubbles: true}));
     }

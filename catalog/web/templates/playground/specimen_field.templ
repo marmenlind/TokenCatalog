@@ -4,6 +4,17 @@ import webview "github.com/marmenlind/TokenCatalog/catalog/web/internal/presenta
 
 import "github.com/marmenlind/TokenCatalog/forge/components/ui"
 
+templ fieldInfoTooltip(id string, disabled bool) {
+	@ui.PlainTooltip(id+"-info-tip", "Additional field details") {
+		@ui.IconButton(ui.IconButtonProps{
+			Label:    "Field information",
+			Icon:     "info",
+			Disabled: disabled,
+			Attrs:    templ.Attributes{"aria-describedby": id + "-info-tip"},
+		})
+	}
+}
+
 func fieldSpecimenProps(c webview.ComponentCase) ui.FieldProps {
 	p := ui.FieldProps{
 		TextFieldProps: ui.TextFieldProps{
@@ -20,8 +31,14 @@ func fieldSpecimenProps(c webview.ComponentCase) ui.FieldProps {
 			InputAttrs: c.FieldInput(),
 		},
 		Kind:      map[bool]string{true: "text", false: c.Family}[c.Family == "field"],
-		MenuIcons: c.Shape == "icons",
+		MenuIcons: c.Shape == "icons" && c.Family != "field",
 		HelpAttrs: c.FieldHelpAttributes(),
+	}
+	if c.Family == "field" && c.Shape == "icons" {
+		p.Leading = ui.Icon("search")
+		if !c.Invalid {
+			p.Trailing = fieldInfoTooltip(p.ID, p.Disabled)
+		}
 	}
 	if c.Invalid {
 		p.Supporting = "Enter a valid value."
@@ -49,35 +66,37 @@ func fieldSpecimenProps(c webview.ComponentCase) ui.FieldProps {
 }
 
 templ SpecimenField(c webview.ComponentCase) {
-	if c.Family == "field" && c.FieldLayout == "connected" {
-		@ui.ConnectedFields(nil) {
-			for i, entry := range []struct{ suffix, label, value, errText string }{
-				{"first", "First name", "Alex", "Enter a first name."},
-				{"last", "Last name", "Rivera", "Enter a valid last name."},
-				{"email", "Email", "alex@example.com", "Enter an email address."},
-			} {
-				{{
-					item := c
-					item.InstanceID = c.ID() + "-" + entry.suffix
-					item.IllustrationLabels[0] = entry.label
-					item.Invalid = c.Invalid && i == 1
-					if c.State != "interactive" && c.State != "disabled" && i != 1 {
-						item.State = "enabled"
-					}
-					fp := fieldSpecimenProps(item)
-					if item.Width == "populated" {
-						fp.Value = entry.value
-						fp.InputAttrs["value"] = entry.value
-					}
-					if item.Invalid {
-						fp.Supporting = entry.errText
-					}
-				}}
-				@ui.Field(fp)
+	@PreviewWidthScene("tokens-field-preview") {
+		if c.Family == "field" && c.FieldLayout == "connected" {
+			@ui.ConnectedFields(nil) {
+				for i, entry := range []struct{ suffix, label, value, errText string }{
+					{"first", "First name", "Alex", "Enter a first name."},
+					{"last", "Last name", "Rivera", "Enter a valid last name."},
+					{"email", "Email", "alex@example.com", "Enter an email address."},
+				} {
+					{{
+						item := c
+						item.InstanceID = c.ID() + "-" + entry.suffix
+						item.IllustrationLabels[0] = entry.label
+						item.Invalid = c.Invalid && i == 1
+						if c.State != "interactive" && c.State != "disabled" && i != 1 {
+							item.State = "enabled"
+						}
+						fp := fieldSpecimenProps(item)
+						if item.Width == "populated" {
+							fp.Value = entry.value
+							fp.InputAttrs["value"] = entry.value
+						}
+						if item.Invalid {
+							fp.Supporting = entry.errText
+						}
+					}}
+					@ui.Field(fp)
+				}
 			}
+		} else {
+			{{ p := fieldSpecimenProps(c) }}
+			@ui.Field(p)
 		}
-	} else {
-		{{ p := fieldSpecimenProps(c) }}
-		@ui.Field(p)
 	}
 }

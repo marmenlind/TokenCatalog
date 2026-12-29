@@ -500,7 +500,7 @@ func TestCalendarLabelsRemainReplaceableThroughPublicAPI(t *testing.T) {
 
 func TestExpressiveTextFieldAndFieldPublicAPIDefaultsAndSemantics(t *testing.T) {
 	plain, _ := renderAPI(t, TextField(TextFieldProps{ID: "name", Label: "Name", Value: "Alex"}))
-	for _, want := range []string{`class="md-filled-text-field"`, `data-populated="true"`, `data-field-clear`, `aria-label="Clear Name"`} {
+	for _, want := range []string{`class="md-filled-text-field"`, `data-populated="true"`, `md-icon-button md-standard-icon-button md-field-clear`, `data-field-clear`, `aria-label="Clear Name"`} {
 		if !strings.Contains(plain, want) {
 			t.Fatalf("default TextField missing %s: %s", want, plain)
 		}

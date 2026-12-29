@@ -24,8 +24,10 @@ type ComponentPreview struct {
 func (page ComponentPreview) ControlFamily() string {
 	if len(page.Cases) > 0 {
 		switch page.Cases[0].Family {
-		case "time", "scroll-field", "button-group", "search":
+		case "time", "scroll-field", "button-group", "search", "chip":
 			return page.Cases[0].Family
+		case "field", "select", "autocomplete":
+			return "field"
 		}
 	}
 	return ""
@@ -33,8 +35,10 @@ func (page ComponentPreview) ControlFamily() string {
 
 func (c PreviewControl) IsEnvironment(family string) bool {
 	switch family {
-	case "button-group":
+	case "button-group", "chip":
 		return c.Name == "state"
+	case "field":
+		return c.Name == "state" || c.Name == "width"
 	case "search":
 		return c.Name == "state" || c.Name == "disclosure" || c.Name == "content"
 	}
@@ -47,7 +51,8 @@ func (c PreviewControl) IsEnvironment(family string) bool {
 }
 
 func (page ComponentPreview) HasSizingControls() bool {
-	return page.ControlFamily() == "scroll-field" || page.HasInlineTimePicker() || page.HasFillingButtonGroups() || page.HasAdaptiveSearch()
+	family := page.ControlFamily()
+	return family == "scroll-field" || family == "field" || family == "chip" || page.HasInlineTimePicker() || page.HasFillingButtonGroups() || page.HasAdaptiveSearch()
 }
 
 func (page ComponentPreview) HasAdaptiveSearch() bool {

@@ -85,14 +85,26 @@
   --_field-padding-end: var(--_field-icon-padding);
 }
 :is(.md-outlined-text-field, .md-filled-text-field):has(
-  > [data-slot="leading-icon"] > :is(button, input)
+  > [data-slot="leading-icon"] :is(button, input)
 ) {
-  --_field-padding-start: var(--md-sys-measurement-space50);
+  --_field-padding-start: var(--md-sys-measurement-space100);
   --_field-leading-size: var(--md-sys-measurement-space500);
 }
+:is(
+  .md-outlined-text-field[data-control="baseline"],
+  .md-filled-text-field[data-control="baseline"]
+):has(> [data-slot="leading-icon"] :is(button, input)) {
+  --_field-padding-start: var(--md-sys-measurement-space50);
+}
 :is(.md-outlined-text-field, .md-filled-text-field):has(
-  > [data-slot="trailing-icon"] > :is(button, input)
+  > [data-slot="trailing-icon"] :is(button, input)
 ) {
+  --_field-padding-end: var(--md-sys-measurement-space100);
+}
+:is(
+  .md-outlined-text-field[data-control="baseline"],
+  .md-filled-text-field[data-control="baseline"]
+):has(> [data-slot="trailing-icon"] :is(button, input)) {
   --_field-padding-end: var(--md-sys-measurement-space50);
 }
 :is(.md-outlined-text-field, .md-filled-text-field):has(> .md-field-clear):not(
@@ -400,7 +412,7 @@
 
 :is(.md-outlined-text-field, .md-filled-text-field)
   > :is([data-slot="leading-icon"], [data-slot="trailing-icon"]):has(
-    > :is(button, input)
+    :is(button, input)
   ) {
   inline-size: auto;
   block-size: auto;
@@ -517,53 +529,21 @@
 ) {
   --_field-outline-opacity: var(--_field-input-text-opacity);
 }
-.md-field-clear {
-  position: relative;
-  isolation: isolate;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  inline-size: var(--md-sys-measurement-space500);
-  block-size: var(--md-sys-measurement-space500);
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
+:is(.md-outlined-text-field, .md-filled-text-field) > .md-field-clear {
+  --_icon-icon: var(--_field-trailing-icon-color);
+  --_icon-icon-opacity: var(--_field-trailing-icon-opacity);
 }
-.md-field-clear::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: var(--_field-state-color);
-  opacity: 0;
-  z-index: -1;
-  transition: opacity 15ms linear;
+:is(.md-outlined-text-field, .md-filled-text-field)
+  > [data-slot="leading-icon"]
+  .md-icon-button {
+  --_icon-icon: var(--_field-leading-icon-color);
+  --_icon-icon-opacity: var(--_field-leading-icon-opacity);
 }
-.md-field-clear::after {
-  content: "";
-  position: absolute;
-  inset: 50%;
-  inline-size: var(--md-sys-measurement-space600);
-  block-size: var(--md-sys-measurement-space600);
-  transform: translate(-50%, -50%);
-}
-.md-field-clear:not(:disabled):hover::before {
-  opacity: var(--md-sys-state-hover-state-layer-opacity);
-}
-.md-field-clear:not(:disabled):focus-visible {
-  outline: var(--_field-focus-width) solid var(--_field-focus-color);
-  outline-offset: var(--md-sys-measurement-space50);
-  border-radius: 50%;
-}
-.md-field-clear:not(:disabled):focus-visible::before {
-  opacity: var(--md-sys-state-focus-state-layer-opacity);
-}
-.md-field-clear:not(:disabled):active::before {
-  opacity: var(--md-sys-state-pressed-state-layer-opacity);
+:is(.md-outlined-text-field, .md-filled-text-field)
+  > [data-slot="trailing-icon"]
+  .md-icon-button {
+  --_icon-icon: var(--_field-trailing-icon-color);
+  --_icon-icon-opacity: var(--_field-trailing-icon-opacity);
 }
 :is(.md-filled-text-field, .md-outlined-text-field):is(
   :has(> :is(input, textarea):placeholder-shown),
@@ -572,11 +552,6 @@
 )
   > .md-field-clear {
   display: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .md-field-clear::before {
-    transition: none;
-  }
 }
 
 :root:is([data-contrast="medium"], [data-contrast="high"])
@@ -594,6 +569,8 @@
   --_field-leading-icon-color: var(--md-sys-color-on-error-container);
   --_field-trailing-icon-color: var(--md-sys-color-on-error-container);
   --_field-caret: var(--md-sys-color-on-error-container);
+  --_icon-state-color: var(--md-sys-color-on-error-container);
+  --_icon-pressed-state-color: var(--md-sys-color-on-error-container);
 }
 :root:is([data-contrast="medium"], [data-contrast="high"])
   .md-filled-text-field:where(:not([data-control="baseline"])):where(
@@ -621,6 +598,12 @@
 .md-connected-fields > :is(.md-filled-text-field, .md-outlined-text-field) {
   inline-size: 100%;
   --_connected-inner-radius: var(--md-sys-shape-corner-extra-small);
+}
+.md-connected-fields
+  > :is(.md-filled-text-field, .md-outlined-text-field):has(
+    .md-tooltip-demo:is([data-tooltip-visible], :hover, :focus-within)
+  ) {
+  z-index: 2;
 }
 .md-connected-fields
   > :is(.md-filled-text-field, .md-outlined-text-field):first-child:not(

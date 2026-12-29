@@ -57,3 +57,34 @@ func TestConnectedFieldsNeverEmitDanglingDescribedByIDs(t *testing.T) {
 		}
 	}
 }
+
+func TestFieldIconsSpecimenUsesInteractiveIconButtonAndTooltip(t *testing.T) {
+	c := webview.ComponentCase{Family: "field", Variant: "filled", FieldStyle: "expressive", Shape: "icons", State: "interactive"}
+	var out bytes.Buffer
+	if err := webrender.SpecimenField(c).Render(context.Background(), &out); err != nil {
+		t.Fatal(err)
+	}
+	html := out.String()
+	for _, want := range []string{`tokens-field-preview`, `md-tooltip-demo`, `md-icon-button md-standard-icon-button`, `aria-label="Field information"`, `role="tooltip"`, `Additional field details`} {
+		if !strings.Contains(html, want) {
+			t.Fatalf("icons field specimen missing %s: %s", want, html)
+		}
+	}
+	preview := webview.ComponentPreview{
+		Cases: []webview.ComponentCase{c},
+		Controls: []webview.PreviewControl{
+			{Name: "compare", Label: "Show", Selected: "interactive", Options: []string{"states", "variants", "interactive"}},
+			{Name: "variant", Label: "Variant", Selected: "filled", Options: []string{"filled", "outlined"}},
+			{Name: "width", Label: "Value", Selected: "empty", Options: []string{"empty", "populated"}},
+		},
+	}
+	if preview.ControlFamily() != "field" || !preview.HasSizingControls() || !preview.HasEnvironmentControls() {
+		t.Fatalf("field preview must use Component API + Environment controls with sizing")
+	}
+	chipPreview := webview.ComponentPreview{
+		Cases: []webview.ComponentCase{{Family: "chip", Variant: "filter"}},
+	}
+	if chipPreview.ControlFamily() != "chip" || !chipPreview.HasSizingControls() || !chipPreview.HasEnvironmentControls() {
+		t.Fatalf("chip preview must use Component API + Environment controls with sizing")
+	}
+}

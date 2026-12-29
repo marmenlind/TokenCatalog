@@ -97,6 +97,10 @@ templ PlaygroundControls(page webview.ComponentPreview) {
 							switch {
 								case family == "scroll-field":
 									@PreviewDimension("width", "Available width", 186, 800, 1)
+								case family == "field":
+									@PreviewDimensionValue("width", "Available width", 200, 640, 320, 1)
+								case family == "chip":
+									@PreviewDimensionValue("width", "Available width", 140, 480, 320, 1)
 								case page.HasInlineTimePicker():
 									@PreviewDimension("width", "Available width", 268, 800, 1)
 								case fillsWidth:
@@ -142,9 +146,13 @@ templ PlaygroundSliderGrid() {
 }
 
 templ PreviewDimension(name string, label string, min float64, max float64, step float64) {
+	@PreviewDimensionValue(name, label, min, max, min, step)
+}
+
+templ PreviewDimensionValue(name string, label string, min float64, max float64, value float64, step float64) {
 	@PlaygroundSlider(ui.SliderProps{
-		ID: "preview-dimension-" + name, Label: label, Min: min, Max: max, Value: min, Step: step,
-	}, fmt.Sprintf("%g px", min), templ.Attributes{"data-preview-dimension": name})
+		ID: "preview-dimension-" + name, Label: label, Min: min, Max: max, Value: value, Step: step,
+	}, fmt.Sprintf("%g px", value), templ.Attributes{"data-preview-dimension": name})
 }
 
 templ PlaygroundSlider(props ui.SliderProps, valueText string, attrs templ.Attributes) {

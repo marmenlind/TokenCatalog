@@ -140,11 +140,15 @@ templ TextField(p model.TextFieldProps) {
 				@p.Trailing
 			</span>
 		} else if !p.Invalid && p.ShowClear() {
-			<button type="button" class="md-field-clear" data-field-clear aria-label={ "Clear " + p.Label } disabled?={ p.Disabled }>
-				<span data-slot="trailing-icon" aria-hidden="true">
-					@model.Icon("cancel")
-				</span>
-			</button>
+			@IconButton(model.IconButtonProps{
+				Label:    "Clear " + p.Label,
+				Icon:     "cancel",
+				Disabled: p.Disabled,
+				Attrs: templ.Attributes{
+					"class":            "md-field-clear",
+					"data-field-clear": "",
+				},
+			})
 		}
 		if p.Supporting!="" {
 			<small { p.SupportingAttrs(nil)... }>{ p.Supporting }</small>
