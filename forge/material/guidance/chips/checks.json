@@ -1257,17 +1257,17 @@
       "implementation": {
         "status": "verified",
         "sourceRevision": 2,
-        "assessedCommit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
+        "assessedCommit": "49e0d5f76370fc0a0e24500bec7464ebded3cdb1",
         "evidence": [
           {
             "kind": "code",
             "location": "forge/components/styles/chip-actions.css",
-            "result": "Multi-action chips enforce 88px minimum width; .md-chip-remove::before spans 48x48px (44px inside + 4px trailing extension) and .md-chip-primary::before ends at the exact boundary without overlapping."
+            "result": "Multi-action chips reserve >= 44px physical boxes for both .md-chip-primary and .md-chip-remove (88px min chip width) with 4px outer extensions (48x48px targets each) and zero overlap over .md-chip-label."
           },
           {
             "kind": "browser",
-            "location": "http://100.81.58.21:8087/components/chips and forge/conformance/browser/chip-targets-check.js",
-            "result": "Chromium elementFromPoint hit testing verified both primary and remove targets independently span >= 48x48px with zero overlap and preserved 8px trailing padding."
+            "location": "http://100.81.58.21:8087/components/chips?preview.compare=interactive&preview.variant=input and forge/conformance/browser/chip-targets-check.js",
+            "result": "Chromium elementFromPoint hit testing on both short ('Alex') and long ('Documentation') labels verified labelRect.right-1 hits .md-chip-primary while .md-chip-remove spans an independent 48x48px hit area with preserved 8px trailing icon padding."
           }
         ],
         "notes": ""
@@ -1287,6 +1287,11 @@
           "commit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
           "sourceRevision": 2,
           "summary": "Extend .md-chip-remove::before to 48px inline width and inset .md-chip-primary::before so primary and remove targets each span 48x48px without overlap"
+        },
+        {
+          "commit": "49e0d5f76370fc0a0e24500bec7464ebded3cdb1",
+          "sourceRevision": 2,
+          "summary": "Give .md-chip-primary and .md-chip-remove separate 44px minimum physical boxes plus 4px outer extensions (48x48px each) so the remove hit area never overlaps the visible chip label"
         }
       ]
     },
@@ -1698,26 +1703,31 @@
       "implementation": {
         "status": "implemented",
         "sourceRevision": 2,
-        "assessedCommit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
+        "assessedCommit": "49e0d5f76370fc0a0e24500bec7464ebded3cdb1",
         "evidence": [
           {
             "kind": "code",
             "location": "forge/components/ui/templates/chip.templ; forge/components/styles/chip-actions.css",
-            "result": "ChipSet renders a flex-wrap row with 8dp tokenized gap (--md-sys-measurement-space100) and each chip exposes at least 48x48dp hit targets."
+            "result": "ChipSet renders a flex-wrap row with 8dp column-gap (--md-sys-measurement-space100) and 16dp row-gap (--md-sys-measurement-space200) so stacked 32dp chips maintain 48dp center-to-center vertical target clearance."
           },
           {
-            "kind": "test",
-            "location": "forge/components/ui/api_test.go",
-            "result": "TestChipSetAndSingleSelectRadioSemantics verifies ChipSet renders .md-chip-set with group/radiogroup semantics."
+            "kind": "browser",
+            "location": "http://100.81.58.21:8087/components/chips (wrapped 180px .md-chip-set probe, Chromium 1280x900)",
+            "result": "Chromium verified 8px column-gap, 16px row-gap, and elementFromPoint boundary hits at row1.bottom+7 -> row 1 and row2.top-7 -> row 2 with zero vertical overlap."
           }
         ],
-        "notes": "ChipSet provides wrapping multi-row layout with 8dp spacing and 48dp chip targets; single-row horizontal scroll overflow is left to caller container layout when needed."
+        "notes": "ChipSet provides wrapping multi-row layout with 8dp horizontal spacing, 16dp vertical row clearance, and 48dp chip targets; single-row horizontal scroll overflow is left to caller container layout when needed."
       },
       "fixes": [
         {
           "commit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
           "sourceRevision": 2,
           "summary": "Add public ChipSet primitive with .md-chip-set inline wrapping row layout and 8dp tokenized gap"
+        },
+        {
+          "commit": "49e0d5f76370fc0a0e24500bec7464ebded3cdb1",
+          "sourceRevision": 2,
+          "summary": "Set .md-chip-set row-gap to 16dp (space200) alongside 8dp column-gap (space100) so wrapped rows keep non-overlapping 48x48dp hit targets"
         }
       ]
     },
@@ -1990,17 +2000,17 @@
       "implementation": {
         "status": "verified",
         "sourceRevision": 2,
-        "assessedCommit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
+        "assessedCommit": "49e0d5f76370fc0a0e24500bec7464ebded3cdb1",
         "evidence": [
           {
             "kind": "code",
             "location": "forge/components/ui/internal/model/chip.go; forge/components/ui/templates/chip.templ",
-            "result": "Multi-select chips render native buttons named by visible label with separate 'Remove <label>' remove buttons; SingleSelect chips render role=\"radio\" with aria-checked inside a ChipSet radiogroup."
+            "result": "Multi-select chips render native buttons named by visible label with separate 'Remove <label>' remove buttons; ChipSet{SingleSelect:true} automatically propagates role=\"radio\" and aria-checked to ordinary Chip children via context."
           },
           {
             "kind": "test",
             "location": "forge/components/ui/api_test.go",
-            "result": "TestChipSetAndSingleSelectRadioSemantics verifies radiogroup, role=\"radio\", aria-checked, and absence of aria-pressed on single-select chips."
+            "result": "TestChipSetAndSingleSelectRadioSemantics verifies ordinary Chip children inside ChipSet{SingleSelect:true} emit role=\"radio\", aria-checked, and no aria-pressed."
           }
         ],
         "notes": ""
@@ -2010,6 +2020,11 @@
           "commit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
           "sourceRevision": 2,
           "summary": "Add SingleSelect radio role (role=\"radio\", aria-checked) and ChipSet radiogroup support on ChipProps/ChipSet"
+        },
+        {
+          "commit": "49e0d5f76370fc0a0e24500bec7464ebded3cdb1",
+          "sourceRevision": 2,
+          "summary": "Propagate SingleSelect from ChipSet context to child Chip primitives so ordinary Chip children automatically render role=\"radio\" and aria-checked"
         }
       ]
     },
@@ -2044,17 +2059,17 @@
       "implementation": {
         "status": "verified",
         "sourceRevision": 2,
-        "assessedCommit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
+        "assessedCommit": "49e0d5f76370fc0a0e24500bec7464ebded3cdb1",
         "evidence": [
           {
             "kind": "code",
             "location": "forge/components/behaviors/chips.ts",
-            "result": "Activating a radio chip selects it and deselects sibling radio chips in the set; multi-select chips independently toggle aria-pressed."
+            "result": "Activating a chip inside a radiogroup ChipSet or with role=\"radio\" selects it and deselects all siblings; multi-select chips independently toggle aria-pressed."
           },
           {
             "kind": "test",
             "location": "forge/components/tests/browser/chips_test.cjs",
-            "result": "Unit test verifies single-select radio mutual exclusion inside a chip set."
+            "result": "Unit tests verify mutual exclusion for both role=\"radio\" chips and default button children inside [data-chip-set][role=\"radiogroup\"]."
           }
         ],
         "notes": ""
@@ -2064,6 +2079,11 @@
           "commit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
           "sourceRevision": 2,
           "summary": "Enforce single-select radio mutual exclusion alongside multi-select toggling in chips.ts"
+        },
+        {
+          "commit": "49e0d5f76370fc0a0e24500bec7464ebded3cdb1",
+          "sourceRevision": 2,
+          "summary": "Enforce mutual exclusion in chips.ts for any chip inside [data-chip-set][role=\"radiogroup\"] as well as explicit role=\"radio\" chips"
         }
       ]
     },
@@ -2261,10 +2281,10 @@
     },
     {
       "id": "expressive-replace-assist-suggestion-with-buttons",
-      "statement": "In M3 Expressive, replace single-action assist and suggestion chips with extra-small buttons, and keep multi-action filter and input chips.",
+      "statement": "In M3 Expressive, replace single-action assist and suggestion chips with extra-small buttons using square shape and outlined or elevated styling, and keep multi-action filter and input chips.",
       "condition": "When migrating single-action chips to M3 Expressive.",
       "basis": "explicit",
-      "notes": "",
+      "notes": "Combines Chips guidelines (Chips vs. buttons) with the Chips overview M3 Expressive update (https://m3.material.io/components/chips/overview#ea3b54d1-ba28-41df-b322-0c1bc739113e), which specifies extra-small (XS) buttons with square shape and outlined or elevated styling.",
       "sourceHistory": [
         {
           "change": "added",
@@ -2275,11 +2295,21 @@
           "markdownSha256": "a0c625b6a3962009aa366321b126100a3ba9e9d6bc831f76551fbb48795618ab",
           "extractorVersion": 2,
           "summary": "Curated from Chips vs. buttons in expressive guidelines."
+        },
+        {
+          "change": "corrected",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/guidelines",
+          "section": "1716ba42-2b8f-40af-9505-e25fc35665fd",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "a0c625b6a3962009aa366321b126100a3ba9e9d6bc831f76551fbb48795618ab",
+          "extractorVersion": 2,
+          "summary": "Expanded statement with the explicit square shape and outlined or elevated styling details from the Chips overview M3 Expressive update (ea3b54d1-ba28-41df-b322-0c1bc739113e)."
         }
       ],
       "implementation": {
         "status": "not-applicable",
-        "sourceRevision": 1,
+        "sourceRevision": 2,
         "evidence": [],
         "notes": "Choosing extra-small buttons instead of legacy assist or suggestion chips is an application composition choice; Forge provides both XS buttons and baseline assist/suggestion chips."
       },
@@ -2476,17 +2506,17 @@
       "implementation": {
         "status": "verified",
         "sourceRevision": 1,
-        "assessedCommit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
+        "assessedCommit": "49e0d5f76370fc0a0e24500bec7464ebded3cdb1",
         "evidence": [
           {
             "kind": "code",
             "location": "forge/components/styles/chip-actions.css",
-            "result": "Multi-action chips enforce 88px minimum width; .md-chip-remove::before spans 48x48px (44px inside + 4px trailing extension) and .md-chip-primary::before ends at the exact boundary without overlapping."
+            "result": "Multi-action chips reserve >= 44px physical boxes for both .md-chip-primary and .md-chip-remove (88px min chip width) with 4px outer extensions (48x48px targets each) and zero overlap over .md-chip-label."
           },
           {
             "kind": "browser",
-            "location": "http://100.81.58.21:8087/components/chips and forge/conformance/browser/chip-targets-check.js",
-            "result": "Chromium elementFromPoint hit testing verified both primary and remove targets independently span >= 48x48px with zero overlap and preserved 8px trailing padding."
+            "location": "http://100.81.58.21:8087/components/chips?preview.compare=interactive&preview.variant=input and forge/conformance/browser/chip-targets-check.js",
+            "result": "Chromium elementFromPoint hit testing on both short ('Alex') and long ('Documentation') labels verified labelRect.right-1 hits .md-chip-primary while .md-chip-remove spans an independent 48x48px hit area with preserved 8px trailing icon padding."
           }
         ],
         "notes": ""
@@ -2506,6 +2536,11 @@
           "commit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
           "sourceRevision": 1,
           "summary": "Extend .md-chip-remove::before to 48px inline width and inset .md-chip-primary::before so primary and remove targets each span 48x48px without overlap"
+        },
+        {
+          "commit": "49e0d5f76370fc0a0e24500bec7464ebded3cdb1",
+          "sourceRevision": 1,
+          "summary": "Give .md-chip-primary and .md-chip-remove separate 44px minimum physical boxes plus 4px outer extensions (48x48px each) so the remove hit area never overlaps the visible chip label"
         }
       ]
     },

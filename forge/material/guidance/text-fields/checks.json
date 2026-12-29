@@ -762,17 +762,17 @@
       "implementation": {
         "status": "verified",
         "sourceRevision": 2,
-        "assessedCommit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
+        "assessedCommit": "49e0d5f76370fc0a0e24500bec7464ebded3cdb1",
         "evidence": [
           {
             "kind": "code",
             "location": "forge/components/ui/internal/model/field.go; forge/components/ui/internal/model/combo.go; catalog/web/internal/playground/selection.go",
-            "result": "Zero-value TextFieldProps and FieldProps render Expressive Filled by default with explicit Outlined and Style: \"baseline\" opt-ins."
+            "result": "Zero-value TextFieldProps and FieldProps (and legacy Filled:true literals) render Expressive Filled by default with explicit Outlined and Style: \"baseline\" opt-ins."
           },
           {
             "kind": "test",
             "location": "forge/components/ui/api_test.go",
-            "result": "TestExpressiveTextFieldAndFieldPublicAPIDefaultsAndSemantics verifies default TextField renders md-filled-text-field without baseline notch."
+            "result": "TestExpressiveTextFieldAndFieldPublicAPIDefaultsAndSemantics verifies default, Filled:true, Outlined:true, and Style:\"baseline\" configurations."
           }
         ],
         "notes": ""
@@ -787,6 +787,11 @@
           "commit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
           "sourceRevision": 2,
           "summary": "Default public TextFieldProps and FieldProps to Expressive Filled with Outlined opt-in"
+        },
+        {
+          "commit": "49e0d5f76370fc0a0e24500bec7464ebded3cdb1",
+          "sourceRevision": 2,
+          "summary": "Preserve source-compatible Filled bool alongside Outlined opt-in on TextFieldProps"
         }
       ]
     },
@@ -1209,17 +1214,17 @@
       "implementation": {
         "status": "verified",
         "sourceRevision": 2,
-        "assessedCommit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
+        "assessedCommit": "49e0d5f76370fc0a0e24500bec7464ebded3cdb1",
         "evidence": [
           {
             "kind": "code",
             "location": "forge/components/ui/templates/fields.templ; forge/components/ui/templates/combo.templ",
-            "result": "Both TextField and Field automatically render a trailing error icon (role=\"img\" aria-label=\"Error\") taking precedence over Clear when Invalid is true."
+            "result": "Both TextField and text-kind Field automatically render a trailing error icon (role=\"img\" aria-label=\"Error\") across expressive and baseline styles, replacing Clear/decorative info while preserving custom Trailing controls."
           },
           {
             "kind": "test",
-            "location": "forge/components/ui/api_test.go",
-            "result": "TestExpressiveTextFieldAndFieldPublicAPIDefaultsAndSemantics confirms invalid TextField and Field render the error icon instead of Clear."
+            "location": "forge/components/ui/api_test.go; http://100.81.58.21:8087/components/text-fields?preview.style=baseline&preview.error=error",
+            "result": "Go API tests confirm invalid expressive, baseline Field, and custom-Trailing fields all render role=\"img\" aria-label=\"Error\"; Chromium visually verified invalid baseline Outlined and Filled renders."
           }
         ],
         "notes": ""
@@ -1234,6 +1239,11 @@
           "commit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
           "sourceRevision": 2,
           "summary": "Render trailing error icon with accessible status label automatically on invalid public TextField and Field primitives"
+        },
+        {
+          "commit": "49e0d5f76370fc0a0e24500bec7464ebded3cdb1",
+          "sourceRevision": 2,
+          "summary": "Render trailing error icon consistently on all invalid TextField and Field text variants (expressive, baseline, and alongside custom Trailing actions)"
         }
       ]
     },
@@ -1268,17 +1278,17 @@
       "implementation": {
         "status": "verified",
         "sourceRevision": 2,
-        "assessedCommit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
+        "assessedCommit": "49e0d5f76370fc0a0e24500bec7464ebded3cdb1",
         "evidence": [
           {
             "kind": "code",
             "location": "forge/components/ui/internal/model/field.go; forge/components/ui/templates/fields.templ; forge/components/ui/templates/combo.templ; forge/components/behaviors/fields.js",
-            "result": "Editable populated expressive TextField and Field render a keyboard-focusable Clear button by default (NoClear opt-out) and support interactive Leading/Trailing slots."
+            "result": "Editable populated expressive TextField and Field render a keyboard-focusable Clear button by default (NoClear opt-out) targeting only the direct editable input/textarea, and support interactive Leading/Trailing slots."
           },
           {
             "kind": "test",
             "location": "forge/components/ui/api_test.go; forge/components/tests/browser/fields_test.cjs",
-            "result": "Go API tests confirm default focusable Clear button and Leading/Trailing slots; fields_test.cjs verifies pointer and keyboard activation clears input and restores focus; Chromium verified live Tab -> Enter clear flow."
+            "result": "fields_test.cjs verifies Clear leaves a leading slot checkbox untouched while clearing and focusing only the direct text input; Chromium verified live Tab -> Enter clear flow."
           }
         ],
         "notes": ""
@@ -1293,6 +1303,11 @@
           "commit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
           "sourceRevision": 2,
           "summary": "Enable Clear button by default on editable expressive TextField/Field (opt-out via NoClear), make it keyboard-focusable, and honor caller Leading/Trailing slots without wrapping Leading in aria-hidden"
+        },
+        {
+          "commit": "49e0d5f76370fc0a0e24500bec7464ebded3cdb1",
+          "sourceRevision": 2,
+          "summary": "Scope Clear click and input handlers in fields.js to the field's direct child editable input/textarea so leading slot controls are never cleared"
         }
       ]
     },
@@ -1853,17 +1868,17 @@
       "implementation": {
         "status": "verified",
         "sourceRevision": 1,
-        "assessedCommit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
+        "assessedCommit": "49e0d5f76370fc0a0e24500bec7464ebded3cdb1",
         "evidence": [
           {
             "kind": "code",
-            "location": "forge/components/styles/text-fields.css; forge/components/ui/templates/combo.templ",
-            "result": "Each connected field renders its below-field supporting/error slot only when non-empty, without ellipsis clipping; :has(> [data-slot=\"supporting-text\"]:not(:empty)) reserves single-line margin-bottom pushing down the next field and snapping back to 2dp when empty."
+            "location": "forge/components/styles/text-fields.css; forge/components/ui/internal/model/combo.go; catalog/web/internal/presentation/fields.go; catalog/web/templates/playground/specimen_field.templ",
+            "result": "Connected fields omit empty supporting slots and strip absent -help IDs from aria-describedby while keeping affix IDs; :has(> [data-slot=\"supporting-text\"]:not(:empty)) reserves single-line margin-bottom only on invalid rows."
           },
           {
-            "kind": "browser",
-            "location": "http://100.81.58.21:8087/components/text-fields (Layout: Connected, Error: Error, Chromium 1280x900)",
-            "result": "Chromium verified the invalid middle connected field displays full unclipped error text pushing down the third field while non-error fields stay flush at 2px gap."
+            "kind": "test",
+            "location": "catalog/web/internal/presentation/field_accessibility_test.go; http://100.81.58.21:8087/components/text-fields?preview.layout=connected&preview.error=error",
+            "result": "TestConnectedFieldsNeverEmitDanglingDescribedByIDs and live Chromium DOM checks across plain and affixes connected layouts confirmed 0 dangling aria-describedby references and unclipped error placement."
           }
         ],
         "notes": "Below-field supporting text reserves single-line height via margin-bottom; errors exceeding one line should use standard fields per connected-text-fields-single-line-error."
@@ -1878,6 +1893,11 @@
           "commit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
           "sourceRevision": 1,
           "summary": "Stop hiding valid supporting text or clipping errors in .md-connected-fields; omit empty supporting slots and reserve below-field margin only when non-empty"
+        },
+        {
+          "commit": "49e0d5f76370fc0a0e24500bec7464ebded3cdb1",
+          "sourceRevision": 1,
+          "summary": "Omit absent -help IDs from aria-describedby in FieldInput and connected field specimens while preserving affix descriptions"
         }
       ]
     },
