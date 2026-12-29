@@ -93,7 +93,7 @@
   const clear=event.target.closest?.('[data-field-clear]');
   if(clear){
    const field=clear.closest('.md-filled-text-field,.md-outlined-text-field,[data-field-example]');
-   const input=field?.querySelector('input:not([type="hidden"]),textarea');
+   const input=field?Array.from(field.children??[]).find(el=>el.matches?.('input:not([type="hidden"]),textarea')):null;
    if(input&&!input.disabled&&!input.readOnly){
     event.preventDefault();
     input.value='';
@@ -128,7 +128,8 @@
  // Native touch scrolling cancels the pointer; cancel the pending tap, keeping the menu open.
  document.addEventListener('pointercancel',event=>{const state=touchState;if(state?.touchOption?.id===event.pointerId){touchState=null;state.touchOption=null;}});
  document.addEventListener('input',event=>{
-  const field=event.target.closest?.('.md-filled-text-field,.md-outlined-text-field,[data-field-example]');if(field)field.dataset.populated=String(event.target.value!=='');
+  const field=event.target.closest?.('.md-filled-text-field,.md-outlined-text-field,[data-field-example]');
+  if(field&&event.target.parentElement===field&&event.target.matches?.('input:not([type="hidden"]),textarea'))field.dataset.populated=String(event.target.value!=='');
   const state=stateFor(event.target);if(state&&event.target===state.input&&!state.readOnly&&!state.committing){const value=state.root.querySelector('[data-field-value]');if(value)value.value=state.input.value;open(state,state.input.value);}
  });
  function keydown(event,react){

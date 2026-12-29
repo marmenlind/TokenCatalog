@@ -1,9 +1,23 @@
 package model
 
 import (
+	"context"
 	"fmt"
 	"github.com/a-h/templ"
 )
+
+type chipSetSingleSelectKey struct{}
+
+func (p ChipSetProps) Context(ctx context.Context) context.Context {
+	return context.WithValue(ctx, chipSetSingleSelectKey{}, p.SingleSelect)
+}
+
+func (p ChipProps) Resolved(ctx context.Context) ChipProps {
+	if single, _ := ctx.Value(chipSetSingleSelectKey{}).(bool); single {
+		p.SingleSelect = true
+	}
+	return p
+}
 
 type ChipProps struct {
 	Label, Variant, Style, Icon, Avatar                   string

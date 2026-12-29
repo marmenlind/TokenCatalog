@@ -3,6 +3,7 @@ package ui
 import (
 	"bytes"
 	"context"
+	"io"
 	"strings"
 	"testing"
 	"time"
@@ -548,6 +549,42 @@ func TestExpressiveTextFieldAndFieldPublicAPIDefaultsAndSemantics(t *testing.T) 
 	if strings.Contains(noSupport, `data-slot="supporting-text"`) || strings.Contains(noSupport, `aria-describedby`) {
 		t.Fatalf("Field without supporting text should omit empty supporting element: %s", noSupport)
 	}
+
+	legacyFilledTF, _ := renderAPI(t, TextField(TextFieldProps{ID: "legacy-tf", Label: "Legacy", Filled: true}))
+	if !strings.Contains(legacyFilledTF, `class="md-filled-text-field"`) {
+		t.Fatalf("Filled:true TextField must remain source-compatible: %s", legacyFilledTF)
+	}
+	legacyFilledField, _ := renderAPI(t, Field(FieldProps{TextFieldProps: TextFieldProps{ID: "legacy-f", Label: "Legacy", Filled: true}}))
+	if !strings.Contains(legacyFilledField, `class="md-filled-text-field"`) {
+		t.Fatalf("Filled:true Field must remain source-compatible: %s", legacyFilledField)
+	}
+
+	baselineInvalidField, _ := renderAPI(t, Field(FieldProps{Kind: "text", TextFieldProps: TextFieldProps{ID: "base-err", Label: "Legacy", Style: "baseline", Invalid: true, Supporting: "Invalid."}}))
+	if !strings.Contains(baselineInvalidField, `role="img" aria-label="Error"`) {
+		t.Fatalf("invalid baseline Field must emit error icon: %s", baselineInvalidField)
+	}
+
+	trailBtn := IconButton(IconButtonProps{Label: "Show password", Icon: "visibility"})
+	invalidWithTrailingTF, _ := renderAPI(t, TextField(TextFieldProps{ID: "pw-tf", Label: "Password", Invalid: true, Trailing: trailBtn}))
+	for _, want := range []string{`role="img" aria-label="Error"`, `aria-label="Show password"`} {
+		if !strings.Contains(invalidWithTrailingTF, want) {
+			t.Fatalf("invalid TextField with custom trailing missing %s: %s", want, invalidWithTrailingTF)
+		}
+	}
+	invalidWithTrailingField, _ := renderAPI(t, Field(FieldProps{Kind: "text", TextFieldProps: TextFieldProps{ID: "pw-f", Label: "Password", Invalid: true, Trailing: trailBtn}}))
+	for _, want := range []string{`role="img" aria-label="Error"`, `aria-label="Show password"`} {
+		if !strings.Contains(invalidWithTrailingField, want) {
+			t.Fatalf("invalid Field with custom trailing missing %s: %s", want, invalidWithTrailingField)
+		}
+	}
+
+	strippedHelp, _ := renderAPI(t, Field(FieldProps{
+		Kind: "text", Prefix: "$", Suffix: "/kg",
+		TextFieldProps: TextFieldProps{ID: "price", Label: "Price", InputAttrs: templ.Attributes{"aria-describedby": "price-prefix price-suffix price-help"}},
+	}))
+	if strings.Contains(strippedHelp, `price-help`) || !strings.Contains(strippedHelp, `aria-describedby="price-prefix price-suffix"`) {
+		t.Fatalf("Field without supporting must strip absent -help while preserving affixes: %s", strippedHelp)
+	}
 }
 
 func TestDatePickerFieldsKeepBaselineOutlineContract(t *testing.T) {
@@ -558,21 +595,24 @@ func TestDatePickerFieldsKeepBaselineOutlineContract(t *testing.T) {
 }
 
 func TestChipSetAndSingleSelectRadioSemantics(t *testing.T) {
-	ctx := templ.WithChildren(context.Background(), Chip(ChipProps{Label: "Small", Selected: true, SingleSelect: true}))
-	markup, _ := renderAPI(t, ChipSet(ChipSetProps{Label: "Size", SingleSelect: true}))
-	_ = ctx
+	children := templ.ComponentFunc(func(ctx context.Context, w io.Writer) error {
+		if err := Chip(ChipProps{Label: "Small", Selected: true}).Render(ctx, w); err != nil {
+			return err
+		}
+		return Chip(ChipProps{Label: "Large"}).Render(ctx, w)
+	})
+	ctx := templ.WithChildren(context.Background(), children)
 	var out bytes.Buffer
 	if err := ChipSet(ChipSetProps{Label: "Size", SingleSelect: true}).Render(ctx, &out); err != nil {
 		t.Fatal(err)
 	}
 	text := out.String()
-	for _, want := range []string{`class="md-chip-set"`, `data-chip-set`, `role="radiogroup"`, `aria-label="Size"`, `role="radio"`, `aria-checked="true"`} {
+	for _, want := range []string{`class="md-chip-set"`, `data-chip-set`, `role="radiogroup"`, `aria-label="Size"`, `role="radio"`, `aria-checked="true"`, `aria-checked="false"`} {
 		if !strings.Contains(text, want) {
 			t.Fatalf("single-select ChipSet missing %s: %s", want, text)
 		}
 	}
 	if strings.Contains(text, `aria-pressed`) {
-		t.Fatalf("single-select radio chip should not emit aria-pressed: %s", text)
+		t.Fatalf("ordinary children inside single-select ChipSet must inherit radio role without aria-pressed: %s", text)
 	}
-	_ = markup
 }

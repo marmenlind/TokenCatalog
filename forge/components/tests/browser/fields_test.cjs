@@ -71,10 +71,14 @@ test('chip option content can widen a popup without escaping the viewport',()=>{
  assert.equal(popupPosition(field,viewport,100,8,60).width,100);
 });
 
-test('clear button empties editable text fields via pointer and keyboard and restores focus',()=>{
- const listeners={},events=[];let focused=0,prevented=0;
- const input={value:'Hello',disabled:false,readOnly:false,dispatchEvent:e=>events.push(e.type),focus(){focused++;}};
- const field={dataset:{populated:'true'},querySelector:s=>s.includes('textarea')?input:null};
+test('clear button empties only the direct editable field input and leaves leading controls intact',()=>{
+ const listeners={},events=[],leadingEvents=[];let focused=0,leadingFocused=0,prevented=0;
+ const leadingInput={value:'on',disabled:false,readOnly:false,parentElement:null,matches:s=>s.includes('input'),dispatchEvent:e=>leadingEvents.push(e.type),focus(){leadingFocused++;},closest:s=>s.includes('.md-filled-text-field')?field:null};
+ const leadingSlot={matches:()=>false,children:[leadingInput]};
+ leadingInput.parentElement=leadingSlot;
+ const input={value:'Hello',disabled:false,readOnly:false,parentElement:null,matches:s=>s.includes('textarea'),dispatchEvent:e=>events.push(e.type),focus(){focused++;},closest:s=>s.includes('.md-filled-text-field')?field:null};
+ const field={dataset:{populated:'true'},children:[leadingSlot,input],querySelector:s=>s.includes('textarea')?leadingInput:null};
+ input.parentElement=field;
  const button={closest:s=>s==='[data-field-clear]'?button:s.includes('.md-filled-text-field')?field:null};
  runInNewContext(readFileSync(`${__dirname}/../../generated/fields.js`,'utf8'),{
   document:{readyState:'complete',documentElement:{},querySelectorAll:()=>[],addEventListener:(name,fn)=>listeners[name]=fn},
@@ -82,12 +86,17 @@ test('clear button empties editable text fields via pointer and keyboard and res
  });
  listeners.pointerdown({target:button,preventDefault(){prevented++;}});
  listeners.click({target:button,detail:1,preventDefault(){prevented++;}});
+ assert.equal(leadingInput.value,'on');
+ assert.equal(leadingFocused,0);
+ assert.deepEqual(leadingEvents,[]);
  assert.equal(input.value,'');
  assert.equal(field.dataset.populated,'false');
  assert.deepEqual(events,['input','change']);
  assert.equal(focused,1);
  assert.equal(prevented,2);
  input.value='Keyboard';field.dataset.populated='true';
+ listeners.input({target:leadingInput});
+ assert.equal(field.dataset.populated,'true');
  listeners.click({target:button,detail:0,preventDefault(){prevented++;}});
  assert.equal(input.value,'');
  assert.equal(field.dataset.populated,'false');

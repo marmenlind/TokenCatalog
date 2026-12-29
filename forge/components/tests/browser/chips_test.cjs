@@ -107,6 +107,7 @@ test('single-select radio chips enforce mutual exclusion inside a chip set', () 
   const a = makeChip({ label: 'Small', radio: true, selected: true });
   const b = makeChip({ label: 'Large', radio: true, selected: false });
   const set = {
+    getAttribute() { return null; },
     querySelectorAll(sel) {
       return sel === '[data-family="chip"]' ? [a.chip, b.chip] : [];
     },
@@ -118,5 +119,25 @@ test('single-select radio chips enforce mutual exclusion inside a chip set', () 
   assert.equal(b.primary.getAttribute('aria-checked'), 'true');
   assert.equal(b.chip.dataset.selected, 'true');
   assert.equal(a.primary.getAttribute('aria-checked'), 'false');
+  assert.equal(a.chip.dataset.selected, 'false');
+});
+
+test('radiogroup chip set enforces mutual exclusion even on default toggle-button children', () => {
+  const listeners = loadChips();
+  const a = makeChip({ label: 'Small', radio: false, selected: true });
+  const b = makeChip({ label: 'Large', radio: false, selected: false });
+  const set = {
+    getAttribute(k) { return k === 'role' ? 'radiogroup' : null; },
+    querySelectorAll(sel) {
+      return sel === '[data-family="chip"]' ? [a.chip, b.chip] : [];
+    },
+  };
+  a.chip.parentElement = set;
+  b.chip.parentElement = set;
+
+  listeners.click({ target: b.primary });
+  assert.equal(b.primary.getAttribute('aria-pressed'), 'true');
+  assert.equal(b.chip.dataset.selected, 'true');
+  assert.equal(a.primary.getAttribute('aria-pressed'), 'false');
   assert.equal(a.chip.dataset.selected, 'false');
 });

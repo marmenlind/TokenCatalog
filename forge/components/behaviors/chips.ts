@@ -28,25 +28,36 @@
         chip.setAttribute("data-chip-motion", "");
         void chip.offsetWidth;
       }
-      const isRadio = select.getAttribute("role") === "radio";
+      const chipSet = chip.closest?.<HTMLElement>("[data-chip-set]");
+      const isRadio =
+        select.getAttribute("role") === "radio" ||
+        chipSet?.getAttribute("role") === "radiogroup";
       const selected = isRadio
         ? true
         : select.getAttribute("aria-pressed") !== "true";
       if (isRadio) {
-        const scope = chip.closest?.<HTMLElement>("[data-chip-set]") ?? chip.parentElement;
+        const scope = chipSet ?? chip.parentElement;
         if (scope) {
           for (const sibling of Array.from(
             scope.querySelectorAll<HTMLElement>('[data-family="chip"]'),
           )) {
             if (sibling === chip) continue;
-            const btn = sibling.querySelector<HTMLElement>('[data-chip-select][role="radio"]');
+            const btn = sibling.querySelector<HTMLElement>("[data-chip-select]");
             if (btn) {
-              btn.setAttribute("aria-checked", "false");
+              if (btn.getAttribute("role") === "radio") {
+                btn.setAttribute("aria-checked", "false");
+              } else {
+                btn.setAttribute("aria-pressed", "false");
+              }
               sibling.dataset.selected = "false";
             }
           }
         }
-        select.setAttribute("aria-checked", "true");
+        if (select.getAttribute("role") === "radio") {
+          select.setAttribute("aria-checked", "true");
+        } else {
+          select.setAttribute("aria-pressed", "true");
+        }
       } else {
         select.setAttribute("aria-pressed", String(selected));
       }

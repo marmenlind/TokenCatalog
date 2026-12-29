@@ -3,6 +3,7 @@ package model
 import (
 	"fmt"
 	"github.com/a-h/templ"
+	"strings"
 )
 
 type FieldProps struct {
@@ -19,7 +20,7 @@ func (p FieldProps) HasSupporting() bool {
 
 func (p FieldProps) Attributes() templ.Attributes {
 	v := "filled"
-	if p.Outlined {
+	if p.IsOutlined() {
 		v = "outlined"
 	}
 	kind := Fallback(p.Kind, "text-field")
@@ -37,13 +38,27 @@ func (p FieldProps) FieldInput() templ.Attributes {
 	base := p.TextFieldProps
 	base.ID = p.ID + "-input"
 	a := base.InputResolved()
-	if p.HasSupporting() {
-		a["aria-describedby"] = p.ID + "-help"
+	helpID := p.ID + "-help"
+	if v := p.InputAttrs["aria-describedby"]; v != nil {
+		if p.HasSupporting() {
+			a["aria-describedby"] = v
+		} else {
+			var kept []string
+			for _, id := range strings.Fields(fmt.Sprint(v)) {
+				if id != helpID {
+					kept = append(kept, id)
+				}
+			}
+			if len(kept) > 0 {
+				a["aria-describedby"] = strings.Join(kept, " ")
+			} else {
+				delete(a, "aria-describedby")
+			}
+		}
+	} else if p.HasSupporting() {
+		a["aria-describedby"] = helpID
 	} else {
 		delete(a, "aria-describedby")
-	}
-	if v := p.InputAttrs["aria-describedby"]; v != nil {
-		a["aria-describedby"] = v
 	}
 	if p.Kind == "select" || p.Kind == "autocomplete" {
 		delete(a, "name")

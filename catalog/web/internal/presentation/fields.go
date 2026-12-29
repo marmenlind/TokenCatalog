@@ -2,6 +2,7 @@ package presentation
 
 import (
 	"fmt"
+	"strings"
 
 	"github.com/a-h/templ"
 )
@@ -24,6 +25,9 @@ func (c ComponentCase) FieldLabel() string {
 	return "Label"
 }
 func (c ComponentCase) FieldSupporting() string {
+	if c.Family == "field" && c.FieldLayout == "connected" && !c.Invalid {
+		return ""
+	}
 	if c.IllustrationLabels[1] != "" {
 		return c.IllustrationLabels[1]
 	}
@@ -37,9 +41,16 @@ func (c ComponentCase) FieldInput() templ.Attributes {
 			value = FieldOptions[1]
 		}
 	}
-	a := templ.Attributes{"id": c.ID() + "-input", "type": "text", "value": value, "placeholder": "Input text", "aria-describedby": c.ID() + "-help", "aria-invalid": fmt.Sprint(c.Invalid), "disabled": c.State == "disabled", "autocomplete": "off"}
+	a := templ.Attributes{"id": c.ID() + "-input", "type": "text", "value": value, "placeholder": "Input text", "aria-invalid": fmt.Sprint(c.Invalid), "disabled": c.State == "disabled", "autocomplete": "off"}
+	var describedBy []string
 	if c.Shape == "affixes" {
-		a["aria-describedby"] = c.ID() + "-prefix " + c.ID() + "-suffix " + c.ID() + "-help"
+		describedBy = append(describedBy, c.ID()+"-prefix", c.ID()+"-suffix")
+	}
+	if c.FieldSupporting() != "" || c.Invalid {
+		describedBy = append(describedBy, c.ID()+"-help")
+	}
+	if len(describedBy) > 0 {
+		a["aria-describedby"] = strings.Join(describedBy, " ")
 	}
 	if c.Family != "field" {
 		a["placeholder"] = " "

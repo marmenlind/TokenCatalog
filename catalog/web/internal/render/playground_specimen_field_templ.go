@@ -111,8 +111,6 @@ func SpecimenField(c webview.ComponentCase) templ.Component {
 					}
 					if item.Invalid {
 						fp.Supporting = entry.errText
-					} else {
-						fp.Supporting = ""
 					}
 					templ_7745c5c3_Err = ui.Field(fp).Render(ctx, templ_7745c5c3_Buffer)
 					if templ_7745c5c3_Err != nil {

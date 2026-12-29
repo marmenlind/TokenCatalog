@@ -120,7 +120,7 @@ templ FieldOutline(label string) {
 templ TextField(p model.TextFieldProps) {
 	@model.Require("common")
 	<div { p.Attributes()... }>
-		if p.Outlined && p.Style=="baseline" {
+		if p.IsOutlined() && p.Style=="baseline" {
 			@FieldOutline(p.Label)
 		}
 		<label for={ fmt.Sprint(p.InputResolved()["id"]) } data-slot="label">{ p.Label }</label>
@@ -130,15 +130,16 @@ templ TextField(p model.TextFieldProps) {
 			</span>
 		}
 		<input { p.InputResolved()... }/>
+		if p.Invalid {
+			<span data-slot="trailing-icon" role="img" aria-label="Error">
+				@model.Icon("error")
+			</span>
+		}
 		if p.Trailing!=nil {
 			<span data-slot="trailing-icon">
 				@p.Trailing
 			</span>
-		} else if p.Invalid {
-			<span data-slot="trailing-icon" role="img" aria-label="Error">
-				@model.Icon("error")
-			</span>
-		} else if p.ShowClear() {
+		} else if !p.Invalid && p.ShowClear() {
 			<button type="button" class="md-field-clear" data-field-clear aria-label={ "Clear " + p.Label } disabled?={ p.Disabled }>
 				<span data-slot="trailing-icon" aria-hidden="true">
 					@model.Icon("cancel")

@@ -6,6 +6,7 @@ import "fmt"
 
 templ Chip(p model.ChipProps) {
 	@model.Require("common")
+	{{ p = p.Resolved(ctx) }}
 	if p.Variant=="filter" || p.Variant=="" {
 		<noscript>@FilterChipField(model.ChoiceProps{Label:p.Label,Checked:p.Selected,Disabled:p.Disabled})</noscript>
 	}
@@ -55,6 +56,7 @@ templ ChipLeading(p model.ChipProps) {
 
 templ ChipSet(p model.ChipSetProps) {
 	@model.Require("common")
+	{{ ctx = p.Context(ctx) }}
 	<div { p.Attributes()... }>
 		{ children... }
 	</div>

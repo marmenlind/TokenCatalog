@@ -7,7 +7,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--md-sys-measurement-space100);
+  column-gap: var(--md-sys-measurement-space100);
+  row-gap: var(--md-sys-measurement-space200);
 }
 :is(.md-filter-chip, .md-assist-chip, .md-suggestion-chip, .md-input-chip) {
   box-sizing: border-box;
@@ -47,7 +48,7 @@
   border-radius: inherit;
 }
 :is(.md-filter-chip, .md-input-chip):has(> .md-chip-remove) > .md-chip-primary {
-  padding-inline-end: var(--_chip-gap, var(--md-sys-measurement-space100));
+  padding-inline-end: 0;
 }
 .md-chip-remove {
   padding-inline-end: var(
@@ -299,13 +300,17 @@
 }
 :is(.md-filter-chip, .md-input-chip):has(> .md-chip-remove) > .md-chip-primary {
   flex: 1 1 auto;
-  min-inline-size: var(--md-sys-measurement-space600);
+  min-inline-size: calc(
+    var(--md-sys-measurement-space600) - var(--md-sys-measurement-space50)
+  );
 }
 .md-chip-remove {
-  z-index: 1;
   flex: none;
-  justify-content: flex-start;
-  padding-inline: 0
+  min-inline-size: calc(
+    var(--md-sys-measurement-space600) - var(--md-sys-measurement-space50)
+  );
+  justify-content: flex-end;
+  padding-inline: var(--_chip-gap, var(--md-sys-measurement-space100))
     var(--_chip-trailing-icon-padding-end, var(--md-sys-measurement-space100));
 }
 .md-chip-remove > .md-chip-icon {
@@ -362,16 +367,7 @@
   inset-inline-start: calc(-1 * var(--md-sys-measurement-space50));
   inset-inline-end: 0;
 }
-:is(.md-filter-chip, .md-input-chip):has(> .md-chip-remove)
-  > .md-chip-primary::before {
-  inset-inline-end: calc(
-    var(--md-sys-measurement-space600) - var(--md-sys-measurement-space50) -
-      var(--_chip-trailing-icon-size, var(--_chip-icon-size)) -
-      var(--_chip-trailing-icon-padding-end, var(--md-sys-measurement-space100))
-  );
-}
 .md-chip-remove::before {
-  inset-inline-start: auto;
+  inset-inline-start: 0;
   inset-inline-end: calc(-1 * var(--md-sys-measurement-space50));
-  inline-size: var(--md-sys-measurement-space600);
 }

@@ -7,7 +7,7 @@ import "fmt"
 templ Field(p model.FieldProps) {
 	@model.Require("common")
 	<div { p.Attributes()... }>
-		if p.Outlined && (p.Kind=="select"||p.Kind=="autocomplete"||p.Style=="baseline") {
+		if p.IsOutlined() && (p.Kind=="select"||p.Kind=="autocomplete"||p.Style=="baseline") {
 			@FieldOutline(p.Label)
 		}
 		<label for={ fmt.Sprint(p.FieldInput()["id"]) } data-slot="label">{ p.Label }</label>
@@ -33,24 +33,27 @@ templ Field(p model.FieldProps) {
 					@model.Icon("expand_more")
 				</span>
 			</button>
-		} else if p.Trailing!=nil {
-			<span data-slot="trailing-icon">
-				@p.Trailing
-			</span>
-		} else if p.Invalid && (p.MenuIcons || p.Style!="baseline") {
-			<span data-slot="trailing-icon" role="img" aria-label="Error">
-				@model.Icon("error")
-			</span>
-		} else if p.ShowClear() && !p.MenuIcons {
-			<button type="button" class="md-field-clear" data-field-clear aria-label={ "Clear " + p.Label } disabled?={ p.Disabled }>
-				<span data-slot="trailing-icon" aria-hidden="true">
-					@model.Icon("cancel")
+		} else {
+			if p.Invalid {
+				<span data-slot="trailing-icon" role="img" aria-label="Error">
+					@model.Icon("error")
 				</span>
-			</button>
-		} else if p.MenuIcons {
-			<span data-slot="trailing-icon" aria-hidden="true">
-				@model.Icon("info")
-			</span>
+			}
+			if p.Trailing!=nil {
+				<span data-slot="trailing-icon">
+					@p.Trailing
+				</span>
+			} else if !p.Invalid && p.ShowClear() && !p.MenuIcons {
+				<button type="button" class="md-field-clear" data-field-clear aria-label={ "Clear " + p.Label } disabled?={ p.Disabled }>
+					<span data-slot="trailing-icon" aria-hidden="true">
+						@model.Icon("cancel")
+					</span>
+				</button>
+			} else if !p.Invalid && p.MenuIcons {
+				<span data-slot="trailing-icon" aria-hidden="true">
+					@model.Icon("info")
+				</span>
+			}
 		}
 		if p.HasSupporting() {
 			<small { p.SupportingAttrs(p.HelpAttrs)... }>

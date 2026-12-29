@@ -3,6 +3,7 @@ package presentation_test
 import (
 	"bytes"
 	"context"
+	"regexp"
 	"strings"
 	"testing"
 
@@ -25,5 +26,34 @@ func TestFieldAffixesAndErrorsAreDescribed(t *testing.T) {
 	c.Shape = "plain"
 	if c.FieldInput()["aria-describedby"] != c.ID()+"-help" {
 		t.Fatal("Plain field must describe only supporting text")
+	}
+}
+
+func TestConnectedFieldsNeverEmitDanglingDescribedByIDs(t *testing.T) {
+	reDesc := regexp.MustCompile(`aria-describedby="([^"]+)"`)
+	reID := regexp.MustCompile(`\bid="([^"]+)"`)
+	for _, shape := range []string{"plain", "affixes"} {
+		for _, invalid := range []bool{false, true} {
+			c := webview.ComponentCase{Family: "field", Variant: "filled", FieldLayout: "connected", Shape: shape, Invalid: invalid}
+			var out bytes.Buffer
+			if err := webrender.SpecimenField(c).Render(context.Background(), &out); err != nil {
+				t.Fatal(err)
+			}
+			html := out.String()
+			ids := map[string]bool{}
+			for _, m := range reID.FindAllStringSubmatch(html, -1) {
+				ids[m[1]] = true
+			}
+			for _, m := range reDesc.FindAllStringSubmatch(html, -1) {
+				for _, ref := range strings.Fields(m[1]) {
+					if !ids[ref] {
+						t.Fatalf("connected field (shape=%s invalid=%v) has dangling aria-describedby=%q in %s", shape, invalid, ref, html)
+					}
+				}
+			}
+			if shape == "plain" && !invalid && strings.Contains(html, `aria-describedby=`) {
+				t.Fatalf("valid plain connected fields must omit aria-describedby: %s", html)
+			}
+		}
 	}
 }

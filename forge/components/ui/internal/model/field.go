@@ -7,10 +7,14 @@ import (
 )
 
 type TextFieldProps struct {
-	ID, Name, Label, Value, Type, Supporting, Placeholder, Style string
-	Outlined, Disabled, Required, ReadOnly, Invalid, NoClear     bool
-	Leading, Trailing                                            templ.Component
-	Attrs, InputAttrs                                            templ.Attributes
+	ID, Name, Label, Value, Type, Supporting, Placeholder, Style     string
+	Filled, Outlined, Disabled, Required, ReadOnly, Invalid, NoClear bool
+	Leading, Trailing                                                templ.Component
+	Attrs, InputAttrs                                                templ.Attributes
+}
+
+func (p TextFieldProps) IsOutlined() bool {
+	return p.Outlined && !p.Filled
 }
 
 func (p TextFieldProps) ShowClear() bool {
@@ -27,7 +31,7 @@ func (p TextFieldProps) SupportingAttrs(extra templ.Attributes) templ.Attributes
 
 func (p TextFieldProps) Attributes() templ.Attributes {
 	variant := "filled"
-	if p.Outlined {
+	if p.IsOutlined() {
 		variant = "outlined"
 	}
 	a := templ.Attributes{"class": "md-" + variant + "-text-field", "data-invalid": p.Invalid, "data-populated": fmt.Sprint(p.Value != "")}
