@@ -10,6 +10,8 @@ type ComponentCase struct {
 	TimeStyle          string `json:"timeStyle,omitempty"`
 	FieldStyle         string `json:"fieldStyle,omitempty"`
 	FieldLayout        string `json:"fieldLayout,omitempty"`
+	ChipLayout         string `json:"chipLayout,omitempty"`
+	ChipSelectionMode  string `json:"chipSelectionMode,omitempty"`
 	TimePlacement      string `json:"timePlacement,omitempty"`
 	TimeContainer      bool
 	TimeWidth          string

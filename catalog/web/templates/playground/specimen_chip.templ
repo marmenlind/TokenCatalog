@@ -2,19 +2,93 @@ package render
 
 import webview "github.com/marmenlind/TokenCatalog/catalog/web/internal/presentation"
 import "github.com/marmenlind/TokenCatalog/forge/components/ui"
+
+type chipSetEntry struct {
+	label  string
+	avatar string
+	icon   string
+}
+
+func chipSetEntries(variant string) []chipSetEntry {
+	switch variant {
+	case "input":
+		return []chipSetEntry{
+			{label: "Alex", avatar: "A", icon: "star"},
+			{label: "Samira", avatar: "S", icon: "star"},
+			{label: "Jordan", avatar: "J", icon: "star"},
+			{label: "Documentation", avatar: "D", icon: "star"},
+			{label: "Design review", avatar: "R", icon: "star"},
+		}
+	case "assist":
+		return []chipSetEntry{
+			{label: "Add to calendar", icon: "schedule"},
+			{label: "Edit note", icon: "edit"},
+			{label: "Directions", icon: "star"},
+			{label: "Share route", icon: "star"},
+		}
+	case "suggestion":
+		return []chipSetEntry{
+			{label: "Nearby coffee", icon: "star"},
+			{label: "Open now", icon: "schedule"},
+			{label: "Top rated", icon: "star"},
+			{label: "Quiet seating", icon: "star"},
+		}
+	default:
+		return []chipSetEntry{
+			{label: "Transit", icon: "star"},
+			{label: "Walking", icon: "star"},
+			{label: "Cycling", icon: "star"},
+			{label: "Dining", icon: "star"},
+			{label: "Museums", icon: "star"},
+			{label: "Parks", icon: "star"},
+		}
+	}
+}
+
+func chipSpecimenProps(c webview.ComponentCase, label, icon, avatar string, selected bool) ui.ChipProps {
+	c.Selected = selected
+	p := ui.ChipProps{
+		Label:     label,
+		Variant:   c.Variant,
+		Style:     c.Control,
+		Selected:  selected,
+		Disabled:  c.State == "disabled",
+		Elevated:  c.Elevated,
+		Removable: c.Width == "removable",
+		Attrs:     c.Attributes(),
+	}
+	if c.Shape == "icon" {
+		p.Icon = icon
+	}
+	if c.Variant == "input" && c.Shape == "avatar" {
+		p.Avatar = avatar
+	}
+	return p
+}
+
 templ SpecimenChip(c webview.ComponentCase) {
-	@PreviewWidthScene("tokens-chip-preview") {
+	if c.ChipLayout == "set" {
+		@PreviewWidthScene("tokens-chip-preview") {
+			<div class="md-chip-demo">
+				@ui.ChipSet(ui.ChipSetProps{Label: "Example chips", SingleSelect: c.ChipSelectionMode == "single"}) {
+					for i, entry := range chipSetEntries(c.Variant) {
+						{{
+							selected := false
+							if c.ChipSelectionMode == "single" {
+								selected = i == 0
+							} else {
+								selected = (i == 0 && c.Selected) || (i == 2 && c.Variant == "filter")
+							}
+						}}
+						@ui.Chip(chipSpecimenProps(c, entry.label, entry.icon, entry.avatar, selected))
+					}
+				}
+				<output class="tokens-visually-hidden" aria-live="polite" data-chip-output></output>
+			</div>
+		}
+	} else {
 		<span class="md-chip-demo">
-			{{
-				p := ui.ChipProps{Label: c.ChipLabel(), Variant: c.Variant, Style: c.Control, Selected: c.Selected, Disabled: c.State == "disabled", Elevated: c.Elevated, Removable: c.Width == "removable", Attrs: c.Attributes()}
-				if c.Shape == "icon" {
-					p.Icon = "star"
-				}
-				if c.Variant == "input" && c.Shape == "avatar" {
-					p.Avatar = "A"
-				}
-			}}
-			@ui.Chip(p)
+			@ui.Chip(chipSpecimenProps(c, c.ChipLabel(), "star", "A", c.Selected))
 			<output class="tokens-visually-hidden" aria-live="polite" data-chip-output></output>
 		</span>
 	}

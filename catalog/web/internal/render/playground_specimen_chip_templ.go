@@ -14,6 +14,69 @@ import templruntime "github.com/a-h/templ/runtime"
 import webview "github.com/marmenlind/TokenCatalog/catalog/web/internal/presentation"
 import "github.com/marmenlind/TokenCatalog/forge/components/ui"
 
+type chipSetEntry struct {
+	label  string
+	avatar string
+	icon   string
+}
+
+func chipSetEntries(variant string) []chipSetEntry {
+	switch variant {
+	case "input":
+		return []chipSetEntry{
+			{label: "Alex", avatar: "A", icon: "star"},
+			{label: "Samira", avatar: "S", icon: "star"},
+			{label: "Jordan", avatar: "J", icon: "star"},
+			{label: "Documentation", avatar: "D", icon: "star"},
+			{label: "Design review", avatar: "R", icon: "star"},
+		}
+	case "assist":
+		return []chipSetEntry{
+			{label: "Add to calendar", icon: "schedule"},
+			{label: "Edit note", icon: "edit"},
+			{label: "Directions", icon: "star"},
+			{label: "Share route", icon: "star"},
+		}
+	case "suggestion":
+		return []chipSetEntry{
+			{label: "Nearby coffee", icon: "star"},
+			{label: "Open now", icon: "schedule"},
+			{label: "Top rated", icon: "star"},
+			{label: "Quiet seating", icon: "star"},
+		}
+	default:
+		return []chipSetEntry{
+			{label: "Transit", icon: "star"},
+			{label: "Walking", icon: "star"},
+			{label: "Cycling", icon: "star"},
+			{label: "Dining", icon: "star"},
+			{label: "Museums", icon: "star"},
+			{label: "Parks", icon: "star"},
+		}
+	}
+}
+
+func chipSpecimenProps(c webview.ComponentCase, label, icon, avatar string, selected bool) ui.ChipProps {
+	c.Selected = selected
+	p := ui.ChipProps{
+		Label:     label,
+		Variant:   c.Variant,
+		Style:     c.Control,
+		Selected:  selected,
+		Disabled:  c.State == "disabled",
+		Elevated:  c.Elevated,
+		Removable: c.Width == "removable",
+		Attrs:     c.Attributes(),
+	}
+	if c.Shape == "icon" {
+		p.Icon = icon
+	}
+	if c.Variant == "input" && c.Shape == "avatar" {
+		p.Avatar = avatar
+	}
+	return p
+}
+
 func SpecimenChip(c webview.ComponentCase) templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
 		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
@@ -35,42 +98,76 @@ func SpecimenChip(c webview.ComponentCase) templ.Component {
 			templ_7745c5c3_Var1 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Var2 := templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
-			templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
-			templ_7745c5c3_Buffer, templ_7745c5c3_IsBuffer := templruntime.GetBuffer(templ_7745c5c3_W)
-			if !templ_7745c5c3_IsBuffer {
-				defer func() {
-					templ_7745c5c3_BufErr := templruntime.ReleaseBuffer(templ_7745c5c3_Buffer)
-					if templ_7745c5c3_Err == nil {
-						templ_7745c5c3_Err = templ_7745c5c3_BufErr
+		if c.ChipLayout == "set" {
+			templ_7745c5c3_Var2 := templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
+				templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
+				templ_7745c5c3_Buffer, templ_7745c5c3_IsBuffer := templruntime.GetBuffer(templ_7745c5c3_W)
+				if !templ_7745c5c3_IsBuffer {
+					defer func() {
+						templ_7745c5c3_BufErr := templruntime.ReleaseBuffer(templ_7745c5c3_Buffer)
+						if templ_7745c5c3_Err == nil {
+							templ_7745c5c3_Err = templ_7745c5c3_BufErr
+						}
+					}()
+				}
+				ctx = templ.InitializeContext(ctx)
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"md-chip-demo\">")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				templ_7745c5c3_Var3 := templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
+					templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
+					templ_7745c5c3_Buffer, templ_7745c5c3_IsBuffer := templruntime.GetBuffer(templ_7745c5c3_W)
+					if !templ_7745c5c3_IsBuffer {
+						defer func() {
+							templ_7745c5c3_BufErr := templruntime.ReleaseBuffer(templ_7745c5c3_Buffer)
+							if templ_7745c5c3_Err == nil {
+								templ_7745c5c3_Err = templ_7745c5c3_BufErr
+							}
+						}()
 					}
-				}()
-			}
-			ctx = templ.InitializeContext(ctx)
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<span class=\"md-chip-demo\">")
+					ctx = templ.InitializeContext(ctx)
+					for i, entry := range chipSetEntries(c.Variant) {
+						selected := false
+						if c.ChipSelectionMode == "single" {
+							selected = i == 0
+						} else {
+							selected = (i == 0 && c.Selected) || (i == 2 && c.Variant == "filter")
+						}
+						templ_7745c5c3_Err = ui.Chip(chipSpecimenProps(c, entry.label, entry.icon, entry.avatar, selected)).Render(ctx, templ_7745c5c3_Buffer)
+						if templ_7745c5c3_Err != nil {
+							return templ_7745c5c3_Err
+						}
+					}
+					return nil
+				})
+				templ_7745c5c3_Err = ui.ChipSet(ui.ChipSetProps{Label: "Example chips", SingleSelect: c.ChipSelectionMode == "single"}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var3), templ_7745c5c3_Buffer)
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<output class=\"tokens-visually-hidden\" aria-live=\"polite\" data-chip-output></output></div>")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				return nil
+			})
+			templ_7745c5c3_Err = PreviewWidthScene("tokens-chip-preview").Render(templ.WithChildren(ctx, templ_7745c5c3_Var2), templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			p := ui.ChipProps{Label: c.ChipLabel(), Variant: c.Variant, Style: c.Control, Selected: c.Selected, Disabled: c.State == "disabled", Elevated: c.Elevated, Removable: c.Width == "removable", Attrs: c.Attributes()}
-			if c.Shape == "icon" {
-				p.Icon = "star"
-			}
-			if c.Variant == "input" && c.Shape == "avatar" {
-				p.Avatar = "A"
-			}
-			templ_7745c5c3_Err = ui.Chip(p).Render(ctx, templ_7745c5c3_Buffer)
+		} else {
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<span class=\"md-chip-demo\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<output class=\"tokens-visually-hidden\" aria-live=\"polite\" data-chip-output></output></span>")
+			templ_7745c5c3_Err = ui.Chip(chipSpecimenProps(c, c.ChipLabel(), "star", "A", c.Selected)).Render(ctx, templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			return nil
-		})
-		templ_7745c5c3_Err = PreviewWidthScene("tokens-chip-preview").Render(templ.WithChildren(ctx, templ_7745c5c3_Var2), templ_7745c5c3_Buffer)
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<output class=\"tokens-visually-hidden\" aria-live=\"polite\" data-chip-output></output></span>")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
 		}
 		return nil
 	})

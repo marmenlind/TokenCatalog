@@ -256,7 +256,7 @@
     for (const control of controls.querySelectorAll('[data-preview-dimension]')) {
       const input = control.querySelector('input');
       const saved = previewDimensions[family + ':' + control.dataset.previewDimension];
-      const initial = ['search', 'field', 'chip'].includes(family) ? input.defaultValue : input.min;
+      const initial = ['search', 'chip'].includes(family) ? input.defaultValue : input.min;
       input.value = saved === 'none' ? input.max : saved ?? initial;
       input.dispatchEvent(new Event('input', {bubbles: true}));
     }

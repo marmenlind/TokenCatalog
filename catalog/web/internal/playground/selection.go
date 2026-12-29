@@ -367,6 +367,37 @@ func SelectComponentPreview(cases []webview.ComponentCase, query url.Values) (*w
 			}
 		}
 	}
+	if len(result.Cases) > 0 && result.Cases[0].Family == "chip" && comparison == "interactive" {
+		layout := query.Get("preview.layout")
+		if layout == "" {
+			layout = "set"
+		}
+		if !ContainsPreview([]string{"set", "single"}, layout) {
+			return nil, fmt.Errorf("%w: layout %s", ErrPreviewInput, layout)
+		}
+		result.Controls = append(result.Controls, webview.PreviewControl{
+			Name: "layout", Label: "Layout", Selected: layout, Options: []string{"set", "single"},
+			Labels: map[string]string{"set": "Chip set", "single": "Single chip"},
+		})
+		mode := ""
+		if layout == "set" && (result.Cases[0].Variant == "filter" || result.Cases[0].Variant == "input") {
+			mode = query.Get("preview.selection_mode")
+			if mode == "" {
+				mode = "multiple"
+			}
+			if !ContainsPreview([]string{"multiple", "single"}, mode) {
+				return nil, fmt.Errorf("%w: selection_mode %s", ErrPreviewInput, mode)
+			}
+			result.Controls = append(result.Controls, webview.PreviewControl{
+				Name: "selection_mode", Label: "Selection mode", Selected: mode, Options: []string{"multiple", "single"},
+				Labels: map[string]string{"multiple": "Multi-select", "single": "Single-select"},
+			})
+		}
+		for i := range result.Cases {
+			result.Cases[i].ChipLayout = layout
+			result.Cases[i].ChipSelectionMode = mode
+		}
+	}
 	if len(result.Cases) > 0 && result.Cases[0].Family == "field" && result.Cases[0].FieldStyle == "expressive" {
 		layout := query.Get("preview.layout")
 		if layout == "" {

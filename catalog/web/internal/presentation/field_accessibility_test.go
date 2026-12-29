@@ -65,7 +65,7 @@ func TestFieldIconsSpecimenUsesInteractiveIconButtonAndTooltip(t *testing.T) {
 		t.Fatal(err)
 	}
 	html := out.String()
-	for _, want := range []string{`tokens-field-preview`, `md-tooltip-demo`, `md-icon-button md-standard-icon-button`, `aria-label="Field information"`, `role="tooltip"`, `Additional field details`} {
+	for _, want := range []string{`tokens-field-specimen`, `md-tooltip-demo`, `md-icon-button md-standard-icon-button`, `aria-label="Field information"`, `role="tooltip"`, `Additional field details`} {
 		if !strings.Contains(html, want) {
 			t.Fatalf("icons field specimen missing %s: %s", want, html)
 		}
@@ -78,13 +78,27 @@ func TestFieldIconsSpecimenUsesInteractiveIconButtonAndTooltip(t *testing.T) {
 			{Name: "width", Label: "Value", Selected: "empty", Options: []string{"empty", "populated"}},
 		},
 	}
-	if preview.ControlFamily() != "field" || !preview.HasSizingControls() || !preview.HasEnvironmentControls() {
-		t.Fatalf("field preview must use Component API + Environment controls with sizing")
+	if preview.ControlFamily() != "field" || preview.HasSizingControls() || !preview.HasEnvironmentControls() {
+		t.Fatalf("field preview must use Component API + Environment controls without an unused width slider")
 	}
-	chipPreview := webview.ComponentPreview{
+	singleChipPreview := webview.ComponentPreview{
 		Cases: []webview.ComponentCase{{Family: "chip", Variant: "filter"}},
 	}
-	if chipPreview.ControlFamily() != "chip" || !chipPreview.HasSizingControls() || !chipPreview.HasEnvironmentControls() {
-		t.Fatalf("chip preview must use Component API + Environment controls with sizing")
+	if singleChipPreview.ControlFamily() != "chip" || singleChipPreview.HasSizingControls() {
+		t.Fatalf("single-chip preview must not expose a width slider")
+	}
+	chipSetCase := webview.ComponentCase{Family: "chip", Variant: "filter", ChipLayout: "set", ChipSelectionMode: "single", State: "interactive"}
+	chipSetPreview := webview.ComponentPreview{Cases: []webview.ComponentCase{chipSetCase}}
+	if !chipSetPreview.HasChipSet() || !chipSetPreview.HasSizingControls() || !chipSetPreview.HasEnvironmentControls() {
+		t.Fatalf("chip-set preview must expose Available width sizing in Environment")
+	}
+	var chipOut bytes.Buffer
+	if err := webrender.SpecimenChip(chipSetCase).Render(context.Background(), &chipOut); err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{`tokens-chip-preview`, `class="md-chip-set"`, `role="radiogroup"`, `role="radio"`, `data-selected="true"`, `Transit`, `Parks`} {
+		if !strings.Contains(chipOut.String(), want) {
+			t.Fatalf("chip-set specimen missing %s: %s", want, chipOut.String())
+		}
 	}
 }

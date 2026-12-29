@@ -138,72 +138,62 @@ func SpecimenField(c webview.ComponentCase) templ.Component {
 			templ_7745c5c3_Var3 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Var4 := templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
-			templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
-			templ_7745c5c3_Buffer, templ_7745c5c3_IsBuffer := templruntime.GetBuffer(templ_7745c5c3_W)
-			if !templ_7745c5c3_IsBuffer {
-				defer func() {
-					templ_7745c5c3_BufErr := templruntime.ReleaseBuffer(templ_7745c5c3_Buffer)
-					if templ_7745c5c3_Err == nil {
-						templ_7745c5c3_Err = templ_7745c5c3_BufErr
-					}
-				}()
-			}
-			ctx = templ.InitializeContext(ctx)
-			if c.Family == "field" && c.FieldLayout == "connected" {
-				templ_7745c5c3_Var5 := templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
-					templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
-					templ_7745c5c3_Buffer, templ_7745c5c3_IsBuffer := templruntime.GetBuffer(templ_7745c5c3_W)
-					if !templ_7745c5c3_IsBuffer {
-						defer func() {
-							templ_7745c5c3_BufErr := templruntime.ReleaseBuffer(templ_7745c5c3_Buffer)
-							if templ_7745c5c3_Err == nil {
-								templ_7745c5c3_Err = templ_7745c5c3_BufErr
-							}
-						}()
-					}
-					ctx = templ.InitializeContext(ctx)
-					for i, entry := range []struct{ suffix, label, value, errText string }{
-						{"first", "First name", "Alex", "Enter a first name."},
-						{"last", "Last name", "Rivera", "Enter a valid last name."},
-						{"email", "Email", "alex@example.com", "Enter an email address."},
-					} {
-						item := c
-						item.InstanceID = c.ID() + "-" + entry.suffix
-						item.IllustrationLabels[0] = entry.label
-						item.Invalid = c.Invalid && i == 1
-						if c.State != "interactive" && c.State != "disabled" && i != 1 {
-							item.State = "enabled"
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"tokens-field-specimen\">")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		if c.Family == "field" && c.FieldLayout == "connected" {
+			templ_7745c5c3_Var4 := templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
+				templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
+				templ_7745c5c3_Buffer, templ_7745c5c3_IsBuffer := templruntime.GetBuffer(templ_7745c5c3_W)
+				if !templ_7745c5c3_IsBuffer {
+					defer func() {
+						templ_7745c5c3_BufErr := templruntime.ReleaseBuffer(templ_7745c5c3_Buffer)
+						if templ_7745c5c3_Err == nil {
+							templ_7745c5c3_Err = templ_7745c5c3_BufErr
 						}
-						fp := fieldSpecimenProps(item)
-						if item.Width == "populated" {
-							fp.Value = entry.value
-							fp.InputAttrs["value"] = entry.value
-						}
-						if item.Invalid {
-							fp.Supporting = entry.errText
-						}
-						templ_7745c5c3_Err = ui.Field(fp).Render(ctx, templ_7745c5c3_Buffer)
-						if templ_7745c5c3_Err != nil {
-							return templ_7745c5c3_Err
-						}
-					}
-					return nil
-				})
-				templ_7745c5c3_Err = ui.ConnectedFields(nil).Render(templ.WithChildren(ctx, templ_7745c5c3_Var5), templ_7745c5c3_Buffer)
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
+					}()
 				}
-			} else {
-				p := fieldSpecimenProps(c)
-				templ_7745c5c3_Err = ui.Field(p).Render(ctx, templ_7745c5c3_Buffer)
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
+				ctx = templ.InitializeContext(ctx)
+				for i, entry := range []struct{ suffix, label, value, errText string }{
+					{"first", "First name", "Alex", "Enter a first name."},
+					{"last", "Last name", "Rivera", "Enter a valid last name."},
+					{"email", "Email", "alex@example.com", "Enter an email address."},
+				} {
+					item := c
+					item.InstanceID = c.ID() + "-" + entry.suffix
+					item.IllustrationLabels[0] = entry.label
+					item.Invalid = c.Invalid && i == 1
+					if c.State != "interactive" && c.State != "disabled" && i != 1 {
+						item.State = "enabled"
+					}
+					fp := fieldSpecimenProps(item)
+					if item.Width == "populated" {
+						fp.Value = entry.value
+						fp.InputAttrs["value"] = entry.value
+					}
+					if item.Invalid {
+						fp.Supporting = entry.errText
+					}
+					templ_7745c5c3_Err = ui.Field(fp).Render(ctx, templ_7745c5c3_Buffer)
+					if templ_7745c5c3_Err != nil {
+						return templ_7745c5c3_Err
+					}
 				}
+				return nil
+			})
+			templ_7745c5c3_Err = ui.ConnectedFields(nil).Render(templ.WithChildren(ctx, templ_7745c5c3_Var4), templ_7745c5c3_Buffer)
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
 			}
-			return nil
-		})
-		templ_7745c5c3_Err = PreviewWidthScene("tokens-field-preview").Render(templ.WithChildren(ctx, templ_7745c5c3_Var4), templ_7745c5c3_Buffer)
+		} else {
+			p := fieldSpecimenProps(c)
+			templ_7745c5c3_Err = ui.Field(p).Render(ctx, templ_7745c5c3_Buffer)
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "</div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

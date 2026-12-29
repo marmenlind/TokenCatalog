@@ -97,10 +97,8 @@ templ PlaygroundControls(page webview.ComponentPreview) {
 							switch {
 								case family == "scroll-field":
 									@PreviewDimension("width", "Available width", 186, 800, 1)
-								case family == "field":
-									@PreviewDimensionValue("width", "Available width", 200, 640, 320, 1)
-								case family == "chip":
-									@PreviewDimensionValue("width", "Available width", 140, 480, 320, 1)
+								case page.HasChipSet():
+									@PreviewDimensionValue("width", "Available width", 160, 560, 320, 1)
 								case page.HasInlineTimePicker():
 									@PreviewDimension("width", "Available width", 268, 800, 1)
 								case fillsWidth:

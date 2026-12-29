@@ -50,9 +50,17 @@ func (c PreviewControl) IsEnvironment(family string) bool {
 	}
 }
 
+func (page ComponentPreview) HasChipSet() bool {
+	for _, c := range page.Cases {
+		if c.Family == "chip" && c.ChipLayout == "set" {
+			return true
+		}
+	}
+	return false
+}
+
 func (page ComponentPreview) HasSizingControls() bool {
-	family := page.ControlFamily()
-	return family == "scroll-field" || family == "field" || family == "chip" || page.HasInlineTimePicker() || page.HasFillingButtonGroups() || page.HasAdaptiveSearch()
+	return page.ControlFamily() == "scroll-field" || page.HasChipSet() || page.HasInlineTimePicker() || page.HasFillingButtonGroups() || page.HasAdaptiveSearch()
 }
 
 func (page ComponentPreview) HasAdaptiveSearch() bool {
