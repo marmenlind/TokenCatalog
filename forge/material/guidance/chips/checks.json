@@ -267,7 +267,7 @@
           "id": "2281a992-b657-442e-b552-6b776f7feb28",
           "title": "Filter chip",
           "status": "unclear",
-          "notes": "Upstream conflict: the Baseline-vs-Expressive comparison table writes 'Left/right padding with icon: M3 Expressive 4dp', contradicting both the Expressive Filter chip measurements diagram (8dp) and captured tokens md.comp.chips.with-leading-icon.padding.left and md.comp.chips.with-trailing-icon.padding.right (space100 = 8dp). Baseline diagram image was not separately inspected."
+          "notes": "Upstream conflict: the Baseline-vs-Expressive comparison table writes 'Left/right padding with icon: M3 Expressive 4dp', contradicting both the Expressive Filter chip measurements diagram (8dp) and captured tokens md.comp.chips.with-leading-icon.padding.leading and md.comp.chips.with-trailing-icon.padding.trailing (space100 = 8dp). Baseline diagram image was not separately inspected."
         },
         {
           "id": "e900592f-75a4-4298-853c-bedd8f462f83",
@@ -1086,7 +1086,7 @@
       "statement": "In M3 Expressive, use on-surface-variant instead of primary for unselected icon color on filter chips (and on-surface-variant for updated assist/suggestion styling), using a system icon to identify a chip category.",
       "condition": "When styling leading icons on expressive chips.",
       "basis": "explicit",
-      "notes": "",
+      "notes": "Google's captured token sets ship md.comp.chips.* (on-surface-variant icons) only for expressive Filter and Input chips; Assist and Suggestion chips remain baseline-only (md.comp.assist-chip.* and md.comp.suggestion-chip.*, keeping captured primary icon tokens) because M3 recommends migrating them to XS buttons.",
       "sourceHistory": [
         {
           "change": "added",
@@ -1110,22 +1110,22 @@
         }
       ],
       "implementation": {
-        "status": "verified",
+        "status": "implemented",
         "sourceRevision": 2,
         "assessedCommit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
         "evidence": [
           {
             "kind": "code",
             "location": "forge/material/components/generate-components.mjs; forge/components/styles/chips.css",
-            "result": "md.comp.chips icon color tokens bind directly to --_chip-leading-icon and --_chip-trailing-icon consumed by chips.css and chip-actions.css."
+            "result": "Expressive Filter and Input chips bind md.comp.chips leading/trailing icon colors (on-surface-variant) to --_chip-leading-icon and --_chip-trailing-icon; Assist and Suggestion remain on their captured baseline sets."
           },
           {
             "kind": "test",
             "location": "forge/material/components/generate-components.test.mjs",
-            "result": "Regression test confirms --_chip-leading-icon and --_chip-trailing-icon bindings with zero unused --_chip-*-icon-color declarations; npm run test:tokens passes 66/66."
+            "result": "Regression test confirms expressive md.comp.chips icon bindings resolve cleanly with zero unused --_chip-*-icon-color declarations across all six appearances."
           }
         ],
-        "notes": ""
+        "notes": "Verified for expressive Filter and Input chips; Assist and Suggestion remain baseline-only per captured baseline token sets and M3 migration guidance."
       },
       "fixes": [
         {
@@ -2000,17 +2000,17 @@
       "implementation": {
         "status": "verified",
         "sourceRevision": 2,
-        "assessedCommit": "49e0d5f76370fc0a0e24500bec7464ebded3cdb1",
+        "assessedCommit": "dfe24e8342e39a0b7a70da1779a3ae6702efa93f",
         "evidence": [
           {
             "kind": "code",
             "location": "forge/components/ui/internal/model/chip.go; forge/components/ui/templates/chip.templ",
-            "result": "Multi-select chips render native buttons named by visible label with separate 'Remove <label>' remove buttons; ChipSet{SingleSelect:true} automatically propagates role=\"radio\" and aria-checked to ordinary Chip children via context."
+            "result": "Multi-select chips render native buttons named by visible label with separate 'Remove <label>' buttons and checkbox noscript fallbacks; ChipSet{SingleSelect:true} propagates role=\"radio\", aria-checked, and shared-name native radio noscript fallbacks to ordinary Chip children."
           },
           {
             "kind": "test",
             "location": "forge/components/ui/api_test.go",
-            "result": "TestChipSetAndSingleSelectRadioSemantics verifies ordinary Chip children inside ChipSet{SingleSelect:true} emit role=\"radio\", aria-checked, and no aria-pressed."
+            "result": "TestChipSetAndSingleSelectRadioSemantics verifies ordinary Chip children inside ChipSet{SingleSelect:true} emit role=\"radio\", aria-checked, and <input type=\"radio\" name=\"chip-set-size\"> inside noscript."
           }
         ],
         "notes": ""
@@ -2025,6 +2025,11 @@
           "commit": "49e0d5f76370fc0a0e24500bec7464ebded3cdb1",
           "sourceRevision": 2,
           "summary": "Propagate SingleSelect from ChipSet context to child Chip primitives so ordinary Chip children automatically render role=\"radio\" and aria-checked"
+        },
+        {
+          "commit": "dfe24e8342e39a0b7a70da1779a3ae6702efa93f",
+          "sourceRevision": 2,
+          "summary": "Emit shared-name native radio inputs in noscript fallback for single-select ChipSet children"
         }
       ]
     },
@@ -2059,17 +2064,17 @@
       "implementation": {
         "status": "verified",
         "sourceRevision": 2,
-        "assessedCommit": "49e0d5f76370fc0a0e24500bec7464ebded3cdb1",
+        "assessedCommit": "dfe24e8342e39a0b7a70da1779a3ae6702efa93f",
         "evidence": [
           {
             "kind": "code",
             "location": "forge/components/behaviors/chips.ts",
-            "result": "Activating a chip inside a radiogroup ChipSet or with role=\"radio\" selects it and deselects all siblings; multi-select chips independently toggle aria-pressed."
+            "result": "Single-select mutual exclusion and ArrowLeft/ArrowRight traversal operate strictly within each chip's nearest [data-chip-set] owner, keeping standalone chips isolated from separate sibling ChipSet containers."
           },
           {
             "kind": "test",
             "location": "forge/components/tests/browser/chips_test.cjs",
-            "result": "Unit tests verify mutual exclusion for both role=\"radio\" chips and default button children inside [data-chip-set][role=\"radiogroup\"]."
+            "result": "Unit tests verify mutual exclusion for role=\"radio\" chips, radiogroup default children, and cross-group isolation between standalone single-select chips and an adjacent ChipSet."
           }
         ],
         "notes": ""
@@ -2084,6 +2089,11 @@
           "commit": "49e0d5f76370fc0a0e24500bec7464ebded3cdb1",
           "sourceRevision": 2,
           "summary": "Enforce mutual exclusion in chips.ts for any chip inside [data-chip-set][role=\"radiogroup\"] as well as explicit role=\"radio\" chips"
+        },
+        {
+          "commit": "dfe24e8342e39a0b7a70da1779a3ae6702efa93f",
+          "sourceRevision": 2,
+          "summary": "Restrict chip-set radio deselection and arrow traversal strictly to the chip's nearest [data-chip-set] owner so standalone chips and separate groups stay isolated"
         }
       ]
     },
@@ -2402,7 +2412,7 @@
       "statement": "Expressive filter chips use 32dp height, 18dp leading and trailing icons, 16dp horizontal padding on icon-free edges, 8dp edge padding adjacent to an icon, and 4dp gap between icon and label.",
       "condition": "When laying out expressive filter chips.",
       "basis": "explicit",
-      "notes": "Inspected Expressive Filter chip measurements diagram (2026-12-28) shows 8dp icon edge padding, matching captured tokens md.comp.chips.with-leading-icon.padding.left and md.comp.chips.with-trailing-icon.padding.right (space100 = 8dp). The baseline-vs-expressive comparison table further down the page erroneously writes 4dp for icon edge padding; Forge follows the tokens and diagram (8dp).",
+      "notes": "Inspected Expressive Filter chip measurements diagram (2026-12-28) shows 8dp icon edge padding, matching captured tokens md.comp.chips.with-leading-icon.padding.leading and md.comp.chips.with-trailing-icon.padding.trailing (space100 = 8dp). The baseline-vs-expressive comparison table further down the page erroneously writes 4dp for icon edge padding; Forge follows the tokens and diagram (8dp).",
       "sourceHistory": [
         {
           "change": "added",
@@ -2446,7 +2456,7 @@
       "statement": "Expressive input chips use 32dp height, 24dp leading avatar with 4dp leading edge and 4dp gap, 18dp trailing remove icon with 4dp gap and 8dp trailing edge, and 12dp leading padding when no leading icon or avatar is present; people chips stay fully rounded in both states.",
       "condition": "When laying out expressive input chips.",
       "basis": "explicit",
-      "notes": "Verified from inspected Expressive Input chip measurements diagram (2026-12-28).",
+      "notes": "Geometry note: 4dp (md.comp.chips.gap.horizontal) applies between leading icon/avatar and label. On removable multi-action input chips, reserving independent non-overlapping 48x48dp hit targets (44dp physical remove box + 4dp trailing outer extension) with 8dp trailing padding and an 18dp icon necessarily leaves 18dp before the remove icon so the remove hit target never intercepts the visible label.",
       "sourceHistory": [
         {
           "change": "added",
@@ -2460,28 +2470,33 @@
         }
       ],
       "implementation": {
-        "status": "verified",
+        "status": "implemented",
         "sourceRevision": 1,
-        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
+        "assessedCommit": "49e0d5f76370fc0a0e24500bec7464ebded3cdb1",
         "evidence": [
           {
             "kind": "code",
-            "location": "forge/components/styles/chips.css; forge/components/styles/chip-actions.css",
-            "result": "Expressive input chips use 32dp height, 12dp leading padding without leading content, 4dp avatar leading padding, 24dp avatar, 18dp trailing icon, 4dp gaps, and 8dp trailing padding."
+            "location": "forge/components/styles/chips.css; forge/components/styles/chip-actions.css; forge/material/components/generate-components.mjs",
+            "result": "Expressive input chips bind 32dp height, 18dp icons, 24dp avatar, 4dp avatar start padding, 8dp trailing icon padding, and 4dp leading icon-to-label gap from md.comp.chips; removable multi-action chips expand pre-remove spacing inside a 44dp remove box to prevent the 48dp remove target from overlapping the visible label."
           },
           {
-            "kind": "test",
-            "location": "forge/conformance/browser/chip-spacing-check.js",
-            "result": "Conformance check verifies removable expressive input chip geometry (32px height, 12px leading, 8px trailing, 12px radius, 4px gap, 18px icon)."
+            "kind": "browser",
+            "location": "http://100.81.58.21:8087/components/chips?preview.compare=interactive&preview.variant=input and forge/conformance/browser/chip-targets-check.js",
+            "result": "Chromium verified 32px height, 8px trailing icon padding, >= 88px multi-action width, non-overlapping 48x48px targets, and zero label interception on both short ('Alex') and long ('Documentation') labels."
           }
         ],
-        "notes": ""
+        "notes": "Removable multi-action input chips trade the tight 4dp pre-remove gap for 18dp pre-icon clearance inside the 44dp remove box so 48x48dp hit targets never intercept the primary label."
       },
       "fixes": [
         {
           "commit": "839af1a55990dabad781b00a70f850fa88fd3cc3",
           "sourceRevision": 1,
           "summary": "Make expressive input chip measurements default"
+        },
+        {
+          "commit": "49e0d5f76370fc0a0e24500bec7464ebded3cdb1",
+          "sourceRevision": 1,
+          "summary": "Reserve 44dp physical remove box (+4dp outer = 48dp target) to avoid label interception while preserving 32dp height, 18dp icons, 24dp avatar, and 8dp/4dp edge padding"
         }
       ]
     },
@@ -2567,6 +2582,32 @@
         "sourceRevision": 1,
         "evidence": [],
         "notes": "Forge provides standalone Chip and ChipSet primitives; an inline text-field chip editor is not implemented."
+      },
+      "fixes": []
+    },
+    {
+      "id": "expressive-assist-suggestion-label-color",
+      "statement": "For updated assist and suggestion chip styling noted in the M3 Expressive overview, label text uses on-surface-variant instead of on-surface.",
+      "condition": "When applying the overview's expressive color note to assist and suggestion chips rather than migrating them to XS buttons.",
+      "basis": "explicit",
+      "notes": "Upstream discrepancy: the Chips overview M3 Expressive bullet lists on-surface-variant label and icon colors for assist and suggestion chips, whereas Google's captured token database publishes no expressive assist/suggestion token sets and the same update recommends replacing assist and suggestion chips with XS buttons.",
+      "sourceHistory": [
+        {
+          "change": "added",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/overview",
+          "section": "ea3b54d1-ba28-41df-b322-0c1bc739113e",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "930922a7250fd5814785a50fcd5b96592290ca861621ce536b7c4ff62c69df5a",
+          "extractorVersion": 2,
+          "summary": "Recorded the overview's assist and suggestion label-color bullet explicitly to reconcile it with baseline-only token capture."
+        }
+      ],
+      "implementation": {
+        "status": "not-applicable",
+        "sourceRevision": 1,
+        "evidence": [],
+        "notes": "Assist and suggestion chips remain baseline-only in Forge using their captured baseline token sets (md.comp.assist-chip and md.comp.suggestion-chip), matching Google's captured token database and migration recommendation to XS buttons."
       },
       "fixes": []
     }

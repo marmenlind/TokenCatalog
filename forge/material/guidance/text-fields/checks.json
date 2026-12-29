@@ -915,28 +915,33 @@
         }
       ],
       "implementation": {
-        "status": "verified",
-        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
+        "status": "implemented",
+        "sourceRevision": 2,
+        "assessedCommit": "dfe24e8342e39a0b7a70da1779a3ae6702efa93f",
         "evidence": [
           {
             "kind": "code",
-            "location": "forge/components/ui/templates/fields.templ; forge/components/styles/text-fields.css",
-            "result": "Both expressive filled and expressive outlined text fields float the label from center to internal top inside the container with no border cutout."
+            "location": "forge/components/ui/templates/fields.templ; forge/components/styles/text-fields.css; forge/components/styles/field-popups.css",
+            "result": "Expressive filled and outlined fields float labels internally from vertical center to top and align label start with plain 24px leading icons and interactive 40px leading buttons in LTR and RTL; labels apply nowrap and ellipsis defensively when a container is narrower than the label text."
           },
           {
             "kind": "browser",
             "location": "http://100.81.58.21:8087/components/text-fields (Chromium 1280x900)",
-            "result": "Verified empty labels sit vertically centered and populated/focused labels sit cleanly at the internal top on both Filled and Outlined expressive fields."
+            "result": "Verified centered empty labels and internal top populated/focused labels on expressive Filled and Outlined fields; keeping label text concise enough to avoid truncation in narrow containers remains a caller sizing responsibility."
           }
         ],
-        "notes": "",
-        "sourceRevision": 2
+        "notes": "CSS applies text-overflow: ellipsis defensively if a caller supplies an overlong label in a narrow field; label alignment with both plain icons and 40px leading buttons is implemented."
       },
       "fixes": [
         {
           "commit": "af21a37c22d61fddcf02944995815e610d01d652",
           "sourceRevision": 2,
           "summary": "Render expressive outlined labels internally at the top of the container without a fieldset notch"
+        },
+        {
+          "commit": "dfe24e8342e39a0b7a70da1779a3ae6702efa93f",
+          "sourceRevision": 2,
+          "summary": "Align floating label start with interactive 40px leading controls (--_field-leading-size: space500) in LTR and RTL"
         }
       ]
     },
@@ -1173,7 +1178,7 @@
             "result": "Rendered invalid example contains alert-role error text and the existing described-by help reference."
           }
         ],
-        "notes": "The specimen exposes a forced invalid state, not a product-specific validator. Error selection for real validation constraints and long-error layout have not been exercised."
+        "notes": "Invalid fields replace supporting text in the supporting-text slot with role=\"alert\". Standard fields currently reserve fixed single-line below-field margin (16px + gap via absolute positioning), so multi-line wrapped errors do not automatically push down following siblings; long-error wrapping layout remains unimplemented."
       },
       "fixes": [
         {
@@ -1278,17 +1283,17 @@
       "implementation": {
         "status": "verified",
         "sourceRevision": 2,
-        "assessedCommit": "49e0d5f76370fc0a0e24500bec7464ebded3cdb1",
+        "assessedCommit": "dfe24e8342e39a0b7a70da1779a3ae6702efa93f",
         "evidence": [
           {
             "kind": "code",
-            "location": "forge/components/ui/internal/model/field.go; forge/components/ui/templates/fields.templ; forge/components/ui/templates/combo.templ; forge/components/behaviors/fields.js",
-            "result": "Editable populated expressive TextField and Field render a keyboard-focusable Clear button by default (NoClear opt-out) targeting only the direct editable input/textarea, and support interactive Leading/Trailing slots."
+            "location": "forge/components/styles/text-fields.css; forge/components/ui/templates/fields.templ; forge/components/ui/templates/combo.templ; forge/components/behaviors/fields.js",
+            "result": "Editable populated expressive TextField and Field render a keyboard-focusable 40x40px Clear button with a 48x48px ::after touch target (NoClear opt-out) scoped strictly to the direct editable input/textarea, plus interactive Leading/Trailing slots."
           },
           {
             "kind": "test",
-            "location": "forge/components/ui/api_test.go; forge/components/tests/browser/fields_test.cjs",
-            "result": "fields_test.cjs verifies Clear leaves a leading slot checkbox untouched while clearing and focusing only the direct text input; Chromium verified live Tab -> Enter clear flow."
+            "location": "forge/components/ui/api_test.go; forge/components/tests/browser/fields_test.cjs; forge/material/components/generate-components.test.mjs",
+            "result": "Regression tests confirm 48x48px .md-field-clear::after geometry, leading-control isolation during Clear, and focus restoration; Chromium verified live Tab -> Enter clear behavior."
           }
         ],
         "notes": ""
@@ -1308,6 +1313,11 @@
           "commit": "49e0d5f76370fc0a0e24500bec7464ebded3cdb1",
           "sourceRevision": 2,
           "summary": "Scope Clear click and input handlers in fields.js to the field's direct child editable input/textarea so leading slot controls are never cleared"
+        },
+        {
+          "commit": "dfe24e8342e39a0b7a70da1779a3ae6702efa93f",
+          "sourceRevision": 2,
+          "summary": "Give .md-field-clear a 40x40px circular button box with a 48x48px ::after hit target and conditional 8px trailing padding matching IconButton target sizing"
         }
       ]
     },
