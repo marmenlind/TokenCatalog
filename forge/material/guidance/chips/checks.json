@@ -1111,27 +1111,32 @@
       ],
       "implementation": {
         "status": "verified",
-        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
+        "sourceRevision": 2,
+        "assessedCommit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
         "evidence": [
           {
             "kind": "code",
             "location": "forge/material/components/generate-components.mjs; forge/components/styles/chips.css",
-            "result": "Expressive filter and input chips map unselected icon color from md.comp.chips.unselected.icon.color (on-surface-variant)."
+            "result": "md.comp.chips icon color tokens bind directly to --_chip-leading-icon and --_chip-trailing-icon consumed by chips.css and chip-actions.css."
           },
           {
             "kind": "test",
             "location": "forge/material/components/generate-components.test.mjs",
-            "result": "Token contract and npm run test:tokens (65/65) verify md.comp.chips default mapping; tokens forge audit --component chips reports 0 unmapped, 0 unresolved, 0 collisions."
+            "result": "Regression test confirms --_chip-leading-icon and --_chip-trailing-icon bindings with zero unused --_chip-*-icon-color declarations; npm run test:tokens passes 66/66."
           }
         ],
-        "notes": "",
-        "sourceRevision": 2
+        "notes": ""
       },
       "fixes": [
         {
           "commit": "839af1a55990dabad781b00a70f850fa88fd3cc3",
           "sourceRevision": 2,
           "summary": "Make Expressive md.comp.chips color tokens default on filter and input chips"
+        },
+        {
+          "commit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
+          "sourceRevision": 2,
+          "summary": "Bind md.comp.chips leading-icon.color and trailing-icon.color to the consumed --_chip-leading-icon and --_chip-trailing-icon CSS properties"
         }
       ]
     },
@@ -1251,21 +1256,21 @@
       ],
       "implementation": {
         "status": "verified",
-        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
+        "sourceRevision": 2,
+        "assessedCommit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
         "evidence": [
           {
             "kind": "code",
             "location": "forge/components/styles/chip-actions.css",
-            "result": "Expressive multi-action chips with .md-chip-remove enforce min-inline-size: calc(space600 + space500) (88px) alongside separate 48px primary and remove touch targets."
+            "result": "Multi-action chips enforce 88px minimum width; .md-chip-remove::before spans 48x48px (44px inside + 4px trailing extension) and .md-chip-primary::before ends at the exact boundary without overlapping."
           },
           {
             "kind": "browser",
-            "location": "http://100.81.58.21:8087/components/chips (Chromium 1280x900) and forge/conformance/chip-targets.html",
-            "result": "Chromium verified removable expressive Input chip ('Alex') maintains width >= 88px (88.45px) and separate primary/remove activation targets."
+            "location": "http://100.81.58.21:8087/components/chips and forge/conformance/browser/chip-targets-check.js",
+            "result": "Chromium elementFromPoint hit testing verified both primary and remove targets independently span >= 48x48px with zero overlap and preserved 8px trailing padding."
           }
         ],
-        "notes": "",
-        "sourceRevision": 2
+        "notes": ""
       },
       "fixes": [
         {
@@ -1277,6 +1282,11 @@
           "commit": "839af1a55990dabad781b00a70f850fa88fd3cc3",
           "sourceRevision": 2,
           "summary": "Enforce 88dp (space600 + space500) min-inline-size on expressive multi-action chips with trailing remove buttons"
+        },
+        {
+          "commit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
+          "sourceRevision": 2,
+          "summary": "Extend .md-chip-remove::before to 48px inline width and inset .md-chip-primary::before so primary and remove targets each span 48x48px without overlap"
         }
       ]
     },
@@ -1686,19 +1696,30 @@
         }
       ],
       "implementation": {
-        "status": "unclear",
+        "status": "implemented",
         "sourceRevision": 2,
-        "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
+        "assessedCommit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
         "evidence": [
           {
             "kind": "code",
-            "location": "forge/components/styles/chips.css:26-39; catalog/web/specimen_chip.templ:5-27",
-            "result": "Chip has flex layout, tokenized gaps and min-height, but no chip-set wrapper implementing wrapping/scrolling or 48dp target for the group."
+            "location": "forge/components/ui/templates/chip.templ; forge/components/styles/chip-actions.css",
+            "result": "ChipSet renders a flex-wrap row with 8dp tokenized gap (--md-sys-measurement-space100) and each chip exposes at least 48x48dp hit targets."
+          },
+          {
+            "kind": "test",
+            "location": "forge/components/ui/api_test.go",
+            "result": "TestChipSetAndSingleSelectRadioSemantics verifies ChipSet renders .md-chip-set with group/radiogroup semantics."
           }
         ],
-        "notes": "Chip has flex layout, tokenized gaps and min-height, but no chip-set wrapper implementing wrapping/scrolling or 48dp target for the group."
+        "notes": "ChipSet provides wrapping multi-row layout with 8dp spacing and 48dp chip targets; single-row horizontal scroll overflow is left to caller container layout when needed."
       },
-      "fixes": []
+      "fixes": [
+        {
+          "commit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
+          "sourceRevision": 2,
+          "summary": "Add public ChipSet primitive with .md-chip-set inline wrapping row layout and 8dp tokenized gap"
+        }
+      ]
     },
     {
       "id": "chip-wrapped-labels",
@@ -1967,19 +1988,30 @@
         }
       ],
       "implementation": {
-        "status": "implemented",
-        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
+        "status": "verified",
+        "sourceRevision": 2,
+        "assessedCommit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
         "evidence": [
           {
             "kind": "code",
-            "location": "forge/components/ui/templates/chip.templ; forge/components/ui/internal/model/chip.go",
-            "result": "Chips render native button elements named by visible label text and separate 'Remove <label>' aria-labels for trailing remove buttons; single-select radio chip groups are host-composed."
+            "location": "forge/components/ui/internal/model/chip.go; forge/components/ui/templates/chip.templ",
+            "result": "Multi-select chips render native buttons named by visible label with separate 'Remove <label>' remove buttons; SingleSelect chips render role=\"radio\" with aria-checked inside a ChipSet radiogroup."
+          },
+          {
+            "kind": "test",
+            "location": "forge/components/ui/api_test.go",
+            "result": "TestChipSetAndSingleSelectRadioSemantics verifies radiogroup, role=\"radio\", aria-checked, and absence of aria-pressed on single-select chips."
           }
         ],
-        "notes": "",
-        "sourceRevision": 2
+        "notes": ""
       },
-      "fixes": []
+      "fixes": [
+        {
+          "commit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
+          "sourceRevision": 2,
+          "summary": "Add SingleSelect radio role (role=\"radio\", aria-checked) and ChipSet radiogroup support on ChipProps/ChipSet"
+        }
+      ]
     },
     {
       "id": "chip-multiselect-keyboard",
@@ -2010,19 +2042,30 @@
         }
       ],
       "implementation": {
-        "status": "unclear",
+        "status": "verified",
         "sourceRevision": 2,
-        "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
+        "assessedCommit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
         "evidence": [
           {
             "kind": "code",
-            "location": "catalog/web/specimen_chip.templ:13-17; forge/components/behaviors/chips.js:32-52",
-            "result": "Each filter chip exposes a native selection button and Space/Enter activation; no one-tab-stop roving focus or chip-set keyboard controller exists."
+            "location": "forge/components/behaviors/chips.ts",
+            "result": "Activating a radio chip selects it and deselects sibling radio chips in the set; multi-select chips independently toggle aria-pressed."
+          },
+          {
+            "kind": "test",
+            "location": "forge/components/tests/browser/chips_test.cjs",
+            "result": "Unit test verifies single-select radio mutual exclusion inside a chip set."
           }
         ],
-        "notes": "Each filter chip exposes a native selection button and Space/Enter activation; no one-tab-stop roving focus or chip-set keyboard controller exists."
+        "notes": ""
       },
-      "fixes": []
+      "fixes": [
+        {
+          "commit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
+          "sourceRevision": 2,
+          "summary": "Enforce single-select radio mutual exclusion alongside multi-select toggling in chips.ts"
+        }
+      ]
     },
     {
       "id": "chip-keyboard-tab-entry",
@@ -2076,19 +2119,30 @@
         }
       ],
       "implementation": {
-        "status": "implemented",
+        "status": "verified",
         "sourceRevision": 1,
-        "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
+        "assessedCommit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
         "evidence": [
           {
             "kind": "code",
-            "location": "forge/components/behaviors/chips.js:32-52",
-            "result": "For chips with separate selection/removal actions, logical arrow direction moves focus between the two controls; no group-to-group traversal is present."
+            "location": "forge/components/behaviors/chips.ts; forge/components/ui/templates/chip.templ",
+            "result": "ArrowLeft/ArrowRight navigates between primary and remove controls within a chip and moves across enabled sibling chips in a ChipSet."
+          },
+          {
+            "kind": "test",
+            "location": "forge/components/tests/browser/chips_test.cjs",
+            "result": "Unit test verifies ArrowRight/ArrowLeft steps across primary -> remove -> next enabled chip (skipping disabled chips) and wraps cleanly."
           }
         ],
-        "notes": "For chips with separate selection/removal actions, logical arrow direction moves focus between the two controls; no group-to-group traversal is present."
+        "notes": ""
       },
-      "fixes": []
+      "fixes": [
+        {
+          "commit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
+          "sourceRevision": 1,
+          "summary": "Add adjacent-chip ArrowLeft/ArrowRight navigation across ChipSet and sibling chips in chips.ts"
+        }
+      ]
     },
     {
       "id": "chip-keyboard-activate",
@@ -2142,17 +2196,22 @@
         }
       ],
       "implementation": {
-        "status": "implemented",
+        "status": "verified",
         "sourceRevision": 1,
-        "assessedBaseline": "fd88b0dd1ba4bbdd59dd82c840c2c32618e9ce3e",
+        "assessedCommit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
         "evidence": [
           {
             "kind": "code",
-            "location": "forge/components/behaviors/chips.js:32-42",
-            "result": "Backspace/Delete on a focused input chip calls its remove button and hides the chip."
+            "location": "forge/components/behaviors/chips.ts",
+            "result": "Backspace and Delete on a focused removable input chip activate its remove action and hide the chip."
+          },
+          {
+            "kind": "test",
+            "location": "forge/components/tests/browser/chips_test.cjs",
+            "result": "Unit test verifies Delete triggers removal and hides the chip."
           }
         ],
-        "notes": "Backspace/Delete on a focused input chip calls its remove button and hides the chip."
+        "notes": ""
       },
       "fixes": []
     },
@@ -2280,17 +2339,17 @@
       "implementation": {
         "status": "verified",
         "sourceRevision": 1,
-        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
+        "assessedCommit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
         "evidence": [
           {
             "kind": "code",
-            "location": "forge/material/components/generate-components.mjs",
-            "result": "All md.comp.chips color tokens map directly to --_chip-* custom properties for unselected, selected, and elevated states."
+            "location": "forge/material/components/generate-components.mjs; forge/components/styles/chips.css",
+            "result": "md.comp.chips icon color tokens bind directly to --_chip-leading-icon and --_chip-trailing-icon consumed by chips.css and chip-actions.css."
           },
           {
             "kind": "test",
             "location": "forge/material/components/generate-components.test.mjs",
-            "result": "tokens forge audit --component chips passes with 0 unmapped, 0 unresolved, and 0 collisions; npm run test:tokens passes 65/65."
+            "result": "Regression test confirms --_chip-leading-icon and --_chip-trailing-icon bindings with zero unused --_chip-*-icon-color declarations; npm run test:tokens passes 66/66."
           }
         ],
         "notes": ""
@@ -2300,6 +2359,11 @@
           "commit": "839af1a55990dabad781b00a70f850fa88fd3cc3",
           "sourceRevision": 1,
           "summary": "Make Expressive md.comp.chips color mappings the default for filter and input chips"
+        },
+        {
+          "commit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
+          "sourceRevision": 1,
+          "summary": "Bind md.comp.chips leading-icon.color and trailing-icon.color to the consumed --_chip-leading-icon and --_chip-trailing-icon CSS properties"
         }
       ]
     },
@@ -2412,17 +2476,17 @@
       "implementation": {
         "status": "verified",
         "sourceRevision": 1,
-        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
+        "assessedCommit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
         "evidence": [
           {
             "kind": "code",
             "location": "forge/components/styles/chip-actions.css",
-            "result": "Multi-action chips reserve separate 48px primary and trailing hit areas via ::before hit extensions and 88px minimum total width."
+            "result": "Multi-action chips enforce 88px minimum width; .md-chip-remove::before spans 48x48px (44px inside + 4px trailing extension) and .md-chip-primary::before ends at the exact boundary without overlapping."
           },
           {
             "kind": "browser",
-            "location": "http://100.81.58.21:8087/components/chips and forge/conformance/chip-targets.html",
-            "result": "Chromium verified independent primary and trailing remove targets with isolated keyboard focus rings and >= 88px multi-action width."
+            "location": "http://100.81.58.21:8087/components/chips and forge/conformance/browser/chip-targets-check.js",
+            "result": "Chromium elementFromPoint hit testing verified both primary and remove targets independently span >= 48x48px with zero overlap and preserved 8px trailing padding."
           }
         ],
         "notes": ""
@@ -2437,8 +2501,39 @@
           "commit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
           "sourceRevision": 1,
           "summary": "Isolate circular focus ring on .md-chip-remove from outer chip focus outline"
+        },
+        {
+          "commit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
+          "sourceRevision": 1,
+          "summary": "Extend .md-chip-remove::before to 48px inline width and inset .md-chip-primary::before so primary and remove targets each span 48x48px without overlap"
         }
       ]
+    },
+    {
+      "id": "input-chip-overflow-scroll",
+      "statement": "Overflowed input chips in a text field should follow regular text behavior: display the beginning of the input when unfocused, and snap to the end with the cursor and keyboard active when tapped or focused.",
+      "condition": "When input chips overflow inside a text field.",
+      "basis": "explicit",
+      "notes": "",
+      "sourceHistory": [
+        {
+          "change": "added",
+          "date": "2026-12-28",
+          "url": "https://m3.material.io/components/chips/guidelines",
+          "section": "5dd1928c-1476-4029-bdc5-fde66fc0dcb1",
+          "capture": "snapshots/material-guidance/20261228T185748.087337300Z-218960194/capture.json",
+          "markdownSha256": "a0c625b6a3962009aa366321b126100a3ba9e9d6bc831f76551fbb48795618ab",
+          "extractorVersion": 2,
+          "summary": "Split out from Placement so the still-current overflowed text-field chip focus rule is preserved independently of RTL trailing-icon alignment."
+        }
+      ],
+      "implementation": {
+        "status": "not-applicable",
+        "sourceRevision": 1,
+        "evidence": [],
+        "notes": "Forge provides standalone Chip and ChipSet primitives; an inline text-field chip editor is not implemented."
+      },
+      "fixes": []
     }
   ]
 }

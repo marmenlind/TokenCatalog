@@ -466,21 +466,21 @@
       ],
       "implementation": {
         "status": "verified",
-        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
+        "sourceRevision": 2,
+        "assessedCommit": "bdff07e6ef695b98f6c767a94d35558a6484e5c9",
         "evidence": [
           {
             "kind": "code",
             "location": "forge/components/styles/text-fields.css; forge/material/components/generate-components.mjs",
-            "result": "Invalid expressive filled fields render error-container surface fill, error label/icon/supporting colors, and var(--_field-caret) (error) inner focus outline when focused."
+            "result": "Invalid expressive filled fields render error-container surface fill, error label/icon/supporting colors, and var(--_field-caret) inner focus outline in default contrast; medium and high contrast app themes remap active filled foregrounds to on-error-container with an outer error-colored focus ring while excluding disabled fields so disabled text remains legible."
           },
           {
             "kind": "browser",
-            "location": "http://100.81.58.21:8087/components/text-fields (Chromium 1280x900)",
-            "result": "Verified Filled Error Enabled, Hovered, Focused (rgb(186, 26, 26) 3px inner ring), and Disabled tiles render error-container fill, trailing error icon, and error message below the field."
+            "location": "http://100.81.58.21:8087/components/text-fields (Light Default, Light High, and Dark High, Chromium 1280x900)",
+            "result": "Chromium verified Filled Error Enabled, Hovered, Focused, and Disabled across Light Default (3px inner error ring), Light High (#600004 outer focus ring, white active foreground on #98000a, legible 38% disabled), and Dark High (#ffece9 outer focus ring, #220001 active foreground on #ffaea4, legible 38% disabled)."
           }
         ],
-        "notes": "",
-        "sourceRevision": 2
+        "notes": ""
       },
       "fixes": [
         {
@@ -492,6 +492,16 @@
           "commit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
           "sourceRevision": 2,
           "summary": "Use error caret token color for the 3dp inner focus outline on invalid expressive text fields"
+        },
+        {
+          "commit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
+          "sourceRevision": 2,
+          "summary": "Remap active filled invalid foregrounds to on-error-container in medium/high contrast app themes"
+        },
+        {
+          "commit": "bdff07e6ef695b98f6c767a94d35558a6484e5c9",
+          "sourceRevision": 2,
+          "summary": "Preserve disabled readability and use outer error focus ring on high-contrast filled error fields"
         }
       ]
     },
@@ -751,27 +761,32 @@
       ],
       "implementation": {
         "status": "verified",
-        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
+        "sourceRevision": 2,
+        "assessedCommit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
         "evidence": [
           {
             "kind": "code",
-            "location": "forge/components/ui/internal/model/field.go; catalog/web/internal/playground/selection.go",
-            "result": "TextField defaults to Expressive Filled while keeping Variant: Outlined and Style: Baseline opt-in."
+            "location": "forge/components/ui/internal/model/field.go; forge/components/ui/internal/model/combo.go; catalog/web/internal/playground/selection.go",
+            "result": "Zero-value TextFieldProps and FieldProps render Expressive Filled by default with explicit Outlined and Style: \"baseline\" opt-ins."
           },
           {
-            "kind": "browser",
-            "location": "http://100.81.58.21:8087/components/text-fields (Chromium 1280x900)",
-            "result": "Verified default /components/text-fields load opens with Style: Expressive and Variant: Filled."
+            "kind": "test",
+            "location": "forge/components/ui/api_test.go",
+            "result": "TestExpressiveTextFieldAndFieldPublicAPIDefaultsAndSemantics verifies default TextField renders md-filled-text-field without baseline notch."
           }
         ],
-        "notes": "",
-        "sourceRevision": 2
+        "notes": ""
       },
       "fixes": [
         {
           "commit": "af21a37c22d61fddcf02944995815e610d01d652",
           "sourceRevision": 2,
           "summary": "Default Expressive text fields and the Catalog text-fields playground to Filled with Outlined opt-in"
+        },
+        {
+          "commit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
+          "sourceRevision": 2,
+          "summary": "Default public TextFieldProps and FieldProps to Expressive Filled with Outlined opt-in"
         }
       ]
     },
@@ -1193,27 +1208,32 @@
       ],
       "implementation": {
         "status": "verified",
-        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
+        "sourceRevision": 2,
+        "assessedCommit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
         "evidence": [
           {
             "kind": "code",
-            "location": "forge/components/ui/templates/fields.templ; catalog/web/templates/playground/specimen_field.templ",
-            "result": "Invalid text fields render a trailing error status icon colored with error tokens."
+            "location": "forge/components/ui/templates/fields.templ; forge/components/ui/templates/combo.templ",
+            "result": "Both TextField and Field automatically render a trailing error icon (role=\"img\" aria-label=\"Error\") taking precedence over Clear when Invalid is true."
           },
           {
-            "kind": "browser",
-            "location": "http://100.81.58.21:8087/components/text-fields (Chromium 1280x900)",
-            "result": "Verified Error state renders the trailing red exclamation icon on both Filled and Outlined expressive fields."
+            "kind": "test",
+            "location": "forge/components/ui/api_test.go",
+            "result": "TestExpressiveTextFieldAndFieldPublicAPIDefaultsAndSemantics confirms invalid TextField and Field render the error icon instead of Clear."
           }
         ],
-        "notes": "",
-        "sourceRevision": 2
+        "notes": ""
       },
       "fixes": [
         {
           "commit": "af21a37c22d61fddcf02944995815e610d01d652",
           "sourceRevision": 2,
           "summary": "Render trailing error icon on invalid expressive text fields"
+        },
+        {
+          "commit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
+          "sourceRevision": 2,
+          "summary": "Render trailing error icon with accessible status label automatically on invalid public TextField and Field primitives"
         }
       ]
     },
@@ -1247,27 +1267,32 @@
       ],
       "implementation": {
         "status": "verified",
-        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
+        "sourceRevision": 2,
+        "assessedCommit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
         "evidence": [
           {
             "kind": "code",
-            "location": "forge/components/ui/internal/model/field.go; forge/components/ui/templates/fields.templ; forge/components/behaviors/fields.js",
-            "result": "TextField supports Clearable (rendering the trailing cancel button when populated and editable), leading/trailing icons, and error icons."
+            "location": "forge/components/ui/internal/model/field.go; forge/components/ui/templates/fields.templ; forge/components/ui/templates/combo.templ; forge/components/behaviors/fields.js",
+            "result": "Editable populated expressive TextField and Field render a keyboard-focusable Clear button by default (NoClear opt-out) and support interactive Leading/Trailing slots."
           },
           {
             "kind": "test",
-            "location": "forge/components/tests/browser/fields_test.cjs",
-            "result": "Unit test verifies clear button empties editable fields, flips populated state, dispatches input/change events, and restores focus; Chromium verified live interactive clearing on /components/text-fields."
+            "location": "forge/components/ui/api_test.go; forge/components/tests/browser/fields_test.cjs",
+            "result": "Go API tests confirm default focusable Clear button and Leading/Trailing slots; fields_test.cjs verifies pointer and keyboard activation clears input and restores focus; Chromium verified live Tab -> Enter clear flow."
           }
         ],
-        "notes": "",
-        "sourceRevision": 2
+        "notes": ""
       },
       "fixes": [
         {
           "commit": "af21a37c22d61fddcf02944995815e610d01d652",
           "sourceRevision": 2,
           "summary": "Add Clearable trailing cancel button with controller, keyboard/pointer focus restoration, and unit/browser verification"
+        },
+        {
+          "commit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
+          "sourceRevision": 2,
+          "summary": "Enable Clear button by default on editable expressive TextField/Field (opt-out via NoClear), make it keyboard-focusable, and honor caller Leading/Trailing slots without wrapping Leading in aria-hidden"
         }
       ]
     },
@@ -1419,18 +1444,35 @@
         }
       ],
       "implementation": {
-        "status": "unclear",
+        "status": "implemented",
+        "sourceRevision": 2,
+        "assessedCommit": "bdff07e6ef695b98f6c767a94d35558a6484e5c9",
         "evidence": [
           {
             "kind": "code",
-            "location": "forge/components/styles/text-fields.css; forge/material/components/generate-components.mjs",
-            "result": "Colors resolve from captured Material expressive tokens; automated 4.5:1 text and 3:1 icon contrast ratios across light/dark and custom themes have not been computed."
+            "location": "forge/components/styles/text-fields.css",
+            "result": "Active expressive filled invalid fields switch internal foreground tokens to --md-sys-color-on-error-container in medium and high contrast modes (6.50:1-12.30:1) with an outer --md-sys-color-error focus ring (8.66:1-16.47:1 on surface), while disabled fields keep readable error/on-surface foregrounds at 38% opacity over the 10% container."
+          },
+          {
+            "kind": "test",
+            "location": "forge/material/components/generate-components.test.mjs",
+            "result": "Automated luminance check passes >= 4.5:1 text/focus-ring and >= 3:1 icon contrast for filled error fields across all six built-in appearances; Chromium visually verified Light High and Dark High renders."
           }
         ],
-        "notes": "Resolved contrast ratios across all states and themes have not been measured.",
-        "sourceRevision": 2
+        "notes": "Filled error contrast is verified across all six built-in appearances; contrast of arbitrary host-supplied custom palettes remains host-dependent."
       },
-      "fixes": []
+      "fixes": [
+        {
+          "commit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
+          "sourceRevision": 2,
+          "summary": "Remap expressive filled invalid foregrounds to on-error-container in light/dark medium and high contrast app themes"
+        },
+        {
+          "commit": "bdff07e6ef695b98f6c767a94d35558a6484e5c9",
+          "sourceRevision": 2,
+          "summary": "Preserve disabled readability and high-contrast outer error focus ring on filled error fields"
+        }
+      ]
     },
     {
       "id": "text-field-keyboard",
@@ -1461,19 +1503,30 @@
         }
       ],
       "implementation": {
-        "status": "implemented",
-        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
+        "status": "verified",
+        "sourceRevision": 2,
+        "assessedCommit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
         "evidence": [
           {
             "kind": "code",
-            "location": "forge/components/ui/templates/fields.templ",
-            "result": "Leading interactive controls precede the native input in DOM order; disabled inputs are skipped by native Tab order."
+            "location": "forge/components/ui/templates/fields.templ; forge/components/ui/templates/combo.templ",
+            "result": "Interactive Leading controls precede the native input in DOM order without aria-hidden, disabled inputs are skipped natively, and visible Clear buttons participate in Tab order."
+          },
+          {
+            "kind": "test",
+            "location": "forge/components/ui/api_test.go",
+            "result": "TestExpressiveTextFieldAndFieldPublicAPIDefaultsAndSemantics verifies Leading button precedes <input> without aria-hidden and Clear button omits tabindex=\"-1\"."
           }
         ],
-        "notes": "",
-        "sourceRevision": 2
+        "notes": ""
       },
-      "fixes": []
+      "fixes": [
+        {
+          "commit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
+          "sourceRevision": 2,
+          "summary": "Remove tabindex=-1 from Clear button and remove aria-hidden from caller-supplied Leading slot so Tab visits leading button -> input -> clear button"
+        }
+      ]
     },
     {
       "id": "text-field-accessible-labeling",
@@ -1539,7 +1592,7 @@
       "statement": "Expressive text fields map filled container to surface-container, leading/trailing icons, label, placeholder, and supporting text to on-surface-variant, input text to on-surface, and caret/focus to primary.",
       "condition": "When styling expressive filled and outlined text-field colors.",
       "basis": "explicit",
-      "notes": "Upstream discrepancies recorded from 2026-12-28 inspection: (1) Color diagram caption item 8 lists 'Outline', whereas captured token md.comp.text-fields.outline.color resolves to outline-variant; Forge follows the captured token. (2) Upstream token descriptions mislabel several tokens as 'Trailing icon button ...' in the Carbon database.",
+      "notes": "Upstream discrepancies recorded from 2026-12-28 inspection: (1) Color diagram caption item 8 lists 'Outline', whereas captured token md.comp.text-fields.outline.color resolves to outline-variant; Forge follows the captured token. (2) Upstream token descriptions mislabel several tokens as 'Trailing icon button ...' in the Carbon database. (3) Captured md.comp.text-fields.error.* shares error and on-surface foregrounds across outlined and filled fields, dropping filled contrast to 1.39:1-3.23:1 on error-container in medium and high contrast; Forge remaps active (non-disabled) filled invalid foregrounds to on-error-container (6.50:1-12.30:1) with an outer error focus ring (8.66:1-16.47:1 against surface) under medium/high contrast in app themes while keeping raw DTCG/CSS exports byte-identical to upstream.",
       "sourceHistory": [
         {
           "change": "added",
@@ -1555,17 +1608,17 @@
       "implementation": {
         "status": "verified",
         "sourceRevision": 1,
-        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
+        "assessedCommit": "bdff07e6ef695b98f6c767a94d35558a6484e5c9",
         "evidence": [
           {
             "kind": "code",
             "location": "forge/material/components/generate-components.mjs; forge/components/styles/text-fields.css",
-            "result": "All 49 active md.comp.text-fields tokens are mapped to --_field-* custom properties (1 excluded: disabled.active-indicator.opacity)."
+            "result": "All 49 active md.comp.text-fields tokens map to --_field-* properties; medium and high contrast app themes remap active filled invalid foregrounds to --md-sys-color-on-error-container and place an outer --md-sys-color-error focus ring."
           },
           {
             "kind": "test",
             "location": "forge/material/components/generate-components.test.mjs",
-            "result": "tokens forge audit --component text-fields passes with 49 mapped, 1 excluded, 0 unmapped, 0 collisions; npm run test:tokens passes 65/65."
+            "result": "Contrast regression test verifies >= 4.5:1 label/input/focus-ring and >= 3:1 icon contrast across all six appearances while npm run test:tokens passes 66/66."
           }
         ],
         "notes": ""
@@ -1575,6 +1628,16 @@
           "commit": "af21a37c22d61fddcf02944995815e610d01d652",
           "sourceRevision": 1,
           "summary": "Map all active md.comp.text-fields expressive tokens for filled and outlined text fields"
+        },
+        {
+          "commit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
+          "sourceRevision": 1,
+          "summary": "Remap filled invalid foregrounds to on-error-container in medium and high contrast app themes to preserve WCAG contrast"
+        },
+        {
+          "commit": "bdff07e6ef695b98f6c767a94d35558a6484e5c9",
+          "sourceRevision": 1,
+          "summary": "Exclude disabled fields from on-error-container override and use outer error focus ring in medium/high contrast"
         }
       ]
     },
@@ -1788,23 +1851,33 @@
         }
       ],
       "implementation": {
-        "status": "implemented",
+        "status": "verified",
         "sourceRevision": 1,
-        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
+        "assessedCommit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
         "evidence": [
           {
             "kind": "code",
-            "location": "forge/components/styles/text-fields.css; forge/components/ui/templates/fields.templ",
-            "result": "Each field in .md-connected-fields owns its own below-field supporting/error slot in normal flex flow, naturally pushing subsequent fields down when an error renders and reconnecting when cleared."
+            "location": "forge/components/styles/text-fields.css; forge/components/ui/templates/combo.templ",
+            "result": "Each connected field renders its below-field supporting/error slot only when non-empty, without ellipsis clipping; :has(> [data-slot=\"supporting-text\"]:not(:empty)) reserves single-line margin-bottom pushing down the next field and snapping back to 2dp when empty."
+          },
+          {
+            "kind": "browser",
+            "location": "http://100.81.58.21:8087/components/text-fields (Layout: Connected, Error: Error, Chromium 1280x900)",
+            "result": "Chromium verified the invalid middle connected field displays full unclipped error text pushing down the third field while non-error fields stay flush at 2px gap."
           }
         ],
-        "notes": "Per-field connected error push-down/reconnect interaction has not yet been browser-tested with live validation toggling."
+        "notes": "Below-field supporting text reserves single-line height via margin-bottom; errors exceeding one line should use standard fields per connected-text-fields-single-line-error."
       },
       "fixes": [
         {
           "commit": "af21a37c22d61fddcf02944995815e610d01d652",
           "sourceRevision": 1,
           "summary": "Keep per-field error slots in flow inside .md-connected-fields"
+        },
+        {
+          "commit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
+          "sourceRevision": 1,
+          "summary": "Stop hiding valid supporting text or clipping errors in .md-connected-fields; omit empty supporting slots and reserve below-field margin only when non-empty"
         }
       ]
     },
@@ -1855,17 +1928,17 @@
       "implementation": {
         "status": "verified",
         "sourceRevision": 1,
-        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
+        "assessedCommit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
         "evidence": [
           {
             "kind": "code",
-            "location": "forge/components/styles/text-fields.css; forge/components/ui/templates/fields.templ",
-            "result": "Focused/populated fields float the label to the top, show the tokenized caret and 3dp inner focus outline, and display the clear button when Clearable is populated."
+            "location": "forge/components/styles/text-fields.css; forge/components/ui/templates/fields.templ; forge/components/ui/templates/combo.templ",
+            "result": "Focused/populated fields float the label to the top, show the tokenized caret and focus outline, and display the focusable Clear button by default when populated and editable (opt-out via NoClear)."
           },
           {
             "kind": "browser",
             "location": "http://100.81.58.21:8087/components/text-fields (Show: Interactive, Chromium 1280x900)",
-            "result": "Verified focusing and typing floats the label to the top, shows the clear button, and clicking Clear empties the field and retains focus."
+            "result": "Verified focusing and typing floats the label to the top, shows the Clear button, Tab focuses Clear cleanly, and activating Clear empties the field and returns focus to the input."
           }
         ],
         "notes": ""
@@ -1875,6 +1948,11 @@
           "commit": "af21a37c22d61fddcf02944995815e610d01d652",
           "sourceRevision": 1,
           "summary": "Float label internally and wire Clearable cancel icon button on active expressive text fields"
+        },
+        {
+          "commit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
+          "sourceRevision": 1,
+          "summary": "Enable keyboard-focusable Clear button by default on editable expressive TextField/Field (opt-out via NoClear)"
         }
       ]
     },
@@ -1897,23 +1975,33 @@
         }
       ],
       "implementation": {
-        "status": "implemented",
+        "status": "verified",
         "sourceRevision": 1,
-        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
+        "assessedCommit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
         "evidence": [
           {
             "kind": "code",
-            "location": "forge/components/ui/templates/fields.templ; forge/components/ui/internal/model/field.go",
-            "result": "Clear control renders as a native <button type=\"button\"> with a functional aria-label (Clear <label>); decorative leading icons are hidden from assistive technology."
+            "location": "forge/components/ui/templates/fields.templ; forge/components/ui/templates/combo.templ",
+            "result": "Clear renders as a focusable native button labeled 'Clear <Label>'; non-actionable error status icons expose role=\"img\" aria-label=\"Error\"; caller Leading/Trailing buttons preserve their own accessible names."
+          },
+          {
+            "kind": "test",
+            "location": "forge/components/ui/api_test.go",
+            "result": "TestExpressiveTextFieldAndFieldPublicAPIDefaultsAndSemantics verifies aria-label=\"Clear Name\", role=\"img\" aria-label=\"Error\", and accessible Leading IconButton."
           }
         ],
-        "notes": "Non-actionable error status icons rely on the error message alert role rather than a separate 'Error' icon accessible name."
+        "notes": ""
       },
       "fixes": [
         {
           "commit": "af21a37c22d61fddcf02944995815e610d01d652",
           "sourceRevision": 1,
           "summary": "Add accessible native button semantics and action label to the Clearable trailing control"
+        },
+        {
+          "commit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
+          "sourceRevision": 1,
+          "summary": "Name Clear buttons 'Clear <Label>', expose Error status icons with role=img aria-label=Error, and stop wrapping caller Leading slots in aria-hidden"
         }
       ]
     },
@@ -1976,22 +2064,28 @@
       "implementation": {
         "status": "verified",
         "sourceRevision": 1,
-        "assessedCommit": "9dc9613f791097ec682ac19a91b3c4b0848da18b",
+        "assessedCommit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
         "evidence": [
           {
             "kind": "code",
-            "location": "forge/components/ui/templates/fields.templ; catalog/web/internal/presentation/fields.go",
-            "result": "Invalid fields replace supporting text with error text rendered with role=\"alert\" and linked via aria-describedby."
+            "location": "forge/components/ui/internal/model/field.go; forge/components/ui/templates/fields.templ; forge/components/ui/templates/combo.templ",
+            "result": "SupportingAttrs automatically sets role=\"alert\" when Invalid is true across both TextField and Field without requiring manual HelpAttrs."
           },
           {
             "kind": "test",
-            "location": "catalog/web/internal/presentation/field_accessibility_test.go",
-            "result": "TestFieldAffixesAndErrorsAreDescribed verifies role=\"alert\" and error replacement in the supporting-text slot."
+            "location": "forge/components/ui/api_test.go; catalog/web/internal/presentation/field_accessibility_test.go",
+            "result": "Both Forge API tests and Catalog accessibility tests confirm role=\"alert\" and aria-describedby linking on invalid fields."
           }
         ],
         "notes": ""
       },
-      "fixes": []
+      "fixes": [
+        {
+          "commit": "9e0fab856dd9a406aa3d6e98be7bbd24ec9f3c1f",
+          "sourceRevision": 1,
+          "summary": "Emit role=\"alert\" automatically on invalid supporting text in public TextField and Field primitives"
+        }
+      ]
     },
     {
       "id": "text-field-accessible-counter-label",
