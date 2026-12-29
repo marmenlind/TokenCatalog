@@ -4,19 +4,58 @@ import (
 	"context"
 	"fmt"
 	"github.com/a-h/templ"
+	"strings"
 )
+
+type chipSetGroup struct {
+	singleSelect bool
+	name         string
+}
 
 type chipSetSingleSelectKey struct{}
 
+func chipGroupName(p ChipSetProps) string {
+	raw := p.Label
+	if id, ok := p.Attrs["id"]; ok && fmt.Sprint(id) != "" {
+		raw = fmt.Sprint(id)
+	}
+	var b strings.Builder
+	prevDash := false
+	for _, r := range strings.ToLower(strings.TrimSpace(raw)) {
+		if (r >= 'a' && r <= 'z') || (r >= '0' && r <= '9') {
+			b.WriteRune(r)
+			prevDash = false
+		} else if !prevDash && b.Len() > 0 {
+			b.WriteByte('-')
+			prevDash = true
+		}
+	}
+	slug := strings.TrimRight(b.String(), "-")
+	if slug == "" {
+		return "chip-set"
+	}
+	return "chip-set-" + slug
+}
+
 func (p ChipSetProps) Context(ctx context.Context) context.Context {
-	return context.WithValue(ctx, chipSetSingleSelectKey{}, p.SingleSelect)
+	return context.WithValue(ctx, chipSetSingleSelectKey{}, chipSetGroup{
+		singleSelect: p.SingleSelect,
+		name:         chipGroupName(p),
+	})
 }
 
 func (p ChipProps) Resolved(ctx context.Context) ChipProps {
-	if single, _ := ctx.Value(chipSetSingleSelectKey{}).(bool); single {
+	if g, ok := ctx.Value(chipSetSingleSelectKey{}).(chipSetGroup); ok && g.singleSelect {
 		p.SingleSelect = true
 	}
 	return p
+}
+
+func (p ChipProps) RadioGroupName(ctx context.Context) string {
+	if g, ok := ctx.Value(chipSetSingleSelectKey{}).(chipSetGroup); ok && g.name != "" {
+		return g.name
+	}
+	return "chip-set"
 }
 
 type ChipProps struct {

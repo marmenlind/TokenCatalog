@@ -558,6 +558,8 @@ test(
     assert.match(css, /:root:is\(\[data-contrast="medium"\],\s*\[data-contrast="high"\]\)[\s\S]*?:not\(\s*:has\(\s*>\s*:is\(input,\s*textarea\):disabled\)\s*\)[\s\S]*?--_field-label:\s*var\(--md-sys-color-on-error-container\)/);
     assert.match(css, /:root:is\(\[data-contrast="medium"\],\s*\[data-contrast="high"\]\)[\s\S]*?--_field-input-text-color:\s*var\(--md-sys-color-on-error-container\)/);
     assert.match(css, /:root:is\(\[data-contrast="medium"\],\s*\[data-contrast="high"\]\)[\s\S]*?outline-color:\s*var\(--md-sys-color-error\);[\s\S]*?outline-offset:\s*var\(--md-sys-state-focus-indicator-outer-offset\);/);
+    assert.match(css, /\.md-field-clear::after\s*\{[\s\S]*?inline-size:\s*var\(--md-sys-measurement-space600\);[\s\S]*?block-size:\s*var\(--md-sys-measurement-space600\);/);
+    assert.match(css, /:has\(\s*>\s*\[data-slot="leading-icon"\]\s*>\s*:is\(button,\s*input\)\s*\)\s*\{[\s\S]*?--_field-leading-size:\s*var\(--md-sys-measurement-space500\);/);
     const lum = (hex) => {
       const rgb = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
       return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];

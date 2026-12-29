@@ -8,7 +8,11 @@ templ Chip(p model.ChipProps) {
 	@model.Require("common")
 	{{ p = p.Resolved(ctx) }}
 	if p.Variant=="filter" || p.Variant=="" {
-		<noscript>@FilterChipField(model.ChoiceProps{Label:p.Label,Checked:p.Selected,Disabled:p.Disabled})</noscript>
+		if p.SingleSelect {
+			<noscript>@FilterChipRadioField(model.ChoiceProps{Name: p.RadioGroupName(ctx), Label: p.Label, Checked: p.Selected, Disabled: p.Disabled})</noscript>
+		} else {
+			<noscript>@FilterChipField(model.ChoiceProps{Label:p.Label,Checked:p.Selected,Disabled:p.Disabled})</noscript>
+		}
 	}
 	if p.Variant=="input" {
 		<noscript><span class="md-input-chip">{ p.Label }</span></noscript>
@@ -67,6 +71,17 @@ templ FilterChipField(p model.ChoiceProps) {
 	@model.Require("common")
 	<label { model.Attributes(templ.Attributes{"class":"md-filter-chip"},p.Attrs)... }>
 		<input { p.InputResolved("checkbox")... }/>
+		<span class="md-chip-face">
+			@model.Icon("check")
+			<span>{ p.Label }</span>
+		</span>
+	</label>
+}
+
+templ FilterChipRadioField(p model.ChoiceProps) {
+	@model.Require("common")
+	<label { model.Attributes(templ.Attributes{"class":"md-filter-chip"},p.Attrs)... }>
+		<input { p.InputResolved("radio")... }/>
 		<span class="md-chip-face">
 			@model.Icon("check")
 			<span>{ p.Label }</span>

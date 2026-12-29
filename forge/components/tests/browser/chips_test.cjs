@@ -141,3 +141,37 @@ test('radiogroup chip set enforces mutual exclusion even on default toggle-butto
   assert.equal(a.primary.getAttribute('aria-pressed'), 'false');
   assert.equal(a.chip.dataset.selected, 'false');
 });
+
+test('standalone single-select chips never deselect or arrow-traverse into a separate chip set', () => {
+  const listeners = loadChips();
+  const s1 = makeChip({ label: 'Alpha', radio: true, selected: true });
+  const s2 = makeChip({ label: 'Beta', radio: true, selected: false });
+  const g1 = makeChip({ label: 'One', radio: true, selected: true });
+  const g2 = makeChip({ label: 'Two', radio: true, selected: false });
+  const innerSet = {
+    getAttribute(k) { return k === 'role' ? 'radiogroup' : null; },
+    querySelectorAll(sel) { return sel === '[data-family="chip"]' ? [g1.chip, g2.chip] : []; },
+  };
+  const sharedParent = {
+    getAttribute() { return null; },
+    querySelectorAll(sel) { return sel === '[data-family="chip"]' ? [s1.chip, s2.chip, g1.chip, g2.chip] : []; },
+  };
+  for (const x of [s1, s2]) {
+    x.chip.parentElement = sharedParent;
+    x.chip.closest = (sel) => (sel === '[data-family="chip"]' ? x.chip : null);
+  }
+  for (const x of [g1, g2]) {
+    x.chip.parentElement = innerSet;
+    x.chip.closest = (sel) => (sel === '[data-family="chip"]' ? x.chip : sel === '[data-chip-set]' ? innerSet : null);
+  }
+
+  listeners.click({ target: s2.primary });
+  assert.equal(s2.primary.getAttribute('aria-checked'), 'true');
+  assert.equal(s1.primary.getAttribute('aria-checked'), 'false');
+  assert.equal(g1.primary.getAttribute('aria-checked'), 'true');
+  assert.equal(g1.chip.dataset.selected, 'true');
+
+  listeners.keydown({ target: s2.primary, key: 'ArrowRight', preventDefault() {} });
+  assert.equal(s1.getFocused(), s1.primary);
+  assert.equal(g1.getFocused(), null);
+});

@@ -729,11 +729,19 @@
   > [data-slot="leading-icon"] > :is(button, input)
 ) {
   --_field-padding-start: var(--md-sys-measurement-space50);
+  --_field-leading-size: var(--md-sys-measurement-space500);
 }
 :is(.md-outlined-text-field, .md-filled-text-field):has(
   > [data-slot="trailing-icon"] > :is(button, input)
 ) {
   --_field-padding-end: var(--md-sys-measurement-space50);
+}
+:is(.md-outlined-text-field, .md-filled-text-field):has(> .md-field-clear):not(
+  :has(> :is(input, textarea):placeholder-shown),
+  :has(> :is(input, textarea):disabled),
+  :has(> :is(input, textarea):read-only)
+) {
+  --_field-padding-end: var(--md-sys-measurement-space100);
 }
 :is(
   .md-outlined-text-field[data-control="baseline"],
@@ -1157,8 +1165,11 @@
   align-items: center;
   justify-content: center;
   flex: none;
+  inline-size: var(--md-sys-measurement-space500);
+  block-size: var(--md-sys-measurement-space500);
   padding: 0;
   border: 0;
+  border-radius: 50%;
   background: transparent;
   color: inherit;
   cursor: pointer;
@@ -1166,15 +1177,20 @@
 .md-field-clear::before {
   content: "";
   position: absolute;
-  inset: 50%;
-  inline-size: var(--md-sys-measurement-space500);
-  block-size: var(--md-sys-measurement-space500);
-  transform: translate(-50%, -50%);
+  inset: 0;
   border-radius: 50%;
   background: var(--_field-state-color);
   opacity: 0;
   z-index: -1;
   transition: opacity 15ms linear;
+}
+.md-field-clear::after {
+  content: "";
+  position: absolute;
+  inset: 50%;
+  inline-size: var(--md-sys-measurement-space600);
+  block-size: var(--md-sys-measurement-space600);
+  transform: translate(-50%, -50%);
 }
 .md-field-clear:not(:disabled):hover::before {
   opacity: var(--md-sys-state-hover-state-layer-opacity);

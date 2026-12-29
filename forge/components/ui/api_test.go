@@ -585,6 +585,19 @@ func TestExpressiveTextFieldAndFieldPublicAPIDefaultsAndSemantics(t *testing.T) 
 	if strings.Contains(strippedHelp, `price-help`) || !strings.Contains(strippedHelp, `aria-describedby="price-prefix price-suffix"`) {
 		t.Fatalf("Field without supporting must strip absent -help while preserving affixes: %s", strippedHelp)
 	}
+
+	defaultSelect, _ := renderAPI(t, Field(FieldProps{Kind: "select", TextFieldProps: TextFieldProps{ID: "sel", Label: "Pick"}}))
+	if !strings.Contains(defaultSelect, `class="md-outlined-select"`) || !strings.Contains(defaultSelect, `md-field-outline`) {
+		t.Fatalf("zero-value select Field must remain outlined: %s", defaultSelect)
+	}
+	defaultAuto, _ := renderAPI(t, Field(FieldProps{Kind: "autocomplete", TextFieldProps: TextFieldProps{ID: "ac", Label: "Find"}}))
+	if !strings.Contains(defaultAuto, `class="md-outlined-autocomplete"`) || !strings.Contains(defaultAuto, `md-field-outline`) {
+		t.Fatalf("zero-value autocomplete Field must remain outlined: %s", defaultAuto)
+	}
+	filledSelect, _ := renderAPI(t, Field(FieldProps{Kind: "select", TextFieldProps: TextFieldProps{ID: "sel-f", Label: "Pick", Filled: true}}))
+	if !strings.Contains(filledSelect, `class="md-filled-select"`) {
+		t.Fatalf("Filled:true select Field must render filled: %s", filledSelect)
+	}
 }
 
 func TestDatePickerFieldsKeepBaselineOutlineContract(t *testing.T) {
@@ -607,12 +620,12 @@ func TestChipSetAndSingleSelectRadioSemantics(t *testing.T) {
 		t.Fatal(err)
 	}
 	text := out.String()
-	for _, want := range []string{`class="md-chip-set"`, `data-chip-set`, `role="radiogroup"`, `aria-label="Size"`, `role="radio"`, `aria-checked="true"`, `aria-checked="false"`} {
+	for _, want := range []string{`class="md-chip-set"`, `data-chip-set`, `role="radiogroup"`, `aria-label="Size"`, `role="radio"`, `aria-checked="true"`, `aria-checked="false"`, `type="radio"`, `name="chip-set-size"`} {
 		if !strings.Contains(text, want) {
 			t.Fatalf("single-select ChipSet missing %s: %s", want, text)
 		}
 	}
-	if strings.Contains(text, `aria-pressed`) {
-		t.Fatalf("ordinary children inside single-select ChipSet must inherit radio role without aria-pressed: %s", text)
+	if strings.Contains(text, `aria-pressed`) || strings.Contains(text, `type="checkbox"`) {
+		t.Fatalf("ordinary children inside single-select ChipSet must inherit radio semantics in both enhanced and noscript markup: %s", text)
 	}
 }

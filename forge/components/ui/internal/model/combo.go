@@ -14,6 +14,16 @@ type FieldProps struct {
 	HelpAttrs                                                  templ.Attributes
 }
 
+func (p FieldProps) IsOutlined() bool {
+	if p.Kind == "select" || p.Kind == "autocomplete" {
+		if p.Outlined {
+			return true
+		}
+		return !p.Filled
+	}
+	return p.TextFieldProps.IsOutlined()
+}
+
 func (p FieldProps) HasSupporting() bool {
 	return p.Supporting != "" || len(p.HelpAttrs) > 0
 }

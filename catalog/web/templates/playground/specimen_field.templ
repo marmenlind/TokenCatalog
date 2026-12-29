@@ -11,6 +11,7 @@ func fieldSpecimenProps(c webview.ComponentCase) ui.FieldProps {
 			Label:      c.FieldLabel(),
 			Supporting: c.FieldSupporting(),
 			Style:      c.FieldStyle,
+			Filled:     c.Variant == "filled",
 			Outlined:   c.Variant == "outlined",
 			Invalid:    c.Invalid,
 			Disabled:   c.State == "disabled",

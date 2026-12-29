@@ -11,10 +11,13 @@
     return remove && !remove.disabled ? [primary, remove] : [primary];
   };
   const groupChips = (chip: HTMLElement): HTMLElement[] => {
-    const scope = chip.closest?.<HTMLElement>("[data-chip-set]") ?? chip.parentElement;
+    const ownerSet = chip.closest?.<HTMLElement>("[data-chip-set]") ?? null;
+    const scope = ownerSet ?? chip.parentElement;
     if (!scope) return [chip];
     return Array.from(scope.querySelectorAll<HTMLElement>('[data-family="chip"]')).filter(
-      (item) => chipControls(item).length > 0,
+      (item) =>
+        (item.closest?.<HTMLElement>("[data-chip-set]") ?? null) === ownerSet &&
+        chipControls(item).length > 0,
     );
   };
   document.addEventListener("click", (event) => {
@@ -36,12 +39,16 @@
         ? true
         : select.getAttribute("aria-pressed") !== "true";
       if (isRadio) {
-        const scope = chipSet ?? chip.parentElement;
+        const ownerSet = chipSet ?? null;
+        const scope = ownerSet ?? chip.parentElement;
         if (scope) {
           for (const sibling of Array.from(
             scope.querySelectorAll<HTMLElement>('[data-family="chip"]'),
           )) {
             if (sibling === chip) continue;
+            if ((sibling.closest?.<HTMLElement>("[data-chip-set]") ?? null) !== ownerSet) {
+              continue;
+            }
             const btn = sibling.querySelector<HTMLElement>("[data-chip-select]");
             if (btn) {
               if (btn.getAttribute("role") === "radio") {

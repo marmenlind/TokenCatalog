@@ -145,6 +145,7 @@ func FeedbackText() templ.Component                             { return render.
 func Field(p model.FieldProps) templ.Component                  { return render.Field(p) }
 func FieldOutline(label string) templ.Component                 { return render.FieldOutline(label) }
 func FilterChipField(p model.ChoiceProps) templ.Component       { return render.FilterChipField(p) }
+func FilterChipRadioField(p model.ChoiceProps) templ.Component  { return render.FilterChipRadioField(p) }
 func GroupItem(p model.GroupItemProps) templ.Component          { return render.GroupItem(p) }
 func Icon(name string) templ.Component                          { return model.Icon(name) }
 func IconButton(p model.IconButtonProps) templ.Component        { return render.IconButton(p) }

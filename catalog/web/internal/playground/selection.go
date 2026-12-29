@@ -193,7 +193,15 @@ func SelectComponentPreview(cases []webview.ComponentCase, query url.Values) (*w
 		keys = []string{"control", "style", "variant", "shape", "width", "error", "state"}
 		defaults["control"] = "field"
 		defaults["style"] = "expressive"
-		defaults["variant"] = "filled"
+		control := query.Get("preview.control")
+		if control == "" {
+			control = defaults["control"]
+		}
+		if control == "field" {
+			defaults["variant"] = "filled"
+		} else {
+			defaults["variant"] = "outlined"
+		}
 	}
 	for _, key := range keys {
 		var values []string
