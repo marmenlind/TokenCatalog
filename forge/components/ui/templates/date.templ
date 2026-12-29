@@ -29,7 +29,7 @@ templ DatePicker(p model.DatePickerProps) {
 }
 
 templ DateEntryField(p model.DatePickerProps, part string) {
-	<div class="md-outlined-text-field">
+	<div class="md-outlined-text-field" data-control="baseline">
 		@FieldOutline(p.DateEntryLabel(part))
 		<label for={ p.ID + "-value-" + part } data-slot="label">{ p.DateEntryLabel(part) }</label>
 		<input { p.DateEntry(part)... }/>
@@ -159,12 +159,12 @@ templ DatePickerPanel(p model.DatePickerProps) {
 			}
 		</div>
 		<div class="md-date-inputs" data-date-inputs>
-			<div class="md-outlined-text-field">
+			<div class="md-outlined-text-field" data-control="baseline">
 				@FieldOutline("Date")
 				<label for={ p.ID + "-start" } data-slot="label">Date</label><input id={ p.ID + "-start" } data-date-input="start" aria-describedby={ p.ID + "-start-format " + p.ID + "-error" } placeholder="Date" value={ model.DateISO(p.Value) } inputmode="numeric" maxlength="32" autocomplete="off"/><small data-slot="supporting-text" id={ p.ID + "-start-format" }>YYYY-MM-DD</small>
 			</div>
 			if p.Range {
-				<div class="md-outlined-text-field">
+				<div class="md-outlined-text-field" data-control="baseline">
 					@FieldOutline("End date")
 					<label for={ p.ID + "-end" } data-slot="label">End date</label><input id={ p.ID + "-end" } data-date-input="end" aria-describedby={ p.ID + "-end-format " + p.ID + "-error" } placeholder="End date" value={ model.DateISO(p.End) } inputmode="numeric" maxlength="32" autocomplete="off"/><small data-slot="supporting-text" id={ p.ID + "-end-format" }>YYYY-MM-DD</small>
 				</div>

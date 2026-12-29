@@ -5,8 +5,6 @@ import (
 	"github.com/a-h/templ"
 )
 
-// FieldProps adds affixes or a listbox to the same native text-field anatomy.
-// Kind is text, select, or autocomplete. Options belong to the application.
 type FieldProps struct {
 	TextFieldProps
 	Kind, Prefix, Suffix, PrefixDescription, SuffixDescription string
@@ -15,10 +13,14 @@ type FieldProps struct {
 	HelpAttrs                                                  templ.Attributes
 }
 
+func (p FieldProps) HasSupporting() bool {
+	return p.Supporting != "" || len(p.HelpAttrs) > 0
+}
+
 func (p FieldProps) Attributes() templ.Attributes {
-	v := "outlined"
-	if p.Filled {
-		v = "filled"
+	v := "filled"
+	if p.Outlined {
+		v = "outlined"
 	}
 	kind := Fallback(p.Kind, "text-field")
 	if kind == "text" {
@@ -30,11 +32,16 @@ func (p FieldProps) Attributes() templ.Attributes {
 	}
 	return Attributes(a, p.Attrs)
 }
+
 func (p FieldProps) FieldInput() templ.Attributes {
 	base := p.TextFieldProps
 	base.ID = p.ID + "-input"
 	a := base.InputResolved()
-	a["aria-describedby"] = p.ID + "-help"
+	if p.HasSupporting() {
+		a["aria-describedby"] = p.ID + "-help"
+	} else {
+		delete(a, "aria-describedby")
+	}
 	if v := p.InputAttrs["aria-describedby"]; v != nil {
 		a["aria-describedby"] = v
 	}

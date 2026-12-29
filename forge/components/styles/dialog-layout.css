@@ -4,7 +4,7 @@
   padding: 0 var(--md-sys-measurement-space100)
     var(--md-sys-measurement-space100);
 }
-.md-dialog-content > .md-outlined-text-field {
+.md-dialog-content > .md-outlined-text-field[data-control="baseline"] {
   margin-block-start: calc(var(--_field-populated-label-line-height) / 2);
 }
 .md-full-header h2 {

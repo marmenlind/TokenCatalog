@@ -726,6 +726,11 @@
   --_field-padding-end: var(--_field-icon-padding);
 }
 :is(.md-outlined-text-field, .md-filled-text-field):has(
+  > [data-slot="leading-icon"] > :is(button, input)
+) {
+  --_field-padding-start: var(--md-sys-measurement-space50);
+}
+:is(.md-outlined-text-field, .md-filled-text-field):has(
   > [data-slot="trailing-icon"] > :is(button, input)
 ) {
   --_field-padding-end: var(--md-sys-measurement-space50);
@@ -898,7 +903,7 @@
   .md-filled-select,
   .md-outlined-autocomplete,
   .md-filled-autocomplete
-):has(> [data-slot="supporting-text"]) {
+):has(> [data-slot="supporting-text"]:not(:empty)) {
   margin-bottom: calc(
     var(--_field-supporting-text-line-height) +
       var(--md-sys-measurement-space50)
@@ -1027,7 +1032,9 @@
 }
 
 :is(.md-outlined-text-field, .md-filled-text-field)
-  > [data-slot="trailing-icon"]:has(> :is(button, input)) {
+  > :is([data-slot="leading-icon"], [data-slot="trailing-icon"]):has(
+    > :is(button, input)
+  ) {
   inline-size: auto;
   block-size: auto;
   align-items: center;
@@ -1119,7 +1126,7 @@
 }
 :is(.md-filled-text-field, .md-outlined-text-field):where(
   :not([data-control="baseline"])
-):has(> [data-slot="supporting-text"]) {
+):has(> [data-slot="supporting-text"]:not(:empty)) {
   margin-bottom: calc(
     var(--md-sys-typescale-label-small-line-height) +
       var(--_field-supporting-gap)
@@ -1172,6 +1179,11 @@
 .md-field-clear:not(:disabled):hover::before {
   opacity: var(--md-sys-state-hover-state-layer-opacity);
 }
+.md-field-clear:not(:disabled):focus-visible {
+  outline: var(--_field-focus-width) solid var(--_field-focus-color);
+  outline-offset: var(--md-sys-measurement-space50);
+  border-radius: 50%;
+}
 .md-field-clear:not(:disabled):focus-visible::before {
   opacity: var(--md-sys-state-focus-state-layer-opacity);
 }
@@ -1190,6 +1202,21 @@
   .md-field-clear::before {
     transition: none;
   }
+}
+
+:root:is([data-contrast="medium"], [data-contrast="high"])
+  .md-filled-text-field:where(:not([data-control="baseline"])):where(
+    [aria-invalid="true"],
+    :has([aria-invalid="true"])
+  ) {
+  --_field-label: var(--md-sys-color-on-error-container);
+  --_field-input-text-color: var(--md-sys-color-on-error-container);
+  --_field-placeholder: var(--md-sys-color-on-error-container);
+  --_field-prefix: var(--md-sys-color-on-error-container);
+  --_field-suffix: var(--md-sys-color-on-error-container);
+  --_field-leading-icon-color: var(--md-sys-color-on-error-container);
+  --_field-trailing-icon-color: var(--md-sys-color-on-error-container);
+  --_field-caret: var(--md-sys-color-on-error-container);
 }
 
 .md-connected-fields {
@@ -1221,26 +1248,6 @@
   ) {
   border-radius: var(--_connected-inner-radius) var(--_connected-inner-radius)
     var(--_field-shape) var(--_field-shape);
-}
-.md-connected-fields
-  > :is(.md-filled-text-field, .md-outlined-text-field):not(
-    [aria-invalid="true"]
-  ):not(:has([aria-invalid="true"])) {
-  margin-bottom: 0;
-}
-.md-connected-fields
-  > :is(.md-filled-text-field, .md-outlined-text-field)
-  > [data-slot="supporting-text"] {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.md-connected-fields
-  > :is(.md-filled-text-field, .md-outlined-text-field):not(
-    [aria-invalid="true"]
-  ):not(:has([aria-invalid="true"]))
-  > [data-slot="supporting-text"] {
-  display: none;
 }
 .md-menu {
   --_elevation-level: var(--_menu-elevation);
@@ -7967,6 +7974,12 @@ dialog.md-bottom-sheet[data-control="modal"][data-sheet-size="full"] {
   display: inline-flex;
   max-inline-size: 100%;
 }
+.md-chip-set {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--md-sys-measurement-space100);
+}
 :is(.md-filter-chip, .md-assist-chip, .md-suggestion-chip, .md-input-chip) {
   box-sizing: border-box;
   min-inline-size: 0;
@@ -8250,9 +8263,7 @@ dialog.md-bottom-sheet[data-control="modal"][data-sheet-size="full"] {
 /* Reserve separate horizontal targets so remove cannot intercept select. The
    transparent extension keeps the captured 32dp visible chip height and tight
    trailing icon spacing. */
-:is(.md-filter-chip, .md-input-chip):where(:not([data-control="baseline"])):has(
-  > .md-chip-remove
-) {
+:is(.md-filter-chip, .md-input-chip):has(> .md-chip-remove) {
   min-inline-size: calc(
     var(--md-sys-measurement-space600) + var(--md-sys-measurement-space500)
   );
@@ -8262,6 +8273,7 @@ dialog.md-bottom-sheet[data-control="modal"][data-sheet-size="full"] {
   min-inline-size: var(--md-sys-measurement-space600);
 }
 .md-chip-remove {
+  z-index: 1;
   flex: none;
   justify-content: flex-start;
   padding-inline: 0
@@ -8312,17 +8324,27 @@ dialog.md-bottom-sheet[data-control="modal"][data-sheet-size="full"] {
 .md-chip-remove::before {
   content: "";
   position: absolute;
-  inset-inline: 0;
   inset-block-start: 50%;
   min-block-size: var(--md-sys-measurement-space600);
   block-size: 100%;
   transform: translateY(-50%);
 }
-.md-chip-remove::before {
-  inset-inline-start: calc(
-    var(--_chip-gap, var(--md-sys-measurement-space100)) / -2
+.md-chip-primary::before {
+  inset-inline-start: calc(-1 * var(--md-sys-measurement-space50));
+  inset-inline-end: 0;
+}
+:is(.md-filter-chip, .md-input-chip):has(> .md-chip-remove)
+  > .md-chip-primary::before {
+  inset-inline-end: calc(
+    var(--md-sys-measurement-space600) - var(--md-sys-measurement-space50) -
+      var(--_chip-trailing-icon-size, var(--_chip-icon-size)) -
+      var(--_chip-trailing-icon-padding-end, var(--md-sys-measurement-space100))
   );
+}
+.md-chip-remove::before {
+  inset-inline-start: auto;
   inset-inline-end: calc(-1 * var(--md-sys-measurement-space50));
+  inline-size: var(--md-sys-measurement-space600);
 }
 /* Field content and popup positioning are renderer anatomy. Source sets supply their visual profiles. */
 :is(
@@ -9018,7 +9040,7 @@ dialog.md-bottom-sheet[data-control="modal"][data-sheet-size="full"] {
 .md-dialog-content > section > p {
   margin-block: 0 var(--md-sys-measurement-space200);
 }
-.md-dialog-content > .md-outlined-text-field {
+.md-dialog-content > :is(.md-outlined-text-field, .md-filled-text-field) {
   inline-size: 100%;
 }
 .md-basic-actions {
@@ -9527,7 +9549,7 @@ dialog.md-bottom-sheet[data-control="modal"][data-sheet-size="full"] {
   padding: 0 var(--md-sys-measurement-space100)
     var(--md-sys-measurement-space100);
 }
-.md-dialog-content > .md-outlined-text-field {
+.md-dialog-content > .md-outlined-text-field[data-control="baseline"] {
   margin-block-start: calc(var(--_field-populated-label-line-height) / 2);
 }
 .md-full-header h2 {

@@ -71,7 +71,7 @@ test('chip option content can widen a popup without escaping the viewport',()=>{
  assert.equal(popupPosition(field,viewport,100,8,60).width,100);
 });
 
-test('clear button empties editable text fields and restores focus',()=>{
+test('clear button empties editable text fields via pointer and keyboard and restores focus',()=>{
  const listeners={},events=[];let focused=0,prevented=0;
  const input={value:'Hello',disabled:false,readOnly:false,dispatchEvent:e=>events.push(e.type),focus(){focused++;}};
  const field={dataset:{populated:'true'},querySelector:s=>s.includes('textarea')?input:null};
@@ -81,10 +81,15 @@ test('clear button empties editable text fields and restores focus',()=>{
   Event:class {constructor(type){this.type=type;}},window:{addEventListener(){}}
  });
  listeners.pointerdown({target:button,preventDefault(){prevented++;}});
- listeners.click({target:button,preventDefault(){prevented++;}});
+ listeners.click({target:button,detail:1,preventDefault(){prevented++;}});
  assert.equal(input.value,'');
  assert.equal(field.dataset.populated,'false');
  assert.deepEqual(events,['input','change']);
  assert.equal(focused,1);
  assert.equal(prevented,2);
+ input.value='Keyboard';field.dataset.populated='true';
+ listeners.click({target:button,detail:0,preventDefault(){prevented++;}});
+ assert.equal(input.value,'');
+ assert.equal(field.dataset.populated,'false');
+ assert.equal(focused,2);
 });

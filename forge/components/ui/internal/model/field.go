@@ -1,23 +1,36 @@
 package model
 
 import (
+	"fmt"
 	"github.com/a-h/templ"
 	"strconv"
 )
 
 type TextFieldProps struct {
 	ID, Name, Label, Value, Type, Supporting, Placeholder, Style string
-	Filled, Disabled, Required, ReadOnly, Invalid, Clearable     bool
+	Outlined, Disabled, Required, ReadOnly, Invalid, NoClear     bool
 	Leading, Trailing                                            templ.Component
 	Attrs, InputAttrs                                            templ.Attributes
 }
 
-func (p TextFieldProps) Attributes() templ.Attributes {
-	variant := "outlined"
-	if p.Filled {
-		variant = "filled"
+func (p TextFieldProps) ShowClear() bool {
+	return !p.NoClear && p.Style != "baseline" && !p.ReadOnly && !p.Invalid && p.Trailing == nil
+}
+
+func (p TextFieldProps) SupportingAttrs(extra templ.Attributes) templ.Attributes {
+	a := templ.Attributes{"id": p.ID + "-help", "data-slot": "supporting-text"}
+	if p.Invalid {
+		a["role"] = "alert"
 	}
-	a := templ.Attributes{"class": "md-" + variant + "-text-field", "data-invalid": p.Invalid}
+	return Attributes(a, extra)
+}
+
+func (p TextFieldProps) Attributes() templ.Attributes {
+	variant := "filled"
+	if p.Outlined {
+		variant = "outlined"
+	}
+	a := templ.Attributes{"class": "md-" + variant + "-text-field", "data-invalid": p.Invalid, "data-populated": fmt.Sprint(p.Value != "")}
 	if p.Style == "baseline" {
 		a["data-control"] = "baseline"
 	}

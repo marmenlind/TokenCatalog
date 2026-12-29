@@ -99,6 +99,7 @@ func CheckboxControl(p model.ChoiceProps) templ.Component       { return render.
 func CheckboxField(p model.ChoiceProps) templ.Component         { return render.CheckboxField(p) }
 func Chip(p model.ChipProps) templ.Component                    { return render.Chip(p) }
 func ChipLeading(p model.ChipProps) templ.Component             { return render.ChipLeading(p) }
+func ChipSet(p model.ChipSetProps) templ.Component              { return render.ChipSet(p) }
 func ConnectedFields(attrs templ.Attributes) templ.Component    { return render.ConnectedFields(attrs) }
 func DateCalendar(p model.DatePickerProps, month time.Time) templ.Component {
 	return render.DateCalendar(p, month)
@@ -307,6 +308,7 @@ type CardProps = model.CardProps
 type CarouselItemProps = model.CarouselItemProps
 type CarouselProps = model.CarouselProps
 type ChipProps = model.ChipProps
+type ChipSetProps = model.ChipSetProps
 type ChoiceProps = model.ChoiceProps
 type ColorFamily = model.ColorFamily
 type DateCell = model.DateCell

@@ -3,6 +3,12 @@
   display: inline-flex;
   max-inline-size: 100%;
 }
+.md-chip-set {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--md-sys-measurement-space100);
+}
 :is(.md-filter-chip, .md-assist-chip, .md-suggestion-chip, .md-input-chip) {
   box-sizing: border-box;
   min-inline-size: 0;
@@ -286,9 +292,7 @@
 /* Reserve separate horizontal targets so remove cannot intercept select. The
    transparent extension keeps the captured 32dp visible chip height and tight
    trailing icon spacing. */
-:is(.md-filter-chip, .md-input-chip):where(:not([data-control="baseline"])):has(
-  > .md-chip-remove
-) {
+:is(.md-filter-chip, .md-input-chip):has(> .md-chip-remove) {
   min-inline-size: calc(
     var(--md-sys-measurement-space600) + var(--md-sys-measurement-space500)
   );
@@ -298,6 +302,7 @@
   min-inline-size: var(--md-sys-measurement-space600);
 }
 .md-chip-remove {
+  z-index: 1;
   flex: none;
   justify-content: flex-start;
   padding-inline: 0
@@ -348,15 +353,25 @@
 .md-chip-remove::before {
   content: "";
   position: absolute;
-  inset-inline: 0;
   inset-block-start: 50%;
   min-block-size: var(--md-sys-measurement-space600);
   block-size: 100%;
   transform: translateY(-50%);
 }
-.md-chip-remove::before {
-  inset-inline-start: calc(
-    var(--_chip-gap, var(--md-sys-measurement-space100)) / -2
+.md-chip-primary::before {
+  inset-inline-start: calc(-1 * var(--md-sys-measurement-space50));
+  inset-inline-end: 0;
+}
+:is(.md-filter-chip, .md-input-chip):has(> .md-chip-remove)
+  > .md-chip-primary::before {
+  inset-inline-end: calc(
+    var(--md-sys-measurement-space600) - var(--md-sys-measurement-space50) -
+      var(--_chip-trailing-icon-size, var(--_chip-icon-size)) -
+      var(--_chip-trailing-icon-padding-end, var(--md-sys-measurement-space100))
   );
+}
+.md-chip-remove::before {
+  inset-inline-start: auto;
   inset-inline-end: calc(-1 * var(--md-sys-measurement-space50));
+  inline-size: var(--md-sys-measurement-space600);
 }

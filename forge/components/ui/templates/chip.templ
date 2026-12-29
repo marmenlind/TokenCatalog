@@ -19,7 +19,7 @@ templ Chip(p model.ChipProps) {
 		</button>
 	} else {
 		<span { p.Attributes()... }>
-			<button class="md-chip-primary" type="button" data-chip-select aria-pressed={ fmt.Sprint(p.Selected) } disabled?={ p.Disabled }>
+			<button { p.PrimaryAttrs()... }>
 				@ChipLeading(p)
 				<span class="md-chip-label">{ p.Label }</span>
 			</button>
@@ -51,6 +51,13 @@ templ ChipLeading(p model.ChipProps) {
 			@model.Icon(p.Icon)
 		</span>
 	}
+}
+
+templ ChipSet(p model.ChipSetProps) {
+	@model.Require("common")
+	<div { p.Attributes()... }>
+		{ children... }
+	</div>
 }
 
 // FilterChipField preserves a native checkbox and its form value.

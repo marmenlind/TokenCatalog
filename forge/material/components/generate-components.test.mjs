@@ -504,6 +504,11 @@ test('chip profiles keep separate icon slots, selection states, expressive defau
  assert.match(css,/--_chip-padding-start: var\(--md-comp-chips-input-padding-leading\)/);
  assert.match(css,/--_chip-font: var\(--md-comp-chips-label-text-type\)/);
  assert.match(css,/--_chip-tracking: var\(--md-comp-chips-label-text-type-letter-spacing\)/);
+ const expressiveLead=coverage.mapped.find(r=>r.token==='md.comp.chips.unselected.leading-icon.color');
+ const expressiveTrail=coverage.mapped.find(r=>r.token==='md.comp.chips.selected.trailing-icon.color');
+ assert.equal(expressiveLead.property,'--_chip-leading-icon');
+ assert.equal(expressiveTrail.property,'--_chip-trailing-icon');
+ assert.doesNotMatch(css,/--_chip-(?:leading|trailing)-icon-color:/);
  assert.equal(coverage.excluded.filter(r=>r.token.startsWith('md.comp.chips.')).length,17);
 });
 
@@ -540,6 +545,36 @@ test('field profiles map expressive defaults, baseline opt-in, and custom popup 
  assert.match(css,/--_field-focus-width: var\(--md-comp-filled-text-field-focus-active-indicator-thickness\)/);
  assert.ok(!coverage.excluded.some(r=>r.reason.includes('Native select popup')));
 });
+
+test(
+  'filled error text fields meet 4.5:1 text and 3:1 icon contrast across all six appearances',
+  { skip: !capturedAssets && 'local publication assets are not present' },
+  async () => {
+    const css = await readFile('forge/components/styles/text-fields.css', 'utf8');
+    assert.match(css, /:root:is\(\[data-contrast="medium"\],\s*\[data-contrast="high"\]\)[\s\S]*--_field-label:\s*var\(--md-sys-color-on-error-container\)/);
+    assert.match(css, /:root:is\(\[data-contrast="medium"\],\s*\[data-contrast="high"\]\)[\s\S]*--_field-input-text-color:\s*var\(--md-sys-color-on-error-container\)/);
+    const lum = (hex) => {
+      const rgb = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+      return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+    };
+    const ratio = (a, b) => {
+      const l1 = lum(a), l2 = lum(b);
+      return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    };
+    for (const appearance of ['light-default', 'light-medium', 'light-high', 'dark-default', 'dark-medium', 'dark-high']) {
+      const document = JSON.parse(await readFile(`${capturedAssets}/dtcg/${appearance}/tokens.tokens.json`, 'utf8'));
+      const compiled = await compile(document, ':root', { appTheme: true });
+      const bg = compiled.values['md-comp-text-fields-error-container-color'];
+      const highOrMed = !appearance.endsWith('-default');
+      const label = highOrMed ? compiled.values['md-sys-color-on-error-container'] : compiled.values['md-comp-text-fields-error-label-text-color'];
+      const input = highOrMed ? compiled.values['md-sys-color-on-error-container'] : compiled.values['md-comp-text-fields-error-input-text-color'];
+      const icon = highOrMed ? compiled.values['md-sys-color-on-error-container'] : compiled.values['md-comp-text-fields-error-trailing-icon-color'];
+      assert.ok(ratio(label, bg) >= 4.5, `${appearance} label contrast ${ratio(label, bg).toFixed(2)}`);
+      assert.ok(ratio(input, bg) >= 4.5, `${appearance} input contrast ${ratio(input, bg).toFixed(2)}`);
+      assert.ok(ratio(icon, bg) >= 3.0, `${appearance} icon contrast ${ratio(icon, bg).toFixed(2)}`);
+    }
+  },
+);
 
 test('fullscreen dialogs bind parent geometry and separate scroll-edge elevations',()=>{
  const {document,values}=fixture(),{coverage}=generateComponents(document,values);

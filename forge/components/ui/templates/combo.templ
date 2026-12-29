@@ -7,11 +7,15 @@ import "fmt"
 templ Field(p model.FieldProps) {
 	@model.Require("common")
 	<div { p.Attributes()... }>
-		if !p.Filled && (p.Kind=="select"||p.Kind=="autocomplete"||p.Style=="baseline") {
+		if p.Outlined && (p.Kind=="select"||p.Kind=="autocomplete"||p.Style=="baseline") {
 			@FieldOutline(p.Label)
 		}
 		<label for={ fmt.Sprint(p.FieldInput()["id"]) } data-slot="label">{ p.Label }</label>
-		if p.MenuIcons {
+		if p.Leading!=nil {
+			<span data-slot="leading-icon">
+				@p.Leading
+			</span>
+		} else if p.MenuIcons {
 			<span data-slot="leading-icon" aria-hidden="true">
 				@model.Icon("search")
 			</span>
@@ -29,12 +33,16 @@ templ Field(p model.FieldProps) {
 					@model.Icon("expand_more")
 				</span>
 			</button>
+		} else if p.Trailing!=nil {
+			<span data-slot="trailing-icon">
+				@p.Trailing
+			</span>
 		} else if p.Invalid && (p.MenuIcons || p.Style!="baseline") {
-			<span data-slot="trailing-icon" aria-hidden="true">
+			<span data-slot="trailing-icon" role="img" aria-label="Error">
 				@model.Icon("error")
 			</span>
-		} else if p.Clearable && !p.ReadOnly {
-			<button type="button" class="md-field-clear" data-field-clear aria-label="Clear" tabindex="-1" disabled?={ p.Disabled }>
+		} else if p.ShowClear() && !p.MenuIcons {
+			<button type="button" class="md-field-clear" data-field-clear aria-label={ "Clear " + p.Label } disabled?={ p.Disabled }>
 				<span data-slot="trailing-icon" aria-hidden="true">
 					@model.Icon("cancel")
 				</span>
@@ -44,9 +52,11 @@ templ Field(p model.FieldProps) {
 				@model.Icon("info")
 			</span>
 		}
-		<small id={ p.ID + "-help" } data-slot="supporting-text" { p.HelpAttrs... }>
-			{ p.Supporting }
-		</small>
+		if p.HasSupporting() {
+			<small { p.SupportingAttrs(p.HelpAttrs)... }>
+				{ p.Supporting }
+			</small>
+		}
 		if p.Kind=="select"||p.Kind=="autocomplete" {
 			<input type="hidden" name={ p.Name } value={ p.Value } disabled?={ p.Disabled } data-field-value/>
 			@OptionList(p.ID, p.Label, p.Value, p.Options, templ.Attributes{"class": "md-field-options"})

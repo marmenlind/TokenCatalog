@@ -6,9 +6,38 @@ import (
 )
 
 type ChipProps struct {
-	Label, Variant, Style, Icon, Avatar     string
-	Selected, Disabled, Elevated, Removable bool
-	Attrs                                   templ.Attributes
+	Label, Variant, Style, Icon, Avatar                   string
+	Selected, Disabled, Elevated, Removable, SingleSelect bool
+	Attrs                                                 templ.Attributes
+}
+
+type ChipSetProps struct {
+	Label        string
+	SingleSelect bool
+	Attrs        templ.Attributes
+}
+
+func (p ChipSetProps) Attributes() templ.Attributes {
+	role := "group"
+	if p.SingleSelect {
+		role = "radiogroup"
+	}
+	a := templ.Attributes{"class": "md-chip-set", "data-chip-set": "", "role": role}
+	if p.Label != "" {
+		a["aria-label"] = p.Label
+	}
+	return Attributes(a, p.Attrs)
+}
+
+func (p ChipProps) PrimaryAttrs() templ.Attributes {
+	a := templ.Attributes{"class": "md-chip-primary", "type": "button", "data-chip-select": "", "disabled": p.Disabled}
+	if p.SingleSelect {
+		a["role"] = "radio"
+		a["aria-checked"] = fmt.Sprint(p.Selected)
+	} else {
+		a["aria-pressed"] = fmt.Sprint(p.Selected)
+	}
+	return a
 }
 
 func (p ChipProps) Attributes() templ.Attributes {

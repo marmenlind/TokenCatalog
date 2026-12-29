@@ -702,6 +702,10 @@ function binding(set, suffix) {
       return { family, selector: `${expressiveFilter}:where([data-elevated="true"])`, property: "outline-width", state: "", selected: "unselected", rank: 1 };
     if (suffix === "disabled.avatar.opacity")
       return { family, selector: expressiveInput, property: "avatar-opacity", state: "disabled", selected: "" };
+    if (property === "leading-icon.color")
+      return { family, selector, ...parsed, property: "leading-icon" };
+    if (property === "trailing-icon.color")
+      return { family, selector, ...parsed, property: "trailing-icon" };
   } else if (set==='md.comp.full-screen-dialog') {
     if(suffix.endsWith('.type'))return{excluded:'Composite typography duplicates its individual font metrics.'};
     if(suffix.endsWith('surface-tint-layer.color'))return{excluded:'The captured header color supplies its tonal treatment.'};

@@ -496,3 +496,83 @@ func TestCalendarLabelsRemainReplaceableThroughPublicAPI(t *testing.T) {
 		t.Fatal("calendar ignored replacement of public weekday labels")
 	}
 }
+
+func TestExpressiveTextFieldAndFieldPublicAPIDefaultsAndSemantics(t *testing.T) {
+	plain, _ := renderAPI(t, TextField(TextFieldProps{ID: "name", Label: "Name", Value: "Alex"}))
+	for _, want := range []string{`class="md-filled-text-field"`, `data-populated="true"`, `data-field-clear`, `aria-label="Clear Name"`} {
+		if !strings.Contains(plain, want) {
+			t.Fatalf("default TextField missing %s: %s", want, plain)
+		}
+	}
+	for _, reject := range []string{`data-control="baseline"`, `md-field-outline`, `tabindex="-1"`} {
+		if strings.Contains(plain, reject) {
+			t.Fatalf("default TextField should not contain %s: %s", reject, plain)
+		}
+	}
+
+	outlined, _ := renderAPI(t, TextField(TextFieldProps{ID: "city", Label: "City", Outlined: true, NoClear: true}))
+	if !strings.Contains(outlined, `class="md-outlined-text-field"`) || strings.Contains(outlined, `md-field-outline`) || strings.Contains(outlined, `data-field-clear`) {
+		t.Fatalf("expressive outlined opt-out unexpected: %s", outlined)
+	}
+
+	baseline, _ := renderAPI(t, TextField(TextFieldProps{ID: "old", Label: "Legacy", Outlined: true, Style: "baseline"}))
+	if !strings.Contains(baseline, `data-control="baseline"`) || !strings.Contains(baseline, `md-field-outline`) || strings.Contains(baseline, `data-field-clear`) {
+		t.Fatalf("baseline outlined TextField unexpected: %s", baseline)
+	}
+
+	invalidTF, _ := renderAPI(t, TextField(TextFieldProps{ID: "addr", Label: "Address", Value: "Bad", Invalid: true, Supporting: "Enter a valid address."}))
+	for _, want := range []string{`role="img" aria-label="Error"`, `role="alert"`, `Enter a valid address.`} {
+		if !strings.Contains(invalidTF, want) {
+			t.Fatalf("invalid TextField missing %s: %s", want, invalidTF)
+		}
+	}
+	if strings.Contains(invalidTF, `data-field-clear`) {
+		t.Fatalf("invalid TextField should show error icon instead of Clear: %s", invalidTF)
+	}
+
+	leadBtn := IconButton(IconButtonProps{Label: "Search", Icon: "search"})
+	invalidField, _ := renderAPI(t, Field(FieldProps{TextFieldProps: TextFieldProps{ID: "email", Label: "Email", Value: "x", Invalid: true, Supporting: "Enter a valid email.", Leading: leadBtn}}))
+	for _, want := range []string{`aria-label="Search"`, `role="img" aria-label="Error"`, `role="alert"`, `Enter a valid email.`} {
+		if !strings.Contains(invalidField, want) {
+			t.Fatalf("Field missing %s: %s", want, invalidField)
+		}
+	}
+	if strings.Contains(invalidField, `data-slot="leading-icon" aria-hidden="true"`) {
+		t.Fatalf("interactive Leading slot must not be wrapped in aria-hidden: %s", invalidField)
+	}
+	if strings.Index(invalidField, `aria-label="Search"`) > strings.Index(invalidField, `<input `) {
+		t.Fatalf("Leading icon button must precede input in DOM tab order: %s", invalidField)
+	}
+
+	noSupport, _ := renderAPI(t, Field(FieldProps{TextFieldProps: TextFieldProps{ID: "clean", Label: "Clean"}}))
+	if strings.Contains(noSupport, `data-slot="supporting-text"`) || strings.Contains(noSupport, `aria-describedby`) {
+		t.Fatalf("Field without supporting text should omit empty supporting element: %s", noSupport)
+	}
+}
+
+func TestDatePickerFieldsKeepBaselineOutlineContract(t *testing.T) {
+	markup, _ := renderAPI(t, DatePicker(DatePickerProps{ID: "d", Range: true}))
+	if got := strings.Count(markup, `class="md-outlined-text-field" data-control="baseline"`); got != 4 {
+		t.Fatalf("expected 4 baseline outlined date fields (2 entry + 2 panel), got %d: %s", got, markup)
+	}
+}
+
+func TestChipSetAndSingleSelectRadioSemantics(t *testing.T) {
+	ctx := templ.WithChildren(context.Background(), Chip(ChipProps{Label: "Small", Selected: true, SingleSelect: true}))
+	markup, _ := renderAPI(t, ChipSet(ChipSetProps{Label: "Size", SingleSelect: true}))
+	_ = ctx
+	var out bytes.Buffer
+	if err := ChipSet(ChipSetProps{Label: "Size", SingleSelect: true}).Render(ctx, &out); err != nil {
+		t.Fatal(err)
+	}
+	text := out.String()
+	for _, want := range []string{`class="md-chip-set"`, `data-chip-set`, `role="radiogroup"`, `aria-label="Size"`, `role="radio"`, `aria-checked="true"`} {
+		if !strings.Contains(text, want) {
+			t.Fatalf("single-select ChipSet missing %s: %s", want, text)
+		}
+	}
+	if strings.Contains(text, `aria-pressed`) {
+		t.Fatalf("single-select radio chip should not emit aria-pressed: %s", text)
+	}
+	_ = markup
+}

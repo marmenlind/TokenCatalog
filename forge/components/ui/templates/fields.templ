@@ -8,7 +8,7 @@ import "fmt"
 
 templ NumberField(id, label, value, min, max string) {
 	<div class="field-row">
-		@TextField(model.TextFieldProps{ID: id, Label: label, Value: value, Type: "number", InputAttrs: templ.Attributes{"min": min, "max": max, "step": "1"}})
+		@TextField(model.TextFieldProps{ID: id, Label: label, Value: value, Type: "number", NoClear: true, InputAttrs: templ.Attributes{"min": min, "max": max, "step": "1"}})
 	</div>
 }
 
@@ -120,12 +120,12 @@ templ FieldOutline(label string) {
 templ TextField(p model.TextFieldProps) {
 	@model.Require("common")
 	<div { p.Attributes()... }>
-		if !p.Filled && p.Style=="baseline" {
+		if p.Outlined && p.Style=="baseline" {
 			@FieldOutline(p.Label)
 		}
 		<label for={ fmt.Sprint(p.InputResolved()["id"]) } data-slot="label">{ p.Label }</label>
 		if p.Leading!=nil {
-			<span data-slot="leading-icon" aria-hidden="true">
+			<span data-slot="leading-icon">
 				@p.Leading
 			</span>
 		}
@@ -134,15 +134,19 @@ templ TextField(p model.TextFieldProps) {
 			<span data-slot="trailing-icon">
 				@p.Trailing
 			</span>
-		} else if p.Clearable && !p.ReadOnly {
-			<button type="button" class="md-field-clear" data-field-clear aria-label="Clear" tabindex="-1" disabled?={ p.Disabled }>
+		} else if p.Invalid {
+			<span data-slot="trailing-icon" role="img" aria-label="Error">
+				@model.Icon("error")
+			</span>
+		} else if p.ShowClear() {
+			<button type="button" class="md-field-clear" data-field-clear aria-label={ "Clear " + p.Label } disabled?={ p.Disabled }>
 				<span data-slot="trailing-icon" aria-hidden="true">
 					@model.Icon("cancel")
 				</span>
 			</button>
 		}
 		if p.Supporting!="" {
-			<small data-slot="supporting-text" id={ p.ID + "-help" }>{ p.Supporting }</small>
+			<small { p.SupportingAttrs(nil)... }>{ p.Supporting }</small>
 		}
 	</div>
 }

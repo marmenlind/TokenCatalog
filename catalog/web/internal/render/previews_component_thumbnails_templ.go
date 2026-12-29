@@ -1120,7 +1120,7 @@ func ComponentThumbnail(c webview.ComponentCase) templ.Component {
 					}()
 				}
 				ctx = templ.InitializeContext(ctx)
-				templ_7745c5c3_Err = ui.TextField(ui.TextFieldProps{ID: c.ID() + "-name", Label: "Name", Value: "Alex Morgan", Filled: true, Attrs: templ.Attributes{"data-component-state": "focused"}}).Render(ctx, templ_7745c5c3_Buffer)
+				templ_7745c5c3_Err = ui.TextField(ui.TextFieldProps{ID: c.ID() + "-name", Label: "Name", Value: "Alex Morgan", Attrs: templ.Attributes{"data-component-state": "focused"}}).Render(ctx, templ_7745c5c3_Buffer)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -1128,7 +1128,7 @@ func ComponentThumbnail(c webview.ComponentCase) templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = ui.TextField(ui.TextFieldProps{ID: c.ID() + "-email", Label: "Email", Type: "email"}).Render(ctx, templ_7745c5c3_Buffer)
+				templ_7745c5c3_Err = ui.TextField(ui.TextFieldProps{ID: c.ID() + "-email", Label: "Email", Type: "email", Outlined: true}).Render(ctx, templ_7745c5c3_Buffer)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}

@@ -74,7 +74,7 @@
 .md-dialog-content > section > p {
   margin-block: 0 var(--md-sys-measurement-space200);
 }
-.md-dialog-content > .md-outlined-text-field {
+.md-dialog-content > :is(.md-outlined-text-field, .md-filled-text-field) {
   inline-size: 100%;
 }
 .md-basic-actions {
