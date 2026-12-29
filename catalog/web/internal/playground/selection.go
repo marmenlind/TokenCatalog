@@ -257,6 +257,9 @@ func SelectComponentPreview(cases []webview.ComponentCase, query url.Values) (*w
 		if cases[0].Family == "tabs" && key == "selection" && comparison != "states" {
 			value = "selected"
 		}
+		if cases[0].Family == "chip" && key == "selection" && comparison == "interactive" {
+			value = "unselected"
+		}
 		if search && comparison == "states" && key == "disclosure" {
 			value = "collapsed"
 		}
@@ -264,7 +267,7 @@ func SelectComponentPreview(cases []webview.ComponentCase, query url.Values) (*w
 			value = "enabled"
 		}
 		selected[key] = value
-		if key != varying && (len(values) > 1 || cases[0].Family == "time" && key == "variant" && varying != "variant") && !(search && comparison == "states" && key == "disclosure") && !(comparison == "interactive" && key == "state") && !(cases[0].Family == "tabs" && key == "selection" && comparison != "states") {
+		if key != varying && (len(values) > 1 || cases[0].Family == "time" && key == "variant" && varying != "variant") && !(search && comparison == "states" && key == "disclosure") && !(comparison == "interactive" && key == "state") && !(cases[0].Family == "tabs" && key == "selection" && comparison != "states") && !(cases[0].Family == "chip" && key == "selection" && comparison == "interactive") {
 			result.Controls = append(result.Controls, webview.PreviewControl{Name: key, Label: PreviewControlLabel(cases[0].Family, key), Selected: value, Options: values})
 		}
 	}
@@ -368,19 +371,8 @@ func SelectComponentPreview(cases []webview.ComponentCase, query url.Values) (*w
 		}
 	}
 	if len(result.Cases) > 0 && result.Cases[0].Family == "chip" && comparison == "interactive" {
-		layout := query.Get("preview.layout")
-		if layout == "" {
-			layout = "set"
-		}
-		if !ContainsPreview([]string{"set", "single"}, layout) {
-			return nil, fmt.Errorf("%w: layout %s", ErrPreviewInput, layout)
-		}
-		result.Controls = append(result.Controls, webview.PreviewControl{
-			Name: "layout", Label: "Layout", Selected: layout, Options: []string{"set", "single"},
-			Labels: map[string]string{"set": "Chip set", "single": "Single chip"},
-		})
 		mode := ""
-		if layout == "set" && (result.Cases[0].Variant == "filter" || result.Cases[0].Variant == "input") {
+		if result.Cases[0].Variant == "filter" || result.Cases[0].Variant == "input" {
 			mode = query.Get("preview.selection_mode")
 			if mode == "" {
 				mode = "multiple"
@@ -394,7 +386,7 @@ func SelectComponentPreview(cases []webview.ComponentCase, query url.Values) (*w
 			})
 		}
 		for i := range result.Cases {
-			result.Cases[i].ChipLayout = layout
+			result.Cases[i].ChipLayout = "set"
 			result.Cases[i].ChipSelectionMode = mode
 		}
 	}

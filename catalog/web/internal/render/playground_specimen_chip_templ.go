@@ -128,11 +128,9 @@ func SpecimenChip(c webview.ComponentCase) templ.Component {
 					}
 					ctx = templ.InitializeContext(ctx)
 					for i, entry := range chipSetEntries(c.Variant) {
-						selected := false
+						selected := i == 2 && c.Variant == "filter"
 						if c.ChipSelectionMode == "single" {
 							selected = i == 0
-						} else {
-							selected = (i == 0 && c.Selected) || (i == 2 && c.Variant == "filter")
 						}
 						templ_7745c5c3_Err = ui.Chip(chipSpecimenProps(c, entry.label, entry.icon, entry.avatar, selected)).Render(ctx, templ_7745c5c3_Buffer)
 						if templ_7745c5c3_Err != nil {

@@ -291,6 +291,48 @@ func TestChipActionsAndVariants(t *testing.T) {
 	}
 }
 
+func TestChipInteractiveUsesChipSetWithoutLayoutOrSelectionControls(t *testing.T) {
+	cases := []webview.ComponentCase{
+		{Family: "chip", Variant: "filter", Control: "expressive", Shape: "icon", Width: "plain", State: "enabled", Selected: false},
+		{Family: "chip", Variant: "filter", Control: "expressive", Shape: "icon", Width: "plain", State: "enabled", Selected: true},
+		{Family: "chip", Variant: "assist", Shape: "icon", Width: "plain", State: "enabled"},
+	}
+	interactive, err := playground.SelectComponentPreview(cases, url.Values{
+		"preview.compare":   {"interactive"},
+		"preview.selection": {"selected"},
+	})
+	if err != nil || len(interactive.Cases) != 1 {
+		t.Fatalf("interactive chip preview failed: %v %+v", err, interactive)
+	}
+	if !interactive.HasChipSet() || !interactive.HasSizingControls() || interactive.Cases[0].ChipLayout != "set" || interactive.Cases[0].ChipSelectionMode != "multiple" || interactive.Cases[0].Selected {
+		t.Fatalf("unexpected interactive chip case: %+v", interactive.Cases[0])
+	}
+	hasSelectionMode := false
+	for _, ctrl := range interactive.Controls {
+		if ctrl.Name == "layout" || ctrl.Name == "selection" {
+			t.Fatalf("interactive chip preview must not expose %q control: %+v", ctrl.Name, interactive.Controls)
+		}
+		if ctrl.Name == "selection_mode" {
+			hasSelectionMode = true
+		}
+	}
+	if !hasSelectionMode {
+		t.Fatalf("interactive filter chip preview must expose selection_mode: %+v", interactive.Controls)
+	}
+	assist, err := playground.SelectComponentPreview(cases, url.Values{
+		"preview.compare": {"interactive"},
+		"preview.variant": {"assist"},
+	})
+	if err != nil || len(assist.Cases) != 1 || !assist.HasChipSet() {
+		t.Fatalf("interactive assist chip preview failed: %v %+v", err, assist)
+	}
+	for _, ctrl := range assist.Controls {
+		if ctrl.Name == "layout" || ctrl.Name == "selection" || ctrl.Name == "selection_mode" {
+			t.Fatalf("assist interactive chip preview must not expose %q: %+v", ctrl.Name, assist.Controls)
+		}
+	}
+}
+
 func TestTextFieldStyleAndConnectedLayoutControls(t *testing.T) {
 	cases := []webview.ComponentCase{
 		{Family: "field", FieldStyle: "expressive", Variant: "filled", Shape: "plain", Width: "empty", State: "enabled"},

@@ -73,11 +73,9 @@ templ SpecimenChip(c webview.ComponentCase) {
 				@ui.ChipSet(ui.ChipSetProps{Label: "Example chips", SingleSelect: c.ChipSelectionMode == "single"}) {
 					for i, entry := range chipSetEntries(c.Variant) {
 						{{
-							selected := false
+							selected := i == 2 && c.Variant == "filter"
 							if c.ChipSelectionMode == "single" {
 								selected = i == 0
-							} else {
-								selected = (i == 0 && c.Selected) || (i == 2 && c.Variant == "filter")
 							}
 						}}
 						@ui.Chip(chipSpecimenProps(c, entry.label, entry.icon, entry.avatar, selected))
